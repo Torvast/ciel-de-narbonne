@@ -27,6 +27,9 @@ Et dans le panneau « Plus » :
 - Trouver un astre ou une constellation déjà levés.
 - Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
+- Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
+- Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
+- Voir passer des étoiles filantes, au rythme de la nuit choisie.
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
 
 La page existe en français et en anglais. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
@@ -49,6 +52,10 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Horaires de lever, de coucher et de phase | Calculés, affichés à l'heure du lieu choisi |
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
 | Nuits d'étoiles filantes | Calculées d'après la longitude du Soleil, valeurs du [calendrier 2027 de l'IMO](https://imo.net/files/meteor-shower/cal2027.pdf) |
+| Vies d'étoiles | Position exacte, symbole inventé : la plupart sont invisibles à l'œil nu, et la page le dit. Distances approximatives |
+| Explosions passées | Dates et éclat maximal réels, déclin simplifié |
+| Étoiles filantes à l'écran | Tirées au hasard, 30 fois plus vite que dans la réalité. Leur fréquence suit l'essaim du moment, et elles partent bien de son radiant |
+| Supernova de Bételgeuse | Imaginaire, avec l'éclat que prévoient les simulations |
 | Lune | Agrandie 5 fois, taches dessinées à la main |
 | Voie lactée | Stylisée, le long du vrai plan galactique |
 | Relief de Grenoble, de Perpignan et de La Réunion | Stylisé, mais les sommets nommés sont dans leur vraie direction et à leur vraie hauteur. La page signale un astre qu'il cache |
@@ -77,6 +84,7 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 
 - `index.html` : toute l'application
 - `textes.js` : tous les textes, en français et en anglais, avec les mêmes clés
+- `merveilles.js` : naissances, morts et explosions d'étoiles, naines rouges et trous noirs, avec leurs textes
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19

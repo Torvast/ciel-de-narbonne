@@ -27,6 +27,9 @@ And in the "More" panel:
 - Find a star, planet or constellation that has already risen.
 - Spot the nights not to miss: full and new moons, lunar eclipses, shooting stars, planets side by side.
 - Switch to red mode, which spares your night vision outdoors.
+- Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
+- Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
+- Watch shooting stars go by, at the pace of the chosen night.
 - Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
 
 The page exists in French and English. It follows the browser's language, and the "More" panel lets you change it.
@@ -49,6 +52,10 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Rising, setting and phase times | Calculated, shown in the chosen place's local time, for a clear horizon: among mountains, things appear later |
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
 | Shooting star nights | Calculated from the Sun's longitude, using the [IMO 2027 calendar](https://imo.net/files/meteor-shower/cal2027.pdf) |
+| Lives of stars | True position, invented symbol: most are invisible to the naked eye, and the page says so. Distances are approximate |
+| Past explosions | Real dates and peak brightness, simplified fading |
+| Shooting stars on screen | Drawn at random, 30 times faster than in reality. Their frequency follows the current shower, and they do start from its radiant |
+| Betelgeuse supernova | Imaginary, with the brightness that simulations predict |
 | Moon | Drawn 5 times larger than life, markings drawn by hand |
 | Milky Way | Stylised, along the real galactic plane |
 | Hills of Grenoble, Perpignan and Réunion | Stylised, but the named summits are in their true direction and at their true height. The page says when they hide something |

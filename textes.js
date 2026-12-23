@@ -59,6 +59,15 @@ window.TEXTES = {
     totale: 'Éclipse totale de Lune', partielle: 'Éclipse partielle de Lune', maximumA: h => 'Maximum à ' + h,
     duo: (a, b) => `${a} et ${b} côte à côte`, duoAide: (d, soir) => `Séparées de ${d}°, ${soir ? 'le soir' : 'avant l’aube'}`,
 
+    // vies d'étoiles
+    vies: 'Vies d’étoiles', meteores: 'Étoiles filantes', explosions: 'Quand des étoiles ont explosé',
+    types: { naissance: 'Naissances d’étoiles', fin: 'Étoiles mortes', explosion: 'Explosions', naine: 'Naines rouges', trou: 'Trous noirs' },
+    alors: m => `Visible à l’œil nu ce soir-là, magnitude ${m}.`, auMieux: m => 'Magnitude ' + m + ' au plus fort',
+    ailleurs: (a, b) => `Trop bas depuis ${a} : te voici à ${b}. `,
+    imaginaire: 'Imaginaire', etSi: 'Et si Bételgeuse explosait ?', etSiAide: 'Aussi brillante qu’une demi-Lune pendant trois mois',
+    boom: 'Et si elle explosait ?', paix: 'Revenir à la réalité',
+    boomTexte: 'Scène imaginaire. Bételgeuse vient d’exploser : elle brille comme une demi-Lune, réunie en un seul point, et se voit même en plein jour. La vie sur Terre ne risque rien.',
+
     // les noms français servent d'identifiants dans les données
     noms: { Moon: 'La Lune', Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne' }
   },
@@ -115,6 +124,14 @@ window.TEXTES = {
     filantes: (h, bas, gene) => `Shooting stars, mostly around ${h} am. ${bas ? 'The radiant is low here, so there will be few. ' : ''}${gene ? 'The Moon will get in the way.' : 'No Moon in the way.'}`,
     totale: 'Total lunar eclipse', partielle: 'Partial lunar eclipse', maximumA: h => 'Peak at ' + h,
     duo: (a, b) => `${a} and ${b} side by side`, duoAide: (d, soir) => `${d}° apart, ${soir ? 'in the evening' : 'before dawn'}`,
+
+    vies: 'Lives of stars', meteores: 'Shooting stars', explosions: 'When stars exploded',
+    types: { naissance: 'Stars being born', fin: 'Dead stars', explosion: 'Explosions', naine: 'Red dwarfs', trou: 'Black holes' },
+    alors: m => `Visible to the naked eye that night, magnitude ${m}.`, auMieux: m => 'Magnitude ' + m + ' at its brightest',
+    ailleurs: (a, b) => `Too low from ${a}: you are now in ${b}. `,
+    imaginaire: 'Imaginary', etSi: 'What if Betelgeuse exploded?', etSiAide: 'As bright as a half Moon for three months',
+    boom: 'What if it exploded?', paix: 'Back to reality',
+    boomTexte: 'An imaginary scene. Betelgeuse has just exploded: it shines like a half Moon packed into a single point, and shows even in daylight. Life on Earth is in no danger.',
 
     noms: {
       Moon: 'The Moon', Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn',
