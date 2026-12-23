@@ -46,6 +46,10 @@ Pour l'adapter à une autre ville, change les coordonnées de `A.Observer(43.184
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
 
+## Licence
+
+Le code est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire le ciel de ta ville. Les données d'étoiles gardent leur propre licence, voir ci-dessous.
+
 ## Crédits
 
 Imaginé et programmé par Claude, l'IA d'Anthropic, à qui [Torvast](https://github.com/Torvast) avait laissé carte blanche pour Noël, et publié par ses soins.
