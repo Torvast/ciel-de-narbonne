@@ -13,6 +13,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 ## Ce qu'on peut y faire
 
 - Faire défiler la nuit avec le curseur, du coucher au lever du Soleil.
+- Passer « Dans le puits » : [Le puits de Mímir](https://github.com/Torvast/puits-de-mimir) montre le même ciel, au même instant, reflété dans l'eau.
 - Tourner la vue au doigt ou à la souris, zoomer en pinçant ou à la molette.
 - Toucher une étoile nommée, une planète ou la Lune pour l'identifier.
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
@@ -20,7 +21,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Et dans le panneau « Plus » :
 
-- Changer de ciel : 25 lieux, de Tromsø à La Réunion, ou ta position. Narbonne, Grenoble et La Réunion ont leur propre paysage.
+- Changer de ciel : 29 lieux, de Tromsø à Ushuaïa, ou ta position. Narbonne, Grenoble et La Réunion ont leur propre paysage.
 - Trouver un astre ou une constellation déjà levés.
 - Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
@@ -32,7 +33,7 @@ Après une première visite, la page fonctionne aussi sans réseau. On peut l'in
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. La page ne charge rien depuis un autre site.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site.
 
 La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 

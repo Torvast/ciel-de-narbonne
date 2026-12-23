@@ -41,10 +41,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 header{position:absolute;inset:14px 18px auto;pointer-events:none;text-shadow:0 1px 8px #0c1a30}
 h1{font:700 clamp(30px,6vw,46px)/1.05 Alegreya,Georgia,serif;margin:0}
 #clock{margin:4px 0 0;font-size:19px;color:var(--ink)}
+#well{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:#12253be6;color:var(--ink);text-decoration:none}
+#well:hover{background:#28425f}#well svg{margin:0;fill:none;stroke:var(--moon);stroke-width:1.6}
 </style>
 <main>
   <canvas id="sky" tabindex="0" role="img" aria-label="Ciel à l'heure choisie. Les flèches tournent la vue, plus et moins zooment."></canvas>
   <header><h1 id="title">Le ciel de Narbonne</h1><p id="clock">Calcul du ciel…</p></header>
+  <a id="well" href="https://torvast.github.io/puits-de-mimir/" aria-label="Regarder le même ciel dans le puits de Mímir"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.8"/><circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="1.4"/></svg>Dans le puits</a>
 </main>
 <style>
 nav{background:var(--ground);padding:8px max(12px,calc(50vw - 480px)) 12px}
@@ -122,9 +125,10 @@ const cv=$('sky'),g=cv.getContext('2d'),URL0='https://torvast.github.io/ciel-de-
 // identifiant, nom, titre, latitude, longitude, fuseau horaire, groupe
 const PL=[['narbonne','Narbonne','de Narbonne',43.184,3.004],['ajaccio','Ajaccio','d’Ajaccio',41.919,8.738],['bordeaux','Bordeaux','de Bordeaux',44.838,-.579],['brest','Brest','de Brest',48.39,-4.486],['grenoble','Grenoble','de Grenoble',45.188,5.724],['lille','Lille','de Lille',50.629,3.057],['lyon','Lyon','de Lyon',45.764,4.836],['marseille','Marseille','de Marseille',43.296,5.37],['nantes','Nantes','de Nantes',47.218,-1.554],['paris','Paris','de Paris',48.857,2.352],['strasbourg','Strasbourg','de Strasbourg',48.573,7.752],['toulouse','Toulouse','de Toulouse',43.605,1.444],
 ['la-reunion','La Réunion (Saint-Denis)','de La Réunion',-20.879,55.448,'Indian/Reunion',1],['guadeloupe','Guadeloupe (Pointe-à-Pitre)','de la Guadeloupe',16.241,-61.533,'America/Guadeloupe',1],['guyane','Guyane (Cayenne)','de la Guyane',4.922,-52.313,'America/Cayenne',1],['mayotte','Mayotte (Mamoudzou)','de Mayotte',-12.781,45.228,'Indian/Mayotte',1],['fort-de-france','Martinique (Fort-de-France)','de la Martinique',14.604,-61.067,'America/Martinique',1],['noumea','Nouvelle-Calédonie (Nouméa)','de la Nouvelle-Calédonie',-22.276,166.458,'Pacific/Noumea',1],['papeete','Polynésie (Papeete)','de la Polynésie',-17.535,-149.57,'Pacific/Tahiti',1],['miquelon','Saint-Pierre-et-Miquelon','de Saint-Pierre-et-Miquelon',46.779,-56.177,'America/Miquelon',1],
-['bruxelles','Bruxelles','de Bruxelles',50.847,4.352,'Europe/Brussels',2],['geneve','Genève','de Genève',46.204,6.143,'Europe/Zurich',2],['montreal','Montréal','de Montréal',45.509,-73.554,'America/Toronto',2],['reykjavik','Reykjavik','de Reykjavik',64.147,-21.94,'Atlantic/Reykjavik',2],['tromso','Tromsø','de Tromsø',69.649,18.956,'Europe/Oslo',2]]
+['bruxelles','Bruxelles','de Bruxelles',50.847,4.352,'Europe/Brussels',2],['dakar','Dakar','de Dakar',14.693,-17.447,'Africa/Dakar',2],['geneve','Genève','de Genève',46.204,6.143,'Europe/Zurich',2],['marrakech','Marrakech','de Marrakech',31.629,-7.981,'Africa/Casablanca',2],['montreal','Montréal','de Montréal',45.509,-73.554,'America/Toronto',2],['reykjavik','Reykjavik','de Reykjavik',64.147,-21.94,'Atlantic/Reykjavik',2],['tokyo','Tokyo','de Tokyo',35.677,139.65,'Asia/Tokyo',2],['tromso','Tromsø','de Tromsø',69.649,18.956,'Europe/Oslo',2],['ushuaia','Ushuaïa','d’Ushuaïa',-54.807,-68.304,'America/Argentina/Ushuaia',2]]
   .map(([id,n,t,la,lo,tz='Europe/Paris',gr=0])=>({id,n,t:'Le ciel '+t,la,lo,tz,gr}));
 const byId=i=>PL.find(p=>p.id===(i==='saint-denis'?'la-reunion':i)); // ancien identifiant gardé pour les liens déjà copiés
+const globe=p=>{const c=Math.cos(p.la*R);return new A.Vector(c*Math.cos(p.lo*R),c*Math.sin(p.lo*R),Math.sin(p.la*R),A.MakeTime(0))};
 let place=PL[0],obs,TZ;
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=p.t};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -238,7 +242,7 @@ function draw(){
   if(lines&&vis>0){g.strokeStyle=`rgba(170,196,226,${.38*vis})`;g.lineWidth=1;g.beginPath();for(const c of K)for(const l of c.l){let o=null;for(const v of l){const p=pr(sky(v));if(p&&o){g.moveTo(...o);g.lineTo(...p)}o=p}}g.stroke()}
   const ck=vis>0&&K.find(c=>c.n===sel);
   if(ck){g.strokeStyle=`rgba(246,233,196,${.85*vis})`;g.lineWidth=1.6;g.beginPath();for(const l of ck.l){let o=null;for(const v of l){const p=pr(sky(v));if(p&&o){g.moveTo(...o);g.lineTo(...p)}o=p}}g.stroke()}
-  const lab=[[0,0,$('clock').getBoundingClientRect().left+Math.max(270,Math.min(420,W*.6)),92]];
+  const lab=[[0,0,$('clock').getBoundingClientRect().left+Math.max(270,Math.min(420,W*.6)),92],[W-160,H-62,W,H]];
   for(const[a,,h]of LAND[place.id]?.tags||[]){const p=pr(dir(a,h));if(p)lab.push([p[0]-58,p[1]-18,p[0]+58,p[1]+8])} // place gardée aux noms de sommets
   const text=(s,x,y,c,font,force)=>{g.font=font;const w=g.measureText(s).width,b=[x-3,y-14,x+w+3,y+5];if(!force&&(b[0]<4||b[2]>W-4||lab.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])))return;lab.push(b);g.fillStyle=c;g.fillText(s,x,y)};
   for(const s of S){if(s.m>lim)break;const h=sky(s.v);if(h[2]<0)continue;const p=pr(h);if(!p||p[0]<-5||p[0]>W+5||p[1]<-5||p[1]>H+5)continue;
@@ -263,6 +267,8 @@ function draw(){
   for(const[a,n]of[[0,'Nord'],[45,'Nord-est'],[90,'Est'],[135,'Sud-est'],[180,'Sud'],[225,'Sud-ouest'],[270,'Ouest'],[315,'Nord-ouest']]){const p=pr(dir(a,-3.2));if(p){g.textAlign='center';text(n,p[0],p[1],'#b9c8d8','500 15px "Alegreya Sans",sans-serif',1);g.textAlign='start'}}
   if(ld)for(const[a,n,h]of ld.tags){const p=pr(dir(a,h));if(p){g.textAlign='center';text(n,p[0],p[1],'#a9bccf','italic 500 15px Alegreya,Georgia,serif',1);g.textAlign='start'}}
   $('clock').textContent=f(now,{weekday:'long',day:'numeric',month:'long',...(now.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})+', '+hm(now);
+  // même nuit, même minute, dans l'autre projet ; « Ma position » y devient la ville la plus proche
+  $('well').href='https://torvast.github.io/puits-de-mimir/#'+(place.id==='ici'?PL.reduce((a,b)=>A.AngleBetween(globe(b),globe(place))<A.AngleBetween(globe(a),globe(place))?b:a):place).id+'-'+day+'-'+f(now,{hour:'2-digit',minute:'2-digit'}).replace(/\D/g,'');
   $('t').setAttribute('aria-valuetext',hm(now));
   card(pos);
 }
