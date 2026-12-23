@@ -6,7 +6,7 @@ const N={677:'Alphératz',9884:'Hamal',11767:'Étoile polaire',14576:'Algol',158
 const r=x=>+x.toFixed(2);
 const a=s.slice().sort((p,q)=>p.properties.mag-q.properties.mag).map(x=>{const v=[...x.geometry.coordinates.map(r),r(x.properties.mag),r(+x.properties.bv||0)];if(N[x.id])v.push(N[x.id]);return JSON.stringify(v)});
 fs.writeFileSync('etoiles.json','[\n'+a.join(',\n')+'\n]');
-const nm={};C.forEach(c=>nm[c.id]=[c.properties.fr,c.geometry.coordinates.map(r),+c.properties.rank]);
+const nm={};C.forEach(c=>nm[c.id]=[c.properties.fr.replace('Eridan','Éridan').replace(/\s/g,' '),c.geometry.coordinates.map(r),+c.properties.rank]);
 const k=L.filter(l=>nm[l.id]).map(l=>JSON.stringify([nm[l.id][0],nm[l.id][1],nm[l.id][2],l.geometry.coordinates.map(q=>q.map(p=>p.map(r)))]));
 fs.writeFileSync('constellations.json','[\n'+k.join(',\n')+'\n]');
 console.log(a.length,k.length,Object.values(nm).map(n=>n[0]).join(', '));

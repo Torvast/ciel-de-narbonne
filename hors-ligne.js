@@ -1,6 +1,6 @@
 // Réseau d'abord, copie locale en secours : une visite avec réseau montre toujours la dernière version.
 const COPIE = 'ciel-1';
-const FICHIERS = ['./', 'etoiles.json', 'constellations.json', 'astronomy.browser.min.js', 'icone.svg', 'manifest.webmanifest',
+const FICHIERS = ['./', 'etoiles.json', 'constellations.json', 'astronomy.browser.min.js', 'textes.js', 'icone.svg', 'manifest.webmanifest',
   ...['alegreya-500', 'alegreya-700', 'alegreya-500-italique', 'alegreya-sans-400', 'alegreya-sans-500', 'alegreya-sans-700'].map(n => `polices/${n}.woff2`)];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(COPIE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));

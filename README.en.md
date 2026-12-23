@@ -1,0 +1,88 @@
+# The sky over Narbonne
+
+*[Lire en français](README.md)*
+
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
+A small planetarium in the browser: the night sky over Narbonne, in the south of France, or elsewhere, worked out for the night you choose.
+
+**[Open the sky](https://torvast.github.io/ciel-de-narbonne/?lang=en)**
+
+[![The full Moon above the pines, among the winter constellations](apercu.png)](https://torvast.github.io/ciel-de-narbonne/?lang=en)
+
+It was born on the night of 23 to 24 December 2026, that of the year's closest full moon to the Earth.
+
+## What you can do
+
+- Scroll through the night with the slider, from sunset to sunrise.
+- Go "In the well": [Mímir's well](https://github.com/Torvast/puits-de-mimir) shows the same sky, at the same moment, reflected in water.
+- Turn the view with a finger or the mouse; pinch or scroll to zoom.
+- Touch a named star, a planet or the Moon to identify it.
+- Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
+- Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
+
+And in the "More" panel:
+
+- Change sky: 31 places, from Tromsø to Ushuaia, or your location. Narbonne, Perpignan, Nice, Grenoble and Réunion have their own landscape.
+- Find a star, planet or constellation that has already risen.
+- Spot the nights not to miss: full and new moons, lunar eclipses, shooting stars, planets side by side.
+- Switch to red mode, which spares your night vision outdoors.
+- Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
+
+The page exists in French and English. It follows the browser's language, and the "More" panel lets you change it.
+
+On a keyboard, the arrow keys turn the view; `+` and `-` zoom.
+
+After a first visit, the page also works without a network. You can install it from the browser menu ("Add to home screen").
+
+The night of 24 December holds one detail that is not scientific at all.
+
+## Privacy
+
+No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. "In the well" only passes on the nearest city in the list. The page loads nothing from any other site.
+
+## What is accurate, and what is not
+
+| Item | Status |
+| --- | --- |
+| Position of the Moon, the planets and the 5,044 stars | Calculated |
+| Rising, setting and phase times | Calculated, shown in the chosen place's local time, for a clear horizon: among mountains, things appear later |
+| Lunar eclipses | Calculated; the colour of the shadow is stylised |
+| Shooting star nights | Calculated from the Sun's longitude, using the [IMO 2027 calendar](https://imo.net/files/meteor-shower/cal2027.pdf) |
+| Moon | Drawn 5 times larger than life, markings drawn by hand |
+| Milky Way | Stylised, along the real galactic plane |
+| Hills of Grenoble, Perpignan and Réunion | Stylised, but the named summits are in their true direction and at their true height. The page says when they hide something |
+| Hills of Narbonne | Stylised, in the right direction, but much too high: the Canigou really rises only 1.5° there |
+| Hills of Nice | Stylised: hills to the north, sea to the south |
+| Hills elsewhere, and all trees | Invented |
+| Weather | Ignored |
+
+Positions were cross-checked with [PyEphem](https://rhodesmill.org/pyephem/) on 45 cases (3 places, 3 dates, 5 bodies): the largest gap is 0.004°.
+
+## Run it yourself
+
+There is nothing to build. You only need a small local server, because the page loads its data with `fetch`:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. Code comments are in French.
+
+## Its twin
+
+[Mímir's well](https://torvast.github.io/puits-de-mimir/) ([code](https://github.com/Torvast/puits-de-mimir)) shows the same sky, reflected in the water of a well, where each star gives the year its light set out. The two pages link to each other and keep the place, the night, the minute and the language. They share the link format `#city-YYYY-MM-DD-HHMM`, where the date is that of the evening: a time before noon means the next morning.
+
+## Licence
+
+The project is under the [MIT licence](LICENSE): reuse it, and make it the sky of your own town. The star data, the library and the fonts keep their own licences, see [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
+
+## Credits
+
+Imagined and programmed by Claude, Anthropic's AI, to whom [Torvast](https://github.com/Torvast) had given a free hand for Christmas, and published by him.
+
+- Calculations: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
+- Stars and constellations: data adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD 3-clause licence
+- Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence
