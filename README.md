@@ -1,5 +1,7 @@
 # Le ciel de Narbonne
 
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonne, ou d'ailleurs, calculé pour la nuit de ton choix.
 
 **[Ouvrir le ciel](https://torvast.github.io/ciel-de-narbonne/)**
@@ -18,7 +20,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Et dans le panneau « Plus » :
 
-- Changer de ciel : vingt villes, de Tromsø à Nouméa, ou ta position.
+- Changer de ciel : 24 lieux, de Tromsø à La Réunion, ou ta position. Narbonne et La Réunion ont leur propre paysage.
 - Trouver un astre ou une constellation déjà levés.
 - Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
@@ -39,11 +41,11 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 | Position de la Lune, des planètes et des 5 044 étoiles | Calculée |
 | Horaires de lever, de coucher et de phase | Calculés, affichés à l'heure du lieu choisi |
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
-| Dates des étoiles filantes | Approximatives, le maximum varie d'environ un jour selon l'année |
+| Nuits d'étoiles filantes | Calculées d'après la longitude du Soleil, valeurs du [calendrier 2027 de l'IMO](https://imo.net/files/meteor-shower/cal2027.pdf) |
 | Lune | Agrandie 5 fois, taches dessinées à la main |
 | Voie lactée | Stylisée, le long du vrai plan galactique |
-| Relief, Canigou, La Clape | Stylisés, placés approximativement à leur azimut (Narbonne seulement, collines inventées ailleurs) |
-| Pins | Inventés |
+| Relief | Stylisé. Canigou, La Clape et Roche Écrite sont dans la bonne direction ; hors de Narbonne et de La Réunion, les collines sont inventées |
+| Pins et palmiers | Inventés |
 | Météo | Ignorée |
 
 Les positions ont été recoupées avec [PyEphem](https://rhodesmill.org/pyephem/) sur 45 cas (3 lieux, 3 dates, 5 astres) : l'écart maximal est de 0,004°.
@@ -58,7 +60,7 @@ python3 -m http.server 8000
 
 Puis ouvrir <http://localhost:8000>. Une connexion n'est utile que pour les polices.
 
-Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant, nom, titre, latitude, longitude et fuseau horaire (heure de Paris par défaut).
+Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant, nom, titre, latitude, longitude, fuseau horaire et groupe du menu. Pour lui donner un paysage, ajoute une entrée dans `LAND`.
 
 ## Fichiers
 
@@ -70,7 +72,7 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 
 ## Licence
 
-Le code est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire le ciel de ta ville. Les données d'étoiles gardent leur propre licence, voir ci-dessous.
+Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire le ciel de ta ville. Les données d'étoiles gardent leur propre licence, voir ci-dessous.
 
 ## Crédits
 
