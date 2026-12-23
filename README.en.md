@@ -23,7 +23,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 And in the "More" panel:
 
-- Change sky: 31 places, from Tromsø to Ushuaia, or your location. Narbonne, Perpignan, Nice, Grenoble and Réunion have their own landscape.
+- Change sky: 36 places, from Tromsø to Ushuaia, or your location. Narbonne, Perpignan, Nice, Grenoble and Réunion have their own landscape.
 - Find a star, planet or constellation that has already risen.
 - Spot the nights not to miss: full and new moons, lunar eclipses, shooting stars, planets side by side.
 - Switch to red mode, which spares your night vision outdoors.

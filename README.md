@@ -23,7 +23,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Et dans le panneau « Plus » :
 
-- Changer de ciel : 31 lieux, de Tromsø à Ushuaïa, ou ta position. Narbonne, Perpignan, Nice, Grenoble et La Réunion ont leur propre paysage.
+- Changer de ciel : 36 lieux, de Tromsø à Ushuaïa, ou ta position. Narbonne, Perpignan, Nice, Grenoble et La Réunion ont leur propre paysage.
 - Trouver un astre ou une constellation déjà levés.
 - Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
