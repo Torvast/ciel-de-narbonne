@@ -28,6 +28,7 @@ And in the "More" panel:
 - Spot the nights not to miss: full and new moons, lunar eclipses, shooting stars, planets side by side.
 - Switch to red mode, which spares your night vision outdoors.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
+- Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
 - Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
@@ -36,7 +37,7 @@ The page exists in French and English. It follows the browser's language, and th
 
 On a keyboard, the arrow keys turn the view; `+` and `-` zoom.
 
-After a first visit, the page also works without a network. You can install it from the browser menu ("Add to home screen").
+After a first visit, the page also works without a network. Photos are available offline once you have seen them. You can install it from the browser menu ("Add to home screen").
 
 The night of 24 December holds one detail that is not scientific at all.
 
@@ -54,6 +55,8 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Shooting star nights | Calculated from the Sun's longitude, using the [IMO 2027 calendar](https://imo.net/files/meteor-shower/cal2027.pdf) |
 | Lives of stars | True position, invented symbol: most are invisible to the naked eye, and the page says so. Distances are approximate |
 | Past explosions | Real dates and peak brightness, simplified fading |
+| Photos | Real, except for three artist's impressions, flagged under the picture. The colours often translate light the eye cannot see |
+| Animations | Simplified: neither sizes nor durations are to scale |
 | Shooting stars on screen | Drawn at random, 30 times faster than in reality. Their frequency follows the current shower, and they do start from its radiant |
 | Betelgeuse supernova | Imaginary, with the brightness that simulations predict |
 | Moon | Drawn 5 times larger than life, markings drawn by hand |
@@ -84,7 +87,7 @@ To add a city, extend the `PL` list in `index.html`. To give it a landscape, add
 
 ## Licence
 
-The project is under the [MIT licence](LICENSE): reuse it, and make it the sky of your own town. The star data, the library and the fonts keep their own licences, see [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
+The project is under the [MIT licence](LICENSE): reuse it, and make it the sky of your own town. The star data, the library, the fonts and the photos keep their own licences, see [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
 ## Credits
 
@@ -92,4 +95,5 @@ Imagined and programmed by Claude, Anthropic's AI, to whom [Torvast](https://git
 
 - Calculations: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
 - Stars and constellations: data adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD 3-clause licence
+- Photos: NASA, ESA, CSA, ESO and the Event Horizon Telescope Collaboration. The exact credit is shown under each picture, and the full list is in [LICENCES-TIERCES.md](LICENCES-TIERCES.md). None of these organisations took part in the project or endorses it
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

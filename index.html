@@ -104,9 +104,18 @@ select,input[type=date]{display:block;width:100%;height:46px;margin-top:4px;padd
 #best button+button,#boums button+button{border-top:1px solid #28425f}
 #best small,#boums small{display:block;font-size:15px;color:var(--soft)}
 #best span:first-child,#boums span:first-child{color:var(--moon)}
+#hist{width:min(680px,100%)}#hist .sorte{margin:-6px 0 12px;color:var(--soft)}#hist p{margin:0 0 .8em;max-width:62ch}
+#hist figure{margin:0 0 16px}#hist .vue{position:relative;overflow:hidden;border-radius:10px;background:#03060d}
+#hist img{display:block;width:100%;height:auto;max-height:64vh;object-fit:contain}#hist figcaption{margin-top:8px;font-size:15px;line-height:1.35;color:var(--soft)}
+#hist figcaption small{display:block;margin-top:3px;font-size:14px;overflow-wrap:anywhere}#hist a{color:var(--moon)}
+#hist .vue canvas{position:static;display:block;height:auto;aspect-ratio:16/9;touch-action:auto;cursor:auto}
+#etapes{margin:8px 0 0;padding:0;list-style:none}#etapes button{display:block;width:100%;padding:8px 12px;text-align:start;line-height:1.3;border-radius:10px;color:var(--soft)}
+#etapes [aria-current]{background:#1e3853;color:var(--ink)}#hist .aide{margin:10px 0 0;font-size:15px;color:var(--soft)}
+#card .duo2{display:flex;flex-wrap:wrap;gap:0 8px}
+body.red .vue::after{content:"";position:absolute;inset:0;background:#f00;mix-blend-mode:multiply;pointer-events:none}
 body.red dialog{background:#1a0000}body.red dialog::backdrop{background:#000c}
 body.red dialog *{color:#ff4636!important;border-color:#5a0e08!important}
-body.red dialog :is(select,input,.acts button,.top button){background:#360504!important;color-scheme:dark}
+body.red dialog :is(select,input,.acts button,.top button,#etapes [aria-current]){background:#360504!important;color-scheme:dark}
 </style>
 <dialog id="dlg" aria-labelledby="dt">
   <div class="top"><h2 id="dt" data-t="choisir">Choisir son ciel</h2><span class="acts"><button id="lang" lang="en">English</button><button id="close" data-t="fermer">Fermer</button></span></div>
@@ -123,14 +132,20 @@ body.red dialog :is(select,input,.acts button,.top button){background:#360504!im
   <h2 data-t="explosions">Quand des étoiles ont explosé</h2>
   <div id="boums"></div>
 </dialog>
+<dialog id="hist" aria-labelledby="ht">
+  <div class="top"><h2 id="ht"></h2><button id="hclose" data-t="fermer">Fermer</button></div>
+  <div id="corps"></div>
+</dialog>
 <!-- ?v= change à chaque mise à jour : sans lui, un navigateur peut mêler la nouvelle page à d'anciens fichiers gardés en mémoire -->
 <script>
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=12"></script>
-<script src="textes.js?v=12"></script>
-<script src="merveilles.js?v=12"></script>
+<script src="astronomy.browser.min.js?v=13"></script>
+<script src="textes.js?v=13"></script>
+<script src="merveilles.js?v=13"></script>
+<script src="recits.js?v=13"></script>
+<script src="films.js?v=13"></script>
 <script type="module">
 {
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
@@ -156,7 +171,7 @@ let place=PL[0],obs,TZ;
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=12').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=13').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -342,7 +357,10 @@ function card(pos){
   else{const k=K.find(x=>x.n===sel),st=!k&&S.find(x=>x.n===sel);if(!k&&!st){c.textContent=c.dataset.k='';return}t=k?X.constellation(ou(k.v)):X.etoile(cap(ou(st.v)),dec(st.m,1))+(DESTINS[sel]?' '+DESTINS[sel][lang]:'');if(boom&&sel==='Bételgeuse')t=X.boomTexte}
   const cle=lang+sel+boom+note+t;if(c.dataset.k===cle)return;c.dataset.k=cle;
   const b=document.createElement('b');b.textContent=nom(sel)+'.';c.replaceChildren(b,'  '+note+t);
-  if(sel==='Bételgeuse'){const x=document.createElement('button');x.textContent=boom?X.paix:X.boom;x.onclick=()=>{boom=!boom;ask()};c.append(document.createElement('br'),x)}
+  const bt=[],bouton=(s,f)=>{const x=document.createElement('button');x.textContent=s;x.onclick=f;bt.push(x)},q=RECITS[sel];
+  if(q){const id=sel;bouton(q.photos.length?X.photoRecit:X.recitSeul,()=>conter(id))}
+  if(sel==='Bételgeuse')bouton(boom?X.paix:X.boom,()=>{boom=!boom;ask()});
+  if(bt.length){const s=document.createElement('span');s.className='duo2';s.append(...bt);c.append(s)}
 }
 const ask=()=>{anim||=requestAnimationFrame(draw)};
 // instant d'une heure locale
@@ -434,6 +452,27 @@ function boums(){
   $('boums').replaceChildren(...L.map(o=>bt(f(new Date(o.x),{day:'numeric',month:'short',year:'numeric'}),o.m[lang],X.auMieux(dec(o.e,1)),()=>{boom=false;voir(night(new Date(o.x)),o.m.id,o.m.v)})),
     bt(X.imaginaire,X.etSi,X.etSiAide,()=>{const v=S.find(x=>x.n==='Bételgeuse').v,d=day;boom=true;voir(d,'Bételgeuse',v)||voir(d.slice(0,4)+'-01-10','Bételgeuse',v)}));
 }
+// --- récit d'un astre : photo, histoire et animation
+let bobine=null,oeil=null;
+function conter(id){
+  const q=RECITS[id],o=(n,p={},...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e},m=parId.get(id),L=lang==='fr'?6:7;stop();bobine?.stop();
+  const photo=p=>{const i=o('img',{src:`images/${p[0]}.webp`,width:p[1],height:p[2],alt:p[L],decoding:'async'}),v=o('div',{className:'vue'},i);i.onerror=()=>v.replaceWith(o('p',{className:'aide',textContent:X.photoAbsente}));
+    const a=o('a',{href:p[4],target:'_blank',rel:'noopener',textContent:p[3]});return o('figure',{},v,o('figcaption',{},p[L],o('small',{},X.credit,a,(p[3].endsWith('.')?' ':'. ')+X[p[5]]+'.')))};
+  const cv=o('canvas',{}),li=ETAPES[q.film].map((e,i)=>o('button',{textContent:e[lang==='fr'?1:2],onclick:()=>{bobine.va(e[0]+(still?(ETAPES[q.film][i+1]?.[0]??DUREE_FILM)-e[0]-.6:0));if(!still)jouer(true)}})),
+    lp=o('button',{}),jouer=x=>{bobine.joue(x);lp.textContent=x?X.pause:X.lire;voulu=x};let voulu=!still;
+  lp.onclick=()=>jouer(!bobine.enCours());cv.setAttribute('aria-hidden','true');
+  const acts=o('div',{className:'acts'},lp);
+  for(const k of[m,m?.bis])if(k?.le){const x=new Date(Date.parse(k.le)+k.beau*864e5);acts.append(o('button',{textContent:X.revoir(f(x,{day:'numeric',month:'long',year:'numeric'})),onclick:()=>{hist.close();boom=false;voir(night(x),id,m.v)}}))}
+  $('ht').textContent=nom(id);
+  $('corps').replaceChildren(...(m?[o('p',{className:'sorte',textContent:X.types[m.type]})]:[]),...(q.photos.length?[photo(q.photos[0])]:[o('p',{className:'aide',style:'margin:0 0 14px',textContent:X.sansPhoto})]),
+    o('h2',{textContent:X.recit}),o('div',{style:'margin-top:8px'},...q[lang].map(s=>o('p',{textContent:s}))),...q.photos.slice(1).map(photo),
+    o('h2',{textContent:X.film}),o('div',{className:'vue',style:'margin-top:10px'},cv),o('ol',{id:'etapes'},...li.map(b=>o('li',{},b))),acts,o('p',{className:'aide',textContent:X.filmAide}));
+  hist.showModal();hist.scrollTop=0;
+  bobine=film(cv,q.film,{teinte:q.teinte,seul:q.seul,mots:{dans:X.dans,soleil:X.soleil,naine:X.naineRouge}},n=>li.forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')));
+  lp.textContent=X.lire;oeil?.disconnect();oeil=new IntersectionObserver(e=>{const vu=e[e.length-1].isIntersecting;if(vu){bobine.va(bobine.temps());if(voulu)jouer(true)}else if(bobine.enCours())bobine.joue(false)},{root:hist,threshold:.35});oeil.observe(cv);
+}
+const hist=$('hist');$('hclose').onclick=()=>hist.close();hist.onclick=e=>{if(e.target===hist)hist.close()};
+hist.onclose=()=>{if(hist.open)return;oeil?.disconnect();bobine?.stop();bobine=null;$('corps').replaceChildren();ask()};
 function legende(){$('leg').replaceChildren(...Object.keys(TYPES).map(y=>{const l=document.createElement('li'),c=document.createElement('canvas');c.width=c.height=48;const q=c.getContext('2d');q.scale(2,2);symbole(q,y,12,12);l.append(c,X.types[y]);return l}))}
 $('mer').onclick=()=>{vies=!vies;gard('ciel-vies',vies?'oui':'non');$('mer').setAttribute('aria-pressed',vies);ask()};
 $('met').onclick=()=>{meteores=!meteores;gard('ciel-meteores',meteores?'oui':'non');$('met').setAttribute('aria-pressed',meteores)};
@@ -459,7 +498,7 @@ function filante(rad){
 let tf=0;
 function ciel(){
   clearTimeout(tf);if(still)return;let att=1500;
-  if(now&&M&&meteores&&!document.hidden&&!dlg.open&&hor('Sun',now).al<-8){const L=taux(),n=L.reduce((a,b)=>a+b[0],0);let k=Math.random()*n,i=0;while(i<L.length-1&&(k-=L[i][0])>0)i++;filante(L[i][1]);att=Math.max(700,-Math.log(1-Math.random()*.98)*36e5/(n*30))}
+  if(now&&M&&meteores&&!document.hidden&&!dlg.open&&!hist.open&&hor('Sun',now).al<-8){const L=taux(),n=L.reduce((a,b)=>a+b[0],0);let k=Math.random()*n,i=0;while(i<L.length-1&&(k-=L[i][0])>0)i++;filante(L[i][1]);att=Math.max(700,-Math.log(1-Math.random()*.98)*36e5/(n*30))}
   tf=setTimeout(ciel,Math.min(att,45e3));
 }
 $('t').addEventListener('change',()=>ciel());

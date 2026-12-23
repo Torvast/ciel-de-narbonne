@@ -68,6 +68,14 @@ window.TEXTES = {
     boom: 'Et si elle explosait ?', paix: 'Revenir à la réalité',
     boomTexte: 'Scène imaginaire. Bételgeuse vient d’exploser : elle brille comme une demi-Lune, réunie en un seul point, et se voit même en plein jour. La vie sur Terre ne risque rien.',
 
+    // récits, photos et animations
+    photoRecit: 'Photo et récit', recitSeul: 'Récit et animation', recit: 'Son histoire', film: 'Ce qui se passe',
+    filmAide: 'Animation simplifiée : ni les tailles ni les durées ne sont à l’échelle.',
+    sansPhoto: 'Pas de photo ici : je n’en ai trouvé aucune, libre et parlante, de cet astre.',
+    credit: 'Crédit : ', nasa: 'Image publiée par la NASA, réduite pour cette page', eso: 'Licence CC BY 4.0, image réduite pour cette page', photoAbsente: 'La photo n’a pas pu se charger. Elle demande du réseau la première fois.',
+    lire: 'Lire l’animation', pause: 'Mettre en pause', revoir: d => 'Voir ce ciel du ' + d,
+    dans: x => x < .5 ? 'Aujourd’hui' : `Dans ${x.toLocaleString('fr-FR')} milliard${x < 2 ? '' : 's'} d’années`, soleil: 'Soleil', naineRouge: 'Naine rouge',
+
     // les noms français servent d'identifiants dans les données
     noms: { Moon: 'La Lune', Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne' }
   },
@@ -132,6 +140,13 @@ window.TEXTES = {
     imaginaire: 'Imaginary', etSi: 'What if Betelgeuse exploded?', etSiAide: 'As bright as a half Moon for three months',
     boom: 'What if it exploded?', paix: 'Back to reality',
     boomTexte: 'An imaginary scene. Betelgeuse has just exploded: it shines like a half Moon packed into a single point, and shows even in daylight. Life on Earth is in no danger.',
+
+    photoRecit: 'Photo and story', recitSeul: 'Story and animation', recit: 'Its story', film: 'What happens',
+    filmAide: 'Simplified animation: neither sizes nor durations are to scale.',
+    sansPhoto: 'No photo here: I found none of this one that was both free to use and telling.',
+    credit: 'Credit: ', nasa: 'Image released by NASA, reduced for this page', eso: 'CC BY 4.0 licence, image reduced for this page', photoAbsente: 'The photo could not be loaded. It needs a connection the first time.',
+    lire: 'Play the animation', pause: 'Pause', revoir: d => 'See the sky of ' + d,
+    dans: x => x < .5 ? 'Today' : `In ${x.toLocaleString('en-GB')} billion years`, soleil: 'Sun', naineRouge: 'Red dwarf',
 
     noms: {
       Moon: 'The Moon', Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn',

@@ -47,3 +47,43 @@ SOFTWARE.
 
 `polices/` contient Alegreya et Alegreya Sans, sous SIL Open Font License 1.1, reproduite dans
 [polices/OFL.txt](polices/OFL.txt). Seuls les caractères latins sont inclus.
+
+## Photos
+
+Les images du dossier `images/` ne sont pas sous la licence MIT du projet. Elles ont été réduites et converties
+en WebP, et celle de la nébuleuse de l'Aigle a été recadrée. Rien d'autre n'a été modifié.
+
+- **NASA** : images diffusées par la NASA, en général libres de droits aux États-Unis et utilisables à des fins
+  d'information, avec mention de la source ([règles d'usage](https://www.nasa.gov/nasa-brand-center/images-and-media/)).
+- **CC BY 4.0** : images diffusées par l'ESO sous
+  [licence Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
+  ([règles d'usage](https://www.eso.org/public/outreach/copyright/)).
+
+Ni la NASA, ni l'ESA, ni la CSA, ni l'ESO, ni la collaboration Event Horizon Telescope n'ont participé au projet,
+et aucune ne le cautionne. Les animations sont dessinées par le programme et ne viennent d'aucun de ces organismes.
+
+| Fichier | Crédit | Licence | Page d'origine |
+| --- | --- | --- | --- |
+| `m42.webp` | NASA/JPL-Caltech/STScI | NASA | <https://images.nasa.gov/details/PIA01322> |
+| `m16.webp` | J. Hester and P. Scowen (Arizona State Univ.), NASA | NASA | <https://images.nasa.gov/details/9514774> |
+| `ngc3372.webp` | NASA, ESA, CSA, STScI | NASA | <https://images.nasa.gov/details/carina_nebula> |
+| `m45.webp` | NASA/JPL-Caltech | NASA | <https://images.nasa.gov/details/PIA09262> |
+| `m57.webp` | NASA, ESA, C.R. O'Dell (Vanderbilt University), G.J. Ferland (University of Kentucky), W.J. Henney and M. Peimbert (National Autonomous University of Mexico). Large Binocular Telescope data: David Thompson (University of Arizona) | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e001464> |
+| `m27.webp` | NASA/JPL-Caltech/Harvard-Smithsonian CfA | NASA | <https://images.nasa.gov/details/PIA14417> |
+| `ngc7293.webp` | NASA/STScI | NASA | <https://images.nasa.gov/details/PIA18164> |
+| `m1.webp` | NASA/ESA/JPL/Arizona State Univ. | NASA | <https://images.nasa.gov/details/PIA03606> |
+| `sn1572.webp` | NASA (Chandra X-ray Observatory) | NASA | <https://images.nasa.gov/details/0301839> |
+| `sn1604.webp` | NASA/ESA/Johns Hopkins University | NASA | <https://images.nasa.gov/details/PIA06907> |
+| `sn1987a.webp` | NASA, ESA, K. France (University of Colorado, Boulder), and P. Challis and R. Kirshner (Harvard-Smithsonian Center for Astrophysics) | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e001986> |
+| `sn1987a-anneau.webp` | NASA, ESA, and P. Challis (Harvard-Smithsonian Center for Astrophysics) | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e001896> |
+| `gkper.webp` | NASA / Chandra X-ray Observatory Center | NASA | <https://images.nasa.gov/details/firework-nova_19362366701_o> |
+| `proxima.webp` | ESO/M. Kornmesser | CC BY 4.0 | <https://www.eso.org/public/images/eso1629a/> |
+| `barnard.webp` | ESO/M. Kornmesser | CC BY 4.0 | <https://www.eso.org/public/images/eso2414a/> |
+| `naine-rouge.webp` | NASA's Goddard Space Flight Center/S. Wiessinger | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e000968> |
+| `sgra-eht.webp` | EHT Collaboration | CC BY 4.0 | <https://www.eso.org/public/images/eso2208-eht-mwa/> |
+| `sgra-centre.webp` | NASA, ESA, and G. Brammer | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e001362> |
+| `cygx1.webp` | NASA | NASA | <https://images.nasa.gov/details/8003548> |
+| `m87-eht.webp` | EHT Collaboration | CC BY 4.0 | <https://www.eso.org/public/images/eso1907a/> |
+| `m87.webp` | NASA/JPL-Caltech/IPAC/Event Horizon Telescope Collaboration | NASA | <https://images.nasa.gov/details/PIA23122> |
+| `betelgeuse.webp` | ESO/M. Montargès et al. | CC BY 4.0 | <https://www.eso.org/public/images/eso2109a/> |
+| `antares.webp` | ESO/K. Ohnaka | CC BY 4.0 | <https://www.eso.org/public/images/eso1726a/> |

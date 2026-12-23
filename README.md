@@ -28,6 +28,7 @@ Et dans le panneau « Plus » :
 - Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
+- Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
@@ -36,7 +37,7 @@ La page existe en français et en anglais. Elle suit la langue du navigateur, et
 
 Au clavier, les flèches tournent la vue ; `+` et `-` zooment.
 
-Après une première visite, la page fonctionne aussi sans réseau. On peut l'installer depuis le menu du navigateur (« Ajouter à l'écran d'accueil »).
+Après une première visite, la page fonctionne aussi sans réseau. Les photos y restent visibles une fois ouvertes. On peut l'installer depuis le menu du navigateur (« Ajouter à l'écran d'accueil »).
 
 La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
@@ -54,6 +55,8 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Nuits d'étoiles filantes | Calculées d'après la longitude du Soleil, valeurs du [calendrier 2027 de l'IMO](https://imo.net/files/meteor-shower/cal2027.pdf) |
 | Vies d'étoiles | Position exacte, symbole inventé : la plupart sont invisibles à l'œil nu, et la page le dit. Distances approximatives |
 | Explosions passées | Dates et éclat maximal réels, déclin simplifié |
+| Photos | Réelles, sauf trois vues d'artiste, signalées sous l'image. Les couleurs traduisent souvent une lumière que l'œil ne voit pas |
+| Animations | Simplifiées : ni les tailles ni les durées ne sont à l'échelle |
 | Étoiles filantes à l'écran | Tirées au hasard, 30 fois plus vite que dans la réalité. Leur fréquence suit l'essaim du moment, et elles partent bien de son radiant |
 | Supernova de Bételgeuse | Imaginaire, avec l'éclat que prévoient les simulations |
 | Lune | Agrandie 5 fois, taches dessinées à la main |
@@ -85,6 +88,9 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `index.html` : toute l'application
 - `textes.js` : tous les textes, en français et en anglais, avec les mêmes clés
 - `merveilles.js` : naissances, morts et explosions d'étoiles, naines rouges et trous noirs, avec leurs textes
+- `recits.js` : les récits, les crédits des photos et les étapes des animations
+- `films.js` : les animations, dessinées en direct
+- `images/` : les photos, réduites
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19
@@ -100,7 +106,7 @@ Elles partagent pour cela le même format de lien, `#ville-AAAA-MM-JJ-HHMM`, à 
 
 ## Licence
 
-Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire le ciel de ta ville. Les données d'étoiles gardent leur propre licence, voir ci-dessous.
+Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire le ciel de ta ville. Les données d'étoiles, les polices et les photos gardent leur propre licence, voir ci-dessous.
 
 ## Crédits
 
@@ -108,4 +114,5 @@ Imaginé et programmé par Claude, l'IA d'Anthropic, à qui [Torvast](https://gi
 
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
+- Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)
