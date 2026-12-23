@@ -31,11 +31,11 @@ Au clavier, les flèches tournent la vue ; `+` et `-` zooment.
 
 Après une première visite, la page fonctionne aussi sans réseau. On peut l'installer depuis le menu du navigateur (« Ajouter à l'écran d'accueil »).
 
+La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
+
 ## Vie privée
 
 Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site.
-
-La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Ce qui est exact, ce qui ne l'est pas
 
@@ -77,6 +77,12 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `polices/` : Alegreya et Alegreya Sans
 - `hors-ligne.js` et `manifest.webmanifest` : fonctionnement sans réseau et installation
 - `outils/generer-donnees.cjs` : régénère les deux fichiers de données
+
+## Son jumeau
+
+[Le puits de Mímir](https://torvast.github.io/puits-de-mimir/) ([code](https://github.com/Torvast/puits-de-mimir)) montre le même ciel, mais reflété dans l'eau d'un puits, où chaque étoile donne l'année où sa lumière est partie. Les deux pages se renvoient l'une à l'autre en gardant le lieu, la nuit et la minute.
+
+Elles partagent pour cela le même format de lien, `#ville-AAAA-MM-JJ-HHMM`, à garder identique des deux côtés, comme la liste des lieux. La date est celle du soir : une heure d'avant midi désigne le lendemain matin. Le puits couvre les années 1800 à 2050, le ciel 1800 à 2100.
 
 ## Licence
 
