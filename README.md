@@ -20,7 +20,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Et dans le panneau « Plus » :
 
-- Changer de ciel : 24 lieux, de Tromsø à La Réunion, ou ta position. Narbonne et La Réunion ont leur propre paysage.
+- Changer de ciel : 25 lieux, de Tromsø à La Réunion, ou ta position. Narbonne, Grenoble et La Réunion ont leur propre paysage.
 - Trouver un astre ou une constellation déjà levés.
 - Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
@@ -28,9 +28,11 @@ Et dans le panneau « Plus » :
 
 Au clavier, les flèches tournent la vue ; `+` et `-` zooment.
 
+Après une première visite, la page fonctionne aussi sans réseau. On peut l'installer depuis le menu du navigateur (« Ajouter à l'écran d'accueil »).
+
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. Seules les polices viennent d'un autre site, Google Fonts.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. La page ne charge rien depuis un autre site.
 
 La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
@@ -44,8 +46,11 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 | Nuits d'étoiles filantes | Calculées d'après la longitude du Soleil, valeurs du [calendrier 2027 de l'IMO](https://imo.net/files/meteor-shower/cal2027.pdf) |
 | Lune | Agrandie 5 fois, taches dessinées à la main |
 | Voie lactée | Stylisée, le long du vrai plan galactique |
-| Relief | Stylisé. Canigou, La Clape et Roche Écrite sont dans la bonne direction ; hors de Narbonne et de La Réunion, les collines sont inventées |
-| Pins et palmiers | Inventés |
+| Relief de Grenoble et de La Réunion | Stylisé, mais les sommets nommés sont dans leur vraie direction et à leur vraie hauteur. La page signale un astre qu'il cache |
+| Relief de Narbonne | Stylisé, dans la bonne direction, mais hauteur très exagérée : le Canigou n'y dépasse en vrai que de 1,5° |
+| Relief ailleurs | Collines inventées |
+| Heures de lever et de coucher | Pour un horizon dégagé : en montagne, l'astre apparaît plus tard |
+| Pins, sapins et palmiers | Inventés |
 | Météo | Ignorée |
 
 Les positions ont été recoupées avec [PyEphem](https://rhodesmill.org/pyephem/) sur 45 cas (3 lieux, 3 dates, 5 astres) : l'écart maximal est de 0,004°.
@@ -58,7 +63,7 @@ Aucune compilation. Il faut seulement un petit serveur local, car la page charge
 python3 -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000>. Une connexion n'est utile que pour les polices.
+Puis ouvrir <http://localhost:8000>.
 
 Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant, nom, titre, latitude, longitude, fuseau horaire et groupe du menu. Pour lui donner un paysage, ajoute une entrée dans `LAND`.
 
@@ -68,6 +73,8 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19
+- `polices/` : Alegreya et Alegreya Sans
+- `hors-ligne.js` et `manifest.webmanifest` : fonctionnement sans réseau et installation
 - `outils/generer-donnees.cjs` : régénère les deux fichiers de données
 
 ## Licence
@@ -80,4 +87,4 @@ Imaginé et programmé par Claude, l'IA d'Anthropic, à qui [Torvast](https://gi
 
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
-- Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), via Google Fonts
+- Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)

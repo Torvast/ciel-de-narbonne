@@ -44,3 +44,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+`polices/` contient Alegreya et Alegreya Sans, sous SIL Open Font License 1.1, reproduite dans
+[polices/OFL.txt](polices/OFL.txt). Seuls les caractères latins sont inclus.

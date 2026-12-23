@@ -13,9 +13,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07121f">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
+@font-face{font-family:"Alegreya";font-weight:500;font-style:normal;font-display:swap;src:url(polices/alegreya-500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya";font-weight:700;font-style:normal;font-display:swap;src:url(polices/alegreya-700.woff2) format("woff2")}
+@font-face{font-family:"Alegreya";font-weight:500;font-style:italic;font-display:swap;src:url(polices/alegreya-500-italique.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:normal;font-display:swap;src:url(polices/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-style:normal;font-display:swap;src:url(polices/alegreya-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-style:normal;font-display:swap;src:url(polices/alegreya-sans-700.woff2) format("woff2")}
 :root,:root[data-theme]{color-scheme:dark;--bg:#0c1a30;--ink:#f2f0e6;--soft:#b9c8d8;--moon:#f6e9c4;--ground:#07121f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -113,7 +120,7 @@ body.red dialog :is(select,input,.acts button,.top button){background:#360504!im
 const A=window.Astronomy,$=i=>document.getElementById(i),R=Math.PI/180;
 const cv=$('sky'),g=cv.getContext('2d'),URL0='https://torvast.github.io/ciel-de-narbonne/';
 // identifiant, nom, titre, latitude, longitude, fuseau horaire, groupe
-const PL=[['narbonne','Narbonne','de Narbonne',43.184,3.004],['ajaccio','Ajaccio','d’Ajaccio',41.919,8.738],['bordeaux','Bordeaux','de Bordeaux',44.838,-.579],['brest','Brest','de Brest',48.39,-4.486],['lille','Lille','de Lille',50.629,3.057],['lyon','Lyon','de Lyon',45.764,4.836],['marseille','Marseille','de Marseille',43.296,5.37],['nantes','Nantes','de Nantes',47.218,-1.554],['paris','Paris','de Paris',48.857,2.352],['strasbourg','Strasbourg','de Strasbourg',48.573,7.752],['toulouse','Toulouse','de Toulouse',43.605,1.444],
+const PL=[['narbonne','Narbonne','de Narbonne',43.184,3.004],['ajaccio','Ajaccio','d’Ajaccio',41.919,8.738],['bordeaux','Bordeaux','de Bordeaux',44.838,-.579],['brest','Brest','de Brest',48.39,-4.486],['grenoble','Grenoble','de Grenoble',45.188,5.724],['lille','Lille','de Lille',50.629,3.057],['lyon','Lyon','de Lyon',45.764,4.836],['marseille','Marseille','de Marseille',43.296,5.37],['nantes','Nantes','de Nantes',47.218,-1.554],['paris','Paris','de Paris',48.857,2.352],['strasbourg','Strasbourg','de Strasbourg',48.573,7.752],['toulouse','Toulouse','de Toulouse',43.605,1.444],
 ['la-reunion','La Réunion (Saint-Denis)','de La Réunion',-20.879,55.448,'Indian/Reunion',1],['guadeloupe','Guadeloupe (Pointe-à-Pitre)','de la Guadeloupe',16.241,-61.533,'America/Guadeloupe',1],['guyane','Guyane (Cayenne)','de la Guyane',4.922,-52.313,'America/Cayenne',1],['mayotte','Mayotte (Mamoudzou)','de Mayotte',-12.781,45.228,'Indian/Mayotte',1],['fort-de-france','Martinique (Fort-de-France)','de la Martinique',14.604,-61.067,'America/Martinique',1],['noumea','Nouvelle-Calédonie (Nouméa)','de la Nouvelle-Calédonie',-22.276,166.458,'Pacific/Noumea',1],['papeete','Polynésie (Papeete)','de la Polynésie',-17.535,-149.57,'Pacific/Tahiti',1],['miquelon','Saint-Pierre-et-Miquelon','de Saint-Pierre-et-Miquelon',46.779,-56.177,'America/Miquelon',1],
 ['bruxelles','Bruxelles','de Bruxelles',50.847,4.352,'Europe/Brussels',2],['geneve','Genève','de Genève',46.204,6.143,'Europe/Zurich',2],['montreal','Montréal','de Montréal',45.509,-73.554,'America/Toronto',2],['reykjavik','Reykjavik','de Reykjavik',64.147,-21.94,'Atlantic/Reykjavik',2],['tromso','Tromsø','de Tromsø',69.649,18.956,'Europe/Oslo',2]]
   .map(([id,n,t,la,lo,tz='Europe/Paris',gr=0])=>({id,n,t:'Le ciel '+t,la,lo,tz,gr}));
@@ -153,8 +160,11 @@ const rough=a=>.22*Math.sin(a*R*23)+.13*Math.sin(a*R*51);
 const LAND={
   narbonne:{h:a=>1+bump(a,211,7,3.2)+bump(a,217,12,1.7)+bump(a,200,9,1.4)+bump(a,240,20,1.8)+bump(a,268,16,1.6)+bump(a,300,22,1.7)+bump(a,345,25,1.5)+bump(a,85,24,2.3)+bump(a,60,12,.8)+rough(a),
     tree:pin,at:[[18,9],[26,6.5],[112,10],[121,7],[158,7.5],[232,9.5],[239,7],[318,10]],tags:[[211,'Canigou',6],[88,'La Clape',6]]},
+  // hauteurs calculées depuis le centre-ville : Moucherotte 11,9°, Néron 11,6°, Saint-Eynard 10,2°, Belledonne 7,4°
+  grenoble:{real:1,h:a=>2.4+bump(a,348,6,8.1)+bump(a,8,13,4.6)+bump(a,31,8,5.8)+bump(a,46,15,3.6)+bump(a,95,33,3.4)+bump(a,95,3,.7)+bump(a,138,24,2.6)+bump(a,236,6,5.1)+bump(a,221,20,6.4)+bump(a,262,18,2.2)+rough(a)+.3*Math.abs(Math.sin(a*R*37))*(1+bump(a,95,30,1.2)),
+    tree:fir,at:[[14,12],[20,8.5],[70,10],[76,7.5],[128,12],[136,9],[176,8.5],[262,11],[270,8],[318,10]],tags:[[236,'Le Moucherotte',13.6],[348,'Le Néron',13.3],[31,'Saint-Eynard',12],[95,'Belledonne',9.6]]},
   // vue de Saint-Denis : océan au nord, Roche Écrite (2 276 m, à 15 km) à 8,5° de hauteur au sud
-  'la-reunion':{h:a=>{const m=bump(a,174.8,15,6.4)+bump(a,207,26,3.4)+bump(a,146,24,2.6)+bump(a,240,18,1.6)+bump(a,112,18,1.1);return .12+m+rough(a)*Math.min(1,m*.6)},
+  'la-reunion':{real:1,h:a=>{const m=bump(a,174.8,15,6.9)+bump(a,207,26,3.4)+bump(a,146,24,2.6)+bump(a,240,18,1.6)+bump(a,112,18,1.1);return .12+m+rough(a)*Math.min(1,m*.6)},
     tree:palm,at:[[14,9.5],[23,7],[96,8],[128,10],[226,9.5],[235,7],[318,9]],tags:[[174.8,'La Roche Écrite',10.2],[352,'Océan Indien',1.6]]}
 };
 const relief=a=>LAND[place.id]?LAND[place.id].h(a):1.1+.55*Math.sin(a*R*3+1)+.35*Math.sin(a*R*7)+.16*Math.sin(a*R*23)+.08*Math.sin(a*R*51);
@@ -198,6 +208,10 @@ function palm(){
     const X=6+x*.5,Y=-80+(y+80)*.5+c;g.beginPath();g.moveTo(6,-81);g.quadraticCurveTo(X,Y,6+x,y);g.quadraticCurveTo(X+1,Y+11,6,-77);g.fill()}
   for(const[x,y]of[[3,-76],[8,-75]]){g.beginPath();g.arc(x,y,2.6,0,7);g.fill()}
 }
+function fir(){
+  g.fillRect(-2.2,-12,4.4,12);
+  for(const[y,w,h]of[[-9,25,27],[-26,21,25],[-43,16.5,23],[-59,12,20],[-73,8,27]]){g.beginPath();g.moveTo(0,y-h);g.quadraticCurveTo(w*.3,y-h*.35,w,y);g.quadraticCurveTo(0,y-6,-w,y);g.quadraticCurveTo(-w*.3,y-h*.35,0,y-h);g.fill()}
+}
 function sleigh(p,r){ // détail non scientifique
   const mid=+paris(day,24),k=(+now-mid)/6e5;if(!day.endsWith('12-24')||Math.abs(k)>1)return;
   g.save();g.translate(p[0]+k*r*4.2,p[1]+r*.1-k*r*.9);g.rotate(-.18);const u=r/26;g.scale(u,u);g.fillStyle=g.strokeStyle='#0a1626';g.lineWidth=1.1;
@@ -225,6 +239,7 @@ function draw(){
   const ck=vis>0&&K.find(c=>c.n===sel);
   if(ck){g.strokeStyle=`rgba(246,233,196,${.85*vis})`;g.lineWidth=1.6;g.beginPath();for(const l of ck.l){let o=null;for(const v of l){const p=pr(sky(v));if(p&&o){g.moveTo(...o);g.lineTo(...p)}o=p}}g.stroke()}
   const lab=[[0,0,$('clock').getBoundingClientRect().left+Math.max(270,Math.min(420,W*.6)),92]];
+  for(const[a,,h]of LAND[place.id]?.tags||[]){const p=pr(dir(a,h));if(p)lab.push([p[0]-58,p[1]-18,p[0]+58,p[1]+8])} // place gardée aux noms de sommets
   const text=(s,x,y,c,font,force)=>{g.font=font;const w=g.measureText(s).width,b=[x-3,y-14,x+w+3,y+5];if(!force&&(b[0]<4||b[2]>W-4||lab.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])))return;lab.push(b);g.fillStyle=c;g.fillText(s,x,y)};
   for(const s of S){if(s.m>lim)break;const h=sky(s.v);if(h[2]<0)continue;const p=pr(h);if(!p||p[0]<-5||p[0]>W+5||p[1]<-5||p[1]>H+5)continue;
     const r=Math.max(.55,2.9*Math.exp(-.33*(s.m+.3)))*Math.min(1.5,.8+zoom*.2);g.globalAlpha=Math.min(1,(lim-s.m)*.8+.2);g.fillStyle=s.c;g.beginPath();g.arc(...p,r,0,7);g.fill();
@@ -234,9 +249,9 @@ function draw(){
   const mr=Math.max(17,.26*R*sc*5),mp=pr(m.v);
   if(mp){moon(mp,mr,m,sun.v);sleigh(mp,mr);lab.push([mp[0]-mr,mp[1]-mr,mp[0]+mr,mp[1]+mr]);if(m.al>-.5)hits.push({id:'Moon',p:mp,h:m.v,b:1})}
   const pos={Moon:m};
-  for(const[b,n,c]of P.slice(1)){const o=pos[b]=hor(b,now);const mg=A.Illumination(b,now).mag;if(o.al<0||mg>lim)continue;const p=pr(o.v);if(!p)continue;const r=Math.max(2.4,4-mg*.55);g.fillStyle=c;g.globalAlpha=.16;g.beginPath();g.arc(...p,r*2.6,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(...p,r,0,7);g.fill();hits.push({id:b,p,h:o.v,b:1});text(n,p[0]+r+6,p[1]+5,'#f6e9c4','700 16px "Alegreya Sans",sans-serif')}
-  if(vis>.2){for(const h of hits)if(h.s?.n&&h.s.m<1.7)text(h.s.n,h.p[0]+8,h.p[1]+5,'#dfe8f3','500 15px "Alegreya Sans",sans-serif');
-    if(lines)for(const c of K){if(c.r>2&&c!==ck)continue;const h=sky(c.v);if(h[2]<.06)continue;const p=pr(h);if(p&&p[1]>90&&p[1]<H)text(c.n,p[0]-30,p[1],`rgba(150,182,216,${.85*vis})`,'italic 500 16px Alegreya,Georgia,serif')}}
+  for(const[b,n,c]of P.slice(1)){const o=pos[b]=hor(b,now);const mg=A.Illumination(b,now).mag;if(o.al<0||mg>lim)continue;const p=pr(o.v);if(!p)continue;const r=Math.max(2.4,4-mg*.55);g.fillStyle=c;g.globalAlpha=.16;g.beginPath();g.arc(...p,r*2.6,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(...p,r,0,7);g.fill();hits.push({id:b,p,h:o.v,b:1});if(above(o.v))text(n,p[0]+r+6,p[1]+5,'#f6e9c4','700 16px "Alegreya Sans",sans-serif')}
+  if(vis>.2){for(const h of hits)if(h.s?.n&&h.s.m<1.7&&above(h.h))text(h.s.n,h.p[0]+8,h.p[1]+5,'#dfe8f3','500 15px "Alegreya Sans",sans-serif');
+    if(lines)for(const c of K){if(c.r>2&&c!==ck)continue;const h=sky(c.v);if(h[2]<.06||!above(h))continue;const p=pr(h);if(p&&p[1]>90&&p[1]<H)text(c.n,p[0]-30,p[1],`rgba(150,182,216,${.85*vis})`,'italic 500 16px Alegreya,Georgia,serif')}}
   // sélection
   const hs=hits.find(h=>h.id===sel);if(hs&&hs.id!=='Moon'){g.strokeStyle='#f6e9c4';g.lineWidth=1.5;g.beginPath();g.arc(...hs.p,13,0,7);g.stroke()}
   // horizon : le ciel est l'intérieur de la boucle
@@ -251,7 +266,9 @@ function draw(){
   $('t').setAttribute('aria-valuetext',hm(now));
   card(pos);
 }
-const at=(a,h)=>h<0?'sous l\'horizon':h<1?`${sel8(a)}, au ras de l'horizon`:`${sel8(a)}, à ${Math.round(h)}° de hauteur`;
+const at=(a,h)=>h<0?'sous l\'horizon':(h<1?`${sel8(a)}, au ras de l'horizon`:`${sel8(a)}, à ${Math.round(h)}° de hauteur`)+(LAND[place.id]?.real&&h<LAND[place.id].h(a)?' (caché par le relief)':'');
+// vrai si l'astre dépasse le relief dessiné
+const above=h=>h[2]>.35||Math.asin(h[2])/R>relief((Math.atan2(-h[1],h[0])/R+360)%360);
 const sel8=a=>['au nord','au nord-est','à l\'est','au sud-est','au sud','au sud-ouest','à l\'ouest','au nord-ouest'][Math.round(a/45)%8];
 function card(pos){
   const c=$('card');let n,s;
@@ -349,6 +366,7 @@ const start=s=>{
   ro.observe(cv);
   // les étiquettes du canevas ont besoin que ces graisses soient chargées
   Promise.all(['500 15px "Alegreya Sans"','700 16px "Alegreya Sans"','italic 500 16px Alegreya'].map(x=>document.fonts.load(x))).then(ask,ask)};
+if('serviceWorker'in navigator&&/\.github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('hors-ligne.js').catch(()=>{});
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
