@@ -123,9 +123,14 @@ body.red dialog :is(select,input,.acts button,.top button){background:#360504!im
   <h2 data-t="explosions">Quand des étoiles ont explosé</h2>
   <div id="boums"></div>
 </dialog>
-<script src="astronomy.browser.min.js"></script>
-<script src="textes.js"></script>
-<script src="merveilles.js"></script>
+<!-- ?v= change à chaque mise à jour : sans lui, un navigateur peut mêler la nouvelle page à d'anciens fichiers gardés en mémoire -->
+<script>
+function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
+addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
+</script>
+<script src="astronomy.browser.min.js?v=12"></script>
+<script src="textes.js?v=12"></script>
+<script src="merveilles.js?v=12"></script>
 <script type="module">
 {
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
@@ -151,7 +156,7 @@ let place=PL[0],obs,TZ;
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u).then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=12').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -324,7 +329,7 @@ function draw(){
   $('well').href=PUITS+'#'+(place.id==='ici'||absents.has(place.id)?PL.filter(p=>!absents.has(p.id)).reduce((a,b)=>A.AngleBetween(globe(b),globe(place))<A.AngleBetween(globe(a),globe(place))?b:a):place).id+'-'+day+'-'+f(now,{hour:'2-digit',minute:'2-digit'}).replace(/\D/g,'');
   $('well').hidden=day<'1800'||day>'2051'; // le puits s'arrête à 2050
   $('t').setAttribute('aria-valuetext',hm(now));
-  card(pos);
+  card(pos);window.pret=true;
 }
 const at=(a,h)=>{const d=X.vers[Math.round(a/45)%8];return h<0?X.sous:(h<1?X.ras(d):X.haut(d,Math.round(h)))+(LAND[place.id]?.real&&h<LAND[place.id].h(a)?X.cache:'')};
 // vrai si l'astre dépasse le relief dessiné
