@@ -1,8 +1,10 @@
 # Le ciel de Narbonne
 
-Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonne, calculé pour la nuit de ton choix.
+Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonne, ou d'ailleurs, calculé pour la nuit de ton choix.
 
 **[Ouvrir le ciel](https://torvast.github.io/ciel-de-narbonne/)**
+
+[![La pleine Lune au-dessus des pins, parmi les constellations d'hiver](apercu.png)](https://torvast.github.io/ciel-de-narbonne/)
 
 Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus proche de la Terre de l'année.
 
@@ -14,19 +16,37 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
 
+Et dans le panneau « Plus » :
+
+- Changer de ciel : vingt villes, de Tromsø à Nouméa, ou ta position.
+- Trouver un astre ou une constellation déjà levés.
+- Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
+- Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
+- Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
+
+Au clavier, les flèches tournent la vue ; `+` et `-` zooment.
+
+## Vie privée
+
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. Seules les polices viennent d'un autre site, Google Fonts.
+
 La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Ce qui est exact, ce qui ne l'est pas
 
 | Élément | Statut |
 | --- | --- |
-| Position de la Lune, des planètes et des 4 263 étoiles | Calculée |
-| Horaires de lever, de coucher et de phase | Calculés, affichés à l'heure de Paris |
-| Lune | Agrandie 5 fois |
+| Position de la Lune, des planètes et des 5 044 étoiles | Calculée |
+| Horaires de lever, de coucher et de phase | Calculés, affichés à l'heure du lieu choisi |
+| Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
+| Dates des étoiles filantes | Approximatives, le maximum varie d'environ un jour selon l'année |
+| Lune | Agrandie 5 fois, taches dessinées à la main |
 | Voie lactée | Stylisée, le long du vrai plan galactique |
-| Relief, Canigou, La Clape | Stylisés, placés approximativement à leur azimut |
+| Relief, Canigou, La Clape | Stylisés, placés approximativement à leur azimut (Narbonne seulement, collines inventées ailleurs) |
 | Pins | Inventés |
 | Météo | Ignorée |
+
+Les positions ont été recoupées avec [PyEphem](https://rhodesmill.org/pyephem/) sur 45 cas (3 lieux, 3 dates, 5 astres) : l'écart maximal est de 0,004°.
 
 ## Le lancer chez soi
 
@@ -36,15 +56,17 @@ Aucune compilation. Il faut seulement un petit serveur local, car la page charge
 python3 -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000>. Une connexion est nécessaire pour la bibliothèque de calcul et les polices.
+Puis ouvrir <http://localhost:8000>. Une connexion n'est utile que pour les polices.
 
-Pour l'adapter à une autre ville, change les coordonnées de `A.Observer(43.184,3.004,13)` dans `index.html` (latitude, longitude, altitude en mètres). Pense aussi au titre, au fuseau horaire `TZ` et au relief.
+Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant, nom, titre, latitude, longitude et fuseau horaire (heure de Paris par défaut).
 
 ## Fichiers
 
 - `index.html` : toute l'application
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
+- `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19
+- `outils/generer-donnees.cjs` : régénère les deux fichiers de données
 
 ## Licence
 
@@ -54,6 +76,6 @@ Le code est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire le 
 
 Imaginé et programmé par Claude, l'IA d'Anthropic, à qui [Torvast](https://github.com/Torvast) avait laissé carte blanche pour Noël, et publié par ses soins.
 
-- Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT
+- Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), via Google Fonts
