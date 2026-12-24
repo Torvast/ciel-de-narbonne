@@ -20,7 +20,8 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Touch a named star, a planet or the Moon to identify it.
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
-- Turn on the satellites: 155 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
+- Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
+- Tap the International Space Station, Tiangong or Hubble to read its story, walk around it in 3D and compare their sizes.
 - Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
@@ -65,8 +66,9 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
-| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv`. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
+| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed every night. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
 | Constellations | Usual figures, with the official boundaries of the International Astronomical Union to decide what they contain. The stories sum up the best-known versions of the myths |
+| Stations in 3D | International station and Hubble: NASA models, lightened and recoloured. Tiangong: a simplified scale model built for this page from the published dimensions |
 | Photos of the Sun | Raw observations from the SDO satellite, coloured for this page: this ultraviolet light is invisible to the eye |
 | Phone pointing | Depends on the device's compass, often a few degrees off, especially near metal. It gives magnetic north |
 | The Sun in 3D | Colour from the measured temperature; spots and bubbling invented |
@@ -109,7 +111,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` (to refresh it, replace the file with `https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv`). Code comments are in French.
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits every night, checks them (`outils/rafraichir-satellites.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
 
 ## Its twin
 

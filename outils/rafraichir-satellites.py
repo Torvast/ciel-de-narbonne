@@ -3,12 +3,19 @@ Le fichier n'est remplacé que si les nouvelles données sont complètes, bien f
 Règles de CelesTrak : format CSV, un téléchargement par mise à jour, aucun nouvel essai après une erreur.
 Usage : python3 outils/rafraichir-satellites.py
 SPDX-License-Identifier: MIT"""
-import csv, datetime, gzip, io, pathlib, re, sys, urllib.error, urllib.request
+import csv, datetime, gzip, io, os, pathlib, re, sys, urllib.error, urllib.request
 
 URL = 'https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv'
 FICHIER = pathlib.Path(__file__).resolve().parent.parent / 'satellites.csv'
 COLONNES = 'OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT'.split(',')
 maintenant = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+
+
+def note(t):  # visible aussi dans le résumé du passage, sur GitHub
+    print(t)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(t + '\n')
 
 
 def lire(texte):
@@ -38,12 +45,13 @@ try:
     if nouveau > maintenant + datetime.timedelta(days=3):
         raise ValueError(f'date impossible : {nouveau}')
     if nouveau <= ancien:
-        print(f'Rien de plus récent que le {ancien:%d/%m/%Y %H:%M} UTC.')
+        note(f'Rien de plus récent que le {ancien:%d/%m/%Y %H:%M} UTC.')
     else:
         FICHIER.write_text('\n'.join(texte.strip().splitlines()) + '\n', 'utf-8')
-        print(f'{len(R)} satellites, orbites jusqu’au {nouveau:%d/%m/%Y %H:%M} UTC (avant : {ancien:%d/%m/%Y %H:%M}).')
+        note(f'{len(R)} satellites, orbites jusqu’au {nouveau:%d/%m/%Y %H:%M} UTC (avant : {ancien:%d/%m/%Y %H:%M}).')
 except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
     # un raté isolé n'a rien de grave : la page garde les orbites de la veille ; au bout de cinq jours, on alerte
     print(f'::warning::Orbites non rafraîchies : {e}')
+    note(f'Orbites non rafraîchies : {e}')
     if maintenant - ancien > datetime.timedelta(days=5):
         sys.exit(f'Aucune mise à jour depuis le {ancien:%d/%m/%Y}.')

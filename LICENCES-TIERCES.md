@@ -138,3 +138,5 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `carte-europe.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
 | `carte-ganymede.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
 | `carte-callisto.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
+| `iss.bin` | NASA, modèle « International Space Station (ISS) (B) », allégé et recoloré ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `hubble.bin` | NASA, modèle « Hubble Space Telescope (A) », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |

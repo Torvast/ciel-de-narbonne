@@ -11,7 +11,8 @@ on:
     paths: ['.github/workflows/satellites.yml', 'outils/rafraichir-satellites.py']
 
 permissions:
-  contents: write # pour enregistrer le nouveau fichier, rien de plus
+  contents: write # pour enregistrer le nouveau fichier
+  pages: write # pour demander la remise en ligne du site, rien de plus
 
 concurrency: satellites
 
@@ -23,7 +24,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Télécharger et contrôler les orbites
         run: python3 outils/rafraichir-satellites.py
-      - name: Enregistrer si elles ont changé
+      - name: Enregistrer si elles ont changé, puis remettre le site en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git diff --quiet -- satellites.csv && { echo "Rien de nouveau."; exit 0; }
           git config user.name "github-actions[bot]"
@@ -32,3 +35,6 @@ jobs:
           git commit -m "Orbites des satellites du $(date -u +%d/%m/%Y)"
           git pull --rebase origin main
           git push origin HEAD:main
+          # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          echo "Orbites enregistrées, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
