@@ -4,8 +4,9 @@ s=u.spec_from_file_location('t','outils/surveiller-tcrb.py'); t=u.module_from_sp
 B='https://fermi.gsfc.nasa.gov/FTP/glast/data/lat/catalogs/asp/current/lightcurves/'
 z=datetime.datetime(2001,1,1)
 idx=t.telecharge('https://fermi.gsfc.nasa.gov/ssc/data/access/lat/msl_lc/',2_000_000).decode('latin-1'); N=sorted(set(re.findall(r'source/([\w.+-]+)',idx))); print(len(N),'sources',[n for n in N if re.search('Oph|Nova|Cyg|CrB|454|273',n)])
-D=t.telecharge(B,5_000_000).decode('latin-1'); F=[f for f in sorted(set(re.findall(r'href="([^"]+_86400\.lc)"',D)))]; print(len(F),[f for f in F if re.search('Oph|Nova|Cyg|CrB|454|273|V1|V9',f)])
-for f in ['TCrB_86400.lc']+[f for f in F if re.search('Oph|Nova|V407|V1324|V959|454',f)][:5]:
+P='https://fermi.gsfc.nasa.gov/ssc/data/access/lat/msl_lc/source/'
+F=[re.findall(r'lightcurves/([^"]+_86400\.lc)',t.telecharge(P+n,2_000_000).decode('latin-1'))[0] for n in ('T_CrB','RS_Oph','3C_454d3','3C_273')]
+for f in F:
     R=t.table_fits(t.telecharge(B+f,20_000_000)); K='FLUX_100_300000'; E='ERROR_100_300000'
     vals={r['UL_100_300000'] for r in R}; V=[r for r in R if r['UL_100_300000']!=b'T' and r[E]>0 and math.isfinite(r[K])]; H=[r for r in R if math.isfinite(r[K])]
     d=lambda r:(z+datetime.timedelta(seconds=r['START'])).strftime('%Y-%m-%d')
