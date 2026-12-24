@@ -1,8 +1,8 @@
 // Réseau d'abord, en revalidant toujours la mémoire du navigateur, et copie locale en secours :
 // une visite avec réseau montre toujours la dernière version, sans mélange de fichiers.
-// Les photos ne sont gardées qu'une fois vues.
+// Les photos et la liste des communes ne sont gardées qu'une fois vues.
 const COPIE = 'ciel-1';
-const FICHIERS = ['./', 'etoiles.json', 'constellations.json', 'astronomy.browser.min.js', 'textes.js', 'espagnol.js', 'lieux.js', 'essaims.js', 'trains.csv', 'essaims.bin', 'merveilles.js', 'recits.js', 'films.js', 'vue3d.js', 'modeles.js', 'astres.js', 'sons.js', 'eclipses.js', 'guide.js', 'figures.js', 'orbites.min.js', 'satellites.js', 'satellites.csv', 'espace.js', 'stations.js', 'agenda.js', 'lancements.js', 'lancements.json', 'nuages.js', 'nuages.json', 'aurores.js', 'aurores.json', 'cometes.js', 'terres.json', 'images/carte-lune.webp', 'icone.svg', 'icone-180.png', 'icone-192.png', 'manifest.webmanifest',
+const FICHIERS = ['./', 'etoiles.json', 'constellations.json', 'astronomy.browser.min.js', 'textes.js', 'espagnol.js', 'lieux.js', 'essaims.js', 'trains.csv', 'essaims.bin', 'merveilles.js', 'recits.js', 'films.js', 'vue3d.js', 'modeles.js', 'astres.js', 'sons.js', 'eclipses.js', 'guide.js', 'figures.js', 'orbites.min.js', 'satellites.js', 'satellites.csv', 'espace.js', 'stations.js', 'agenda.js', 'lancements.js', 'lancements.json', 'nuages.js', 'nuages.json', 'communes.js', 'aurores.js', 'aurores.json', 'cometes.js', 'terres.json', 'images/carte-lune.webp', 'icone.svg', 'icone-180.png', 'icone-192.png', 'manifest.webmanifest',
   ...['alegreya-500', 'alegreya-700', 'alegreya-500-italique', 'alegreya-sans-400', 'alegreya-sans-500', 'alegreya-sans-700'].map(n => `polices/${n}.woff2`)];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(COPIE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

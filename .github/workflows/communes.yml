@@ -1,0 +1,61 @@
+# Une fois par semaine : les villes de la page sont-elles toujours les mêmes que dans « Le puits de Mímir », et la liste des communes est-elle à jour ?
+# Une différence entre les villes ouvre un ticket ; une nouvelle liste de communes est contrôlée, puis enregistrée.
+# Pour l'arrêter : onglet Actions, « Villes et communes », menu …, Disable workflow.
+name: Villes et communes
+
+on:
+  schedule:
+    - cron: '37 6 * * 0' # le dimanche, heure UTC
+  workflow_dispatch: # bouton « Run workflow »
+  push:
+    branches: [main]
+    paths: ['.github/workflows/communes.yml', 'outils/rafraichir-communes.py', 'lieux.js']
+
+permissions:
+  contents: read
+
+concurrency: communes
+
+jobs:
+  comparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # pour enregistrer une nouvelle liste
+      issues: write # pour signaler une différence entre les villes
+      pages: write # pour demander la remise en ligne du site, rien de plus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Comparer les villes, relire les communes
+        id: communes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 outils/rafraichir-communes.py
+      - name: Enregistrer la nouvelle liste et remettre le site en ligne
+        if: steps.communes.outputs.etat == 'nouveau'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add communes.txt
+          git commit -m "Communes du $(date -u +"%d/%m/%Y")"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          echo "Liste enregistrée, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
+  prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
+    needs: comparer
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write # pour le ticket
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prévenir en cas de panne
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.comparer.result }}
+        run: python3 outils/alerte.py communes.yml

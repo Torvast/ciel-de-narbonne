@@ -16,6 +16,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **Toutes les communes de France**, comme dans Le puits de Mímir : écris le nom de ton village dans la recherche. Les nuages suivent, même loin des villes.
 - **Une erreur, une idée ?** : un lien en bas du menu pour nous écrire, par mail ou sur GitHub.
 - **Le ciel à venir** : la comète Encke de janvier 2027, les rapprochements de la Lune et des planètes, et le compte à rebours de l'éclipse du 2 août 2027, dans « Événements ».
 - **La meilleure nuit de la semaine** : sept soirées comparées, nuages, Lune et choses à voir.
@@ -64,7 +65,7 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 
 Et dans le panneau « Plus » :
 
-- Changer de ciel : 161 lieux, dont 71 en France métropolitaine, 8 outre-mer et 66 en Espagne, ou ta position. Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, La Réunion et Grenade ont leur propre paysage.
+- Changer de ciel : 161 lieux, dont 71 en France métropolitaine, 8 outre-mer et 66 en Espagne, ta position, ou n'importe laquelle des 34 963 communes de France par la recherche (« Saint-Denis 11 » précise le département). Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, La Réunion et Grenade ont leur propre paysage.
 - Chercher une ville, ou n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est.
 - Pointer le ciel avec le téléphone : la vue suit l'appareil, et une flèche mène à l'astre choisi. Un glissement du doigt recale la boussole.
 - Choisir la lumière des villes, de la campagne noire à la grande ville, et voir combien d'étoiles il reste.
@@ -114,7 +115,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
 | Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies quatre fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
-| Nuages | Nébulosité totale du modèle [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), mailles d'environ 28 km, une valeur toutes les trois heures pendant deux jours et demi, puis toutes les six heures jusqu'à une semaine, moyenne des quatre points voisins (`nuages.json`, quatre fois par jour). C'est une tendance. Les voiles fins comptent comme des nuages. Une prévision de plus d'un jour et demi n'est plus montrée |
+| Nuages | Nébulosité totale du modèle [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), mailles d'environ 28 km, une valeur toutes les trois heures pendant deux jours et demi, puis toutes les six heures jusqu'à une semaine, moyenne des quatre points voisins (`nuages.json`, quatre fois par jour). Pour un village, le point le plus proche d'une grille d'un demi-degré (`nuages-france.json`), à une trentaine de kilomètres au plus. C'est une tendance. Les voiles fins comptent comme des nuages. Une prévision de plus d'un jour et demi n'est plus montrée |
 | Trains de satellites | Orbites de CelesTrak, relevées deux fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
 | Tous les satellites des grands réseaux | Positions approchées : orbite supposée ronde, relevée une fois par jour (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
 | Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes |
@@ -180,6 +181,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `textes.js` : les textes de l'interface, en français et en anglais, avec les mêmes clés
 - `espagnol.js` : tout l'espagnol, interface et fiches, chargé seulement quand on le choisit
 - `lieux.js` : les villes, leurs coordonnées et leurs noms dans les trois langues
+- `communes.js` et `communes.txt` : les communes de France, lues seulement quand on cherche un nom. Une fois par semaine, un robot (`.github/workflows/communes.yml`, `outils/rafraichir-communes.py`) vérifie que les 161 villes sont les mêmes que dans [Le puits de Mímir](https://github.com/Torvast/puits-de-mimir) et reprend sa liste de communes ; une différence ouvre un ticket
 - `merveilles.js` : naissances, morts et explosions d'étoiles, naines rouges et trous noirs, avec leurs textes
 - `recits.js` : les récits, les crédits des photos et les étapes des animations
 - `films.js` : les animations, dessinées en direct
@@ -189,7 +191,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `sons.js` : les sons, calculés en direct, sans fichier audio
 - `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages quatre fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
-- `nuages.js` et `nuages.json` : les nuages prévus. Un robot à part (`.github/workflows/nuages.yml`, `outils/rafraichir-nuages.py`) les prépare quatre fois par jour, sans aucun paquet à installer
+- `nuages.js`, `nuages.json` et `nuages-france.json` : les nuages prévus, pour les villes et, tous les demi-degrés, pour les villages de France. Un robot à part (`.github/workflows/nuages.yml`, `outils/rafraichir-nuages.py`) les prépare quatre fois par jour, sans aucun paquet à installer
 - `aurores.js` et `aurores.json` : où une aurore est possible. Le même robot relève l'indice magnétique (`outils/rafraichir-aurores.py`) ; `outils/latitudes-magnetiques.py` a servi à calculer la latitude magnétique des villes
 - `cometes.js` : l'orbite et l'éclat prévu de la comète Encke
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
@@ -224,7 +226,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 
 ### Contributeurs
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager, relief de Narbonne à l'échelle, nuages de la nuit dans le respect de la vie privée, et alertes quand un robot tombe en panne.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager, relief de Narbonne à l'échelle, nuages de la nuit dans le respect de la vie privée, alertes quand un robot tombe en panne, et mêmes lieux que dans Le puits de Mímir.
 - **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots, les essais, la veille, et les idées du ciel à venir : comète, rapprochements, meilleure nuit, aurores, compte à rebours.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.
@@ -236,6 +238,7 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs
 - Coordonnées des villes ajoutées en décembre 2026 : [GeoNames](https://www.geonames.org/), licence CC BY 4.0
+- Communes de France : noms et ordre d'après l'[Insee](https://www.insee.fr/fr/statistiques/1893255), centres d'après l'IGN ([API Découpage administratif](https://www.data.gouv.fr/dataservices/api-decoupage-administratif-api-geo)), Licence Ouverte 2.0 ; collectivités d'outre-mer d'après [Wikidata](https://www.wikidata.org/), domaine public (CC0)
 - Horizon de Narbonne : altitudes [RGE ALTI de l'IGN](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0
 - Côtes du planisphère : [Natural Earth](https://www.naturalearthdata.com/), domaine public
 - Nuages : calculés d'après le [Global Forecast System de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), données d'utilisation libre. La NOAA ne cautionne pas ce projet

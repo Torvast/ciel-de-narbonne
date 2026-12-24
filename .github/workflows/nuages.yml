@@ -1,4 +1,5 @@
-# Quatre fois par jour, deux prévisions de la NOAA (utilisation libre) : nuages.json, la couverture nuageuse de chaque lieu de la page sur une semaine,
+# Quatre fois par jour, deux prévisions de la NOAA (utilisation libre) : nuages.json, la couverture nuageuse de chaque lieu de la page sur une semaine
+# (et nuages-france.json, une grille d'un demi-degré pour les villages),
 # et aurores.json, l'activité magnétique sur trois jours, qui dit jusqu'où descendent les aurores.
 # Un robot à part : s'il tombe en panne, la phrase du soir dit simplement « Par ciel dégagé », sans aurores, et le reste de la page n'en sait rien.
 # Pour l'arrêter : onglet Actions, « Nuages et aurores », menu …, Disable workflow.
@@ -10,7 +11,7 @@ on:
   workflow_dispatch: # bouton « Run workflow »
   push:
     branches: [main]
-    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'outils/rafraichir-aurores.py', 'lieux.js']
+    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'outils/rafraichir-aurores.py', 'lieux.js', 'communes.txt']
 
 permissions:
   contents: read
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nuages.json aurores.json
+          git add nuages.json nuages-france.json aurores.json
           git commit -m "Nuages et aurores du $(date -u +"%d/%m/%Y, %H h %M UTC")"
           git pull --rebase origin main
           git push origin HEAD:main

@@ -162,6 +162,33 @@ with sync_playwright() as p:
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' avis')
         c.close()
 
+    # un village : la recherche, son ciel, ses nuages, le lien qui le garde, et le souvenir à la visite suivante
+    grille = json.dumps({'passe': iso(t - datetime.timedelta(hours=4)), 'points': {'89_6': [0] * 38}})
+    for l, de in (('fr', 'Le ciel de Nasbinals'), ('en', 'The sky over Nasbinals'), ('es', 'El cielo de Nasbinals')):
+        def prepare(q):
+            q.clock.install(time=t)
+            q.route('**/nuages.json*', lambda r: r.fulfill(body=fauxN, content_type='application/json'))
+            q.route('**/nuages-france.json*', lambda r: r.fulfill(body=grille, content_type='application/json'))
+        c, q = ouvre('?lang=' + l, avant=prepare)
+        clic(q, '#more')
+        q.fill('#cherche', 'nasbinals 48')
+        q.wait_for_function("document.querySelectorAll('#trouve button').length===1", timeout=20000)
+        q.evaluate("document.querySelector('#trouve button').click()")
+        q.wait_for_timeout(3500)
+        verifie('le ciel d\'un village', q.inner_text('#title') == de and q.evaluate("document.querySelector('#place').value") == 'c48104', l + ' ' + q.inner_text('#title'))
+        clic(q, '#nuages')
+        verifie('les nuages du village', '100' not in q.inner_text('#corps .nuages') and de in q.inner_text('#corps'), l + ' ' + q.inner_text('#corps')[:160])
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' village')
+        q.goto(q.url.split('#')[0] + ('&' if '?' in q.url else '?') + 'retour=1')
+        q.wait_for_function('window.pret===true')
+        verifie('le village retrouvé', q.inner_text('#title') == de, l)
+        c.close()
+    for lien, titre in (('#c98728-2027-01-20-2000', 'Le ciel de Maupiti'), ('#c11262-2027-01-20-1900', 'Le ciel de Narbonne'), ('#c99999-2027-01-20-1900', 'Le ciel de Narbonne'), ('#c30-2027-01-20', 'Le ciel de Narbonne')):
+        c, q = ouvre('?lang=fr' + lien)
+        q.wait_for_timeout(2500)
+        verifie('lien vers une commune', q.inner_text('#title') == titre, lien + ' ' + q.inner_text('#title'))
+        c.close()
+
     # 2. les liens directs, y compris abîmés ou périmés
     for s in ('?voir=evenements', '?voir=eclipse#narbonne-2027-08-01-1059', '?voir=Saturn', '?voir=sat25544#narbonne-2027-03-10-2000', '?voir=train1999-001', '?voir=%E0%A4%A', '?voir=%3Cimg%3E', '#tromso-2026-06-21-0100', '#ville-inconnue-2026-13-45-9999', '#la-reunion-1866-05-12-2300'):
         c, q = ouvre(s)

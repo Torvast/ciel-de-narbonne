@@ -9,6 +9,7 @@ import datetime, json, os, pathlib, re, struct, sys, urllib.error, urllib.reques
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
 FICHIER = ICI / 'nuages.json'
+FIN = ICI / 'nuages-france.json'  # la grille fine, que la page ne lit que pour un village ou une position loin des villes
 BASE = 'https://noaa-gfs-bdp-pds.s3.amazonaws.com/'
 PAS, NOMBRE = 3, 20  # une valeur toutes les trois heures, pendant 57 heures
 PAS2, NOMBRE2 = 6, 18  # puis toutes les six heures : 165 heures en tout, soit les six ou sept prochaines nuits
@@ -164,17 +165,29 @@ def derniere():  # la passe la plus récente dont la dernière échéance utile 
     raise ValueError('aucune passe récente')
 
 
+def grille():  # un point tous les demi-degrés là où il y a des communes, pour les villages loin des villes suivies ; la page refait le même arrondi
+    G = set()
+    for l in (ICI / 'communes.txt').read_text('utf-8').splitlines():
+        if l[:1] != '#' and '|' not in l:
+            _, la, lo, _ = l.split(' ', 3)
+            G.add((round(int(la) / 5), round(int(lo) / 5)))
+    if not 300 < len(G) < 700:
+        raise ValueError(f'{len(G)} points dans la grille des communes')
+    return sorted(G)
+
+
 def principal(dossier=None):
-    L = lieux()
+    L, G = lieux(), grille()
     if dossier:
         passe, h0 = None, 0
     else:
         passe, h0 = derniere()
         vieux = json.loads(FICHIER.read_text('utf-8')) if FICHIER.exists() else {}
-        if vieux.get('passe') == f'{passe:%Y-%m-%dT%H:%MZ}' and vieux.get('pas2') == PAS2:
+        if vieux.get('passe') == f'{passe:%Y-%m-%dT%H:%MZ}' and vieux.get('pas2') == PAS2 and FIN.exists() and json.loads(FIN.read_text('utf-8')).get('passe') == vieux['passe']:
             note(f'Nuages : rien de plus récent que la passe du {passe:%d/%m/%Y à %H h} UTC.')
             return 'rien'
     villes = {i: [] for i, *_ in L}
+    points = {g: [] for g in G}
     for e in ECHEANCES:
         h = h0 + e
         if dossier:
@@ -188,14 +201,19 @@ def principal(dossier=None):
             raise ValueError(f'échéance inattendue : {date} + {ech} h')
         for i, la, lo in L:
             villes[i].append(max(0, min(100, round(ici(V, nx, la, lo)))))
+        for g in G:
+            points[g].append(max(0, min(100, round(ici(V, nx, g[0] / 2, g[1] / 2)))))
     debut = passe + datetime.timedelta(hours=h0)
     if len({tuple(v) for v in villes.values()}) < len(villes) * .7:
         raise ValueError('trop de lieux au même ciel')
     T = '{"source":"d\'après NOAA GFS 0,25°","passe":"%s","debut":"%s","pas":%d,"nombre":%d,"pas2":%d,"villes":{\n%s}}\n' % (
         f'{passe:%Y-%m-%dT%H:%MZ}', f'{debut:%Y-%m-%dT%H:%MZ}', PAS, NOMBRE, PAS2, ',\n'.join(f'"{i}":{json.dumps(v, separators=(",", ":"))}' for i, v in villes.items()))
-    json.loads(T)
+    T2 = '{"source":"d\'après NOAA GFS 0,25°","passe":"%s","points":{\n%s}}\n' % (
+        f'{passe:%Y-%m-%dT%H:%MZ}', ',\n'.join(f'"{a}_{b}":{json.dumps(v, separators=(",", ":"))}' for (a, b), v in points.items()))
+    json.loads(T), json.loads(T2)
     FICHIER.write_text(T, 'utf-8')
-    note(f'Nuages : {len(L)} lieux, passe du {passe:%d/%m/%Y à %H h} UTC, prévisions jusqu’au {debut + datetime.timedelta(hours=ECHEANCES[-1]):%d/%m à %H h} UTC.')
+    FIN.write_text(T2, 'utf-8')
+    note(f'Nuages : {len(L)} lieux et {len(G)} points de grille, passe du {passe:%d/%m/%Y à %H h} UTC, prévisions jusqu’au {debut + datetime.timedelta(hours=ECHEANCES[-1]):%d/%m à %H h} UTC.')
     return 'nouveau'
 
 
