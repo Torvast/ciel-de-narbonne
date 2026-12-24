@@ -16,6 +16,9 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Júpiter, Marte y Saturno en su mejor momento**: la noche en que cada uno pasa más cerca de la Tierra, en «Eventos» y en el panel «Más», con una cita para tu calendario. Júpiter el 11 de febrero de 2027, Marte el 19.
+- **El cuaderno «Lo he visto»**: toca un astro, anótalo y encuentra la lista en «Mi cuaderno», en el panel «Más». Se queda en tu dispositivo: no se envía nada, y con «Mi ubicación» no se anota el lugar. Puedes guardar una copia y recuperarla en otro dispositivo.
+- **La alerta T Coronae Borealis**: cuatro veces al día, un robot pregunta a la NASA si la estrella ha explotado. Ese día, la página lo anuncia y la enciende en el cielo. Su brillo se estima a partir del de 1946.
 - **La nieve de las fiestas**: unos copos delante del cielo y algo de blanco en el horizonte, para las noches del 1 de diciembre al 6 de enero. Un botón del panel «Más» la apaga. Es solo un adorno, no un pronóstico.
 - **Todos los municipios de Francia**, como en El pozo de Mímir: escribe el nombre en el buscador. Las nubes también, incluso lejos de las ciudades.
 - **¿Un error, una idea?**: un enlace al final del menú para escribirnos, por correo o en GitHub.

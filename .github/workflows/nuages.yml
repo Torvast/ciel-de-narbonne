@@ -1,6 +1,7 @@
 # Quatre fois par jour, deux prévisions de la NOAA (utilisation libre) : nuages.json, la couverture nuageuse de chaque lieu de la page sur une semaine
 # (et nuages-france.json, une grille d'un demi-degré pour les villages),
 # et aurores.json, l'activité magnétique sur trois jours, qui dit jusqu'où descendent les aurores.
+# Il demande aussi à la NASA si l'étoile T Coronae Borealis a explosé (tcrb.json), et ouvre un ticket le jour où cela arrive.
 # Un robot à part : s'il tombe en panne, la phrase du soir dit simplement « Par ciel dégagé », sans aurores, et le reste de la page n'en sait rien.
 # Pour l'arrêter : onglet Actions, « Nuages et aurores », menu …, Disable workflow.
 name: Nuages et aurores
@@ -11,7 +12,7 @@ on:
   workflow_dispatch: # bouton « Run workflow »
   push:
     branches: [main]
-    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'outils/rafraichir-aurores.py', 'lieux.js', 'communes.txt']
+    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'outils/rafraichir-aurores.py', 'outils/surveiller-tcrb.py', 'lieux.js', 'communes.txt']
 
 permissions:
   contents: read
@@ -22,6 +23,8 @@ jobs:
   prevoir:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      tcrb: ${{ steps.tcrb.outputs.alerte }}
     permissions:
       contents: write # pour enregistrer le nouveau fichier
       pages: write # pour demander la remise en ligne du site, rien de plus
@@ -34,17 +37,21 @@ jobs:
         id: aurores
         if: ${{ !cancelled() }}
         run: python3 outils/rafraichir-aurores.py
+      - name: T Coronae Borealis a-t-elle explosé ?
+        id: tcrb
+        if: ${{ !cancelled() }}
+        run: python3 outils/surveiller-tcrb.py
       - name: Prévisions en retard, la NOAA n'a pas répondu comme prévu
         if: ${{ !cancelled() && (steps.nuages.outputs.etat == 'rate' || steps.aurores.outputs.etat == 'rate') }}
         run: echo "La page garde les prévisions précédentes, puis n'en montre plus."
       - name: Enregistrer les prévisions et remettre le site en ligne
-        if: ${{ !cancelled() && (steps.nuages.outputs.etat == 'nouveau' || steps.aurores.outputs.etat == 'nouveau') }}
+        if: ${{ !cancelled() && (steps.nuages.outputs.etat == 'nouveau' || steps.aurores.outputs.etat == 'nouveau' || steps.tcrb.outputs.etat == 'nouveau') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nuages.json nuages-france.json aurores.json
+          git add nuages.json nuages-france.json aurores.json tcrb.json
           git commit -m "Nuages et aurores du $(date -u +"%d/%m/%Y, %H h %M UTC")"
           git pull --rebase origin main
           git push origin HEAD:main
@@ -62,7 +69,14 @@ jobs:
       actions: write # pour relancer un autre robot qui ne démarre plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Annoncer l'explosion de T Coronae Borealis
+        if: ${{ needs.prevoir.outputs.tcrb != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETAT_TCRB: ${{ needs.prevoir.outputs.tcrb }}
+        run: python3 outils/surveiller-tcrb.py --ticket
       - name: Prévenir en cas de panne, et veiller sur les autres robots
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           RESULTAT: ${{ needs.prevoir.result }}

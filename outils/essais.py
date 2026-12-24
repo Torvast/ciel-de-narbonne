@@ -181,6 +181,68 @@ with sync_playwright() as p:
     verifie('pas de neige en août', not q.evaluate(TOMBE) and not q.evaluate(BLANC) and not q.locator('#nei').is_visible())
     c.close()
 
+    # planètes au plus beau, T Coronae Borealis au calme et annoncée, et le carnet
+    for l, beau, jamais, vu in (('fr', 'au plus beau', 'Aucun signe', 'Je l’ai vu'), ('en', 'at its best', 'No sign', 'I saw it'), ('es', 'en su mejor momento', 'Ninguna señal', 'Lo he visto')):
+        etats = {'etat': 'calme', 'releve': iso(t)}
+        def prepare(q):
+            q.clock.install(time=t)
+            q.route('**/tcrb.json*', lambda r: r.fulfill(body=json.dumps(etats), content_type='application/json'))
+        c, q = ouvre('?lang=' + l, avant=prepare)
+        verifie('T CrB au calme', not q.locator('#tcrb').is_visible() and not re.search('Coro|Couro', q.inner_text('#card')), l)
+        clic(q, '#fus')
+        q.wait_for_timeout(1500)
+        e = q.inner_text('#corps')
+        verifie('oppositions à venir', e.count(beau) == 2 and jamais in e, l + ' ' + e[:400])
+        q.evaluate("b=>[...document.querySelectorAll('#corps li')].find(e=>e.textContent.includes(b)).querySelector('button').click()", beau)
+        q.wait_for_timeout(1000)
+        verifie('la planète se montre', q.inner_text('#card').startswith(('Jupiter', 'Júpiter')) and bool(re.search(r'\b11\b.*0?1', q.inner_text('#clock'))), l + ' ' + q.inner_text('#clock'))
+        clic(q, '#more')
+        q.wait_for_function("document.querySelectorAll('#best .l').length>3", timeout=20000)
+        verifie('oppositions du menu', q.inner_text('#best').count(beau) >= 2, l)
+        q.keyboard.press('Escape')
+        # le carnet : noter, retrouver, copier, effacer, reprendre
+        q.locator('#card button', has_text=vu).click()
+        q.wait_for_timeout(300)
+        verifie('astre noté', q.evaluate("carnet.vu('Jupiter')?.l") in ('Narbonne', 'Narbona') and q.locator('#card button[aria-pressed=true]').count() == 1 and q.evaluate("document.activeElement.ariaPressed==='true'"), l)
+        q.reload()
+        q.wait_for_function('window.pret===true', timeout=60000)
+        clic(q, '#more')
+        q.locator('#carn').click()
+        q.wait_for_timeout(500)
+        verifie('carnet gardé à la visite suivante', q.locator('#corps .coche').count() == 12 and q.locator('#corps .coche[aria-pressed=true]').count() == 1, l)
+        q.locator('#corps .coche').first.click()
+        verifie('carnet : cocher la Lune', q.evaluate("!!carnet.vu('Moon')&&document.activeElement.dataset.id==='Moon'"), l)
+        with q.expect_download() as d:
+            q.locator('#corps .acts button').first.click()
+        copie = pathlib.Path(d.value.path()).read_bytes()
+        verifie('copie du carnet', set(json.loads(copie)['vus']) == {'Moon', 'Jupiter'}, l)
+        vide = q.locator('#corps .acts button').nth(2)
+        vide.click()
+        verifie('effacer demande deux fois', q.evaluate('carnet.liste().length') == 2, l)
+        vide.click()
+        verifie('carnet effacé', q.evaluate("carnet.liste().length===0&&localStorage.getItem('ciel-carnet')===null"), l)
+        fichier = lambda b: q.locator('#corps input[type=file]').set_input_files({'name': 'carnet.json', 'mimeType': 'application/json', 'buffer': b})
+        fichier(b'{"vus":[1]}')
+        q.wait_for_timeout(200)
+        verifie('faux carnet refusé', q.evaluate('carnet.liste().length') == 0 and len(q.inner_text('#corps [role=status]')) > 10, l)
+        fichier(copie)
+        q.wait_for_timeout(200)
+        verifie('carnet repris', q.evaluate('carnet.liste().length') == 2 and q.locator('#corps .coche[aria-pressed=true]').count() == 2, l)
+        q.keyboard.press('Escape')
+        # l'étoile explose, peut-être, puis pour de bon
+        for etat in ('possible', 'explosion'):
+            etats.update(etat=etat, debut=iso(t - datetime.timedelta(hours=20)))
+            q.reload()
+            q.wait_for_function('window.pret===true', timeout=60000)
+            q.wait_for_timeout(1500)
+            verifie('T CrB annoncée', q.locator('#tcrb').is_visible() and bool(re.search('Coro|Couro', q.inner_text('#card'))), f"{l} {etat} {q.inner_text('#card')[:300]}")
+            q.locator('#tcrb').click()
+            q.wait_for_timeout(1000)
+            m = q.inner_text('#card')
+            verifie('T CrB dans le ciel', m.startswith('T Coronae Borealis') and 'NASA' in m and bool(re.search(r'\b[23][.,]\d', m)) == (etat == 'explosion'), f'{l} {etat} {m}')
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' carnet')
+        c.close()
+
     # écrire aux auteurs : le message est prêt, complet, et rien n'est parti
     for l in ('fr', 'en', 'es'):
         c, q = ouvre('?lang=' + l + '#madrid-2027-01-20-2100')

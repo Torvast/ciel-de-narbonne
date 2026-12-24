@@ -16,6 +16,9 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **Jupiter, Mars et Saturne au plus beau** : la nuit où chacune passe au plus près de la Terre, dans « Événements » et dans le panneau « Plus », avec un rendez-vous pour ton agenda. Jupiter le 11 février 2027, Mars le 19.
+- **Le carnet « Je l'ai vu »** : touche un astre, note-le, et retrouve la liste dans « Mon carnet », panneau « Plus ». Il reste sur ton appareil.
+- **L'alerte T Coronae Borealis** : un robot demande quatre fois par jour à la NASA si l'étoile a explosé. Ce jour-là, la page l'annonce et l'allume dans le ciel.
 - **La neige des fêtes** : quelques flocons devant le ciel et du blanc sur l'horizon, pour les nuits du 1er décembre au 6 janvier. Un bouton du panneau « Plus » l'arrête.
 - **Toutes les communes de France**, comme dans Le puits de Mímir : écris le nom de ton village dans la recherche. Les nuages suivent, même loin des villes.
 - **Une erreur, une idée ?** : un lien en bas du menu pour nous écrire, par mail ou sur GitHub.
@@ -70,9 +73,10 @@ Et dans le panneau « Plus » :
 - Chercher une ville, ou n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est.
 - Pointer le ciel avec le téléphone : la vue suit l'appareil, et une flèche mène à l'astre choisi. Un glissement du doigt recale la boussole.
 - Choisir la lumière des villes, de la campagne noire à la grande ville, et voir combien d'étoiles il reste.
-- Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte.
+- Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte, planètes au plus près de la Terre.
 - Suivre une éclipse de Soleil à venir, vue du lieu choisi, du début à la fin, avec les précautions pour les yeux.
 - Mettre en valeur le zodiaque, avec le chemin du Soleil et les vraies dates où il traverse chaque constellation.
+- Tenir ton carnet « Je l'ai vu » : douze astres pour commencer, puis tout ce que tu veux noter, avec la nuit et le lieu. Tu peux en enregistrer une copie et la reprendre sur un autre appareil.
 - Arrêter la neige des fêtes, ou la rallumer. C'est un décor : elle n'annonce pas la météo, et s'efface en mode rouge.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
@@ -104,6 +108,8 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 ## Vie privée
 
 Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi.
+
+Le carnet « Je l'ai vu » est écrit dans ton navigateur et n'en sort que si tu enregistres une copie. Avec « Ma position », il note l'astre et la nuit, mais pas l'endroit.
 
 Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que tu choisisses une application, aucun module de réseau social n'est chargé, et ta position exacte n'y figure pas : seule la ville la plus proche entre dans le lien.
 
@@ -196,6 +202,8 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
 - `nuages.js`, `nuages.json` et `nuages-france.json` : les nuages prévus, pour les villes et, tous les demi-degrés, pour les villages de France. Un robot à part (`.github/workflows/nuages.yml`, `outils/rafraichir-nuages.py`) les prépare quatre fois par jour, sans aucun paquet à installer
 - `aurores.js` et `aurores.json` : où une aurore est possible. Le même robot relève l'indice magnétique (`outils/rafraichir-aurores.py`) ; `outils/latitudes-magnetiques.py` a servi à calculer la latitude magnétique des villes
+- `tcrb.js` et `tcrb.json` : T Coronae Borealis a-t-elle explosé ? Le même robot le demande à la NASA (`outils/surveiller-tcrb.py`) : rayons gamma du satellite Fermi, et circulaires des astronomes. Une source sur deux, la page dit « peut-être » ; les deux, elle l'annonce. Un ticket prévient alors le propriétaire. L'éclat affiché suit l'explosion de 1946
+- `carnet.js` : le carnet « Je l'ai vu », gardé dans le navigateur
 - `cometes.js` : l'orbite et l'éclat prévu de la comète Encke
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Toutes les deux heures, il vérifie l'âge et la forme de ces données, que le site les sert bien et que chaque robot démarre encore seul. Il relance ce qui a pris du retard
@@ -230,7 +238,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 ### Contributeurs
 
 - **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager, relief de Narbonne à l'échelle, nuages de la nuit dans le respect de la vie privée, alertes quand un robot tombe en panne, mêmes lieux que dans Le puits de Mímir, et neige des fêtes.
-- **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots, les essais, la veille, et les idées du ciel à venir : comète, rapprochements, meilleure nuit, aurores, compte à rebours.
+- **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots, les essais, la veille, et les idées du ciel à venir : comète, rapprochements, meilleure nuit, aurores, compte à rebours, planètes au plus beau, carnet et alerte T Coronae Borealis.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.
 
