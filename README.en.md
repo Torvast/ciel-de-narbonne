@@ -29,8 +29,10 @@ And in the "More" panel:
 - Switch to red mode, which spares your night vision outdoors.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
 - Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
-- Turn 25 three-dimensional views: nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit.
-- Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a red dwarf, a photo swept from left to right.
+- Open the same kind of page for the Moon, the seven other planets and the 45 named stars. Look for Uranus and Neptune in the list of objects that are up.
+- See the Moon and planets as a telescope would show them at the time displayed: real face, real phase, Saturn's rings and Jupiter's moons in place.
+- Turn 91 three-dimensional views: planets and moons from spacecraft maps, nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit, the eclipses of Algol, stars flattened by their spin.
+- Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a star, Jupiter's four moons an octave apart, a photo swept from left to right.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
 - Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
@@ -63,6 +65,11 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Stars in 3D | Colour from the measured temperature, slightly boosted; length of a turn measured for the red dwarfs. Spots and bubbles are invented |
 | Pairs of stars in 3D | Shape of the star (Roche lobe) and fall of the gas worked out from published masses. Simplified disc |
 | Black holes in 3D | Light paths worked out with general relativity, for a black hole that does not spin. The background is the page's own sky. Disc colour invented |
+| The Moon and planets in 3D | Visible face, lighting, tilt and rings worked out for the time displayed. Surfaces from the LRO, MESSENGER, Magellan, Viking, Cassini, Voyager and Galileo maps. Jupiter's clouds date from December 2000 |
+| Saturn in 3D | Brightness of the rings and bands measured on Cassini photos, opacity of the rings approximate. No small clouds: no free, real map exists |
+| Venus, Uranus and Neptune in 3D | Realistic colour, invented cloud pattern |
+| Named stars in 3D | Measured temperatures, sizes, flattening and orbits, taken from the English Wikipedia articles, which cite the studies. Invented surfaces. The sizes of Deneb, Hadar and Alpheratz are worked out from their brightness |
+| Eclipses of Algol | Worked out from sizes and temperatures: magnitude 3.3 at the deepest, against 3.4 observed |
 | Orbit of S2 | Worked out from the GRAVITY collaboration's measurements |
 | Sounds | Computed from measurements, often raised by several octaves, and the page says by how many. The noise of the explosions is invented: space is silent |
 | Shooting stars on screen | Drawn at random, 30 times faster than in reality. Their frequency follows the current shower, and they do start from its radiant |
@@ -75,7 +82,7 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Hills elsewhere, and all trees | Invented |
 | Weather | Ignored |
 
-Positions were cross-checked with [PyEphem](https://rhodesmill.org/pyephem/) on 45 cases (3 places, 3 dates, 5 bodies): the largest gap is 0.004°.
+Positions were cross-checked with [PyEphem](https://rhodesmill.org/pyephem/) on 45 cases (3 places, 3 dates, 5 bodies): the largest gap is 0.004°. For the 3D views, the visible longitude of Mercury, Mars and Jupiter matches JPL Horizons to within 0.1° (24 December 2026). `outils/verifier-planetes.py` checks the Moon, Saturn's rings and Jupiter's moons.
 
 ## Run it yourself
 
@@ -87,7 +94,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js`, and the sounds in `sons.js`. Code comments are in French.
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, and the sounds in `sons.js`. Code comments are in French.
 
 ## Its twin
 

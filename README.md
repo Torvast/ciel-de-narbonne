@@ -29,8 +29,10 @@ Et dans le panneau « Plus » :
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
 - Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
-- Faire tourner 25 vues en trois dimensions : nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite.
-- Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une naine rouge, une photo balayée de gauche à droite.
+- Ouvrir de la même façon la fiche de la Lune, des sept autres planètes et des 45 étoiles nommées. Uranus et Neptune se cherchent dans « Trouver un astre levé ».
+- Voir la Lune et les planètes telles qu'un télescope les montrerait à l'heure affichée : vraie face, vraie phase, anneaux de Saturne et lunes de Jupiter à leur place.
+- Faire tourner 91 vues en trois dimensions : planètes et lunes d'après les cartes des sondes, nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite, éclipses d'Algol, étoiles aplaties par leur vitesse.
+- Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une étoile, les quatre lunes de Jupiter à l'octave, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
@@ -63,6 +65,11 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Étoiles en 3D | Couleur tirée de la température mesurée, un peu renforcée ; durée du tour mesurée pour les naines rouges. Taches et bulles inventées |
 | Couples d'étoiles en 3D | Forme de l'étoile (lobe de Roche) et chute du gaz calculées à partir des masses publiées. Disque simplifié |
 | Trous noirs en 3D | Trajets de lumière calculés selon la relativité générale, sans rotation du trou noir. Le fond est le ciel de la page. Couleur du disque inventée |
+| La Lune et les planètes en 3D | Face visible, éclairage, inclinaison et anneaux calculés pour l'heure affichée. Surfaces d'après les cartes de LRO, MESSENGER, Magellan, Viking, Cassini, Voyager et Galileo. Les nuages de Jupiter datent de décembre 2000 |
+| Saturne en 3D | Éclat des anneaux et bandes mesurés sur des photos de Cassini, opacité des anneaux approchée. Pas de petits nuages : aucune carte libre et réelle n'existe |
+| Vénus, Uranus et Neptune en 3D | Couleur réaliste, dessin des nuages inventé |
+| Étoiles nommées en 3D | Températures, tailles, aplatissement et orbites mesurés, repris des fiches de Wikipédia en anglais, qui citent les études. Surfaces inventées. La taille de Deneb, de Hadar et d'Alphératz est déduite de leur éclat |
+| Éclipses d'Algol | Calculées à partir des tailles et des températures : magnitude 3,3 au plus creux, contre 3,4 observée |
 | Orbite de S2 | Calculée avec les mesures de la collaboration GRAVITY |
 | Sons | Calculés à partir de mesures, souvent montés de plusieurs octaves, et la page dit de combien. Le bruit des explosions est inventé : l'espace est silencieux |
 | Étoiles filantes à l'écran | Tirées au hasard, 30 fois plus vite que dans la réalité. Leur fréquence suit l'essaim du moment, et elles partent bien de son radiant |
@@ -77,7 +84,7 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Pins, sapins et palmiers | Inventés |
 | Météo | Ignorée |
 
-Les positions ont été recoupées avec [PyEphem](https://rhodesmill.org/pyephem/) sur 45 cas (3 lieux, 3 dates, 5 astres) : l'écart maximal est de 0,004°.
+Les positions ont été recoupées avec [PyEphem](https://rhodesmill.org/pyephem/) sur 45 cas (3 lieux, 3 dates, 5 astres) : l'écart maximal est de 0,004°. Pour les vues en 3D, la longitude visible de Mercure, de Mars et de Jupiter tombe à 0,1° près sur celle du JPL (Horizons, 24 décembre 2026). `outils/verifier-planetes.py` contrôle la Lune, les anneaux de Saturne et les lunes de Jupiter.
 
 ## Le lancer chez soi
 
@@ -100,8 +107,9 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `films.js` : les animations, dessinées en direct
 - `vue3d.js` : le moteur des vues en trois dimensions (WebGL, sans bibliothèque)
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
+- `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
 - `sons.js` : les sons, calculés en direct, sans fichier audio
-- `images/` : les photos, réduites
+- `images/` : les photos, réduites, et les cartes des planètes (`carte-*.webp`)
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19

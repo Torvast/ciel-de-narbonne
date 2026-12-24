@@ -1,6 +1,6 @@
 /* Vues en trois dimensions des vies d'étoiles, calculées dans le navigateur (WebGL, sans bibliothèque).
    vue3d(canevas, modèle, {ciel, quand}) -> {joue(oui), face(), tourne(dx, dy), enCours(), stop()} ou null si le navigateur ne sait pas faire.
-   Modèles : nuage (points tirés d'une vraie photo), anneaux, etoile, couple (lobe de Roche), trou (lumière déviée), orbite.
+   Modèles : nuage (points tirés d'une vraie photo), anneaux, etoile, couple (lobe de Roche), duo (éclipses), planete, trou (lumière déviée), orbite.
    Les données et leurs sources sont dans modeles.js.
    SPDX-License-Identifier: MIT */
 {
@@ -21,9 +21,9 @@ const BRUIT = 'float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*4
 // assombrissement vers le bord : I = 1 - u(1 - cos)
 const TRI_F = 'precision highp float;varying vec3 k;varying vec3 m;varying vec3 o;uniform float lim;uniform float gr;' + BRUIT + 'void main(){float c=abs(normalize(m).z);float g=gr>0.?.82+.42*fb(o*gr):1.;gl_FragColor=vec4(k*(1.-lim*(1.-c))*g,1.);}';
 const PLAN_V = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
-const ETOILE_F = 'precision highp float;varying vec2 v;uniform float asp,t,ang,inc,lim,cel,tache;uniform vec3 col,som;uniform mat3 M;' + BRUIT +
-  'void main(){vec2 q=vec2(v.x*asp,v.y)*1.32;float r=length(q);vec3 f=col*exp(-max(0.,r-1.)*5.5)*.42*step(1.,r);if(r<1.){float z=sqrt(1.-r*r);vec3 n=M*vec3(q,z);float s=sin(ang),c=cos(ang);n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z);' +
-  'float g=fb(n*cel+vec3(3.,t*.12,9.));g=clamp((g-.27)*2.1,0.,1.);float d=smoothstep(.62,.68,fb(n*2.3+17.)+.05*fb(n*14.))*smoothstep(.85,.7,abs(n.y))*tache;float L=(1.-lim*(1.-z));float w=.8+.45*g;vec3 k=mix(som,mix(col,vec3(1.,.93,.78),.28*g*g),clamp(.3+.8*g+.15*z,0.,1.));f=mix(k*L*w*1.12,som*L*.55,d);f=mix(f,col*.42,smoothstep(.985,1.,r));}gl_FragColor=vec4(f,1.);}';
+const ETOILE_F = 'precision highp float;varying vec2 v;uniform float asp,t,ang,lim,cel,tache,ap,gra;uniform vec3 col,som,equ;uniform mat3 M;' + BRUIT +
+  'void main(){vec2 q=vec2(v.x*asp,v.y)*1.32;vec3 S=vec3(1.,1./ap,1.),d=M*vec3(0.,0.,1.),o=M*vec3(q,0.)*S,e=d*S;float A=dot(e,e),K=dot(o,e),D=K*K-A*(dot(o,o)-1.),r=sqrt(max(0.,dot(o,o)-K*K/A));vec3 f=col*exp(-max(0.,r-1.)*5.5)*.42*step(1.,r);if(D>0.){vec3 n=o+e*(sqrt(D)-K)/A;float z=clamp(dot(normalize(n*S),d),0.,1.);vec3 col=mix(equ,col,n.y*n.y);float s=sin(ang),c=cos(ang);n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z);' +
+  'float g=fb(n*cel+vec3(3.,t*.12,9.));g=mix(.6,clamp((g-.27)*2.1,0.,1.),gra);float d=smoothstep(.62,.68,fb(n*2.3+17.)+.05*fb(n*14.))*smoothstep(.85,.7,abs(n.y))*tache;float L=(1.-lim*(1.-z));float w=.8+.45*g;vec3 k=mix(som,mix(col,vec3(1.,.93,.78),.28*g*g),clamp(.3+.8*g+.15*z,0.,1.));f=mix(k*L*w*1.12,som*L*.55,d);f=mix(f,col*.42,smoothstep(.985,1.,r));}gl_FragColor=vec4(f,1.);}';
 // trajectoire de la lumière près d'un trou noir sans rotation (métrique de Schwarzschild, rayon de l'horizon = 1) :
 // a = -1,5 h² x / r⁵ ; disque entre 3 (dernière orbite stable) et ext ; décalage de fréquence g : effet Doppler et gravité
 const TROU_F = 'precision highp float;varying vec2 v;uniform float asp,t,ext,champ,dist,teinte;uniform mat3 M;uniform sampler2D ciel;' + BRUIT +
@@ -34,6 +34,27 @@ const TROU_F = 'precision highp float;varying vec2 v;uniform float asp,t,ext,cha
   'float T=pow(3./R,.75)*pow(max(0.,1.-sqrt(3./(R+.02))),.25)*2.05;float ph=atan(p.z,p.x)-om*t;float tx=.55+.9*fb(vec3(cos(ph)*R*1.1,sin(ph)*R*1.1,R*1.7));float I=pow(T*g,4.)*tx*smoothstep(ext,ext*.72,R);' +
   'vec3 k=teinte<.5?mix(vec3(1.,.27,.04),vec3(1.,.86,.55),clamp(I*.85,0.,1.)):mix(vec3(.45,.6,1.),vec3(.95,.97,1.),clamp(I,0.,1.));f+=tr*k*I*1.25;tr*=.35;}}x=y;u=u2;}' +
   'if(!cap)f+=tr*fond(normalize(u));gl_FragColor=vec4(1.-exp(-f*1.35),1.);}';
+
+// deux étoiles à leur vraie taille et à leur vraie distance, vues de loin ; la plus proche cache l'autre
+const DUO_F = 'precision highp float;varying vec2 v;uniform float asp,ech,t;uniform vec4 sa,sb;uniform vec3 ca,cb;' + BRUIT +
+  'vec4 astre(vec2 q,vec4 s,vec3 c,float g){vec2 d=(q-s.xy)/s.w;float r2=dot(d,d);if(r2>1.)return vec4(c*exp(-(sqrt(r2)-1.)*s.w*7.)*.4,-1e3);float z=sqrt(1.-r2);float n=fb(vec3(d,z)*g+t*.1);return vec4(c*(1.-.6*(1.-z))*(.85+.35*n)*1.08,s.z+z*s.w);}' +
+  'void main(){vec2 q=vec2(v.x*asp,v.y)*ech;vec4 A=astre(q,sa,ca,7.),B=astre(q,sb,cb,5.);vec3 f=A.w>-9e2||B.w>-9e2?(A.w>B.w?A.rgb:B.rgb):A.rgb+B.rgb;gl_FragColor=vec4(f,1.);}';
+// planète : ellipsoïde, carte réelle, lumière du Soleil, anneaux et ombres. B : repère de l'écran vers celui de la planète (x méridien 0, z pôle nord)
+const PLANETE_F = 'precision highp float;varying vec2 v;uniform float asp,ech,rp,mode,loi,an,rouge,px;uniform vec2 centre;uniform vec3 sol,uni;uniform mat3 B;uniform sampler2D carte;' + BRUIT +
+  'vec4 anneau(float r){float u=(r-1.2362)/1.0354;if(u<0.||u>1.)return vec4(0.);return vec4(texture2D(carte,vec2(u,.125)).rgb*vec3(.95,.88,.78),texture2D(carte,vec2(u,.375)).r);}' +
+  'void main(){vec2 q=(vec2(v.x*asp,v.y)-centre)*ech;vec3 o=B*vec3(q,9.),d=B*vec3(0.,0.,-1.),s=B*sol,S=vec3(1.,1.,1./rp),O=o*S,D=d*S;float A=dot(D,D),K=dot(O,D),E=K*K-A*(dot(O,O)-1.);vec3 f=vec3(.012,.02,.045);float T=1e3;' +
+  'if(E>0.){T=(-K-sqrt(E))/A;vec3 p=O+D*T,n=normalize(p*S);float m0=dot(n,s),mu=max(.02,-dot(n,d));vec2 g=vec2(atan(p.y,p.x)/6.283185+.5,acos(clamp(p.z,-1.,1.))/3.141593);' +
+  'vec3 c=mode<.5?texture2D(carte,g).rgb:mode<1.5?uni*(.93+.12*fb(vec3(p.xy*1.2,p.z*7.))):texture2D(carte,vec2(g.y,.75)).rgb*(.97+.06*fb(vec3(p.xy,p.z*30.)));' +
+  'float L=loi>.5?smoothstep(0.,.06,m0)*2.*max(0.,m0)/(max(0.,m0)+mu):pow(max(0.,m0),.8)*(.55+.45*mu);if(an>.5&&m0>0.&&abs(s.z)>1e-4){vec3 P=p*vec3(1.,1.,rp);float k=-P.z/s.z;if(k>0.)L*=1.-.85*anneau(length((P+s*k).xy)).a;}' +
+  'f=c*(pow(L,.72)*1.06+.022);f=mix(f,f*vec3(.75,.22,.1),rouge);f=mix(vec3(.012,.02,.045),f,smoothstep(0.,.02,E));}' +
+  'if(an>.5&&abs(d.z)>1e-4){vec3 o0=o,F=vec3(0.);for(int i=0;i<9;i++){float j=(float(i)-4.)/9.;o=o0+B*vec3(j*.35,j,0.)*px;vec3 g=f;float k=-o.z/d.z;vec3 p=o+d*k;vec4 a=anneau(length(p.xy));if(a.a>0.&&k<T){vec3 P=p*S,s2=s*S;float A2=dot(s2,s2),K2=dot(P,s2),E2=K2*K2-A2*(dot(P,P)-1.);float ombre=E2>0.&&K2<0.?.06:1.;float cote=s.z*-d.z>0.?1.:.3;g=mix(g,a.rgb*ombre*cote,a.a);}F+=g;}f=F/9.;}gl_FragColor=vec4(f,1.);}';
+// part cachée d'un disque de rayon a par un disque de rayon b, à la distance d
+const cache = (a, b, d) => { if (d >= a + b) return 0; if (d <= Math.abs(a - b)) return Math.min(1, (b / a) ** 2); const x = Math.acos((d * d + a * a - b * b) / (2 * d * a)), y = Math.acos((d * d + b * b - a * a) / (2 * d * b)); return (a * a * (x - Math.sin(2 * x) / 2) + b * b * (y - Math.sin(2 * y) / 2)) / (Math.PI * a * a) };
+const eclatV = T => 1 / (Math.exp(26160 / T) - 1); // brillance d'un corps noir en lumière visible (550 nm), à un facteur près
+const placeDuo = (m, phase) => { const e = m.e || 0, E = kepler(((phase % 1) + 1) % 1 * TAU, e), nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2)), r = 1 - e * Math.cos(E), u = nu + (m.w || 0) * R; return [r * Math.cos(u), 0, r * Math.sin(u)] };
+// magnitude du couple à une phase donnée : l'éclipse est calculée, pas dessinée
+const eclipse = (m, phase) => { const [x, , z] = placeDuo(m, phase), i = m.i * R, y = z * Math.cos(i), Z = z * Math.sin(i), d = Math.hypot(x, y) * m.a, F = [m.r1 ** 2 * eclatV(m.T1), m.r2 ** 2 * eclatV(m.T2)], F3 = m.r3 ? m.r3 ** 2 * eclatV(m.T3) : 0, t = F[0] + F[1] + F3; Z > 0 ? F[0] *= 1 - cache(m.r1, m.r2, d) : F[1] *= 1 - cache(m.r2, m.r1, d); return m.mag - 2.5 * Math.log10((F[0] + F[1] + F3) / t) };
+Object.assign(window.PHYSIQUE, { eclipse });
 
 window.vue3d = (cv, m, opt) => {
   const gl = cv.getContext('webgl', { alpha: false, antialias: true, preserveDrawingBuffer: !!opt.garde }); if (!gl) return null;
@@ -80,7 +101,7 @@ window.vue3d = (cv, m, opt) => {
     },
     etoile() {
       const P = prog(PLAN_V, ETOILE_F), b = tampon([-1, -1, 1, -1, -1, 1, 1, 1]), C = vif(noir(m.T)), S = vif(noir(m.T * .82)).map(x => x * .5);
-      return () => { gl.useProgram(P.p); lie(P, b, [['p', 2]]); gl.uniform1f(P.u('asp'), W / H); gl.uniform1f(P.u('t'), t); gl.uniform1f(P.u('ang'), t * TAU / m.sec); gl.uniform1f(P.u('lim'), m.lim || .7); gl.uniform1f(P.u('cel'), m.cel || 9); gl.uniform1f(P.u('tache'), m.tache ?? 1); gl.uniform3fv(P.u('col'), C); gl.uniform3fv(P.u('som'), S);
+      return () => { gl.useProgram(P.p); lie(P, b, [['p', 2]]); gl.uniform1f(P.u('asp'), W / H); gl.uniform1f(P.u('t'), t); gl.uniform1f(P.u('ang'), t * TAU / m.sec); gl.uniform1f(P.u('lim'), m.lim || .7); gl.uniform1f(P.u('cel'), m.cel || 9); gl.uniform1f(P.u('tache'), m.tache ?? 1); gl.uniform3fv(P.u('col'), C); gl.uniform3fv(P.u('som'), S); gl.uniform1f(P.u('ap'), m.aplati || 1); gl.uniform1f(P.u('gra'), m.grain ?? 1); gl.uniform3fv(P.u('equ'), m.Te ? vif(noir(m.Te)).map(v => v * (m.Te / m.T) ** 1.7) : C);
         const M = mat(lacet, tang), Tr = [M[0], M[3], M[6], M[1], M[4], M[7], M[2], M[5], M[8]]; gl.uniformMatrix3fv(P.u('M'), false, Tr); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) };
     },
     couple() { // l'étoile qui donne son gaz remplit exactement son lobe de Roche : la surface est résolue numériquement
@@ -109,13 +130,30 @@ window.vue3d = (cv, m, opt) => {
       const P = prog(PLAN_V, TROU_F), b = tampon([-1, -1, 1, -1, -1, 1, 1, 1]), x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, opt.ciel()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       return () => { gl.useProgram(P.p); lie(P, b, [['p', 2]]); gl.uniform1f(P.u('asp'), W / H); gl.uniform1f(P.u('t'), t * 5); gl.uniform1f(P.u('ext'), m.ext || 0); gl.uniform1f(P.u('champ'), m.champ || .42); gl.uniform1f(P.u('dist'), m.dist || 26); gl.uniform1f(P.u('teinte'), m.bleu ? 1 : 0); const M = mat(lacet, tang), Tr = [M[0], M[3], M[6], M[1], M[4], M[7], M[2], M[5], M[8]]; gl.uniformMatrix3fv(P.u('M'), false, Tr); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) };
     },
+    duo() {
+      const P = prog(PLAN_V, DUO_F), b = tampon([-1, -1, 1, -1, -1, 1, 1, 1]), q = m.m2 / (m.m1 + m.m2), u = 1 / m.a, k = Math.max(eclatV(m.T1), eclatV(m.T2)), teinte = T => vif(noir(T)).map(v => v * Math.max(.42, (eclatV(T) / k) ** .25));
+      const ech = m.cadre || (Math.max(1 + (m.e || 0), .75) * Math.max(q, 1 - q) + Math.max(m.r1, m.r2) * u) / 1.62;
+      return () => { const p = placeDuo(m, t / m.sec), M = mat(lacet, tang), V = f => { const [x, y, z] = p.map(v => v * f); return [M[0] * x + M[3] * y + M[6] * z, M[1] * x + M[4] * y + M[7] * z, M[2] * x + M[5] * y + M[8] * z] };
+        gl.useProgram(P.p); lie(P, b, [['p', 2]]); gl.uniform1f(P.u('asp'), W / H); gl.uniform1f(P.u('ech'), ech); gl.uniform1f(P.u('t'), t); gl.uniform4f(P.u('sa'), ...V(-q), m.r1 * u); gl.uniform4f(P.u('sb'), ...V(1 - q), m.r2 * u); gl.uniform3fv(P.u('ca'), teinte(m.T1)); gl.uniform3fv(P.u('cb'), teinte(m.T2)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); opt.phase?.((t / m.sec) % 1) };
+    },
+    planete() {
+      const P = prog(PLAN_V, PLANETE_F), b = tampon([-1, -1, 1, -1, -1, 1, 1, 1]), x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([90, 90, 90]));
+      if (m.carte) pret = (async () => { const im = new Image(); im.src = 'images/' + m.carte + '.webp'; await im.decode(); if (mort) return; gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); const f = m.anneaux ? gl.CLAMP_TO_EDGE : gl.REPEAT; for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, f], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); peindre() })();
+      const F = m.lunes ? { P: prog(POINTS_V, POINTS_F), b: gl.createBuffer() } : 0;
+      // produit de matrices rangées par colonnes ; U tourne la scène entière, Soleil compris, comme si l'on se déplaçait autour
+      return () => { const G = opt.geo(t), U = mat(lacet, tang), B = G.B, N = []; for (let c = 0; c < 3; c++) for (let l = 0; l < 3; l++) N.push(B[l] * U[c] + B[3 + l] * U[3 + c] + B[6 + l] * U[6 + c]);
+        const s = [0, 1, 2].map(l => U[l] * G.sol[0] + U[3 + l] * G.sol[1] + U[6 + l] * G.sol[2]), ech = (m.cadre || 1.16) / (G.taille || 1);
+        gl.useProgram(P.p); gl.bindTexture(gl.TEXTURE_2D, x); lie(P, b, [['p', 2]]); gl.uniform1f(P.u('asp'), W / H); gl.uniform1f(P.u('ech'), ech); gl.uniform1f(P.u('rp'), m.rp || 1); gl.uniform1f(P.u('px'), 2 * ech / H); gl.uniform1f(P.u('mode'), m.anneaux ? 2 : m.carte ? 0 : 1); gl.uniform1f(P.u('loi'), m.roche ? 1 : 0); gl.uniform1f(P.u('an'), m.anneaux ? 1 : 0); gl.uniform1f(P.u('rouge'), G.rouge || 0); gl.uniform2f(P.u('centre'), 0, 0); gl.uniform3fv(P.u('sol'), s); gl.uniform3fv(P.u('uni'), m.uni || [1, 1, 1]); gl.uniformMatrix3fv(P.u('B'), false, N); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (F) { const V = [], L = G.lunes.map((p, i) => { const q = [0, 1, 2].map(l => (U[l] * p[0] + U[3 + l] * p[1] + U[6 + l] * p[2]) / ech), k = 4.2 / 3.4, vu = q[2] > 0 || Math.hypot(q[0], q[1]) * ech > 1; for (let j = 0; j < (vu ? 3 : 0); j++) V.push(q[0] * k, q[1] * k, 0, ...m.lunes[i].map(v => v * .8), .075); return [q[0] / (W / H) / 2 + .5, .5 - q[1] / 2, vu] });
+          const l0 = lacet, t0 = tang; lacet = tang = 0; gl.bindBuffer(gl.ARRAY_BUFFER, F.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); dessinPoints(F.P, F.b, V.length / 7, 1); lacet = l0; tang = t0; opt.noms?.(L) } };
+    },
     orbite() { // éléments mesurés ; plan du ciel : x vers l'est (à gauche), y vers le nord, z vers nous
       const P = prog(POINTS_V, POINTS_F), { e } = m, [i, O, w] = [m.i, m.O, m.w].map(v => v * R), A = Math.cos(w) * Math.cos(O) - Math.sin(w) * Math.sin(O) * Math.cos(i), B = Math.cos(w) * Math.sin(O) + Math.sin(w) * Math.cos(O) * Math.cos(i), F = -Math.sin(w) * Math.cos(O) - Math.cos(w) * Math.sin(O) * Math.cos(i), G = -Math.sin(w) * Math.sin(O) + Math.cos(w) * Math.cos(O) * Math.cos(i), C = Math.sin(w) * Math.sin(i), K = Math.cos(w) * Math.sin(i), ech = .74, my = [e * B * ech, -e * A * ech, e * C * ech]; // on tourne autour du centre de l'ellipse
       const pos = E => { const X = Math.cos(E) - e, Y = Math.sqrt(1 - e * e) * Math.sin(E); return [-(B * X + G * Y) * ech - my[0], (A * X + F * Y) * ech - my[1], -(C * X + K * Y) * ech - my[2]] };
-      const T = []; for (let k = 0; k < 900; k++) T.push(...pos(k / 900 * TAU), .1, .15, .24, .018); const trou = my.map(v => -v); for (let k = 0; k < 26; k++) { const a = k / 26 * TAU; T.push(trou[0] + Math.cos(a) * .035, trou[1] + Math.sin(a) * .035, trou[2], .5, .42, .75, .016) }
+      const T = []; for (let k = 0; k < 900; k++) T.push(...pos(k / 900 * TAU), .1, .15, .24, .018); const trou = my.map(v => -v); if (m.astre) for (let k = 0; k < 8; k++) T.push(...trou, ...vif(noir(m.astre)).map(v => v * .3), .16); else for (let k = 0; k < 26; k++) { const a = k / 26 * TAU; T.push(trou[0] + Math.cos(a) * .035, trou[1] + Math.sin(a) * .035, trou[2], .5, .42, .75, .016) }
       const b = tampon(T), n = T.length / 7, bM = gl.createBuffer(), N = 90;
-      return () => { dessinPoints(P, b, n, 1); const an = m.t0 + (t / m.sec) * m.P, V = []; for (let k = 0; k < N; k++) { const ph = (((an - k * m.P / 600 - m.T0) / m.P) % 1 + 1) % 1; V.push(...pos(kepler(ph * TAU, e)), ...(k ? [.5, .38, .22].map(v => v * (1 - k / N)) : [1, .95, .8]), k ? .035 : .12) } gl.bindBuffer(gl.ARRAY_BUFFER, bM); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); dessinPoints(P, bM, N, 1);
-        const ph = (((an - m.T0) / m.P) % 1 + 1) % 1, r = m.a * (1 - e * Math.cos(kepler(ph * TAU, e))); opt.quand?.(m.t0 + (t / m.sec) % 1 * m.P, 29.785 * Math.sqrt(m.M * (2 / r - 1 / m.a)), r) };
+      return () => { dessinPoints(P, b, n, 1); const an = (m.t0 || opt.an) + (t / m.sec) * m.P, V = []; for (let k = 0; k < N; k++) { const ph = (((an - k * m.P / 600 - m.T0) / m.P) % 1 + 1) % 1; V.push(...pos(kepler(ph * TAU, e)), ...(k ? [.5, .38, .22].map(v => v * (1 - k / N)) : m.astre2 ? vif(noir(m.astre2)) : [1, .95, .8]), k ? .035 : .12) } gl.bindBuffer(gl.ARRAY_BUFFER, bM); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); dessinPoints(P, bM, N, 1);
+        const ph = (((an - m.T0) / m.P) % 1 + 1) % 1, r = m.a * (1 - e * Math.cos(kepler(ph * TAU, e))); opt.quand?.((m.t0 || opt.an) + (t / m.sec) % 1 * m.P, 29.785 * Math.sqrt(m.M * (2 / r - 1 / m.a)), r) };
     }
   };
   // profondeur d'un pixel (unités : demi-grand axe = 1), côté = devant ou derrière
@@ -141,7 +179,7 @@ window.vue3d = (cv, m, opt) => {
   cv.onpointerup = cv.onpointercancel = () => { dern = null; prise = 0; if (m.max) t = Math.asin(Math.max(-1, Math.min(1, lacet / (m.max * R * .9)))) / .45 };
   cv.onkeydown = e => { const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (k) { e.preventDefault(); bouge(...k) } };
   peindre();
-  return { pret, peindre: x => { if (x !== undefined) t = x; peindre() }, face: () => { lacet = 0; tang = (m.tang || 0) * R; if (m.max) t = 0; peindre() }, tourne: bouge, enCours: () => joue, temps: () => t,
+  return { pret, peindre: x => { if (x !== undefined) t = x; peindre() }, face: () => { lacet = 0; tang = (m.tang || 0) * R; if (m.max || m.sorte === 'planete') t = 0; peindre() }, tourne: bouge, enCours: () => joue, temps: () => t,
     joue: oui => { if (oui === joue) return; joue = oui; cancelAnimationFrame(id); if (oui) { av = performance.now(); id = requestAnimationFrame(tour) } }, stop: () => { mort = true; joue = false; cancelAnimationFrame(id); gl.getExtension('WEBGL_lose_context')?.loseContext() } };
 };
 }

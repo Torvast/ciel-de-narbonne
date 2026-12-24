@@ -69,10 +69,21 @@ window.TEXTES = {
     boomTexte: 'Scène imaginaire. Bételgeuse vient d’exploser : elle brille comme une demi-Lune, réunie en un seul point, et se voit même en plein jour. La vie sur Terre ne risque rien.',
 
     // récits, photos et animations
+    chapitre: { film: 'Ce qui l’attend' }, mesures: 'En chiffres', sorteEtoile: 'Étoile', sortePlanete: 'Planète', sorteLune: 'Notre satellite',
+    surface: (t, r, calc) => `Surface à près de ${t} °C. Rayon : ${calc ? 'environ ' : ''}${r} fois celui du Soleil.`, eclat3: l => `Elle brille ${l} fois plus que lui.`,
+    voyage: (d, an) => `Sa lumière voyage depuis ${d} ans${an ? ` : celle que tu vois ici est partie vers ${an}` : ''}.`, tourne: (d, max) => `Elle tourne sur elle-même en ${max ? 'au plus ' : ''}${d}${max ? ', d’après la vitesse mesurée en surface' : ''}.`,
+    dureeH: h => h + ' heures', dureeJ: j => (j === '1' ? 'un jour' : j + ' jours'), dureeA: a => a + ' ans', instant: (d, k, km) => `${d} : éclairée à ${k} %, à ${km} km.`, instantAnneaux: a => `Anneaux inclinés de ${a}°.`, millions: x => x + ' millions de',
+    duoDirect: m => `Éclat calculé : magnitude ${m}.`, orbiteDirect: (d, r) => `${d} : les deux étoiles sont à ${r} fois la distance Terre-Soleil.`, terre: 'Terre', diametre: (k, km) => `Diamètre : ${km} km, ${k} fois celui de la Terre.`, annee: (a, u) => `Son année dure ${a} ${u === 'j' ? 'jours' : 'ans'} terrestres.`,
+    maintenant: 'Revenir à l’instant', vueInit: 'Vue de départ',
+    battementSon: 'Écouter l’étoile', battementNote: (d, n) => `Une étoile vibre comme une cloche. Pour celle-ci, le calcul donne un battement toutes les ${d} environ : bien trop lent pour l’oreille. La note est donc montée de ${n} octaves.`, minutesD: x => x + ' minutes',
+    mondeSon: 'Écouter son année', mondeNote: 'Une note par planète, d’autant plus aiguë que son année est courte. Tu entends d’abord la Terre, puis elle, montées toutes deux de 33 octaves. L’écart entre les deux notes est exact.',
+    lunesSon: 'Écouter les quatre lunes', lunesNote: 'Une note par lune, selon la durée de son tour, montée de 26 octaves : Io, Europe, Ganymède, Callisto, puis toutes ensemble. Pendant qu’Io fait quatre tours, Europe en fait deux et Ganymède un : leurs notes tombent presque exactement à l’octave.',
+    marsSon: 'Une cloche sur Terre, puis sur Mars', marsNote: 'La même cloche, deux fois. L’air de Mars est très mince : il étouffe les aigus et porte mal le son, comme l’ont mesuré les micros de Perseverance. Le son est imité, pas enregistré.',
+    eclipseNote: n => `Le son baisse quand l’étoile faiblit. La grande chute, c’est l’éclipse. Courbe calculée, ${n} jours en 10 secondes.`, uranusNu: 'Il faut des jumelles pour la voir. ', neptuneNu: 'Invisible à l’œil nu : il faut une lunette. ',
     photo3d: 'Photo, récit et 3D', recit3d: 'Récit et vue en 3D', trois: 'En trois dimensions', tourne3d: 'Faire tourner', deTerre: 'Vue depuis la Terre', deDepart: 'Vue de départ',
     aide3d: 'Tourne la vue avec le doigt, la souris ou les flèches du clavier.', sans3d: 'Ton appareil n’arrive pas à afficher cette vue en trois dimensions.', vue3d: n => 'Vue en trois dimensions, à faire tourner : ' + n, source: 'Source : ',
     unTour: (d, u, s) => `Un tour dure ${d} ${u === 'j' ? 'jours' : 'heures'} en vrai, ${s} secondes ici.`, enDirect: (d, v, r) => `${d} : ${v} km/s, à ${r} fois la distance Terre-Soleil du trou noir.`,
-    memeEchelle: 'À la même échelle', orbites: 'Orbites de la Terre, de Mars et de Jupiter', siSoleil: n => `Si ${n} prenait la place du Soleil`,
+    memeEchelle: 'À la même échelle', orbites: 'Orbites de la Terre, de Mars et de Jupiter', orbitesI: 'Orbites de Mercure, de Vénus et de la Terre', siSoleil: n => `Si ${n} prenait la place du Soleil`,
     ecoute: 'À écouter', silence: 'Dans l’espace, rien ne porte le son : tout est silencieux. Sauf mention contraire, la page fabrique ses sons à partir de mesures.', ecouterPhoto: 'Écouter la photo', stopSon: 'Arrêter le son',
     photoSon: 'La ligne balaie l’image de gauche à droite. Le haut donne les notes aiguës, le bas les graves. Plus c’est clair, plus c’est fort.',
     trouSon: 'Écouter le trou noir', trouVrai: n => `Juste avant de tomber, le gaz fait environ ${n} tours par seconde. C’est la vraie hauteur de cette note, pour un trou noir sans rotation.`,
@@ -82,13 +93,14 @@ window.TEXTES = {
     boumSon: 'Ajouter le bruit de l’explosion', boumNote: 'Bruit inventé : dans l’espace, une explosion ne s’entend pas.', videos: 'Vidéos à voir', videosAide: 'Ces liens ouvrent le site de l’observatoire, en anglais.',
     photoRecit: 'Photo et récit', recitSeul: 'Récit et animation', recit: 'Son histoire', film: 'Ce qui se passe',
     filmAide: 'Animation simplifiée : ni les tailles ni les durées ne sont à l’échelle.',
+    unPoint: 'Pas de photo ici : dans presque tous les télescopes, cette étoile n’est qu’un point de lumière. Les vues plus bas sont calculées.',
     sansPhoto: 'Pas de photo ici : je n’en ai trouvé aucune, libre et parlante, de cet astre.',
     credit: 'Crédit : ', nasa: 'Image publiée par la NASA, réduite pour cette page', eso: 'Licence CC BY 4.0, image réduite pour cette page', photoAbsente: 'La photo n’a pas pu se charger. Elle demande du réseau la première fois.',
     lire: 'Lire l’animation', pause: 'Mettre en pause', revoir: d => 'Voir ce ciel du ' + d,
     dans: x => x < .5 ? 'Aujourd’hui' : `Dans ${x.toLocaleString('fr-FR')} milliard${x < 2 ? '' : 's'} d’années`, soleil: 'Soleil', naineRouge: 'Naine rouge',
 
     // les noms français servent d'identifiants dans les données
-    noms: { Moon: 'La Lune', Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne' }
+    noms: { Moon: 'La Lune', Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne', Uranus: 'Uranus', Neptune: 'Neptune' }
   },
 
   en: {
@@ -152,10 +164,21 @@ window.TEXTES = {
     boom: 'What if it exploded?', paix: 'Back to reality',
     boomTexte: 'An imaginary scene. Betelgeuse has just exploded: it shines like a half Moon packed into a single point, and shows even in daylight. Life on Earth is in no danger.',
 
+    chapitre: { film: 'What lies ahead' }, mesures: 'In figures', sorteEtoile: 'Star', sortePlanete: 'Planet', sorteLune: 'Our satellite',
+    surface: (t, r, calc) => `Surface at nearly ${t} °C. Radius: ${calc ? 'about ' : ''}${r} times that of the Sun.`, eclat3: l => `It shines ${l} times brighter than the Sun.`,
+    voyage: (d, an) => `Its light has been travelling for ${d} years${an ? `: what you see here left around ${an}` : ''}.`, tourne: (d, max) => `It turns once in ${max ? 'at most ' : ''}${d}${max ? ', from the speed measured at its surface' : ''}.`,
+    dureeH: h => h + ' hours', dureeJ: j => (j === '1' ? 'one day' : j + ' days'), dureeA: a => a + ' years', instant: (d, k, km) => `${d}: ${k}% lit, ${km} km away.`, instantAnneaux: a => `Rings tilted by ${a}°.`, millions: x => x + ' million',
+    duoDirect: m => `Calculated brightness: magnitude ${m}.`, orbiteDirect: (d, r) => `${d}: the two stars are ${r} times the Earth-Sun distance apart.`, terre: 'Earth', diametre: (k, km) => `Diameter: ${km} km, ${k} times that of the Earth.`, annee: (a, u) => `Its year lasts ${a} Earth ${u === 'j' ? 'days' : 'years'}.`,
+    maintenant: 'Back to the moment', vueInit: 'Starting view',
+    battementSon: 'Listen to the star', battementNote: (d, n) => `A star rings like a bell. For this one, the calculation gives one beat about every ${d}: far too slow for the ear. The note was therefore raised by ${n} octaves.`, minutesD: x => x + ' minutes',
+    mondeSon: 'Listen to its year', mondeNote: 'One note per planet, higher when its year is shorter. You hear the Earth first, then this one, both raised by 33 octaves. The gap between the two notes is exact.',
+    lunesSon: 'Listen to the four moons', lunesNote: 'One note per moon, set by the length of its orbit and raised by 26 octaves: Io, Europa, Ganymede, Callisto, then all together. While Io goes round four times, Europa goes round twice and Ganymede once: their notes fall almost exactly an octave apart.',
+    marsSon: 'A bell on Earth, then on Mars', marsNote: 'The same bell, twice. The air on Mars is very thin: it muffles high notes and carries sound poorly, as Perseverance’s microphones measured. The sound is imitated, not recorded.',
+    eclipseNote: n => `The sound drops when the star dims. The big dip is the eclipse. Calculated curve, ${n} days in 10 seconds.`, uranusNu: 'You need binoculars to see it. ', neptuneNu: 'Invisible to the naked eye: you need a telescope. ',
     photo3d: 'Photo, story and 3D', recit3d: 'Story and 3D view', trois: 'In three dimensions', tourne3d: 'Set it turning', deTerre: 'View from the Earth', deDepart: 'Starting view',
     aide3d: 'Turn the view with your finger, the mouse or the arrow keys.', sans3d: 'Your device cannot display this three-dimensional view.', vue3d: n => 'Three-dimensional view you can turn: ' + n, source: 'Source: ',
     unTour: (d, u, s) => `One turn takes ${d} ${u === 'j' ? 'days' : 'hours'} in reality, ${s} seconds here.`, enDirect: (d, v, r) => `${d}: ${v} km/s, at ${r} times the Earth-Sun distance from the black hole.`,
-    memeEchelle: 'To the same scale', orbites: 'Orbits of the Earth, Mars and Jupiter', siSoleil: n => `If ${n} took the place of the Sun`,
+    memeEchelle: 'To the same scale', orbites: 'Orbits of the Earth, Mars and Jupiter', orbitesI: 'Orbits of Mercury, Venus and the Earth', siSoleil: n => `If ${n} took the place of the Sun`,
     ecoute: 'Listen', silence: 'In space, nothing carries sound: all is silent. Unless stated otherwise, the page makes its sounds from measurements.', ecouterPhoto: 'Listen to the photo', stopSon: 'Stop the sound',
     photoSon: 'The line sweeps the picture from left to right. The top gives high notes, the bottom low ones. The brighter, the louder.',
     trouSon: 'Listen to the black hole', trouVrai: n => `Just before falling in, the gas goes round about ${n} times a second. That is the true pitch of this note, for a black hole that does not spin.`,
@@ -165,13 +188,14 @@ window.TEXTES = {
     boumSon: 'Add the noise of the explosion', boumNote: 'Invented noise: in space, an explosion cannot be heard.', videos: 'Videos to watch', videosAide: 'These links open the observatory’s website.',
     photoRecit: 'Photo and story', recitSeul: 'Story and animation', recit: 'Its story', film: 'What happens',
     filmAide: 'Simplified animation: neither sizes nor durations are to scale.',
+    unPoint: 'No photo here: in almost every telescope, this star is just a point of light. The views below are calculated.',
     sansPhoto: 'No photo here: I found none of this one that was both free to use and telling.',
     credit: 'Credit: ', nasa: 'Image released by NASA, reduced for this page', eso: 'CC BY 4.0 licence, image reduced for this page', photoAbsente: 'The photo could not be loaded. It needs a connection the first time.',
     lire: 'Play the animation', pause: 'Pause', revoir: d => 'See the sky of ' + d,
     dans: x => x < .5 ? 'Today' : `In ${x.toLocaleString('en-GB')} billion years`, soleil: 'Sun', naineRouge: 'Red dwarf',
 
     noms: {
-      Moon: 'The Moon', Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn',
+      Moon: 'The Moon', Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn', Uranus: 'Uranus', Neptune: 'Neptune',
       // étoiles
       'Alphératz': 'Alpheratz', 'Étoile polaire': 'Polaris', 'Aldébaran': 'Aldebaran', 'Saïph': 'Saiph', 'Bételgeuse': 'Betelgeuse', 'Alhéna': 'Alhena',
       'Régulus': 'Regulus', 'Dubhé': 'Dubhe', 'Dénébola': 'Denebola', 'Alkaïd': 'Alkaid', 'Antarès': 'Antares', 'Véga': 'Vega', 'Altaïr': 'Altair',

@@ -87,3 +87,23 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `m87.webp` | NASA/JPL-Caltech/IPAC/Event Horizon Telescope Collaboration | NASA | <https://images.nasa.gov/details/PIA23122> |
 | `betelgeuse.webp` | ESO/M. Montargès et al. | CC BY 4.0 | <https://www.eso.org/public/images/eso2109a/> |
 | `antares.webp` | ESO/K. Ohnaka | CC BY 4.0 | <https://www.eso.org/public/images/eso1726a/> |
+| `lune.webp` | NASA/GSFC/Arizona State University | NASA | <https://images.nasa.gov/details/PIA14011> |
+| `mercure.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e001544> |
+| `venus.webp` | NASA/JPL-Caltech | NASA | <https://images.nasa.gov/details/PIA23791> |
+| `mars.webp` | NASA/JPL/USGS | NASA | <https://images.nasa.gov/details/PIA00407> |
+| `jupiter.webp` | NASA/JPL/Space Science Institute | NASA | <https://images.nasa.gov/details/PIA04866> |
+| `saturne.webp` | NASA/JPL/Space Science Institute | NASA | <https://images.nasa.gov/details/PIA11141> |
+| `uranus.webp` | NASA/JPL-Caltech | NASA | <https://images.nasa.gov/details/PIA18182> |
+| `neptune.webp` | NASA/JPL | NASA | <https://images.nasa.gov/details/PIA01492> |
+| `alpha-centauri.webp` | ESA/NASA | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e000214> |
+| `fomalhaut.webp` | ESA/Herschel/PACS/Bram Acke, KU Leuven, Belgium | NASA | <https://images.nasa.gov/details/PIA15425> |
+| `carte-lune.webp` | NASA/GSFC Scientific Visualization Studio, sonde LRO | NASA | <https://svs.gsfc.nasa.gov/4720> |
+| `carte-mercure.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | NASA | <https://images.nasa.gov/details/PIA16298> |
+| `carte-venus.webp` | Caltech/JPL/USGS, sonde Magellan | NASA | <https://maps.jpl.nasa.gov/tmaps/venus.html> |
+| `carte-mars.webp` | Caltech/JPL/USGS, sondes Viking | NASA | <https://maps.jpl.nasa.gov/tmaps/mars.html> |
+| `carte-jupiter.webp` | NASA/JPL/Space Science Institute | NASA | <https://images.nasa.gov/details/PIA07782> |
+| `carte-saturne.webp` | Profils tirés de deux photos NASA/JPL/Space Science Institute | NASA | <https://images.nasa.gov/details/PIA06175> |
+| `carte-io.webp` | JPL/Caltech, sondes Voyager et Galileo | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
+| `carte-europe.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
+| `carte-ganymede.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
+| `carte-callisto.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |

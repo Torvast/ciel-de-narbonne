@@ -4,7 +4,7 @@
    Rien ne voyage dans le vide : chaque son est une traduction de mesures, sauf « explosion », imaginé.
    SPDX-License-Identifier: MIT */
 {
-const DUREE = { pulsar: 11, isco: 7, note: 7.4, eclat: 10, photo: 12, explosion: 6.5 };
+const DUREE = { monde: 6.4, lunes: 11, mars: 9, battement: 7, eclipse: 10, pulsar: 11, isco: 7, note: 7.4, eclat: 10, photo: 12, explosion: 6.5 };
 const octaves = (f, bas = 100) => { let n = 0; while (f * 2 ** n < bas) n++; return n };
 const isco = M => 2198 / M;                                               // dernière orbite stable, trou noir sans rotation (Hz)
 const note = (M, R, T) => .00309 * M / R / R / Math.sqrt(T / 5772);       // fréquence du maximum d'oscillation, relation d'échelle (Hz)
@@ -23,9 +23,17 @@ const FAIT = {
   },
   isco(c, s, t, m) { const f = isco(m.M); accord(c, s, f * 2 ** octaves(f), t, DUREE.isco, .3) },
   note(c, s, t, m) { accord(c, s, .00309 * 2 ** HAUT, t, 3, .3); accord(c, s, note(m.M, m.R, m.T) * 2 ** HAUT, t + 3.4, 4, .2) }, // le Soleil d'abord, l'étoile ensuite
+  battement(c, s, t, m) { const f = note(m.M, m.R, m.T); accord(c, s, f * 2 ** octaves(f, 130), t, DUREE.battement, .3) },
+  monde(c, s, t, m) { const f = P => 2 ** 33 / P / 86400; accord(c, s, f(365.256), t, 2.8, .3); accord(c, s, f(m.P), t + 3, 3.4, m.P < 100 ? .16 : .26) }, // la Terre d'abord : une note par tour du Soleil, montée de 33 octaves
+  lunes(c, s, t) { [1.769138, 3.551181, 7.154553, 16.689018].forEach((P, i) => { const f = 2 ** 26 / P / 86400; accord(c, s, f, t + i * 1.7, 2, .24); accord(c, s, f, t + 7, 4, .11) }) }, // montées de 26 octaves : Io, Europe et Ganymède tombent presque à l'octave
+  mars(c, s, t) { // la même cloche dans l'air de la Terre, puis dans celui de Mars : plus faible, les aigus étouffés
+    const l = c.createBiquadFilter(), g = gain(c, s, .5); l.type = 'lowpass'; l.frequency.value = 650; l.Q.value = .3; l.connect(g);
+    for (const [d, vers] of [[0, s], [4.4, l]]) [523, 659, 784, 1047].forEach((f, i) => [[1, .2], [2.76, .12], [5.4, .07]].forEach(([k, v]) => { const e = gain(c, vers), a = t + d + i * .45; e.gain.setValueAtTime(0, t); e.gain.setValueAtTime(0, a); e.gain.linearRampToValueAtTime(v, a + .008); e.gain.exponentialRampToValueAtTime(.0008, a + 2.4 / k); osc(c, e, f * k, a, 2.5) }))
+  },
+  eclipse(c, s, t, m) { FAIT.eclat(c, s, t, m) },
   eclat(c, s, t, m) {
     const D = DUREE.eclat, N = 200, g = gain(c, s), h = new Float32Array(N + 1), v = new Float32Array(N + 1), o = c.createOscillator(), o2 = c.createOscillator(), g2 = gain(c, g, .3);
-    for (let i = 0; i <= N; i++) { const mag = lit(m.courbe, i / N)[1]; h[i] = 130 * 2 ** ((6.5 - mag) / 2.2); v[i] = mag > 6.6 ? 0 : Math.min(.42, .05 + (6.5 - mag) * .06) * Math.min(1, (N - i) / 8, i / 3) }
+    for (let i = 0; i <= N; i++) { const mag = lit(m.courbe, i / N, m.sorte === 'eclipse')[1]; h[i] = 130 * 2 ** ((6.5 - mag) / 2.2); v[i] = mag > 6.6 ? 0 : Math.min(.42, .05 + (6.5 - mag) * .06) * Math.min(1, (N - i) / 8, i / 3) }
     o.type = 'triangle'; o.frequency.setValueCurveAtTime(h, t, D); o2.frequency.setValueCurveAtTime(h.map(x => x * 2), t, D); g.gain.setValueCurveAtTime(v, t, D); o.connect(g); o2.connect(g2); for (const x of [o, o2]) { x.start(t); x.stop(t + D) }
   },
   photo(c, s, t, m) { // de gauche à droite ; en haut de l'image les notes aiguës, en bas les graves ; plus c'est clair, plus c'est fort
@@ -42,7 +50,7 @@ const FAIT = {
   }
 };
 // courbe d'éclat [[jour, magnitude]…] : u de 0 à 1 → [jour, magnitude], le début est étiré car tout s'y joue
-const lit = (C, u) => { const a = C[0][0], z = C[C.length - 1][0], j = a + (z - a) * u ** 1.8; let i = 1; while (i < C.length - 1 && C[i][0] < j) i++; const [p, q] = [C[i - 1], C[i]], k = Math.min(1, (j - p[0]) / (q[0] - p[0])); return [j, p[1] + (q[1] - p[1]) * k] };
+const lit = (C, u, egal) => { const a = C[0][0], z = C[C.length - 1][0], j = a + (z - a) * (egal ? u : u ** 1.8); let i = 1; while (i < C.length - 1 && C[i][0] < j) i++; const [p, q] = [C[i - 1], C[i]], k = Math.min(1, (j - p[0]) / (q[0] - p[0])); return [j, p[1] + (q[1] - p[1]) * k] };
 
 let ctx = null, cours = null;
 const chaine = c => { const g = c.createGain(), k = c.createDynamicsCompressor(), z = c.createGain(); g.gain.value = .85; k.threshold.value = -16; k.ratio.value = 8; k.attack.value = .004; z.gain.value = .8; g.connect(k); k.connect(z); z.connect(c.destination); return g };
