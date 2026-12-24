@@ -12,6 +12,25 @@ Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonn
 
 Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus proche de la Terre de l'année.
 
+## Les nouveautés
+
+Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
+
+- **Agenda** : un passage, une éclipse ou un décollage s'ajoute à l'agenda, avec un lien qui rouvre la page au bon moment. On peut aussi s'abonner à tous les décollages.
+- **Carte postale** du ciel affiché, à garder ou à envoyer.
+- **Banc d'essai** : la page est testée dans les moteurs de Chrome, Firefox et Safari à chaque modification.
+- **Espagnol**, et 125 villes de plus, surtout en France et en Espagne.
+- **Trains de satellites** Starlink, Amazon Leo et Guowang, et les milliers de satellites de cinq grands réseaux.
+- **Robots** qui tiennent les données à jour et se surveillent.
+- **Événements** : décollages du monde entier, sorties dans l'espace, directs officiels.
+- **Stations et vaisseaux** en 3D, de Spoutnik à Tiangong, et satellites en temps réel.
+- **Constellations** à toucher, zodiaque et vraies images du Soleil.
+- **Visite guidée** de la nuit, éclipses de Soleil, recherche d'astres et pointage au téléphone.
+- **Vues en 3D, sons et photos réelles** : vie et mort des étoiles, trous noirs, Lune, planètes et étoiles nommées.
+- **Le puits de Mímir**, relié dans les deux sens, dans les trois langues et avec les mêmes 161 villes.
+
+Le détail, étape par étape, est dans l'[historique](https://github.com/Torvast/ciel-de-narbonne/commits/main/).
+
 ## Ce qu'on peut y faire
 
 - Suivre la visite guidée « À voir cette nuit » : jusqu'à huit astres choisis selon le lieu, la saison, la Lune et la lumière des villes, avec l'heure, la direction et un conseil pour chacun.
@@ -25,6 +44,8 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 - Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D, voir quels vaisseaux y sont amarrés et quelle région elle survole.
 - Ouvrir les événements depuis le bouton à la fusée : prochains décollages du monde entier sur un planisphère, triés par agence ou par pays, sorties dans l'espace, passages des stations, avec le lien vers le direct officiel quand il existe.
 - Remonter l'histoire, de Spoutnik à Tiangong : Skylab, Mir et la navette spatiale en 3D.
+- Ajouter un rendez-vous à son agenda, par la petite icône de calendrier ou le bouton « Ajouter à mon agenda » : passage de station ou de train, éclipse, étoiles filantes, décollage. Le lien du rendez-vous rouvre la page au bon moment, et l'heure d'un passage y est recalculée.
+- S'abonner à tous les décollages dont l'heure est connue, depuis le bas du calendrier des événements ou avec l'adresse `https://torvast.github.io/ciel-de-narbonne/decollages.ics` : quand une date glisse, l'agenda se corrige à sa prochaine lecture.
 - Faire défiler le temps à la vitesse voulue, du temps réel à la nuit en une minute, et suivre un satellite du regard.
 - Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
@@ -47,8 +68,6 @@ Et dans le panneau « Plus » :
 - Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une étoile, les quatre lunes de Jupiter à l'octave, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
-- Ajouter un rendez-vous à son agenda : passage de station ou de train, éclipse, étoiles filantes, décollage. Le lien du rendez-vous rouvre la page au bon moment, et l'heure d'un passage y est recalculée.
-- S'abonner à tous les décollages dont l'heure est connue, avec l'adresse `https://torvast.github.io/ciel-de-narbonne/decollages.ics` : quand une date glisse, l'agenda se corrige à sa prochaine lecture.
 - Garder une carte postale du ciel affiché, avec le lieu, la date et l'heure.
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
 
@@ -146,6 +165,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `sons.js` : les sons, calculés en direct, sans fichier audio
 - `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages quatre fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
+- `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Deux fois par jour, il vérifie l'âge et la forme de ces données, et que le site les sert bien. Il relance le premier s'il a pris du retard, et ouvre un ticket si le retard dure
 - `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère
 - `agenda.js` : les rendez-vous à ajouter à son agenda. `decollages.ics`, l'agenda auquel on s'abonne, est refait à chaque relevé par `outils/agenda_decollages.py`
@@ -176,7 +196,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 ### Contributeurs
 
 - **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes et rendez-vous à mettre dans son agenda.
-- **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code et les robots.
+- **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots et les essais.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.
 

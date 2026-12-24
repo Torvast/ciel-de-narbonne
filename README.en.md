@@ -2,7 +2,7 @@
 
 *[Lire en français](README.md) · [Leer en español](README.es.md)*
 
-[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbits and launches](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Data guardian](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Tests](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
 
 A small planetarium in the browser: the night sky over Narbonne, in the south of France, or elsewhere, worked out for the night you choose.
 
@@ -11,6 +11,25 @@ A small planetarium in the browser: the night sky over Narbonne, in the south of
 [![The full Moon above the pines, among the winter constellations](apercu.png)](https://torvast.github.io/ciel-de-narbonne/?lang=en)
 
 It was born on the night of 23 to 24 December 2026, that of the year's closest full moon to the Earth.
+
+## What's new
+
+Everything was made in two days, on 23 and 24 December 2026. Most recent first:
+
+- **Calendar**: add a pass, an eclipse or a launch to your calendar, with a link that reopens the page at the right moment. You can also subscribe to every launch.
+- **Postcard** of the sky on screen, to keep or send.
+- **Test bench**: the page is tested in the engines of Chrome, Firefox and Safari after every change.
+- **Spanish**, and 125 more cities, mostly in France and Spain.
+- **Satellite trains** from Starlink, Amazon Leo and Guowang, and the thousands of satellites of five large networks.
+- **Robots** that keep the data fresh and watch over each other.
+- **Events**: launches from all over the world, spacewalks, official live streams.
+- **Stations and spacecraft** in 3D, from Sputnik to Tiangong, and satellites in real time.
+- **Constellations** to touch, the zodiac and real pictures of the Sun.
+- **Guided tour** of the night, solar eclipses, object search and phone pointing.
+- **3D views, sounds and real photos**: the life and death of stars, black holes, the Moon, planets and named stars.
+- **Mímir's well**, linked both ways, in all three languages and with the same 161 cities.
+
+Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commits/main/) (in French).
 
 ## What you can do
 
@@ -25,6 +44,8 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Tap the International Space Station, Tiangong or Hubble to read its story, turn it round in 3D, see which spacecraft are docked and which region it is passing over.
 - Open the events from the rocket button: upcoming launches from all over the world on a map, sorted by agency or country, spacewalks and station passes, with a link to the official live stream when there is one.
 - Go back in time, from Sputnik to Tiangong: Skylab, Mir and the Space Shuttle in 3D.
+- Add an event to your calendar, with the small calendar icon or the "Add to my calendar" button: a station or train pass, an eclipse, shooting stars, a launch. The link in the event reopens the page at the right moment, and the time of a pass is worked out again.
+- Subscribe to every launch with a known time, at `https://torvast.github.io/ciel-de-narbonne/decollages.ics`: when a date slips, your calendar corrects itself the next time it reads the address.
 - Run time at the speed you like, from real time to a whole night in one minute, and follow a satellite across the sky.
 - Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
@@ -47,8 +68,6 @@ And in the "More" panel:
 - Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a star, Jupiter's four moons an octave apart, a photo swept from left to right.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
-- Add an event to your calendar: a station or train pass, an eclipse, shooting stars, a launch. The link in the event reopens the page at the right moment, and the time of a pass is worked out again.
-- Subscribe to every launch with a known time, at `https://torvast.github.io/ciel-de-narbonne/decollages.ics`: when a date slips, your calendar corrects itself the next time it reads the address.
 - Keep a postcard of the sky on screen, with the place, date and time.
 - Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
 
@@ -62,7 +81,7 @@ The night of 24 December holds one detail that is not scientific at all.
 
 ## Privacy
 
-No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. "In the well" only passes on the nearest city in the list. The page loads nothing from any other site. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it.
+No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" only passes on the nearest city in the list. The page loads nothing from any other site. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it.
 
 ## What is accurate, and what is not
 
@@ -123,7 +142,7 @@ Then open <http://localhost:8000>.
 
 You need a browser from 2022 or later: Safari 15.4, Firefox 98, Chrome 87 or equivalent. `python3 outils/essais.py chromium` (or `firefox`, `webkit`) opens the page in a real browser and tests it; GitHub does so in all three engines after every change.
 
-To add a city, add a line to `lieux.js`. To give it a landscape, add an entry to `LAND` in `index.html`. Interface texts are in `textes.js`, in French and English, with the same keys. All the Spanish is in `espagnol.js`, loaded only when chosen: after changing a text, `node outils/verifier-espagnol.cjs` lists what is missing. Satellite trains and the large networks are in `essaims.js`, `trains.csv` and `essaims.bin`, kept up to date by `outils/rafraichir-trains.py`. A second robot, `outils/gardien.py`, checks twice a day that all the data is fresh, well formed and really online. It restarts the first one when it falls behind, and opens an issue if the delay lasts. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar four times a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
+To add a city, add a line to `lieux.js`. To give it a landscape, add an entry to `LAND` in `index.html`. Interface texts are in `textes.js`, in French and English, with the same keys. All the Spanish is in `espagnol.js`, loaded only when chosen: after changing a text, `node outils/verifier-espagnol.cjs` lists what is missing. Satellite trains and the large networks are in `essaims.js`, `trains.csv` and `essaims.bin`, kept up to date by `outils/rafraichir-trains.py`. A second robot, `outils/gardien.py`, checks twice a day that all the data is fresh, well formed and really online. It restarts the first one when it falls behind, and opens an issue if the delay lasts. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar four times a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. `agenda.js` makes the calendar events, and `outils/agenda_decollages.py` the launch calendar people subscribe to. Code comments are in French.
 
 ## Its twin
 
@@ -138,7 +157,7 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 ### Contributors
 
 - **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas: shooting stars, the life and death of stars, black holes, real photos, three-dimensional views, sounds, the zodiac, satellites and stations, launches and their “Events” button, time speeds, Starlink and Amazon Leo trains, the robots, Spanish, the choice of cities and events to add to a calendar.
-- **[Claude](https://github.com/claude)**, Anthropic's AI: the original idea, the design, the calculations, the texts in all three languages, the code and the robots.
+- **[Claude](https://github.com/claude)**, Anthropic's AI: the original idea, the design, the calculations, the texts in all three languages, the code, the robots and the tests.
 
 Commits signed `github-actions[bot]` come from the robot that refreshes the data.
 

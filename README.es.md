@@ -2,7 +2,7 @@
 
 *[Lire en français](README.md) · [Read this in English](README.en.md)*
 
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE) [![Órbitas y despegues](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Guardián de los datos](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Pruebas](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
 
 Un pequeño planetario en el navegador: el cielo nocturno sobre Narbona, o sobre otro lugar, calculado para la noche que elijas.
 
@@ -11,6 +11,25 @@ Un pequeño planetario en el navegador: el cielo nocturno sobre Narbona, o sobre
 [![La Luna llena sobre los pinos, entre las constelaciones de invierno](apercu.png)](https://torvast.github.io/ciel-de-narbonne/?lang=es)
 
 Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cercana a la Tierra del año.
+
+## Novedades
+
+Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
+
+- **Calendario**: un paso, un eclipse o un despegue se añade a tu calendario, con un enlace que vuelve a abrir la página en el momento justo. También puedes suscribirte a todos los despegues.
+- **Postal** del cielo que ves, para guardar o enviar.
+- **Banco de pruebas**: la página se prueba en los motores de Chrome, Firefox y Safari después de cada cambio.
+- **Español**, y 125 ciudades más, sobre todo en Francia y España.
+- **Trenes de satélites** de Starlink, Amazon Leo y Guowang, y los miles de satélites de cinco grandes redes.
+- **Robots** que mantienen los datos al día y se vigilan entre ellos.
+- **Eventos**: despegues de todo el mundo, paseos espaciales y directos oficiales.
+- **Estaciones y naves** en 3D, del Sputnik a Tiangong, y satélites en tiempo real.
+- **Constelaciones** que se tocan, el zodiaco e imágenes reales del Sol.
+- **Visita guiada** de la noche, eclipses de Sol, búsqueda de astros y apuntado con el móvil.
+- **Vistas en 3D, sonidos y fotos reales**: vida y muerte de las estrellas, agujeros negros, la Luna, los planetas y las estrellas con nombre.
+- **El pozo de Mímir**, enlazado en los dos sentidos, en los tres idiomas y con las mismas 161 ciudades.
+
+Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/commits/main/) (en francés).
 
 ## Qué se puede hacer
 
@@ -30,6 +49,8 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 - Guardar una postal del cielo que ves, con el lugar, la fecha y la hora.
 
 La página existe en francés, inglés y español. Sigue el idioma del navegador, y se puede cambiar en el panel «Más».
+
+Hace falta un navegador de 2022 o más reciente: Safari 15.4, Firefox 98, Chrome 87 o equivalentes.
 
 Después de una primera visita, también funciona sin conexión. Se puede instalar desde el menú del navegador («Añadir a la pantalla de inicio»).
 
@@ -66,11 +87,17 @@ Luego abre <http://localhost:8000/?lang=es>.
 
 Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
 
+Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; un segundo robot comprueba dos veces al día que los datos son recientes. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba.
+
 ## Licencia y créditos
 
 El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él el cielo de tu ciudad. Los datos, las tipografías y las fotos conservan su propia licencia, detallada en [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
 - **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección, las pruebas, la publicación y muchas de las ideas, entre ellas los satélites, los despegues, los trenes Starlink y Amazon Leo, los robots, el español y las citas para el calendario.
-- **[Claude](https://github.com/claude)**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos en los tres idiomas, el código y los robots.
+- **[Claude](https://github.com/claude)**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos en los tres idiomas, el código, los robots y las pruebas.
+
+Los cambios firmados por `github-actions[bot]` son del robot que actualiza los datos.
+
+Fuentes: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (cálculos), [d3-celestial](https://github.com/ofrohn/d3-celestial) (estrellas y constelaciones), [CelesTrak](https://celestrak.org/) y [satellite.js](https://github.com/shashwatak/satellite-js) (satélites), [Launch Library 2](https://thespacedevs.com/llapi) (despegues), [GeoNames](https://www.geonames.org/) (ciudades), [Natural Earth](https://www.naturalearthdata.com/) (costas), y fotos de la NASA, la ESA, la CSA, el ESO y el Event Horizon Telescope. Ninguno de estos organismos ha participado en el proyecto ni lo avala.
 
 Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=es), muestra el mismo cielo reflejado en el agua de un pozo, también en español.
