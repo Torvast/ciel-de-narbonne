@@ -95,6 +95,7 @@ with sync_playwright() as p:
     for tour in range(4):
         w, h = random.choice(((390, 800), (844, 390), (1400, 900)))
         c, q = ouvre(f'?lang={random.choice(("fr", "en", "es"))}#' + random.choice(('narbonne', 'chamonix', 'madrid', 'tromso', 'noumea')) + f'-{random.randint(1900, 2100)}-{random.randint(1, 12):02}-{random.randint(1, 28):02}-{random.randint(0, 23):02}30', w, h)
+        q.evaluate("addEventListener('click',e=>{const a=e.target.closest?.('a[href^=http]');if(a)e.preventDefault()},true)")  # un clic au hasard ne doit pas quitter la page, par exemple vers le puits
         for _ in range(GESTES // 4):
             if random.random() < .8:
                 q.evaluate("""r=>{const d=[...document.querySelectorAll('dialog[open]')].pop()||document,L=[...d.querySelectorAll('button')].filter(e=>e.offsetParent&&!e.disabled&&!['geo','photo','share','pointe'].includes(e.id));L[Math.floor(r*L.length)]?.click()}""", random.random())
