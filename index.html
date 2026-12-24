@@ -39,7 +39,7 @@ body.red::after{content:"";position:fixed;inset:0;z-index:9;background:#f00;mix-
 <style>
 main{position:relative;flex:1;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#fx,#orb,#flocons{pointer-events:none}
-#part{position:absolute;z-index:1;right:12px;top:12px;padding:0;border-radius:50%;background:#12253be6}#part:hover{background:#28425f}#part svg{margin:0;fill:none;stroke:var(--moon);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#part{position:absolute;z-index:1;right:12px;top:12px;padding:0;border-radius:50%;background:#12253be6}#part:hover{background:#28425f}#part svg{fill:none;stroke:var(--moon);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 header{position:absolute;inset:14px 66px auto 18px;pointer-events:none;text-shadow:0 1px 8px #0c1a30}
 h1{font:700 clamp(30px,6vw,46px)/1.05 Alegreya,Georgia,serif;margin:0}
 #clock{margin:4px 0 0;font-size:19px;color:var(--ink)}
@@ -65,6 +65,7 @@ nav{background:var(--ground);padding:8px max(12px,calc(50vw - 480px)) 12px}
 @media(max-width:480px){nav{font-size:16px}#card{min-height:4.05em}#dirs button{min-width:38px}#prev,#next{min-width:36px;padding:0}}
 #card button{display:inline-block;margin:4px 0 0;min-height:40px;background:#28425f}#card button:hover{background:#365678}
 #ev{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+#ev.suite{mask-image:linear-gradient(90deg,#000 calc(100% - 56px),#0000)}@media(min-width:600px) and (min-height:560px){#ev{flex-wrap:wrap;overflow:visible}#ev.suite{mask-image:none}}
 #ev button{flex:none;background:#1b3049;padding:4px 16px;text-align:start;line-height:1.2}
 #ev button:hover{background:#28425f}#ev #guide{background:var(--moon);color:#12253b}#ev #guide small{color:#3a4a5e}body.red #ev #guide{background:#5a4a40}
 #ev small{display:block;font-size:14px;color:var(--soft)}
@@ -126,7 +127,7 @@ select,input[type=date],input[type=search]{display:block;width:100%;height:46px;
 #etapes [aria-current]{background:#1e3853;color:var(--ink)}.etapes2{margin:12px 0 0;padding:0;list-style:none}.etapes2 button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;width:100%;padding:10px;text-align:start;border-radius:10px;line-height:1.35}.etapes2 li+li{border-top:1px solid #28425f}.etapes2 b{color:var(--moon)}.etapes2 small{display:block;font-size:15px;color:var(--soft)}#hist .aide{margin:10px 0 0;font-size:15px;color:var(--soft)}
 #hist h3{margin:20px 0 0;font-size:19px;font-weight:700}#hist .tourne canvas{touch-action:pan-y;cursor:grab}#hist .tourne canvas:active{cursor:grabbing}#hist .tourne canvas:focus-visible{outline:2px solid var(--moon);outline-offset:-2px}
 .mesures{margin:8px 0 0;padding-left:1.1em}.mesures li{margin:0 0 .45em}.etiq.haut{transform:translate(-50%,-27px)!important}.etiq{position:absolute;transform:translate(-50%,8px);font-size:13px;color:var(--soft);pointer-events:none;white-space:nowrap}
-#hist .direct{margin:8px 0 0;min-height:1.4em;font-variant-numeric:tabular-nums}#hist .vue canvas.courbe{width:100%;aspect-ratio:680/220}#hist .acts+p{margin-top:12px}.balai{display:none;position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #fff}
+#hist .direct{margin:8px 0 0;min-height:1.4em;font-variant-numeric:tabular-nums}#hist .vue canvas.courbe{width:100%;aspect-ratio:680/220}#hist .acts+p{margin-top:12px}.fondu{display:flex;align-items:center;gap:12px;margin-top:8px;color:var(--soft);font-size:15px}.fondu input{flex:1;min-width:0}#hist .vue img.dessus{position:absolute;inset:0;height:100%}#hist .origine{margin-top:8px;color:var(--soft)}.balai{display:none;position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #fff}
 .echelle svg{display:block;width:min(100%,420px);height:auto}.echelle text{font:14px 'Alegreya Sans',sans-serif;fill:var(--soft)}
 #card .duo2{display:flex;flex-wrap:wrap;gap:0 8px}
 .nuages{list-style:none;margin:10px 0;padding:0}.nuages li{display:grid;grid-template-columns:4.6em 1fr 7.2em;gap:10px;align-items:center;padding:5px 0}.nuages span{height:12px;border-radius:6px;background:#0d1b2c;overflow:hidden}.nuages i{display:block;height:100%;background:#9fb3c8;border-radius:6px}.nuages .clair b,.nuages .clair small{color:var(--moon)}.nuages small{font-size:15px}.nuages.aur li{grid-template-columns:4.6em 1fr 10em}.nuages.aur i{background:#5fd9a4}#corps .acts .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:22px;background:#28425f;color:var(--ink,#e8eef6);text-decoration:none}#corps .acts .btn:hover{background:#365678}#corps .acts .btn.fort{background:var(--moon);color:#12253b}.infos{white-space:pre-line;overflow-wrap:anywhere}.l.mieux{border-color:var(--moon)}.l.mieux>span:first-child{color:var(--moon)}
@@ -178,36 +179,36 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=37"></script>
-<script src="textes.js?v=37"></script>
-<script src="lieux.js?v=37"></script>
-<script src="merveilles.js?v=37"></script>
-<script src="recits.js?v=37"></script>
-<script src="films.js?v=37"></script>
-<script src="vue3d.js?v=37"></script>
-<script src="modeles.js?v=37"></script>
-<script src="astres.js?v=37"></script>
-<script src="sons.js?v=37"></script>
-<script src="eclipses.js?v=37"></script>
-<script src="guide.js?v=37"></script>
-<script src="figures.js?v=37"></script>
-<script src="orbites.min.js?v=37"></script>
-<script src="satellites.js?v=37"></script>
-<script src="essaims.js?v=37"></script>
-<script src="lancements.js?v=37"></script>
-<script src="nuages.js?v=37"></script>
-<script src="communes.js?v=37"></script>
-<script src="aurores.js?v=37"></script>
-<script src="cometes.js?v=37"></script>
-<script src="espace.js?v=37"></script>
-<script src="stations.js?v=37"></script>
-<script src="agenda.js?v=37"></script>
-<script src="neige.js?v=37"></script>
-<script src="carnet.js?v=37"></script>
-<script src="tcrb.js?v=37"></script>
+<script src="astronomy.browser.min.js?v=38"></script>
+<script src="textes.js?v=38"></script>
+<script src="lieux.js?v=38"></script>
+<script src="merveilles.js?v=38"></script>
+<script src="recits.js?v=38"></script>
+<script src="films.js?v=38"></script>
+<script src="vue3d.js?v=38"></script>
+<script src="modeles.js?v=38"></script>
+<script src="astres.js?v=38"></script>
+<script src="sons.js?v=38"></script>
+<script src="eclipses.js?v=38"></script>
+<script src="guide.js?v=38"></script>
+<script src="figures.js?v=38"></script>
+<script src="orbites.min.js?v=38"></script>
+<script src="satellites.js?v=38"></script>
+<script src="essaims.js?v=38"></script>
+<script src="lancements.js?v=38"></script>
+<script src="nuages.js?v=38"></script>
+<script src="communes.js?v=38"></script>
+<script src="aurores.js?v=38"></script>
+<script src="cometes.js?v=38"></script>
+<script src="espace.js?v=38"></script>
+<script src="stations.js?v=38"></script>
+<script src="agenda.js?v=38"></script>
+<script src="neige.js?v=38"></script>
+<script src="carnet.js?v=38"></script>
+<script src="tcrb.js?v=38"></script>
 <script type="module">
 {
-const VER='?v=37';
+const VER='?v=38';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -239,7 +240,7 @@ const reprend=()=>{const t=gard('ciel-lieu')||'';if(t[0]==='[')try{const[code,no
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=37').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=38').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -494,6 +495,8 @@ function card(pos){
 // le carnet : ce qu'on peut y noter, et ce qu'on note, avec la nuit affichée si elle est récente, sinon celle d'aujourd'hui
 const notable=id=>id==='Moon'||P.some(p=>p[0]===id&&id!=='Sun')||STATIONS.has(id)||id==='sat20580'||(parId.has(id)?parId.get(id).type!=='trou':S.some(s=>s.n===id)||K.some(k=>k.n===id));
 const coche=id=>{if(carnet.vu(id))return carnet.ote(id);const d=cetteNuit();return carnet.note(id,day<=d&&day>=shift(d,-400)?day:d,place.id==='ici'?'':X.lieu(place).replace(/ \(.*/,''))};
+// sur un écran étroit la rangée défile : son bord droit s'estompe tant qu'il reste quelque chose à voir
+const debordeEv=()=>{const e=$('ev');e.classList.toggle('suite',e.scrollLeft+e.clientWidth<e.scrollWidth-6)};$('ev').addEventListener('scroll',debordeEv,{passive:true});addEventListener('resize',debordeEv);
 const ask=()=>{anim||=requestAnimationFrame(draw)};
 // instant d'une heure locale
 function paris(ymd,h,mi=0){const[y,m,d]=ymd.split('-').map(Number),u=Date.UTC(y,m-1,d,h,mi);const off=x=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(x).map(o=>[o.type,+o.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-x};return new Date(u-off(new Date(u-off(u))))}
@@ -506,7 +509,7 @@ function puces(){ // les rendez-vous de la nuit, décollages compris
   evs.sort((a,b)=>a[0]-b[0]);
   const gd=document.createElement('button'),gs=document.createElement('small');gd.id='guide';gd.setAttribute('aria-haspopup','dialog');gs.textContent=X.guideAide;gd.append(X.guide,gs);gd.onclick=()=>{stop();guider()};
   const cj=duJour(day),bj=document.createElement('button'),sj=document.createElement('small');sj.textContent=[...new Set(cj.map(e=>e[1]))].join(', ');bj.id='jour';bj.setAttribute('aria-haspopup','dialog');bj.append(X.ceJourCourt,sj);bj.onclick=()=>{stop();conterJour()};
-  $('ev').replaceChildren(gd,bt,bn,ba,...(cj.length?[bj]:[]),...evs.map(e=>{const b=document.createElement('button'),s=document.createElement('small');s.textContent=hm(e[0]);b.append(e[1],s);b.onclick=()=>{accueil=false;stop();if(e[2].f)return conterTirs(e[2]);sel=e[2];go(e[0]);look(sel)};return b}));
+  $('ev').replaceChildren(gd,bt,bn,ba,...(cj.length?[bj]:[]),...evs.map(e=>{const b=document.createElement('button'),s=document.createElement('small');s.textContent=hm(e[0]);b.append(e[1],s);b.onclick=()=>{accueil=false;stop();if(e[2].f)return conterTirs(e[2]);sel=e[2];go(e[0]);look(sel)};return b}));debordeEv();
 }
 function setNight(d,when,near){
   if(tf){clearTimeout(tf);tf=setTimeout(ciel,900)} // les étoiles filantes suivent la nuit affichée
@@ -1021,21 +1024,44 @@ const symbole3=v=>A.Constellation((Math.atan2(v[1],v[0])/R/15+24)%24,Math.asin(v
 const sigle=k=>k.s??=(()=>{const n={};for(const l of k.l)for(const v of l){const s=symbole3(v);n[s]=(n[s]||0)+1}return Object.entries(n).sort((a,b)=>b[1]-a[1])[0]?.[0]||symbole3(k.v)})();
 let route=null; // dates où le Soleil passe vraiment dans chaque constellation, pour l'année en cours
 const soleilDans=c=>{const an=new Date().getFullYear();if(route?.an!==an){const L=[];let av='';for(let j=-40;j<400;j++){const t=new Date(Date.UTC(an,0,1+j,12)),v=A.GeoVector('Sun',A.MakeTime(t),true),n=Math.hypot(v.x,v.y,v.z),s=symbole3([v.x/n,v.y/n,v.z/n]);if(s!==av){if(L.length)L[L.length-1].b=new Date(+t-864e5);L.push({s,a:t});av=s}}route={an,L}}return route.L.find((x,i)=>x.s===c&&i&&x.b&&x.b.getUTCFullYear()>=an)};
+// l'histoire des constellations au fil des siècles, chargée à la première fiche
+let epoques=null;
+const lesEpoques=()=>epoques??=new Promise((ok,non)=>{const e=document.createElement('script');e.src='epoques.js'+VER;e.dataset.libre=1;e.onload=()=>ok(window.EPOQUES);e.onerror=()=>{epoques=null;e.remove();non(Error('epoques'))};document.head.append(e)});
+const bascule=(titre,arret,lance)=>{let en=false;const b=el('button',{textContent:titre}),met=v=>{en=v;b.textContent=v?arret:titre;b.setAttribute('aria-pressed',v)};met(false);b.onclick=()=>{if(en)return sons.stop();if(lance(()=>met(false))!==false)met(true)};return b};
+function siecles(n){ // qui l'a dessinée, ce que d'autres y voyaient, et ses images d'autrefois
+  const d=el('div',{},el('p',{className:'aide',textContent:'…'}));
+  lesEpoques().then(({ORIGINES,E,images})=>{const e=E[n],i=lang==='en'?1:lang==='es'?2:0;d.textes=[e[1+i]];d.replaceChildren(el('p',{className:'origine',textContent:typo(ORIGINES[e[0]][i]+'.')}),el('p',{textContent:typo(e[1+i])}),...images(n).map(s=>s.gravure?fondu(s):cliche(s)))}).catch(()=>d.replaceChildren(el('p',{className:'aide',textContent:X.sieclesAbsents})));
+  return d}
+function fondu({photo:a,gravure:b}){ // la même zone du ciel, de la photo à la gravure de 1690
+  const f=cliche(a),v=f.querySelector('.vue'),i=el('img',{src:`images/${b[0]}.webp`,width:b[1],height:b[2],alt:dit(b[6],b[7]),decoding:'async',className:'dessus'}),c=el('input',{type:'range',min:0,max:100,value:0}),met=()=>{i.style.opacity=c.value/100};
+  c.setAttribute('aria-label',X.fondu);c.onpointerdown=c.onkeydown=()=>{seul=0};c.oninput=met;met();v.append(i);
+  // la première fois que la photo paraît, la gravure se pose toute seule, sauf si l'appareil demande moins de mouvement
+  let seul=still?0:1;if(seul){const y=new IntersectionObserver(([e])=>{if(!e.isIntersecting||!i.complete||!i.naturalWidth)return;y.disconnect();let t0=0;const pas=t=>{t0||=t;const u=Math.min(1,Math.max(0,(t-t0-700)/4200));if(!seul||!i.isConnected)return;c.value=100*u*u*(3-2*u);met();if(u<1)requestAnimationFrame(pas)};requestAnimationFrame(pas)},{threshold:.6});yeux.push(y);i.onload=()=>{y.unobserve(v);y.observe(v)};y.observe(v)}i.onerror=()=>{i.remove();c.closest('.fondu')?.remove()};v.after(el('div',{className:'fondu'},el('span',{textContent:X.fonduPhoto}),c,el('span',{textContent:X.fonduGravure})));
+  return f}
 function conterFigure(n){
   const k=K.filter(x=>x.n===n),c=sigle(k[0]),aide=t=>el('p',{className:'aide',textContent:typo(t)}),pts=k.flatMap(x=>x.l.flat()),mo=pts.reduce((a,v)=>a.map((x,i)=>x+v[i]),[0,0,0]),nm=Math.hypot(...mo),C=mo.map(x=>x/nm),de=Math.asin(C[2])/R,ra=(Math.atan2(C[1],C[0])/R+360)%360;
   const E=[-Math.sin(ra*R),Math.cos(ra*R),0],N=[C[1]*E[2]-C[2]*E[1],C[2]*E[0]-C[0]*E[2],C[0]*E[1]-C[1]*E[0]],xy=v=>{const d=1+dot(v,C);return d<.25?null:[-2*dot(v,E)/d,2*dot(v,N)/d]}; // nord en haut, est à gauche
   const Q=pts.map(xy).filter(Boolean),x0=Math.min(...Q.map(q=>q[0])),x1=Math.max(...Q.map(q=>q[0])),y0=Math.min(...Q.map(q=>q[1])),y1=Math.max(...Q.map(q=>q[1])),w=680,h=Math.round(Math.max(383,Math.min(620,w*(y1-y0+.06)/(x1-x0+.06)))),ec=Math.min(w*.8/Math.max(.05,x1-x0),h*.78/Math.max(.05,y1-y0)),P2=v=>{const q=xy(v);return q&&[w/2+(q[0]-(x0+x1)/2)*ec,h/2-(q[1]-(y0+y1)/2)*ec]};
   const cv=el('canvas',{width:w*2,height:h*2,style:`aspect-ratio:${w}/${h}`}),q=cv.getContext('2d');q.scale(2,2);q.fillStyle='#07121f';q.fillRect(0,0,w,h);cv.setAttribute('role','img');cv.setAttribute('aria-label',X.figure(nom(n)));
   const ici=[...S.filter(s=>s.n&&symbole3(s.v)===c).map(s=>s.n)],trace=(l,s,a)=>{q.strokeStyle=s;q.lineWidth=a;q.lineCap='round';q.beginPath();for(const x of k)for(const L of x.l)L.forEach((v,i)=>{const p=P2(v);if(p)q[i?'lineTo':'moveTo'](...p)});q.stroke()};
-  trace(0,'rgba(243,211,140,.13)',12);trace(0,'rgba(243,211,140,.8)',2);
+  const peint=f=>{q.fillStyle='#07121f';q.fillRect(0,0,w,h);trace(0,`rgba(243,211,140,${.13*f})`,12);trace(0,`rgba(243,211,140,${.8*f})`,2);
   for(const s of S){if(s.m>5.6)break;const p=P2(s.v);if(!p||p[0]<-5||p[0]>w+5||p[1]<-5||p[1]>h+5)continue;const de=symbole3(s.v)===c;q.globalAlpha=de?1:.35;q.fillStyle=s.c;q.beginPath();q.arc(...p,Math.max(1.3,8*Math.exp(-.3*(s.m+.3))),0,7);q.fill();if(s.n&&de){q.font='500 29px "Alegreya Sans",sans-serif';q.fillStyle='#f2f0e6';const t=nom(s.n),l=q.measureText(t).width;q.fillText(t,p[0]+15+l>w-6?p[0]-15-l:p[0]+15,p[1]+9)}}
-  for(const m of MV){if(symbole3(m.v)!==c)continue;const p=P2(m.v);if(p&&p[0]>8&&p[0]<w-8&&p[1]>8&&p[1]<h-8){q.save();q.translate(...p);q.scale(1.7,1.7);symbole(q,m.type,0,0);q.restore()}}q.globalAlpha=1;
+  for(const m of MV){if(symbole3(m.v)!==c)continue;const p=P2(m.v);if(p&&p[0]>8&&p[0]<w-8&&p[1]>8&&p[1]<h-8){q.save();q.translate(...p);q.scale(1.7,1.7);symbole(q,m.type,0,0);q.restore()}}q.globalAlpha=1};
+  peint(1);
+  // à écouter : les étoiles sonnent dans l'ordre du dessin, et le trait suit
+  const N9=[],T9=[],GAMME=[0,2,4,7,9];let tt=.2;for(const x of k)for(const l of x.l){let av=null;for(const v of l){const p=P2(v);if(!p){av=null;continue}const s=S.find(s=>dot(s.v,v)>.999995),m=s?s.m:4.5,g=Math.round((1-Math.max(0,Math.min(1,(p[1]/h-.08)/.84)))*13);if(av)T9.push([av.p,p,av.t,tt]);av={p,t:tt,v:.1+.32*Math.exp(-.45*Math.max(0,m)),f:196*2**((g/5|0)+GAMME[g%5]/12),x:Math.max(-.8,Math.min(.8,(p[0]/w-.5)*1.8)),r:Math.max(3,9*Math.exp(-.3*(m+.3)))};N9.push(av);tt+=.42}tt+=.25}
+  const D9=tt+2.2;let pale=null;
+  const avance=u=>{const t=u*D9;if(!pale){peint(.2);pale=el('canvas',{width:w*2,height:h*2});pale.getContext('2d').drawImage(cv,0,0)}q.drawImage(pale,0,0,w,h);q.lineCap='round';for(const[a,b,t0,t1]of T9){if(t<=t0)continue;const e=Math.min(1,(t-t0)/(t1-t0)),z=[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e];for(const[s,l]of[['rgba(243,211,140,.16)',12],['rgba(243,211,140,.9)',2.4]]){q.strokeStyle=s;q.lineWidth=l;q.beginPath();q.moveTo(...a);q.lineTo(...z);q.stroke()}}
+    for(const n of N9){const a=t-n.t;if(a<0||a>2.4)continue;const e=Math.exp(-a*1.7),R=n.r*(2+4*e),g=q.createRadialGradient(...n.p,0,...n.p,R);g.addColorStop(0,`rgba(255,248,225,${.95*e})`);g.addColorStop(1,'rgba(255,248,225,0)');q.fillStyle=g;q.beginPath();q.arc(...n.p,R,0,7);q.fill()}};
+  const joue=sons.possible&&N9.length?bascule(X.ecouterFig,X.stopSon,fin=>{sons.joue({sorte:'constellation',duree:D9,notes:N9},{avance,fin:()=>{peint(1);fin()}})}):null,sie=siecles(n),legende=liste2(FIGURES.textes[n]);
+  const lit=bascule(X.lireHaut,X.lireStop,fin=>sons.lire([nom(n)+'.',...legende,...(sie.textes||[])],lang,fin)),voixLa=()=>{lit.hidden=!sons.voix(lang)};voixLa();sons.quandVoix(voixLa);
   const haut=90-Math.abs(place.la-de),tj=Math.abs(place.la)>12&&Math.sign(place.la)===Math.sign(de)&&Math.abs(de)>90-Math.abs(place.la)+6,mois=new Date(Date.UTC(2027,2,20.5)+((ra/15-10+48)%24)/24*365.25*864e5),lx=X.lieu(place).replace(/ \(.*/,''),li=place.id==='ici'?X.ici:lx;
   const L=[haut<4?X.figJamais(li):tj?X.figToujours(li,nb0(haut)):X.figMois(mois.toLocaleDateString(X.locale,{month:'long',timeZone:'UTC'}),li,nb0(haut))],zi=FIGURES.zodiaque.indexOf(n),jr=d=>premier(d.toLocaleDateString(X.locale,{day:'numeric',month:'long',timeZone:'UTC'}));
   if(ici.length)L.push(X.figEtoile(nom(ici[0]),dec(S.find(s=>s.n===ici[0]).m,1)));
   if(zi>=0){const r=soleilDans(c);if(r)L.push(X.figSoleil(jr(r.a),jr(r.b)));if(n!=='Ophiuchus'){const i=zi-(zi>8?1:0),an=new Date().getFullYear(),a=A.SearchSunLongitude(i*30,new Date(Date.UTC(an,(i+2)%12,15)),20)?.date,b=A.SearchSunLongitude((i*30+30)%360,new Date(Date.UTC(an,(i+3)%12,15)),20)?.date;if(a&&b)L.push(X.figSigne(jr(a),jr(new Date(+b-864e5))))}}
   const V=[...ici.map(i=>[i,nom(i)]),...MV.filter(m=>symbole3(m.v)===c).map(m=>[m.id,champ(m)])].filter(x=>RECITS[x[0]]);
-  ouvre(nom(n),el('p',{className:'sorte',textContent:zi>=0?X.sorteZod:X.sorteConst}),el('div',{className:'vue'},cv),el('h2',{textContent:X.recit}),el('div',{style:'margin-top:8px'},...liste2(FIGURES.textes[n]).map(t=>el('p',{textContent:typo(t)}))),
+  ouvre(nom(n),el('p',{className:'sorte',textContent:zi>=0?X.sorteZod:X.sorteConst}),el('div',{className:'vue'},cv),el('div',{className:'acts'},...(joue?[joue]:[]),lit),...(joue?[aide(X.figSon)]:[]),el('h2',{textContent:X.recit}),el('div',{style:'margin-top:8px'},...legende.map(t=>el('p',{textContent:typo(t)}))),
+    el('h2',{textContent:X.siecles}),sie,
     el('h2',{textContent:X.mesures}),el('ul',{className:'mesures'},...L.map(t=>el('li',{textContent:typo(t)}))),
     ...(V.length?[el('h2',{textContent:X.figDedans}),el('div',{className:'acts'},...V.map(([i,t])=>el('button',{textContent:t,onclick:()=>conter(i)})))]:[]),
     el('div',{className:'acts',style:'margin-top:20px'},el('button',{textContent:X.figVoir,onclick:()=>{hist.close();montre(n)}})),aide(X.figNote));

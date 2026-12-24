@@ -168,6 +168,8 @@ window.TEXTES.es = {
     zodiaque: 'Zodiaco', ecliptique: 'Camino del Sol', sonHistoire: 'Su historia', sorteZod: 'Constelación del zodiaco', figure: n => 'Mapa de la constelación ' + n + ', con el norte arriba',
     figMois: (m, l, h) => `En lo más alto hacia las 22 h en ${m}, a ${h}° de altura (${l}).`, figToujours: (l, h) => `Visible todo el año, no se pone nunca (${l}). Sube hasta ${h}°.`, figJamais: l => `Casi o totalmente invisible (${l}).`,
     figEtoile: (n, m) => `Estrella más brillante: ${n}, magnitud ${m}.`, figSoleil: (a, b) => `El Sol la cruza de verdad del ${a} al ${b}.`, figSigne: (a, b) => `En astrología, el signo del mismo nombre va del ${a} al ${b} aproximadamente. El desfase viene del eje de la Tierra, que gira lentamente desde la Antigüedad.`,
+    siecles: 'A lo largo de los siglos', sieclesAbsents: 'Esta parte no se ha podido cargar. La primera vez necesita conexión.', ecouterFig: 'Escuchar sus estrellas', figSon: 'Las estrellas suenan una a una, en el orden del dibujo. Cuanto más alta está una estrella en el mapa, más aguda es su nota; cuanto más brilla, más fuerte suena.',
+    lireHaut: 'Leer en voz alta', lireStop: 'Parar la lectura', fondu: 'Pasar de la foto al grabado', fonduPhoto: 'Foto', fonduGravure: 'Grabado de 1690',
     figDedans: 'Para descubrir dentro', figVoir: 'Verla en el cielo', figNote: 'Las estrellas de una constelación no son vecinas: solo están en la misma dirección, a distancias muy distintas.', sdo: 'Observación del satélite SDO, coloreada y reducida para esta página',
 
     libCherche: 'Buscar un astro, una constelación, una ciudad o un pueblo', libLueur: 'Luz de las ciudades', vise: 'Apuntar al cielo con el móvil', viseFin: 'Dejar de apuntar',
@@ -206,6 +208,12 @@ window.TEXTES.es = {
     }
   };
 window.ESPAGNOL = { dits: {
+  // las constelaciones a lo largo de los siglos (epoques.js)
+  'A real photo of this part of the sky.': 'Foto real de esta parte del cielo.',
+  'A real photo of this part of the sky. The slider lays over it the drawing by Johannes Hevelius, engraved for his atlas of 1690.': 'Foto real de esta parte del cielo. El cursor superpone el dibujo de Johannes Hevelius, grabado para su atlas de 1690.',
+  'The Hevelius engraving, laid over the same photo': 'El grabado de Hevelius, superpuesto a la misma foto',
+  'Page from the Book of the Fixed Stars, written by the Persian astronomer al-Sufi in 964 and copied in Iran in the late 15th century. The red dots are the stars of the figure; the black dots, those the Ancients left outside it.': 'Página del Libro de las estrellas fijas, escrito por el astrónomo persa al-Sufi en 964 y copiado en Irán a finales del siglo XV. Los puntos rojos son las estrellas de la figura; los negros, las que los antiguos dejaban fuera.',
+  'The Ship Argo still whole, with its two oars, in an Iranian copy from the late 15th century of the Book of the Fixed Stars, written by al-Sufi in 964. The red dots are its stars.': 'La Nave Argo todavía entera, con sus dos remos, en una copia iraní de finales del siglo XV del Libro de las estrellas fijas, escrito por al-Sufi en 964. Los puntos rojos son sus estrellas.',
   'Orion Nebula': 'Nebulosa de Orión',
   'A stellar nursery, about 1,350 light-years away. Hundreds of stars are being born there right now. Visible to the naked eye, as a small blurry patch below Orion\'s belt.': 'Una guardería de estrellas, a unos 1350 años luz. En este momento nacen en ella cientos de estrellas. Visible a simple vista, como una manchita borrosa bajo el cinturón de Orión.',
   'Eagle Nebula': 'Nebulosa del Águila',

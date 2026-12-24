@@ -1,6 +1,7 @@
 /* Sons calculés dans la page (Web Audio), sans aucun fichier audio.
    sons.joue(spec, {fin, avance}) → arrête le son précédent et joue le nouveau ; sons.stop() ; sons.duree(spec)
-   spec.sorte : 'pulsar' {f}, 'isco' {M}, 'note' {M,R,T}, 'eclat' {courbe}, 'photo' {img}, 'explosion' {force}
+   spec.sorte : 'pulsar' {f}, 'isco' {M}, 'note' {M,R,T}, 'eclat' {courbe}, 'photo' {img}, 'explosion' {force}, 'constellation' {duree, notes}
+   sons.voix(langue) → une voix installée sur l'appareil, ou rien ; sons.lire(textes, langue, fin) → lecture à voix haute
    Rien ne voyage dans le vide : chaque son est une traduction de mesures, sauf « explosion », imaginé.
    SPDX-License-Identifier: MIT */
 {
@@ -36,6 +37,10 @@ const FAIT = {
     for (let i = 0; i <= N; i++) { const mag = lit(m.courbe, i / N, m.sorte === 'eclipse')[1]; h[i] = 130 * 2 ** ((6.5 - mag) / 2.2); v[i] = mag > 6.6 ? 0 : Math.min(.42, .05 + (6.5 - mag) * .06) * Math.min(1, (N - i) / 8, i / 3) }
     o.type = 'triangle'; o.frequency.setValueCurveAtTime(h, t, D); o2.frequency.setValueCurveAtTime(h.map(x => x * 2), t, D); g.gain.setValueCurveAtTime(v, t, D); o.connect(g); o2.connect(g2); for (const x of [o, o2]) { x.start(t); x.stop(t + D) }
   },
+  constellation(c, s, t, m) { // une cloche par étoile, dans l'ordre du dessin : haute sur la carte, aiguë ; brillante, forte
+    for (const n of m.notes) { const g = gain(c, s), a = t + n.t; if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = n.x; g.disconnect(); g.connect(p); p.connect(s) } g.gain.value = n.v;
+      for (const [k, v] of [[1, 1], [2, .28], [3.01, .12], [5.4, .05]]) { const e = gain(c, g), d = 2.6 / k ** .6; e.gain.setValueAtTime(0, t); e.gain.setValueAtTime(0, a); e.gain.linearRampToValueAtTime(v, a + .01); e.gain.exponentialRampToValueAtTime(.0008, a + d); osc(c, e, n.f * k, a, d + .05) } }
+  },
   photo(c, s, t, m) { // de gauche à droite ; en haut de l'image les notes aiguës, en bas les graves ; plus c'est clair, plus c'est fort
     const D = DUREE.photo, NX = 96, NY = 26, k = document.createElement('canvas'); k.width = NX; k.height = NY; const q = k.getContext('2d', { willReadFrequently: true }); q.imageSmoothingQuality = 'high'; q.drawImage(m.img, 0, 0, NX, NY);
     const d = q.getImageData(0, 0, NX, NY).data, L = (x, y) => { const i = (y * NX + x) * 4; return (.3 * d[i] + .55 * d[i + 1] + .15 * d[i + 2]) / 255 }, GAMME = [0, 3, 5, 7, 10]; let mx = 0;
@@ -54,12 +59,18 @@ const lit = (C, u, egal) => { const a = C[0][0], z = C[C.length - 1][0], j = a +
 
 let ctx = null, cours = null;
 const chaine = c => { const g = c.createGain(), k = c.createDynamicsCompressor(), z = c.createGain(); g.gain.value = .85; k.threshold.value = -16; k.ratio.value = 8; k.attack.value = .004; z.gain.value = .8; g.connect(k); k.connect(z); z.connect(c.destination); return g };
-const stop = () => { if (!cours) return; const k = cours; cours = null; cancelAnimationFrame(k.id); k.g.gain.cancelScheduledValues(ctx.currentTime); k.g.gain.setTargetAtTime(0, ctx.currentTime, .03); setTimeout(() => k.g.disconnect(), 250); k.fin?.() };
+// lecture à voix haute : seulement une voix installée sur l'appareil, car une voix en ligne enverrait le texte ailleurs
+const parole = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null; let lecture = null;
+const voix = l => { const V = parole ? parole.getVoices().filter(v => v.localService && v.lang.toLowerCase().startsWith(l)) : []; return V.find(v => v.default) || V[0] };
+const tais = () => { if (!lecture) return; const k = lecture; lecture = null; parole.cancel(); k.fin?.() };
+const lire = (textes, l, fin) => { stop(); const v = voix(l); if (!v) return false; const k = lecture = { fin }; parole.cancel();
+  k.M = textes.map((x, i) => { const m = new SpeechSynthesisUtterance(x); m.voice = v; m.lang = v.lang; m.rate = .95; m.onerror = () => { if (lecture === k) tais() }; if (i === textes.length - 1) m.onend = m.onerror; return m }); k.M.forEach(m => parole.speak(m)); return true };
+const stop = () => { tais(); if (!cours) return; const k = cours; cours = null; cancelAnimationFrame(k.id); k.g.gain.cancelScheduledValues(ctx.currentTime); k.g.gain.setTargetAtTime(0, ctx.currentTime, .03); setTimeout(() => k.g.disconnect(), 250); k.fin?.() };
 window.sons = {
-  possible: !!(window.AudioContext || window.webkitAudioContext), duree: m => DUREE[m.sorte], lit, isco, note, reveil: () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.() }, octaves, HAUT, FAIT, chaine, stop,
+  possible: !!(window.AudioContext || window.webkitAudioContext), duree: m => m.duree || DUREE[m.sorte], voix, lire, quandVoix: f => parole?.addEventListener?.('voiceschanged', f, { once: true }), lit, isco, note, reveil: () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.() }, octaves, HAUT, FAIT, chaine, stop,
   joue(m, { fin, avance } = {}) {
     stop(); ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.();
-    const g = chaine(ctx), t = ctx.currentTime + .06, D = DUREE[m.sorte], k = cours = { g, fin, id: 0 }; FAIT[m.sorte](ctx, g, t, m);
+    const g = chaine(ctx), t = ctx.currentTime + .06, D = m.duree || DUREE[m.sorte], k = cours = { g, fin, id: 0 }; FAIT[m.sorte](ctx, g, t, m);
     const suit = () => { if (cours !== k) return; const u = (ctx.currentTime - t) / D; if (u >= 1.01) return stop(); avance?.(Math.max(0, Math.min(1, u))); k.id = requestAnimationFrame(suit) }; k.id = requestAnimationFrame(suit); return D;
   }
 };

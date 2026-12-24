@@ -16,6 +16,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **Les constellations au fil des siècles** : pour chacune des 88, une photo réelle de son coin de ciel, ce qu'y voyaient les Babyloniens, les Arabes ou les navigateurs, et ses étoiles à écouter une à une. Pour la plupart, la gravure de 1690 se pose sur la photo ; pour 44, une page d'un manuscrit iranien du XVe siècle.
 - **Jupiter, Mars et Saturne au plus beau** : la nuit où chacune passe au plus près de la Terre, dans « Événements » et dans le panneau « Plus », avec un rendez-vous pour ton agenda. Jupiter le 11 février 2027, Mars le 19.
 - **Le carnet « Je l'ai vu »** : touche un astre, note-le, et retrouve la liste dans « Mon carnet », panneau « Plus ». Il reste sur ton appareil.
 - **L'alerte T Coronae Borealis** : un robot demande quatre fois par jour à la NASA si l'étoile a explosé. Ce jour-là, la page l'annonce et l'allume dans le ciel.
@@ -64,7 +65,8 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 - Ajouter un rendez-vous à son agenda, par la petite icône de calendrier ou le bouton « Ajouter à mon agenda » : passage de station ou de train, éclipse, étoiles filantes, décollage. Le lien du rendez-vous rouvre la page au bon moment, et l'heure d'un passage y est recalculée.
 - S'abonner à tous les décollages dont l'heure est connue, depuis le bas du calendrier des événements ou avec l'adresse `https://torvast.github.io/ciel-de-narbonne/decollages.ics` : quand une date glisse, l'agenda se corrige à sa prochaine lecture.
 - Faire défiler le temps à la vitesse voulue, du temps réel à la nuit en une minute, et suivre un satellite du regard.
-- Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont.
+- Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont, avec une photo réelle, l'origine de la figure et des images d'autrefois.
+- Écouter une constellation : ses étoiles sonnent une à une pendant que le tracé se dessine. Et faire lire son histoire à voix haute, si une voix de ta langue est installée sur ton appareil.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
 
 Et dans le panneau « Plus » :
@@ -126,7 +128,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Nuages | Nébulosité totale du modèle [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), mailles d'environ 28 km, une valeur toutes les trois heures pendant deux jours et demi, puis toutes les six heures jusqu'à une semaine, moyenne des quatre points voisins (`nuages.json`, quatre fois par jour). Pour un village, le point le plus proche d'une grille d'un demi-degré (`nuages-france.json`), à une trentaine de kilomètres au plus. C'est une tendance. Les voiles fins comptent comme des nuages. Une prévision de plus d'un jour et demi n'est plus montrée |
 | Trains de satellites | Orbites de CelesTrak, relevées deux fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
 | Tous les satellites des grands réseaux | Positions approchées : orbite supposée ronde, relevée une fois par jour (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
-| Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes |
+| Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes. Les notes suivent la place des étoiles sur la carte et leur éclat : c'est une traduction, pas un son du ciel |
 | Décollages | Calendrier de [Launch Library 2](https://thespacedevs.com/llapi), gardé dans `lancements.json` et rafraîchi quatre fois par jour. Les dates glissent souvent |
 | Stations et vaisseaux en 3D | Station internationale, Hubble, navette, Mir, Skylab et Apollo-Soyouz : modèles de la NASA, allégés et recolorés. Tiangong, Saliout 1, Spoutnik 1 et l'étage de Falcon 9 : maquettes simplifiées, construites pour cette page |
 | Photos du Soleil | Observations brutes du satellite SDO, mises en couleurs pour cette page : cette lumière ultraviolette est invisible à l'œil |
@@ -213,6 +215,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `agenda.js` : les rendez-vous à ajouter à son agenda. `decollages.ics`, l'agenda auquel on s'abonne, est refait à chaque relevé par `outils/agenda_decollages.py`
 - `stations.js` et `images/*.bin` : les fiches des stations et des vaisseaux, et leurs modèles 3D (fabriqués par `outils/generer-modeles.py` et `outils/generer-modeles-histoire.py`)
 - `figures.js` : l'histoire des 88 constellations
+- `epoques.js` : leur passé, trois langues ensemble, et la liste de leurs images ; lu seulement à l'ouverture d'une fiche de constellation
 - `guide.js` : les astres de la visite guidée et leurs conseils
 - `eclipses.js` : les éclipses de Soleil vues d'un lieu, et la fiche du Soleil
 - `images/` : les photos, réduites, et les cartes des planètes (`carte-*.webp`)
@@ -245,6 +248,8 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 ### Sources
 
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
+- Photos des constellations : Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, licence CC BY 4.0, avec les gravures de Johannes Hevelius (1690). Manuscrit d'al-Sufi : The Metropolitan Museum of Art, New York, CC0
+- Origine des constellations : textes écrits pour la page, vérifiés en partie dans [Star Tales](http://www.ianridpath.com/startales/contents.html) d'Ian Ridpath
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs

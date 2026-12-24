@@ -4,7 +4,7 @@
    SPDX-License-Identifier: MIT */
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..') + '/';
 global.window = global; global.dit = (fr, en) => en;
-for (const f of ['textes', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'espace', 'stations', 'lancements', 'cometes']) require(D + f + '.js');
+for (const f of ['textes', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'epoques', 'espace', 'stations', 'lancements', 'cometes']) require(D + f + '.js');
 const L = new Map(), vus = new Set(), note = (fr, en) => { if (typeof en === 'string' && /\p{L}/u.test(en) && !L.has(en)) L.set(en, fr) };
 const paire = a => Array.isArray(a) && a.length === 2 && a.every(x => typeof x === 'string') && !/^https?:/.test(a[1]) && !/^#/.test(a[0]);
 const fouille = o => { // objets { fr, en }, { tfr, ten } et paires [français, anglais]
@@ -25,6 +25,7 @@ for (const id in DESTINS) fouille(DESTINS[id]);
 for (const k in ETAPES) for (const e of ETAPES[k]) note(e[1], e[2]);
 for (const g of GUIDE.lune) note(g[1], g[2]); for (const p in GUIDE.planetes) note(...GUIDE.planetes[p]); for (const g of GUIDE.astres) note(g[3], g[4]);
 for (const n in FIGURES.textes) FIGURES.textes[n].en.forEach((t, i) => note(FIGURES.textes[n].fr[i], t));
+for (const n in EPOQUES.E) { if (EPOQUES.E[n].length !== 4 || EPOQUES.E[n].some(x => !x)) throw Error('epoques.js, texte manquant : ' + n); for (const i of EPOQUES.images(n)) for (const p of i.gravure ? [i.photo, i.gravure] : [i]) note(p[6], p[7]) } // les récits y sont déjà dans les trois langues
 for (const id in MODELES) for (const v of MODELES[id].video || []) note(v[0], v[1]);
 for (const id in MODELES) for (const v of MODELES[id].vues || []) if (v.credit) note(v.credit[0], v.credit[1]);
 // tableaux privés de deux fichiers, lus dans leur source

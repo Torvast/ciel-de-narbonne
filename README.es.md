@@ -16,6 +16,7 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Las constelaciones a lo largo de los siglos**: para cada una de las 88, una foto real de su rincón de cielo, lo que veían allí los babilonios, los árabes o los navegantes, y sus estrellas para escucharlas una a una. En la mayoría, el grabado de 1690 se posa sobre la foto; en 44, una página de un manuscrito iraní del siglo XV. Fotos: Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, CC BY 4.0. Manuscrito: The Metropolitan Museum of Art, CC0.
 - **Júpiter, Marte y Saturno en su mejor momento**: la noche en que cada uno pasa más cerca de la Tierra, en «Eventos» y en el panel «Más», con una cita para tu calendario. Júpiter el 11 de febrero de 2027, Marte el 19.
 - **El cuaderno «Lo he visto»**: toca un astro, anótalo y encuentra la lista en «Mi cuaderno», en el panel «Más». Se queda en tu dispositivo: no se envía nada, y con «Mi ubicación» no se anota el lugar. Puedes guardar una copia y recuperarla en otro dispositivo.
 - **La alerta T Coronae Borealis**: cuatro veces al día, un robot pregunta a la NASA si la estrella ha explotado. Ese día, la página lo anuncia y la enciende en el cielo. Su brillo se estima a partir del de 1946.

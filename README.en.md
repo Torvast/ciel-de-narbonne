@@ -16,6 +16,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in two days, on 23 and 24 December 2026. Most recent first:
 
+- **The constellations through the centuries**: for each of the 88, a real photo of its corner of the sky, what the Babylonians, the Arabs or the sailors saw there, and its stars to listen to one by one. For most of them the 1690 engraving settles over the photo; for 44, there is a page from a 15th-century Iranian manuscript.
 - **Jupiter, Mars and Saturn at their best**: the night each one comes closest to the Earth, in “Events” and in the “More” panel, with an entry for your calendar. Jupiter on 11 February 2027, Mars on the 19th.
 - **The “I saw it” notebook**: touch something in the sky, note it, and find the list under “My notebook” in the “More” panel. It stays on your device: nothing is sent, and with “My location” the place is not written down. You can save a copy and load it on another device.
 - **The T Coronae Borealis alert**: four times a day a robot asks NASA whether the star has exploded. On that day the page announces it and lights it up in the sky.
@@ -64,7 +65,8 @@ Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commi
 - Add an event to your calendar, with the small calendar icon or the "Add to my calendar" button: a station or train pass, an eclipse, shooting stars, a launch. The link in the event reopens the page at the right moment, and the time of a pass is worked out again.
 - Subscribe to every launch with a known time, at `https://torvast.github.io/ciel-de-narbonne/decollages.ics`: when a date slips, your calendar corrects itself the next time it reads the address.
 - Run time at the speed you like, from real time to a whole night in one minute, and follow a satellite across the sky.
-- Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there.
+- Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there, with a real photo, the origin of the figure and pictures from the past.
+- Listen to a constellation: its stars ring one by one while its lines are drawn. And have its story read aloud, if a voice in your language is installed on your device.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
 And in the "More" panel:
@@ -193,6 +195,7 @@ Commits signed `github-actions[bot]` come from the robot that refreshes the data
 ### Sources
 
 - Calculations: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
+- Photos of the constellations: Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, CC BY 4.0 licence, with the engravings by Johannes Hevelius (1690). Al-Sufi manuscript: The Metropolitan Museum of Art, New York, CC0
 - Stars and constellations: data adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD 3-clause licence
 - Photos: NASA, ESA, CSA, ESO and the Event Horizon Telescope Collaboration. The exact credit is shown under each picture, and the full list is in [LICENCES-TIERCES.md](LICENCES-TIERCES.md). None of these organisations took part in the project or endorses it
 - Launches: [Launch Library 2](https://thespacedevs.com/llapi), by The Space Devs

@@ -290,6 +290,49 @@ with sync_playwright() as p:
     verifie('le puits depuis ma position', q.inner_text('#title') != 'Le ciel de Narbonne' and re.search(r'#narbonne-\d{4}-\d\d-\d\d-\d{4}$', puits), q.inner_text('#title') + ' ' + puits)
     c.close()
 
+    # les constellations au fil des siècles : textes, images, étoiles à écouter, gravure posée sur la photo
+    for l, noms, histoire, ecoute in (('fr', ('Lion', 'Carène', 'Serpent'), 'Son histoire', 'Écouter ses étoiles'), ('en', ('Orion', 'Octans'), 'Its story', 'Listen to its stars'), ('es', ('Osa Mayor', 'Lira'), 'Su historia', 'Escuchar sus estrellas')):
+        c, q = ouvre('?lang=' + l, 1280, 720)
+        for n in noms:
+            q.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+            q.evaluate("n=>{const c=document.getElementById('cherche');c.value=n;c.oninput();[...document.querySelectorAll('#trouve button')].find(b=>/onstel/.test(b.textContent)).click()}", n)
+            q.wait_for_timeout(600)
+            q.get_by_role('button', name=histoire, exact=True).click()
+            q.wait_for_function("document.querySelectorAll('#corps figure img').length>0&&[...document.querySelectorAll('#corps figure img')].every(i=>i.complete&&i.naturalWidth>300)", timeout=20000)
+            verifie('origine de la constellation', len(q.inner_text('#corps .origine')) > 20, l + ' ' + n)
+            b = q.get_by_role('button', name=ecoute, exact=True)
+            verifie('étoiles à écouter', b.count() == 1, l + ' ' + n)
+            b.click()
+            q.wait_for_timeout(700)
+            verifie('étoiles qui sonnent', q.evaluate("document.querySelector('#corps .acts [aria-pressed=true]')!==null"), l + ' ' + n)
+            q.evaluate("document.querySelector('#corps .acts [aria-pressed=true]')?.click()")
+            verifie('son arrêté', q.evaluate("document.querySelector('#corps .acts [aria-pressed=true]')===null"), l + ' ' + n)
+            r = q.evaluate("()=>{const c=document.querySelector('#corps .fondu input');if(!c)return null;c.dispatchEvent(new Event('pointerdown'));const o=v=>{c.value=v;c.dispatchEvent(new Event('input'));return +getComputedStyle(document.querySelector('#corps img.dessus')).opacity};return [o(0),o(100)]}")
+            verifie('gravure et photo', r == [0, 1] or n == 'Octans' and r is None, f'{l} {n} {r}')
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' constellations')
+        if l == 'fr':
+            L = q.evaluate("Object.keys(EPOQUES.E).flatMap(n=>EPOQUES.images(n).flatMap(x=>x.gravure?[x.photo[0],x.gravure[0]]:[x[0]]))")
+            verifie('images des 88 constellations', len(q.evaluate('Object.keys(EPOQUES.E)')) == 88 and len(L) > 200 and all((ICI / 'images' / (x + '.webp')).exists() for x in L), len(L))
+        c.close()
+
+    # la lecture à voix haute n'existe qu'avec une voix installée sur l'appareil : une voix en ligne enverrait le texte ailleurs
+    for locale in (True, False):
+        faux = "window.dits=[];Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'fr-FR',name:'x',localService:%s,default:true}],speak:m=>dits.push(m.text),cancel(){},addEventListener(){}}});window.SpeechSynthesisUtterance=function(t){this.text=t}" % str(locale).lower()
+        c, q = ouvre('?lang=fr', avant=lambda q: q.add_init_script(faux))
+        q.evaluate("()=>{const c=document.getElementById('cherche');c.value='Lion';c.oninput();[...document.querySelectorAll('#trouve button')].find(b=>/onstel/.test(b.textContent)).click()}")
+        q.wait_for_timeout(600)
+        q.get_by_role('button', name='Son histoire', exact=True).click()
+        q.wait_for_selector('#corps .origine')
+        b = q.get_by_role('button', name='Lire à voix haute', exact=True)
+        verifie('lecture à voix haute', b.count() == int(locale), f'voix installée : {locale}')
+        if b.count():
+            b.click()
+            D = q.evaluate('dits')
+            verifie('histoire lue en entier', len(D) >= 3 and D[0] == 'Lion.' and 'Copernic' in D[-1], D)
+            q.get_by_role('button', name='Arrêter la lecture', exact=True).click()
+            verifie('lecture arrêtée', b.count() == 1)
+        c.close()
+
     # 2. les liens directs, y compris abîmés ou périmés
     for s in ('?voir=evenements', '?voir=eclipse#narbonne-2027-08-01-1059', '?voir=Saturn', '?voir=sat25544#narbonne-2027-03-10-2000', '?voir=train1999-001', '?voir=%E0%A4%A', '?voir=%3Cimg%3E', '#tromso-2026-06-21-0100', '#ville-inconnue-2026-13-45-9999', '#la-reunion-1866-05-12-2300'):
         c, q = ouvre(s)
@@ -305,6 +348,14 @@ with sync_playwright() as p:
                 clic(q, s)
                 q.wait_for_timeout(1200)
             verifie('débordement', q.evaluate("Math.max(document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('dialog[open]')].map(d=>d.scrollWidth-d.clientWidth))") <= 1, f'{w}x{h} {s}')
+        c.close()
+
+    # sur un écran d'ordinateur, la rangée d'événements tient en entier ; l'icône « Partager » est au milieu de son rond
+    for w, h in ((390, 800), (820, 1100), (1280, 720), (1920, 950)):
+        c, q = ouvre('?lang=fr', w, h)
+        e = q.evaluate("()=>{const m=s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},a=m('#part'),b=m('#part svg');return Math.hypot(a[0]-b[0],a[1]-b[1])}")
+        verifie('icône « Partager » centrée', e < 1, f'{w}x{h} {e}')
+        verifie('événements non coupés', w < 600 or q.evaluate("document.querySelector('#ev').scrollWidth-document.querySelector('#ev').clientWidth") <= 1, f'{w}x{h}')
         c.close()
 
     # 4. des gestes au hasard : la graine affichée permet de rejouer la même suite

@@ -95,6 +95,12 @@ en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs
   ([règles d'usage](https://www.eso.org/public/outreach/copyright/)), et trois photos d'autres auteurs, nommés dans le tableau.
 - **CC BY-SA** : `spoutnik.webp` ([version 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr)) et `starship.webp`
   ([version 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)). Les versions réduites publiées ici restent sous ces mêmes licences.
+- **Constellations, photos et gravures** (`ciel-*.webp`, `hevelius-*.webp`) : diffusées par le NOIRLab sous
+  [licence Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
+  ([règles d'usage](https://noirlab.edu/public/copyright/)). Réduites et converties, rien d'autre.
+- **Constellations, manuscrit** (`sufi-*.webp`) : [Open Access du Metropolitan Museum](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access),
+  CC0. Pages recadrées et réduites ; celles de la Grande Ourse et du Navire ont été tournées d'un quart de tour.
+  Le célèbre manuscrit d'Ulugh Beg (BnF, Arabe 5036) n'est pas utilisé : Gallica fait payer la réutilisation commerciale de ses images.
 - **CC0 et domaine public** : images sans restriction d'auteur, créditées quand même.
 - **ISRO** : images de l'agence spatiale indienne, reproductibles gratuitement avec mention de la source
   ([règles d'usage](https://www.isro.gov.in/Copyright_Policy.html)).
@@ -102,11 +108,14 @@ en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs
 Aucune personne reconnaissable ne figure sur les photos de stations et de fusées. Les photos de presse de SpaceX (licence non commerciale
 depuis 2019), de l'ESA (licence propre) et de l'agence spatiale chinoise ne sont pas utilisées.
 
-Ni la NASA, ni l'ESA, ni la CSA, ni l'ISRO, ni l'ESO, ni la collaboration Event Horizon Telescope n'ont participé au projet,
+Ni la NASA, ni l'ESA, ni la CSA, ni l'ISRO, ni l'ESO, ni le NOIRLab, ni le Metropolitan Museum, ni la collaboration Event Horizon Telescope n'ont participé au projet,
 et aucune ne le cautionne. Les animations sont dessinées par le programme et ne viennent d'aucun de ces organismes.
 
 | Fichier | Crédit | Licence | Page d'origine |
 | --- | --- | --- | --- |
+| `ciel-*.webp` (89 photos) | E. Slawik/NOIRLab/NSF/AURA/M. Zamani | CC BY 4.0 | `https://noirlab.edu/public/images/` suivi du nom de la constellation (`arah`, `leoh` et `coronaAustralis` pour l'Autel, le Lion et la Couronne australe) |
+| `hevelius-*.webp` (73 gravures) | E. Slawik/NOIRLab/NSF/AURA/M. Zamani/J. Hevelius/NASA Universe of Learning/USNO/STScI | CC BY 4.0 | la même adresse, terminée par `-hevelius` |
+| `sufi-*.webp` (41 pages) | The Metropolitan Museum of Art, New York, Rogers Fund, 1913, 13.160.10 | CC0 | <https://www.metmuseum.org/art/collection/search/446297> |
 | `m42.webp` | NASA/JPL-Caltech/STScI | NASA | <https://images.nasa.gov/details/PIA01322> |
 | `m16.webp` | J. Hester and P. Scowen (Arizona State Univ.), NASA | NASA | <https://images.nasa.gov/details/9514774> |
 | `ngc3372.webp` | NASA, ESA, CSA, STScI | NASA | <https://images.nasa.gov/details/carina_nebula> |
