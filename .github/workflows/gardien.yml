@@ -1,5 +1,5 @@
 # Toutes les deux heures, vérifie que les données de la page sont fraîches, bien formées et réellement en ligne, et que chaque robot démarre bien seul.
-# GitHub peut sauter des passages : il y en a donc beaucoup, tous très courts. Un retard : il relance le robot des orbites.
+# GitHub peut sauter des passages : il y en a donc beaucoup, tous très courts. Un retard : il relance le robot concerné.
 # Un retard qui dure, ou un robot qui ne démarre plus : il ouvre un ticket au nom du propriétaire, que GitHub prévient, et le referme quand tout va mieux.
 # Il n'enregistre rien dans le projet. Pour l'arrêter : onglet Actions, « Gardien des données », menu …, Disable workflow.
 name: Gardien des données
@@ -19,7 +19,7 @@ on:
 
 permissions:
   contents: read
-  actions: write # pour relancer le robot
+  actions: write # pour relancer un robot
   issues: write # pour ouvrir et refermer le ticket
   pages: write # pour redemander la mise en ligne
 

@@ -1,0 +1,63 @@
+# Quatre fois par jour : nuages.json, la couverture nuageuse prévue pour chaque lieu de la page, d'après le modèle GFS de la NOAA (utilisation libre).
+# Un robot à part : s'il tombe en panne, la phrase du soir dit simplement « Par ciel dégagé », et le reste de la page n'en sait rien.
+# Pour l'arrêter : onglet Actions, « Prévisions des nuages », menu …, Disable workflow.
+name: Prévisions des nuages
+
+on:
+  schedule:
+    - cron: '13 5,11,17,23 * * *' # heures UTC ; la NOAA publie chaque calcul environ quatre heures et demie après son départ
+  workflow_dispatch: # bouton « Run workflow »
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'lieux.js']
+
+permissions:
+  contents: read
+
+concurrency: nuages
+
+jobs:
+  prevoir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write # pour enregistrer le nouveau fichier
+      pages: write # pour demander la remise en ligne du site, rien de plus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Télécharger et contrôler les prévisions
+        id: nuages
+        run: python3 outils/rafraichir-nuages.py
+      - name: Prévisions en retard, la NOAA n'a pas répondu comme prévu
+        if: ${{ !cancelled() && steps.nuages.outputs.etat == 'rate' }}
+        run: echo "La page garde les prévisions précédentes, puis n'en montre plus."
+      - name: Enregistrer les prévisions et remettre le site en ligne
+        if: ${{ !cancelled() && steps.nuages.outputs.etat == 'nouveau' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nuages.json
+          git commit -m "Nuages du $(date -u +"%d/%m/%Y, %H h %M UTC")"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          echo "Fichier enregistré, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
+  prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
+    needs: prevoir
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write # pour le ticket
+      actions: write # pour relancer un autre robot qui ne démarre plus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prévenir en cas de panne, et veiller sur les autres robots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.prevoir.result }}
+        run: python3 outils/alerte.py nuages.yml --veille

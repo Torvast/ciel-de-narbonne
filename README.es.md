@@ -2,7 +2,7 @@
 
 *[Lire en français](README.md) · [Read this in English](README.en.md)*
 
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE) [![Órbitas y despegues](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Guardián de los datos](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Pruebas](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE) [![Órbitas y despegues](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Guardián de los datos](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Nubes](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Pruebas](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
 
 Un pequeño planetario en el navegador: el cielo nocturno sobre Narbona, o sobre otro lugar, calculado para la noche que elijas.
 
@@ -16,6 +16,7 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Las nubes de la noche**: en la frase de la noche y hora a hora, para las 161 ciudades, según datos de la NOAA.
 - **Compartir el cielo**: una imagen en formato historia, publicación, cuadrado u horizontal, creada en tu dispositivo.
 - **La noche en una frase**, nada más abrir la página: la Luna y lo que merece la pena mirar.
 - **Narbona a escala**: el horizonte sigue las altitudes reales, y el Canigó sube 1,5°.
@@ -37,7 +38,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 
 ## Qué se puede hacer
 
-- Saber en una frase si la noche merece un vistazo: la Luna, los pasos de las estaciones, los planetas, las lluvias de estrellas. No se tienen en cuenta las nubes.
+- Saber en una frase si la noche merece un vistazo: la Luna, los pasos de las estaciones, los planetas, las lluvias de estrellas. Se anuncian las nubes previstas, con el próximo claro; el botón «Nubes» las da hora a hora.
 - Seguir la visita guiada «Qué ver esta noche»: hasta ocho astros elegidos según el lugar, la estación, la Luna y la luz de las ciudades, con la hora, la dirección y un consejo para cada uno.
 - Recorrer la noche, de la puesta a la salida del Sol, a la velocidad que quieras: desde el tiempo real hasta la noche entera en un minuto.
 - Girar la vista con el dedo o el ratón y tocar una estrella, un planeta, la Luna o una constelación para conocer su historia. Están las 88 constelaciones.
@@ -66,7 +67,7 @@ Después de una primera visita, también funciona sin conexión. Se puede instal
 
 ## Privacidad
 
-Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas.
+Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. Tampoco las nubes: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas.
 
 Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que elijas una aplicación, no se carga ningún módulo de redes sociales y tu ubicación exacta no aparece: en el enlace solo va la ciudad más cercana.
 
@@ -76,6 +77,7 @@ Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que 
 | --- | --- |
 | Posición de la Luna, los planetas y las 5044 estrellas | Calculada |
 | Eclipses, salidas, puestas y fases | Calculados para el lugar elegido, sin tener en cuenta el relieve ni las nubes |
+| Nubes | Nubosidad total del modelo [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), celdas de unos 28 km, un valor cada tres horas (`nuages.json`, cuatro veces al día). Es una tendencia. Una previsión de más de un día y medio ya no se muestra |
 | Satélites brillantes | Calculados con las órbitas de [CelesTrak](https://celestrak.org/), actualizadas cuatro veces al día. El brillo no se predice |
 | Trenes de satélites | Órbitas consultadas dos veces al día. Los satélites van subiendo: pasados cuatro días, la página deja de mostrarlos |
 | Todos los satélites de las grandes redes | Posiciones aproximadas, consultadas una vez al día |
@@ -99,7 +101,7 @@ Luego abre <http://localhost:8000/?lang=es>.
 
 Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
 
-Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; un segundo robot comprueba cada dos horas que los datos son recientes y que cada robot sigue arrancando solo. Una avería o un retraso que dura abre una incidencia a nombre del propietario, a quien GitHub avisa; se cierra sola. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba.
+Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; otro prepara las nubes, y un tercero comprueba cada dos horas que los datos son recientes y que cada robot sigue arrancando solo. Una avería o un retraso que dura abre una incidencia a nombre del propietario, a quien GitHub avisa; se cierra sola. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba.
 
 ## Licencia y créditos
 
@@ -110,6 +112,6 @@ El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él e
 
 Los cambios firmados por `github-actions[bot]` son del robot que actualiza los datos.
 
-Fuentes: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (cálculos), [d3-celestial](https://github.com/ofrohn/d3-celestial) (estrellas y constelaciones), [CelesTrak](https://celestrak.org/) y [satellite.js](https://github.com/shashwatak/satellite-js) (satélites), [Launch Library 2](https://thespacedevs.com/llapi) (despegues), [GeoNames](https://www.geonames.org/) (ciudades), [Natural Earth](https://www.naturalearthdata.com/) (costas), y fotos de la NASA, la ESA, la CSA, el ESO y el Event Horizon Telescope. Ninguno de estos organismos ha participado en el proyecto ni lo avala.
+Fuentes: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (cálculos), [d3-celestial](https://github.com/ofrohn/d3-celestial) (estrellas y constelaciones), [NOAA GFS](https://registry.opendata.aws/noaa-gfs-bdp-pds/) (nubes, datos de uso libre; la NOAA no respalda este proyecto), [CelesTrak](https://celestrak.org/) y [satellite.js](https://github.com/shashwatak/satellite-js) (satélites), [Launch Library 2](https://thespacedevs.com/llapi) (despegues), [GeoNames](https://www.geonames.org/) (ciudades), [Natural Earth](https://www.naturalearthdata.com/) (costas), y fotos de la NASA, la ESA, la CSA, el ESO y el Event Horizon Telescope. Ninguno de estos organismos ha participado en el proyecto ni lo avala.
 
 Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=es), muestra el mismo cielo reflejado en el agua de un pozo, también en español.

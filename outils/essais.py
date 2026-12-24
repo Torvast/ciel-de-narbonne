@@ -1,7 +1,7 @@
 """Banc d'essai : ouvre la page dans un vrai navigateur et vérifie qu'elle tient debout.
 Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: MIT"""
-import functools, http.server, json, os, pathlib, random, re, sys, threading, time
+import datetime, functools, http.server, json, os, pathlib, random, re, sys, threading, time
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -35,12 +35,14 @@ with sync_playwright() as p:
     nav = getattr(p, MOTEUR).launch(**options)
     print(MOTEUR, nav.version, 'graine', GRAINE, flush=True)
 
-    def ouvre(suite='', largeur=390, hauteur=800):
+    def ouvre(suite='', largeur=390, hauteur=800, avant=None):
         c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True)
         q = c.new_page()
         q.on('pageerror', lambda e: verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
         q.on('request', lambda r: verifie('adresse extérieure', False, r.url) if not r.url.startswith((ADRESSE, 'data:', 'blob:')) else None)
         q.on('response', lambda r: verifie('fichier absent', False, r.url) if r.status >= 400 else None)
+        if avant:
+            avant(q)
         q.goto(ADRESSE + suite)
         q.wait_for_function('window.pret===true', timeout=60000)
         q.wait_for_timeout(1500)
@@ -82,6 +84,24 @@ with sync_playwright() as p:
         q.wait_for_selector('#corps figure img')
         verifie('ce jour-là', q.locator('#corps h2').count() == 3 and q.evaluate("(async()=>{const i=document.querySelector('#corps img');await i.decode();return i.naturalWidth})()") > 300, l)
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), str(q.evaluate('[...(window.manques||[])]'))[:300])
+        c.close()
+
+    # les nuages : couvert, dégagé, prévision trop vieille ; les vraies prévisions changent, celles-ci non
+    base = json.loads((ICI / 'nuages.json').read_text('utf-8'))
+    verifie('nuages : un lieu, une prévision', set(base['villes']) == set(re.findall(r"^    \['([a-z0-9-]+)'", (ICI / 'lieux.js').read_text('utf-8'), re.M)))
+    for l, part, age, attendu in (('fr', 100, 6, 'Ciel couvert'), ('en', 0, 6, 'Clear sky'), ('es', 100, 40, 'Con cielo despejado')):
+        t = datetime.datetime.now(datetime.timezone.utc).replace(hour=10, minute=0, second=0, microsecond=0)  # le matin : « ce soir » est la nuit qui vient
+        faux = json.dumps({'passe': f'{t - datetime.timedelta(hours=age):%Y-%m-%dT%H:%MZ}', 'debut': f'{t:%Y-%m-%dT%H:%MZ}', 'pas': 3, 'villes': {v: [part] * 20 for v in base['villes']}})
+        c, q = ouvre('?lang=' + l, avant=lambda q: (q.clock.install(time=t), q.route('**/nuages.json*', lambda r: r.fulfill(body=faux, content_type='application/json'))))
+        q.wait_for_timeout(3500)
+        verifie('nuages dans la phrase', attendu in q.inner_text('#card'), l + ' ' + q.inner_text('#card')[-90:])
+        verifie('ce soir, le matin', f'{t.day}' in q.inner_text('#night') and q.inner_text('#card').startswith(('Ce soir', 'Tonight', 'Esta noche')), l + ' ' + q.inner_text('#night'))
+        vu = q.locator('#nuages').is_visible()
+        verifie('bouton des nuages', vu == (age < 36), l)
+        if vu:
+            clic(q, '#nuages')
+            verifie('nuages heure par heure', q.locator('.nuages li').count() >= 4 and 'NOAA' in q.inner_text('#corps'), l)
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' nuages')
         c.close()
 
     # 2. les liens directs, y compris abîmés ou périmés

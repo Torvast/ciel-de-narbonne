@@ -2,7 +2,7 @@
 
 *[Lire en français](README.md) · [Leer en español](README.es.md)*
 
-[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbits and launches](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Data guardian](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Tests](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbits and launches](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Data guardian](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Cloud forecast](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Tests](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
 
 A small planetarium in the browser: the night sky over Narbonne, in the south of France, or elsewhere, worked out for the night you choose.
 
@@ -16,6 +16,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in two days, on 23 and 24 December 2026. Most recent first:
 
+- **Clouds for the night**: in the evening sentence and hour by hour, for all 161 cities, based on NOAA data.
 - **Share the sky**: a picture in story, post, square or landscape format, made on your device.
 - **The evening in one sentence**, as soon as the page opens: the Moon, then what is worth looking up for.
 - **Narbonne to scale**: the horizon follows real elevations, and the Canigou rises 1.5°.
@@ -41,7 +42,7 @@ Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commi
 - Go "In the well": [Mímir's well](https://github.com/Torvast/puits-de-mimir) shows the same sky, at the same moment, reflected in water.
 - Turn the view with a finger or the mouse; pinch or scroll to zoom.
 - Touch a named star, a planet or the Moon to identify it.
-- Know in one sentence whether the evening is worth a look: the Moon, station passes, planets, meteor showers. Clouds are not taken into account.
+- Know in one sentence whether the evening is worth a look: the Moon, station passes, planets, meteor showers. Forecast clouds are mentioned, with the next clear spell; the "Clouds" button gives them hour by hour.
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
 - Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
@@ -91,7 +92,7 @@ The night of 24 December holds one detail that is not scientific at all.
 
 ## Privacy
 
-No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" only passes on the nearest city in the list. The page loads nothing from any other site. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it.
+No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" only passes on the nearest city in the list. The page loads nothing from any other site. That includes the cloud forecast: a robot prepares it in advance for every city, and NOAA knows nothing of your visits. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it.
 
 Pictures to share are made on your device. Nothing leaves before you choose an app, no social network module is loaded, and your exact location is not in them: only the nearest city goes into the link.
 
@@ -105,6 +106,7 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
 | Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed four times a day. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
+| Clouds | Total cloud cover from [NOAA's GFS model](https://registry.opendata.aws/noaa-gfs-bdp-pds/), cells of about 28 km, one value every three hours, average of the four nearest points (`nuages.json`, four times a day). It is a trend. Thin veils count as clouds. A forecast older than a day and a half is not shown |
 | Satellite trains | CelesTrak orbits, read twice a day (`trains.csv`). A launch counts as a train while its satellites follow one another over less than an eighth of an orbit. They climb little by little: beyond four days, the page shows nothing |
 | Every satellite of the large networks | Approximate positions: the orbit is taken as round and read once a day (`essaims.bin`). Most are off by about ten kilometres on the first day, and by more later or while changing orbit |
 | Constellations | Usual figures, with the official boundaries of the International Astronomical Union to decide what they contain. The stories sum up the best-known versions of the myths |
@@ -154,7 +156,7 @@ Then open <http://localhost:8000>.
 
 You need a browser from 2022 or later: Safari 15.4, Firefox 98, Chrome 87 or equivalent. `python3 outils/essais.py chromium` (or `firefox`, `webkit`) opens the page in a real browser and tests it; GitHub does so in all three engines after every change.
 
-To add a city, add a line to `lieux.js`. To give it a landscape, add an entry to `LAND` in `index.html`. Interface texts are in `textes.js`, in French and English, with the same keys. All the Spanish is in `espagnol.js`, loaded only when chosen: after changing a text, `node outils/verifier-espagnol.cjs` lists what is missing. Satellite trains and the large networks are in `essaims.js`, `trains.csv` and `essaims.bin`, kept up to date by `outils/rafraichir-trains.py`. A second robot, `outils/gardien.py`, checks every two hours that all the data is fresh, well formed and really online, and that every robot still starts by itself. It restarts whatever falls behind. `outils/alerte.py` sends the alerts: a failure, a lasting delay or a silent robot opens an issue assigned to the owner, whom GitHub then notifies; it closes by itself. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar four times a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. `agenda.js` makes the calendar events, and `outils/agenda_decollages.py` the launch calendar people subscribe to. Code comments are in French.
+To add a city, add a line to `lieux.js`. To give it a landscape, add an entry to `LAND` in `index.html`. Interface texts are in `textes.js`, in French and English, with the same keys. All the Spanish is in `espagnol.js`, loaded only when chosen: after changing a text, `node outils/verifier-espagnol.cjs` lists what is missing. Satellite trains and the large networks are in `essaims.js`, `trains.csv` and `essaims.bin`, kept up to date by `outils/rafraichir-trains.py`. The cloud forecast is in `nuages.js` and `nuages.json`, prepared four times a day by its own robot (`.github/workflows/nuages.yml`, `outils/rafraichir-nuages.py`). Another robot, `outils/gardien.py`, checks every two hours that all the data is fresh, well formed and really online, and that every robot still starts by itself. It restarts whatever falls behind. `outils/alerte.py` sends the alerts: a failure, a lasting delay or a silent robot opens an issue assigned to the owner, whom GitHub then notifies; it closes by itself. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar four times a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. `agenda.js` makes the calendar events, and `outils/agenda_decollages.py` the launch calendar people subscribe to. Code comments are in French.
 
 ## Its twin
 
@@ -182,5 +184,6 @@ Commits signed `github-actions[bot]` come from the robot that refreshes the data
 - Map coastlines: [Natural Earth](https://www.naturalearthdata.com/), public domain
 - Horizon of Narbonne: [RGE ALTI elevations by IGN](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0
 - Coordinates of the cities added in December 2026: [GeoNames](https://www.geonames.org/), CC BY 4.0
+- Clouds: computed from [NOAA's Global Forecast System](https://registry.opendata.aws/noaa-gfs-bdp-pds/), data free to use. NOAA does not endorse this project
 - Satellites: orbits from [CelesTrak](https://celestrak.org/) (T.S. Kelso), calculation by [satellite.js](https://github.com/shashwatak/satellite-js), MIT licence
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

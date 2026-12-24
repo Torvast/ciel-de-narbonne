@@ -69,6 +69,7 @@ def fermer(titre, texte='Tout remarche : ce ticket se ferme seul.'):
 # --- la non-exécution : un robot qui ne démarre pas ne peut pas prévenir lui-même, les autres le font pour lui
 ROBOTS = {  # fichier : nom, heures sans réussite avant de le relancer, heures sans démarrage automatique avant d'alerter
     'satellites.yml': ('Orbites des satellites', 8, 26),
+    'nuages.yml': ('Prévisions des nuages', 8, 26),
     'gardien.yml': ('Gardien des données', 8, 26),
     'essais.yml': ("Banc d'essai", 9 * 24, 9 * 24),
 }

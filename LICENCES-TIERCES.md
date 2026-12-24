@@ -187,4 +187,5 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 ## Données
 
 - `lancements.json` : calendrier spatial tiré de [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs, libre d'accès. Seuls les faits sont gardés (dates, noms, lieux).
+- `nuages.json` : nébulosité calculée pour chaque lieu d'après le [Global Forecast System de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), données ouvertes à tous et utilisables librement. Ce sont des valeurs dérivées (interpolées et arrondies), pas les données d'origine. La NOAA n'est ni partenaire ni garante de ce projet.
 - `terres.json` : côtes de [Natural Earth](https://www.naturalearthdata.com/), domaine public, d'après le paquet [world-atlas](https://github.com/topojson/world-atlas) (ISC), arrondies au demi-degré.

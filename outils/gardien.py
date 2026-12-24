@@ -44,8 +44,14 @@ def agenda():
     return datetime.datetime.strptime(t.split('DTSTAMP:')[1][:16], '%Y%m%dT%H%M%SZ').replace(tzinfo=utc)
 
 
+def nuages():
+    j = json.loads((ICI / 'nuages.json').read_text('utf-8'))
+    assert len(j['villes']) >= 150 and all(len(v) >= 16 and all(isinstance(n, int) and 0 <= n <= 100 for n in v) for v in j['villes'].values()), 'prévision incomplète'
+    return datetime.datetime.fromisoformat(j['passe'].replace('Z', '+00:00'))
+
+
 # fichier, nom, contrôle, âge en heures à partir duquel on relance, puis on alerte
-FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26)]
+FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26), ('nuages.json', 'Nuages', nuages, 18, 30)]
 relance, alertes = [], []
 for f, nom, controle, tard, grave in FICHIERS:
     try:
@@ -90,24 +96,31 @@ if D:
 elif not muets:
     note('Le site en ligne sert bien ces fichiers.')
 
-# --- le robot des données : relancé si un fichier vieillit, sauf si quelqu'un l'a arrêté exprès
-etat = gh('api', f'repos/{DEPOT}/actions/workflows/satellites.yml', '--jq', '.state')
-arrete = etat == 'disabled_manually'
-if arrete:
-    note('Le robot a été arrêté à la main : rien n\'est relancé, aucun ticket.')
-elif relance:
-    note('Robot relancé pour : ' + ', '.join(relance) + '.')
-    gh('workflow', 'run', 'satellites.yml', '--repo', DEPOT, '--ref', 'main')
+# --- les robots des données : relancés si un de leurs fichiers vieillit, sauf si quelqu'un les a arrêtés exprès
+def arrete(robot):
+    return gh('api', f'repos/{DEPOT}/actions/workflows/{robot}', '--jq', '.state') == 'disabled_manually'
+
+
+for robot, siens in (('nuages.yml', [n for n in relance if n == 'Nuages']), ('satellites.yml', [n for n in relance if n != 'Nuages'])):
+    if not siens:
+        continue
+    if arrete(robot):
+        note(f'{robot} a été arrêté à la main : rien n\'est relancé, aucun ticket.')
+        alertes = [a for a in alertes if ('nuages.json' in a) != (robot == 'nuages.yml')]
+        relance = [n for n in relance if n not in siens]
+    else:
+        note('Robot relancé pour : ' + ', '.join(siens) + '.')
+        gh('workflow', 'run', robot, '--repo', DEPOT, '--ref', 'main')
 
 # --- les alertes : un ticket par sujet, ouvert puis refermé
 envoye = True
-if alertes and not arrete:
+if alertes:
     envoye = ticket(TITRE, 'les relances automatiques n\'ont pas encore rattrapé ce retard :\n\n' + '\n'.join('- ' + a for a in alertes) + '\n\nLe plus souvent, la source ne répond pas et tout rentre dans l\'ordre seul : ce ticket se fermera alors de lui-même. Sinon, le détail est dans l\'onglet Actions.')
 else:
     fermer(TITRE, 'Les données sont de nouveau à jour.')
 envoye = surveiller_tous('gardien.yml') and envoye
 
-fin = 'alerte' if alertes and not arrete else 'relance' if relance and not arrete else 'bon'
+fin = 'alerte' if alertes else 'relance' if relance else 'bon'
 if os.environ.get('GITHUB_OUTPUT'):
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
         f.write(f'etat={fin}\n')
