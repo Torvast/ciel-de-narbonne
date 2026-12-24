@@ -72,7 +72,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-`satellites.csv` vient de CelesTrak (https://celestrak.org/), qui diffuse les orbites publiées par l'armée américaine.
+`lieux.js` : les coordonnées des villes ajoutées en décembre 2026 viennent de GeoNames (https://www.geonames.org/),
+sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), arrondies au millième de degré.
+
+`satellites.csv`, `trains.csv` et `essaims.bin` (abrégé) viennent de CelesTrak (https://celestrak.org/), qui diffuse les orbites publiées par l'armée américaine.
 
 `polices/` contient Alegreya et Alegreya Sans, sous SIL Open Font License 1.1, reproduite dans
 [polices/OFL.txt](polices/OFL.txt). Seuls les caractères latins sont inclus.

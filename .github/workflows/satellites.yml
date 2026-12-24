@@ -1,4 +1,5 @@
 # Deux fois par jour, rafraîchit satellites.csv (orbites, CelesTrak) et lancements.json (calendrier spatial, Launch Library 2).
+# Une fois par jour, cherche les trains de satellites Starlink et Amazon Leo (trains.csv) ; tous les trois jours, essaims.bin.
 # Ce robot ne touche à rien d'autre. Pour l'arrêter : onglet Actions, « Orbites des satellites », menu …, Disable workflow.
 name: Orbites des satellites
 
@@ -29,6 +30,12 @@ jobs:
         id: calendrier
         if: ${{ !cancelled() }}
         run: python3 outils/rafraichir-lancements.py
+      - name: Chercher les trains Starlink et Amazon Leo
+        id: trains
+        if: ${{ !cancelled() }}
+        env:
+          FORCER: ${{ github.event_name == 'push' && '1' || '' }} # un essai quand ce robot vient de changer
+        run: python3 outils/rafraichir-trains.py
       # les étapes suivantes disent ce qui s'est passé : seules celles qui conviennent s'exécutent
       - name: Orbites en retard, CelesTrak n'a pas répondu comme prévu
         if: ${{ !cancelled() && steps.orbites.outputs.etat == 'rate' }}
@@ -36,14 +43,17 @@ jobs:
       - name: Calendrier en retard, Launch Library n'a pas répondu comme prévu
         if: ${{ !cancelled() && steps.calendrier.outputs.etat == 'rate' }}
         run: echo "La page garde le calendrier précédent."
+      - name: Trains en retard, CelesTrak n'a pas répondu comme prévu
+        if: ${{ !cancelled() && steps.trains.outputs.etat == 'rate' }}
+        run: echo "La page ne montre plus un train vieux de quatre jours."
       - name: Enregistrer les nouveautés et remettre le site en ligne
-        if: ${{ !cancelled() && (steps.orbites.outputs.etat == 'nouveau' || steps.calendrier.outputs.etat == 'nouveau') }}
+        if: ${{ !cancelled() && (steps.orbites.outputs.etat == 'nouveau' || steps.calendrier.outputs.etat == 'nouveau' || steps.trains.outputs.etat == 'nouveau') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add satellites.csv lancements.json
+          git add satellites.csv lancements.json trains.csv essaims.bin
           git commit -m "Orbites et décollages du $(date -u +%d/%m/%Y)"
           git pull --rebase origin main
           git push origin HEAD:main

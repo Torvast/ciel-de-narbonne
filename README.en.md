@@ -1,6 +1,6 @@
 # The sky over Narbonne
 
-*[Lire en français](README.md)*
+*[Lire en français](README.md) · [Leer en español](README.es.md)*
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
@@ -21,6 +21,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
 - Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
+- Watch trains of Starlink and Amazon Leo satellites go by in the days after a launch, with their times. As an option, show every satellite of these two families, in the sky and on a world map.
 - Tap the International Space Station, Tiangong or Hubble to read its story, turn it round in 3D, see which spacecraft are docked and which region it is passing over.
 - Open the events from the rocket button: upcoming launches from all over the world on a map, sorted by agency or country, spacewalks and station passes, with a link to the official live stream when there is one.
 - Go back in time, from Sputnik to Tiangong: Skylab, Mir and the Space Shuttle in 3D.
@@ -30,8 +31,8 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 And in the "More" panel:
 
-- Change sky: 36 places, from Tromsø to Ushuaia, or your location. Narbonne, Perpignan, Nice, Grenoble and Réunion have their own landscape.
-- Look for any object by name, everyday names included ("Big Dipper", "evening star"). If it has set, the page jumps to its next good night; if it is never visible from there, it takes you somewhere it is.
+- Change sky: 161 places, including 71 in mainland France, 8 in French overseas territories and 66 in Spain, or your location. Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, Réunion and Granada have their own landscape.
+- Look for a city, or any object by name, everyday names included ("Big Dipper", "evening star"). If it has set, the page jumps to its next good night; if it is never visible from there, it takes you somewhere it is.
 - Point your phone at the sky: the view follows the device, and an arrow leads to the chosen object. Slide a finger to correct the compass.
 - Choose the city lights, from dark countryside to big city, and see how many stars are left.
 - Spot what not to miss: solar and lunar eclipses, full and new moons, shooting stars, planets side by side.
@@ -48,7 +49,7 @@ And in the "More" panel:
 - Watch shooting stars go by, at the pace of the chosen night.
 - Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
 
-The page exists in French and English. It follows the browser's language, and the "More" panel lets you change it.
+The page exists in French, English and Spanish. It follows the browser's language, and the "More" panel lets you change it.
 
 On a keyboard, the arrow keys turn the view; `+` and `-` zoom.
 
@@ -70,6 +71,8 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
 | Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed twice a day. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
+| Satellite trains | CelesTrak orbits, read once a day (`trains.csv`). A launch counts as a train while its satellites follow one another over less than an eighth of an orbit. They climb little by little: beyond four days, the page shows nothing |
+| Every Starlink and Amazon Leo | Approximate positions: the orbit is taken as round and read every three days (`essaims.bin`). Most are off by about ten kilometres on the first day, and by more later or while changing orbit |
 | Constellations | Usual figures, with the official boundaries of the International Astronomical Union to decide what they contain. The stories sum up the best-known versions of the myths |
 | Launches | Calendar from [Launch Library 2](https://thespacedevs.com/llapi), kept in `lancements.json` and refreshed twice a day. Dates often slip |
 | Stations and spacecraft in 3D | International station, Hubble, shuttle, Mir, Skylab and Apollo-Soyuz: NASA models, lightened and recoloured. Tiangong, Salyut 1, Sputnik 1 and the Falcon 9 stage: simplified models built for this page |
@@ -97,7 +100,7 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Moon | Drawn 5 times larger than life. Its face comes from the LRO spacecraft map (NASA), with the rocking and tilt of the moment, contrast boosted |
 | Guided tour | Times and directions calculated. How interesting each object is remains the author's choice, and visibility is an estimate |
 | Milky Way | Stylised, along the real galactic plane |
-| Hills of Grenoble, Perpignan and Réunion | Stylised, but the named summits are in their true direction and at their true height. The page says when they hide something |
+| Hills of Grenoble, Perpignan, Chamonix, Pau, Granada and Réunion | Stylised, but the named summits are in their true direction and at their true height. The page says when they hide something |
 | Hills of Narbonne | Stylised, in the right direction, but much too high: the Canigou really rises only 1.5° there |
 | Hills of Nice | Stylised: hills to the north, sea to the south |
 | Hills elsewhere, and all trees | Invented |
@@ -115,7 +118,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar twice a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
+To add a city, add a line to `lieux.js`. To give it a landscape, add an entry to `LAND` in `index.html`. Interface texts are in `textes.js`, in French and English, with the same keys. All the Spanish is in `espagnol.js`, loaded only when chosen: after changing a text, `node outils/verifier-espagnol.cjs` lists what is missing. Satellite trains and the whole Starlink and Amazon Leo families are in `essaims.js`, `trains.csv` and `essaims.bin`, kept up to date by `outils/rafraichir-trains.py`. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar twice a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
 
 ## Its twin
 
@@ -139,5 +142,6 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 - Photos: NASA, ESA, CSA, ESO and the Event Horizon Telescope Collaboration. The exact credit is shown under each picture, and the full list is in [LICENCES-TIERCES.md](LICENCES-TIERCES.md). None of these organisations took part in the project or endorses it
 - Launches: [Launch Library 2](https://thespacedevs.com/llapi), by The Space Devs
 - Map coastlines: [Natural Earth](https://www.naturalearthdata.com/), public domain
+- Coordinates of the cities added in December 2026: [GeoNames](https://www.geonames.org/), CC BY 4.0
 - Satellites: orbits from [CelesTrak](https://celestrak.org/) (T.S. Kelso), calculation by [satellite.js](https://github.com/shashwatak/satellite-js), MIT licence
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

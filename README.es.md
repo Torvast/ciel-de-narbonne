@@ -1,0 +1,74 @@
+# El cielo de Narbona
+
+*[Lire en français](README.md) · [Read this in English](README.en.md)*
+
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
+
+Un pequeño planetario en el navegador: el cielo nocturno sobre Narbona, o sobre otro lugar, calculado para la noche que elijas.
+
+**[Abrir el cielo en español](https://torvast.github.io/ciel-de-narbonne/?lang=es)** · [Madrid](https://torvast.github.io/ciel-de-narbonne/?lang=es#madrid-2026-12-25-2200) · [Barcelona](https://torvast.github.io/ciel-de-narbonne/?lang=es#barcelona-2026-12-25-2200) · [Sevilla](https://torvast.github.io/ciel-de-narbonne/?lang=es#sevilla-2026-12-25-2200) · [Las Palmas](https://torvast.github.io/ciel-de-narbonne/?lang=es#las-palmas-de-gran-canaria-2026-12-25-2200)
+
+[![La Luna llena sobre los pinos, entre las constelaciones de invierno](apercu.png)](https://torvast.github.io/ciel-de-narbonne/?lang=es)
+
+Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cercana a la Tierra del año.
+
+## Qué se puede hacer
+
+- Seguir la visita guiada «Qué ver esta noche»: hasta ocho astros elegidos según el lugar, la estación, la Luna y la luz de las ciudades, con la hora, la dirección y un consejo para cada uno.
+- Recorrer la noche, de la puesta a la salida del Sol, a la velocidad que quieras: desde el tiempo real hasta la noche entera en un minuto.
+- Girar la vista con el dedo o el ratón y tocar una estrella, un planeta, la Luna o una constelación para conocer su historia. Están las 88 constelaciones.
+- Encender los satélites: unos 150 de los más brillantes, en su sitio al segundo, con sus próximos pasos visibles desde tu lugar.
+- Ver pasar los trenes de satélites Starlink y Amazon Leo en los días siguientes a un lanzamiento. Como opción, mostrar todos los satélites de estas dos familias, en el cielo y en un mapa del mundo.
+- Leer la historia de la Estación Espacial Internacional, de Tiangong y de Hubble, darles la vuelta en 3D y saber qué naves están acopladas.
+- Abrir los eventos con el botón del cohete: próximos despegues de todo el mundo, paseos espaciales y pasos de las estaciones, con el enlace al directo oficial cuando existe.
+- Elegir entre 161 lugares, 66 de ellos en España: todas las capitales de provincia, Ceuta, Melilla y otras ciudades conocidas. Granada tiene su propio paisaje, con Sierra Nevada en su dirección y a su altura reales.
+- Buscar una ciudad o un astro por su nombre, también los nombres corrientes («el Carro», «lucero del alba», «las Tres Marías»).
+- Apuntar al cielo con el móvil, elegir la luz de las ciudades, resaltar el zodiaco o pasar al modo rojo, que cuida la visión nocturna.
+- Localizar eclipses, lunas llenas, estrellas fugaces y planetas juntos, y seguir un eclipse de Sol visto desde el lugar elegido.
+- Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 92 vistas en tres dimensiones y sonidos calculados.
+
+La página existe en francés, inglés y español. Sigue el idioma del navegador, y se puede cambiar en el panel «Más».
+
+Después de una primera visita, también funciona sin conexión. Se puede instalar desde el menú del navegador («Añadir a la pantalla de inicio»).
+
+## Privacidad
+
+Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio.
+
+## Qué es exacto y qué no
+
+| Elemento | Estado |
+| --- | --- |
+| Posición de la Luna, los planetas y las 5044 estrellas | Calculada |
+| Eclipses, salidas, puestas y fases | Calculados para el lugar elegido, sin tener en cuenta el relieve ni las nubes |
+| Satélites brillantes | Calculados con las órbitas de [CelesTrak](https://celestrak.org/), actualizadas dos veces al día. El brillo no se predice |
+| Trenes de satélites | Órbitas consultadas una vez al día. Los satélites van subiendo: pasados cuatro días, la página deja de mostrarlos |
+| Todos los Starlink y Amazon Leo | Posiciones aproximadas, consultadas cada tres días |
+| Despegues | Calendario de [Launch Library 2](https://thespacedevs.com/llapi). Las fechas cambian a menudo |
+| Fotos | Reales, salvo tres ilustraciones, señaladas bajo la imagen |
+| Vistas en 3D y sonidos | Calculados a partir de mediciones publicadas; las superficies de las estrellas son inventadas. Cada ficha dice qué es real |
+| Paisaje | Inventado, salvo las montañas con nombre de Granada, Chamonix, Pau, Grenoble, Perpiñán y Reunión |
+| Tiempo meteorológico | No se tiene en cuenta |
+
+La lista completa está en el [README en francés](README.md).
+
+## Probarlo en casa y participar
+
+No hay que compilar nada. Basta un pequeño servidor local:
+
+```sh
+python3 -m http.server 8000
+```
+
+Luego abre <http://localhost:8000/?lang=es>.
+
+Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
+
+## Licencia y créditos
+
+El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él el cielo de tu ciudad. Los datos, las tipografías y las fotos conservan su propia licencia, detallada en [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
+
+- **[Torvast](https://github.com/Torvast)**: la dirección, las pruebas y muchas de las ideas.
+- **Claude**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos y el código.
+
+Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=en), muestra el mismo cielo reflejado en el agua de un pozo (en francés e inglés).

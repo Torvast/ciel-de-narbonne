@@ -37,20 +37,20 @@ const FICHES = [
   [/^SZ-/, null, null, 'Un module détaché d’un vaisseau chinois Shenzhou, qui a emmené un équipage vers la station Tiangong.', 'A module left by a Chinese Shenzhou spacecraft, which took a crew to the Tiangong station.'],
   [/^ORBVIEW/, 'SeaStar', 'SeaStar', 'Un satellite américain de 1997, qui mesurait la couleur des océans pour suivre le plancton.', 'An American satellite from 1997 that measured ocean colour to follow plankton.']
 ];
-const FUSEES = [['SL-16', 'Zenit'], ['SL-14', 'Tsyklon'], ['SL-12', 'Proton'], ['SL-8', 'Kosmos-3M'], ['SL-6', 'Molnia'], ['SL-4', 'Soyouz', 'Soyuz'], ['SL-3', 'Vostok'], ['CZ-', 'Longue Marche', 'Long March'], ['H-2A', 'H-IIA'], ['ARIANE 5', 'Ariane 5'], ['ARIANE', 'Ariane 4'], ['ATLAS', 'Atlas-Centaur'], ['THOR', 'Thor-Agena'], ['DELTA', 'Delta'], ['TITAN', 'Titan'], ['GSLV', 'GSLV']];
+const FUSEES = [['SL-16', 'Zenit'], ['SL-14', 'Tsyklon'], ['SL-12', 'Proton'], ['SL-8', 'Kosmos-3M'], ['SL-6', 'Molnia'], ['SL-4', 'Soyouz', 'Soyuz'], ['SL-3', 'Vostok'], ['CZ-', 'Longue Marche', 'Long March', 'Larga Marcha'], ['H-2A', 'H-IIA'], ['ARIANE 5', 'Ariane 5'], ['ARIANE', 'Ariane 4'], ['ATLAS', 'Atlas-Centaur'], ['THOR', 'Thor-Agena'], ['DELTA', 'Delta'], ['TITAN', 'Titan'], ['GSLV', 'GSLV']];
 const vers = (r) => { // une ligne du fichier -> un satellite décrit
   const n = r.OBJECT_NAME, an = r.OBJECT_ID.slice(0, 4), s = { id: 'sat' + r.NORAD_CAT_ID, brut: n, an, code: r.OBJECT_ID, epoque: new Date(r.EPOCH + 'Z'), inc: +r.INCLINATION, tour: 1440 / r.MEAN_MOTION, rec: orbites.json2satrec(Object.fromEntries(Object.entries(r).map(([k, v]) => [k, /NAME|_ID|EPOCH$|TYPE/.test(k) && k !== 'NORAD_CAT_ID' ? v : +v]))) };
   const f = FICHES.find(k => k[0].test(n)), joli = n.replace(/\s*\(.*/, '').replace(/^COSMOS/, 'Cosmos').replace(/^INTERCOSMOS/, 'Intercosmos'), e = /R\/B/.test(n) && FUSEES.find(k => n.includes(k[0]));
-  if (e) { s.fusee = 1; s.fr = 'Étage de fusée ' + e[1]; s.en = (e[2] || e[1]) + ' rocket stage'; s.tfr = `Un étage de fusée vide, resté en orbite depuis ${an}. S’il tournoie, son éclat varie.`; s.ten = `An empty rocket stage, left in orbit since ${an}. If it tumbles, its brightness varies.` }
-  else { s.fr = f?.[1] || joli; s.en = f?.[2] || joli; s.tfr = f?.[3] || `Un satellite lancé en ${an}.`; s.ten = f?.[4] || `A satellite launched in ${an}.`; s.star = f?.[5]; if (/^SPACEMOBILE/.test(n)) s.fr = s.en = 'BlueBird ' + +n.slice(-3) }
+  if (e) { s.fusee = 1; s.fr = 'Étage de fusée ' + e[1]; s.en = (e[2] || e[1]) + ' rocket stage'; s.es = 'Etapa del cohete ' + (e[3] || e[2] || e[1]); s.tes = `Una etapa de cohete vacía, en órbita desde ${an}. Si da vueltas, su brillo varía.`; s.tfr = `Un étage de fusée vide, resté en orbite depuis ${an}. S’il tournoie, son éclat varie.`; s.ten = `An empty rocket stage, left in orbit since ${an}. If it tumbles, its brightness varies.` }
+  else { s.fr = f?.[1] || joli; s.en = f?.[2] || joli; s.tfr = f?.[3] || `Un satellite lancé en ${an}.`; s.ten = f?.[4] || `A satellite launched in ${an}.`; if (!f) { s.es = joli; s.tes = `Un satélite lanzado en ${an}.` } else if (!f[2]) s.es = joli; s.star = f?.[5]; if (/^SPACEMOBILE/.test(n)) s.fr = s.en = s.es = 'BlueBird ' + +n.slice(-3) }
   return s;
 };
 let attente = null;
 const API = window.satellites = {
   liste: [], parId: new Map(),
+  lit: t => { const [T, ...L] = t.trim().split(/\r?\n/).map(l => l.split(',')); if (T[0] !== 'OBJECT_NAME') throw Error('format'); return L.filter(l => l.length === T.length).map(l => vers(Object.fromEntries(l.map((v, i) => [T[i], v])))) },
   charge: (v = '') => attente ??= fetch('satellites.csv' + v).then(r => { if (!r.ok) throw Error(r.status); return r.text() }).then(t => {
-    const [T, ...L] = t.trim().split(/\r?\n/).map(l => l.split(',')); if (T[0] !== 'OBJECT_NAME') throw Error('format');
-    API.liste = L.filter(l => l.length === T.length).map(l => vers(Object.fromEntries(l.map((v, i) => [T[i], v])))); API.parId = new Map(API.liste.map(s => [s.id, s]));
+    API.liste = API.lit(t); API.parId = new Map(API.liste.map(s => [s.id, s]));
     API.date = new Date(Math.max(...API.liste.map(s => +s.epoque))); return API.liste;
   }).catch(e => { attente = null; throw e }),
   // au-delà d'une dizaine de jours, l'orbite a trop changé pour être montrée
@@ -64,12 +64,13 @@ const API = window.satellites = {
     const cs = -(p.x * so[0] + p.y * so[1] + p.z * so[2]) / r, ombre = cs > 0 && Math.acos(Math.min(1, cs)) < Math.asin(RT / r) - .0046; // cône d'ombre de la Terre
     return { v: [n / km, -e / km, u / km], az: (Math.atan2(e, n) / R + 360) % 360, al: Math.asin(u / km) / R, km, haut: r - 6371, vit: Math.hypot(w.x, w.y, w.z), eclaire: !ombre };
   },
+  xyz: (s, d) => { let q; try { q = orbites.propagate(s.rec, d) } catch { return null } const p = q?.position; return p && isFinite(p.x) ? [p.x, p.y, p.z] : null },
   // point de la Terre survolé, en degrés
   sous: (s, d) => { let q; try { q = orbites.propagate(s.rec, d) } catch { return null } const p = q?.position; if (!p || !isFinite(p.x)) return null; const g = orbites.gstime(d), la = Math.atan2(p.z, Math.hypot(p.x, p.y)); return [Math.atan(Math.tan(la) / (1 - F) ** 2) / R, ((Math.atan2(p.y, p.x) - g) / R % 360 + 540) % 360 - 180] },
   // passages visibles à l'œil nu : satellite au soleil, observateur dans la nuit, à plus de 10° de hauteur
   passages: (A, s, la, lo, debut, fin, n = 5) => {
     const o = API.lieu(la, lo), obs = new A.Observer(la, lo, 0), L = []; let so = API.soleil(A, debut), tj = +debut, nuit = false, tn = 0, c = null;
-    for (let x = +debut; x < +fin && L.length < n; x += 2e4) {
+    for (let x = Math.ceil(+debut / 2e4) * 2e4; x < +fin && L.length < n; x += 2e4) {
       const d = new Date(x); if (x - tj > 72e5) { so = API.soleil(A, d); tj = x }
       if (x - tn > 3e5) { const t = A.MakeTime(d), e = A.Equator('Sun', t, obs, true, true); nuit = A.Horizon(t, obs, e.ra, e.dec).altitude < -5; tn = x }
       if (!nuit && !c) { x += 24e4; continue }

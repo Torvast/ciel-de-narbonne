@@ -1,6 +1,6 @@
 # Le ciel de Narbonne
 
-*[Read this in English](README.en.md)*
+*[Read this in English](README.en.md) · [Leer en español](README.es.md)*
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
@@ -21,6 +21,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 - Toucher une étoile nommée, une planète ou la Lune pour l'identifier.
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
 - Allumer les satellites : environ 150 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
+- Voir passer les trains de satellites Starlink et Amazon Leo, dans les jours qui suivent un lancement, avec leurs horaires. En option, montrer tous les satellites de ces deux familles, dans le ciel et sur un planisphère.
 - Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D, voir quels vaisseaux y sont amarrés et quelle région elle survole.
 - Ouvrir les événements depuis le bouton à la fusée : prochains décollages du monde entier sur un planisphère, triés par agence ou par pays, sorties dans l'espace, passages des stations, avec le lien vers le direct officiel quand il existe.
 - Remonter l'histoire, de Spoutnik à Tiangong : Skylab, Mir et la navette spatiale en 3D.
@@ -30,8 +31,8 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Et dans le panneau « Plus » :
 
-- Changer de ciel : 36 lieux, de Tromsø à Ushuaïa, ou ta position. Narbonne, Perpignan, Nice, Grenoble et La Réunion ont leur propre paysage.
-- Chercher n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est.
+- Changer de ciel : 161 lieux, dont 71 en France métropolitaine, 8 outre-mer et 66 en Espagne, ou ta position. Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, La Réunion et Grenade ont leur propre paysage.
+- Chercher une ville, ou n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est.
 - Pointer le ciel avec le téléphone : la vue suit l'appareil, et une flèche mène à l'astre choisi. Un glissement du doigt recale la boussole.
 - Choisir la lumière des villes, de la campagne noire à la grande ville, et voir combien d'étoiles il reste.
 - Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte.
@@ -48,7 +49,7 @@ Et dans le panneau « Plus » :
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
 
-La page existe en français et en anglais. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
+La page existe en français, en anglais et en espagnol. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
 
 Au clavier, les flèches tournent la vue ; `+` et `-` zooment.
 
@@ -70,6 +71,8 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
 | Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies deux fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
+| Trains de satellites | Orbites de CelesTrak, relevées une fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
+| Tous les Starlink et Amazon Leo | Positions approchées : orbite supposée ronde, relevée tous les trois jours (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
 | Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes |
 | Décollages | Calendrier de [Launch Library 2](https://thespacedevs.com/llapi), gardé dans `lancements.json` et rafraîchi deux fois par jour. Les dates glissent souvent |
 | Stations et vaisseaux en 3D | Station internationale, Hubble, navette, Mir, Skylab et Apollo-Soyouz : modèles de la NASA, allégés et recolorés. Tiangong, Saliout 1, Spoutnik 1 et l'étage de Falcon 9 : maquettes simplifiées, construites pour cette page |
@@ -97,7 +100,7 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Lune | Agrandie 5 fois. Face d'après la carte de la sonde LRO (NASA), avec le balancement et l'inclinaison du moment, contraste renforcé |
 | Visite guidée | Heures et directions calculées. L'intérêt de chaque astre est un choix de l'auteur, et la visibilité une estimation |
 | Voie lactée | Stylisée, le long du vrai plan galactique |
-| Relief de Grenoble, de Perpignan et de La Réunion | Stylisé, mais les sommets nommés sont dans leur vraie direction et à leur vraie hauteur. La page signale un astre qu'il cache |
+| Relief de Grenoble, Perpignan, Chamonix, Pau, Grenade et La Réunion | Stylisé, mais les sommets nommés sont dans leur vraie direction et à leur vraie hauteur. La page signale un astre qu'il cache |
 | Relief de Narbonne | Stylisé, dans la bonne direction, mais hauteur très exagérée : le Canigou n'y dépasse en vrai que de 1,5° |
 | Relief de Nice | Stylisé : collines au nord, mer au sud |
 | Relief ailleurs | Collines inventées |
@@ -117,12 +120,16 @@ python3 -m http.server 8000
 
 Puis ouvrir <http://localhost:8000>.
 
-Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant, nom, titre, latitude, longitude, fuseau horaire, groupe du menu et nom anglais s'il diffère. Pour lui donner un paysage, ajoute une entrée dans `LAND`.
+Pour ajouter une ville, ajoute une ligne dans `lieux.js` : identifiant, nom, titre, latitude, longitude, fuseau horaire, puis noms anglais et espagnol s'ils diffèrent. Pour lui donner un paysage, ajoute une entrée dans `LAND`, dans `index.html`.
+
+Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui manque en espagnol.
 
 ## Fichiers
 
 - `index.html` : toute l'application
-- `textes.js` : tous les textes, en français et en anglais, avec les mêmes clés
+- `textes.js` : les textes de l'interface, en français et en anglais, avec les mêmes clés
+- `espagnol.js` : tout l'espagnol, interface et fiches, chargé seulement quand on le choisit
+- `lieux.js` : les villes, leurs coordonnées et leurs noms dans les trois langues
 - `merveilles.js` : naissances, morts et explosions d'étoiles, naines rouges et trous noirs, avec leurs textes
 - `recits.js` : les récits, les crédits des photos et les étapes des animations
 - `films.js` : les animations, dessinées en direct
@@ -131,6 +138,7 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
 - `sons.js` : les sons, calculés en direct, sans fichier audio
 - `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages deux fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
+- `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des Starlink et des Amazon Leo, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
 - `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère
 - `stations.js` et `images/*.bin` : les fiches des stations et des vaisseaux, et leurs modèles 3D (fabriqués par `outils/generer-modeles.py` et `outils/generer-modeles-histoire.py`)
 - `figures.js` : l'histoire des 88 constellations
@@ -148,7 +156,7 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 
 [Le puits de Mímir](https://torvast.github.io/puits-de-mimir/) ([code](https://github.com/Torvast/puits-de-mimir)) montre le même ciel, mais reflété dans l'eau d'un puits, où chaque étoile donne l'année où sa lumière est partie. Les deux pages se renvoient l'une à l'autre en gardant le lieu, la nuit et la minute.
 
-Elles partagent pour cela le même format de lien, `#ville-AAAA-MM-JJ-HHMM`, à garder identique des deux côtés, comme la liste des lieux. Un lieu que le puits ne connaît pas encore y ouvre la ville la plus proche. Le choix de la langue est partagé. La date est celle du soir : une heure d'avant midi désigne le lendemain matin. Le puits couvre les années 1800 à 2050, le ciel 1800 à 2100.
+Elles partagent pour cela le même format de lien, `#ville-AAAA-MM-JJ-HHMM`, à garder identique des deux côtés, comme la liste des lieux. Un lieu que le puits ne connaît pas encore y ouvre la ville la plus proche. Le choix de la langue est partagé ; le puits n'existe pas en espagnol, il s'ouvre alors en anglais. La date est celle du soir : une heure d'avant midi désigne le lendemain matin. Le puits couvre les années 1800 à 2050, le ciel 1800 à 2100.
 
 ## Licence
 
@@ -167,6 +175,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs
+- Coordonnées des villes ajoutées en décembre 2026 : [GeoNames](https://www.geonames.org/), licence CC BY 4.0
 - Côtes du planisphère : [Natural Earth](https://www.naturalearthdata.com/), domaine public
 - Satellites : orbites de [CelesTrak](https://celestrak.org/) (T.S. Kelso), calcul par [satellite.js](https://github.com/shashwatak/satellite-js), licence MIT
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)

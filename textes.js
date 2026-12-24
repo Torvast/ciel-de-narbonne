@@ -1,9 +1,9 @@
 /* Tous les textes du ciel, en français et en anglais. Chaque clé existe dans les deux langues.
+   L'espagnol est dans espagnol.js, chargé seulement quand on le choisit.
    SPDX-License-Identifier: MIT */
 window.TEXTES = {
   fr: {
     locale: 'fr-FR',
-    autre: 'English',
     heure: h => h.replace(':', ' h '),
     description: 'Planétarium interactif du ciel nocturne, calculé pour la nuit et la ville choisies, de Narbonne à La Réunion. On fait défiler la nuit, on tourne la vue au doigt, on touche un astre pour l\'identifier et on repère les éclipses, pleines lunes et étoiles filantes à venir.',
     titre: p => 'Le ciel ' + p.de,
@@ -13,7 +13,7 @@ window.TEXTES = {
     // textes fixes de la page
     puits: 'Dans le puits', constellations: 'Constellations', plus: 'Plus', choisir: 'Choisir son ciel', fermer: 'Fermer',
     libLieu: 'Lieu', libNuit: 'Nuit du', libAstre: 'Trouver un astre levé', position: 'Utiliser ma position', rouge: 'Mode rouge',
-    partager: 'Copier le lien de cet instant', maintenant: 'Revenir à maintenant', nuits: 'À ne pas manquer', o: 'O',
+    partager: 'Copier le lien de cet instant', nuits: 'À ne pas manquer', o: 'O',
     // textes lus par les lecteurs d'écran
     alCiel: 'Ciel à l\'heure choisie. Les flèches tournent la vue, plus et moins zooment.',
     alPuits: 'Dans le puits : le même ciel, reflété dans Le puits de Mímir',
@@ -45,7 +45,7 @@ window.TEXTES = {
 
     // panneau
     choix: 'Choisir…', gLune: 'Lune et planètes', gEtoiles: 'Étoiles', gConst: 'Constellations',
-    groupes: ['France métropolitaine', 'Outre-mer', 'Ailleurs'], maPosition: 'Ma position',
+    groupes: ['France métropolitaine', 'Outre-mer', 'Espagne', 'Ailleurs'], maPosition: 'Ma position',
     affiche: t => t + ' est affiché, à l’heure locale.',
     posAbsente: 'Position indisponible ici. Choisis une ville dans la liste.', posCherche: 'Recherche de ta position…',
     posOk: 'Ta position reste dans ton navigateur : elle n’est ni envoyée ni enregistrée.',
@@ -63,7 +63,7 @@ window.TEXTES = {
     alVitesse: 'Vitesse du temps', vitesses: { 1: 'Temps réel', 2: '× 2', 5: '× 5', 10: '× 10', 60: '× 60', nuit: 'Nuit en 1 min' }, suivre: 'Suivre du regard', lacher: 'Ne plus suivre',
     evenements: 'Événements', aSuivre: 'À suivre', prochainDans: d => 'prochain ' + d, dansDuree: d => 'dans ' + d, enCours: 'en cours', aujourdhui: 'aujourd’hui', directSur: n => 'Le direct officiel sur ' + n, pageOff: n => 'La page officielle, ' + n,
     passageDe: s => 'Passage : ' + s, vuDe: l => 'Vu de ' + l, voirPassage: 'Voir le passage dans le ciel', quiLance: 'Qui lance, ou pour qui', quiTous: n => `Tout le monde (${n})`,
-    decollages: 'Prochains décollages', orbiteHist: 'Stations et navettes, d’hier à aujourd’hui', engins: { station: 'Station spatiale', satellite: 'Satellite', etage: 'Étage de fusée' }, sorteHist: 'Histoire',
+    decollages: 'Prochains décollages', orbiteHist: 'Stations et navettes, d’hier à aujourd’hui', engins: { station: 'Station spatiale', satellite: 'Satellite', etage: 'Étage de fusée', train: 'Train de satellites' }, sorteHist: 'Histoire',
     decollage: f => 'Décollage : ' + f, vers2: (j, h) => `${j}, vers ${h}`, trimestre: (n, a) => `${n === 1 ? '1er' : n + 'e'} trimestre ${a}`, chargeInconnue: 'charge non annoncée', avecRetour: '. Retour de l’étage prévu',
     tirsVide: 'Aucun décollage annoncé pour le moment.', tirsPanne: 'Le calendrier des décollages n’a pas pu se charger.', tirsTous: 'Tout voir', tirsCarte: 'Carte du monde et calendrier', tirsNb: n => `${n} décollages, retours sur Terre, sorties dans l’espace, vaisseaux amarrés`, tirsListe: 'Calendrier', tirsReset: 'Toutes les bases',
     tirVaisseau: v => 'vaisseau : ' + v, tirRetour: (n, o) => (n > 1 ? `${n} étages doivent revenir se poser` : 'le premier étage doit revenir se poser') + { terre: ', à terre', mer: ', sur une barge en mer', deux: ', à terre et en mer' }[o], tirConfirmer: 'date à confirmer',
@@ -129,15 +129,25 @@ window.TEXTES = {
     satPasse: (a, h, m, f, b, o) => `Apparaît ${a}, monte à ${h}° ${m}, ${o ? 'puis s’éteint dans l’ombre de la Terre' : 'disparaît'} à ${f}, ${b}.`,
     satNote: 'Un passage compte s’il dépasse 18° de hauteur, de nuit, avec le satellite au soleil. L’éclat n’est pas prévu : seuls les plus gros sont faciles à voir. Une station peut changer d’orbite : l’heure peut alors bouger de quelques minutes.', satDate: (d, n) => `, orbites relevées jusqu’au ${d}. ${n} objets parmi les plus brillants, sur des milliers.`,
 
+    // trains et constellations de satellites
+    trains: 'Trains de satellites', tousStarlink: 'Tous les Starlink et Leo', langueNon: 'Cette langue n’a pas pu se charger. Réessaie avec du réseau.', sorteLieu: 'Lieu', sorteEssaims: 'Constellations de satellites', essaims: 'Starlink et Amazon Leo', essaimsAide: 'La carte, les chiffres et les trains', essaimsMot: 'Par milliers',
+    trainTexte: (n, km, min) => `${n} satellites lancés ensemble, encore à la file sur ${km} km environ. Il faut près de ${min} pour les voir tous passer.`, trainsNb: n => n > 1 ? `${n} trains à voir passer en ce moment : leurs horaires sont plus bas.` : 'Un train à voir passer en ce moment : ses horaires sont plus bas.', trainsAucun: 'Aucun train en ce moment : les derniers satellites lancés se sont déjà dispersés. Le prochain apparaîtra un jour ou deux après un décollage.',
+    trainLumiere: 'Au soleil : à chercher sous un ciel noir, ou aux jumelles.', trainNb: n => n + ' satellites', trainFiche: 'Sa place en ce moment et ses passages', trainProchain: 'Prochains lancements. Un train peut se voir dans les jours qui suivent.', trainSorte: (n, k, a) => `Train de satellites, ${k === 1 ? '1er' : k + 'e'} lancement mondial de ${a}`,
+    trainQui: { starlink: 'Starlink est le réseau Internet par satellite de la société SpaceX.', leo: 'Amazon Leo est le réseau Internet par satellite d’Amazon. Il s’appelait Kuiper jusqu’en novembre 2025.' },
+    trainNote: 'Passages calculés pour le milieu du train, quelques jours à l’avance seulement : ces satellites montent peu à peu, l’heure peut donc bouger. L’éclat n’est pas prévu. Des jumelles aident.', trainConseil: (a, va, b, vb) => `Une file de points qui se suivent, de ${a} (${va}) à ${b} (${vb}). Ils peuvent être faibles : un ciel noir ou des jumelles aident.`,
+    essaimsCharge: 'Chargement des satellites…', essaimsAu: (a, b, c) => `Au-dessus de l’horizon : ${a} Starlink et ${b} Amazon Leo, dont ${c} au soleil.`, essaimsDate: d => `, orbites relevées le ${d}.`, essaimsTout: 'Starlink et Amazon Leo : la carte', essaimsVoir: 'Les montrer tous dans le ciel', essaimsNon: 'Ne plus les montrer dans le ciel',
+    essaimsRecit: (a, b) => [`Environ ${a} satellites Starlink et ${b} satellites Amazon Leo tournent autour de la Terre. Les premiers appartiennent à SpaceX, les seconds à Amazon. Tous servent à donner accès à Internet depuis l’espace.`, 'On les lance par dizaines. Les premiers jours, ils se suivent à la file : c’est le « train ». Puis chacun allume son moteur, monte et rejoint sa place. La file se défait en quelques semaines.', 'Les astronomes s’en inquiètent, car ces points laissent des traînées sur leurs photos. Les deux sociétés cherchent à les rendre moins brillants.'],
+    essaimsCarte: 'Chaque point est un satellite, à sa place en ce moment : bleu pour Starlink, orange pour Amazon Leo. Les positions sont approchées.', carteEssaims: 'Planisphère : tous les satellites Starlink et Amazon Leo en ce moment', essaimsNote: 'Une fois à leur place, la plupart sont trop faibles pour l’œil nu en ville. Un train se voit mieux, peu après la tombée de la nuit ou avant l’aube.',
+
     // zodiaque et constellations
     zodiaque: 'Zodiaque', ecliptique: 'Chemin du Soleil', sonHistoire: 'Son histoire', sorteZod: 'Constellation du zodiaque', figure: n => 'Carte de la constellation ' + n + ', nord en haut',
     figMois: (m, l, h) => `Au plus haut vers 22 h en ${m}, à ${h}° de hauteur (${l}).`, figToujours: (l, h) => `Visible toute l’année, elle ne se couche jamais (${l}). Elle monte jusqu’à ${h}°.`, figJamais: l => `Presque ou totalement invisible (${l}).`,
     figEtoile: (n, m) => `Étoile la plus brillante : ${n}, magnitude ${m}.`, figSoleil: (a, b) => `Le Soleil la traverse vraiment du ${a} au ${b}.`, figSigne: (a, b) => `En astrologie, le signe du même nom va du ${a} au ${b} environ. Le décalage vient de l’axe de la Terre, qui pivote lentement depuis l’Antiquité.`,
     figDedans: 'À découvrir dedans', figVoir: 'La voir dans le ciel', figNote: 'Les étoiles d’une constellation ne sont pas voisines : elles sont seulement dans la même direction, à des distances très différentes.', sdo: 'Observation du satellite SDO, mise en couleurs et réduite pour cette page',
 
-    libCherche: 'Chercher un astre ou une constellation', libLueur: 'Lumière des villes', vise: 'Pointer le ciel avec le téléphone', viseFin: 'Arrêter de pointer',
+    libCherche: 'Chercher un astre, une constellation ou une ville', libLueur: 'Lumière des villes', vise: 'Pointer le ciel avec le téléphone', viseFin: 'Arrêter de pointer',
     sorteConst: 'Constellation', unType: { naissance: 'Naissance d’étoiles', fin: 'Étoile morte', explosion: 'Explosion', naine: 'Naine rouge', trou: 'Trou noir' }, laLune: 'Ce soir, c’est surtout la Lune qui les efface.',
-    trouves: n => n + (n > 1 ? ' résultats' : ' résultat'), rien: 'Aucun astre de ce nom dans cette page.', couche: 'Couché : voir sa prochaine bonne nuit', jamais: 'Jamais visible d’ici : voir d’ailleurs', soleilAide: 'Sa fiche, et ses prochaines éclipses ici',
+    trouves: n => n + (n > 1 ? ' résultats' : ' résultat'), rien: 'Rien de ce nom dans cette page.', couche: 'Couché : voir sa prochaine bonne nuit', jamais: 'Jamais visible d’ici : voir d’ailleurs', soleilAide: 'Sa fiche, et ses prochaines éclipses ici',
     plusTard: 'Trop bas ou couché cette nuit-là : voici sa prochaine bonne nuit. ',
     lueurs: ['Campagne, ciel noir', 'Village', 'Banlieue', 'Grande ville'], tropClair: 'Le ciel est trop clair à cette heure pour compter les étoiles. Le réglage est gardé.',
     combien: (n, max, ville) => `Environ ${n} étoiles visibles à cette heure${ville || n !== max ? `, contre ${max} sous un ciel noir sans Lune` : ''}.`,
@@ -160,7 +170,6 @@ window.TEXTES = {
 
   en: {
     locale: 'en-GB',
-    autre: 'Français',
     heure: h => h,
     description: 'An interactive planetarium of the night sky, worked out for the night and the city you choose, from Narbonne to Réunion. Scroll through the night, turn the view with a finger, touch a star or planet to name it, and find the coming eclipses, full moons and shooting stars.',
     titre: p => 'The sky over ' + (p.en || p.n).replace(/ \(.*/, ''),
@@ -169,7 +178,7 @@ window.TEXTES = {
 
     puits: 'In the well', constellations: 'Constellations', plus: 'More', choisir: 'Choose your sky', fermer: 'Close',
     libLieu: 'Place', libNuit: 'Night of', libAstre: 'Find something that has risen', position: 'Use my location', rouge: 'Red mode',
-    partager: 'Copy a link to this moment', maintenant: 'Back to now', nuits: 'Not to be missed', o: 'W',
+    partager: 'Copy a link to this moment', nuits: 'Not to be missed', o: 'W',
     alCiel: 'The sky at the chosen time. Arrow keys turn the view, plus and minus zoom.',
     alPuits: 'In the well: the same sky, reflected in Mímir\'s well',
     alCommandes: 'Controls', alLecture: 'Play through the night', alHeure: 'Time of night', alAvant: 'Previous night', alApres: 'Next night',
@@ -198,7 +207,7 @@ window.TEXTES = {
     maxEclipse: 'Peak of the eclipse', passage: 'Unlisted passage',
 
     choix: 'Choose…', gLune: 'Moon and planets', gEtoiles: 'Stars', gConst: 'Constellations',
-    groupes: ['Mainland France and Corsica', 'French overseas', 'Elsewhere'], maPosition: 'My location',
+    groupes: ['Mainland France and Corsica', 'French overseas', 'Spain', 'Elsewhere'], maPosition: 'My location',
     affiche: t => t + ' is now showing, in local time.',
     posAbsente: 'Location is not available here. Choose a city from the list.', posCherche: 'Finding your location…',
     posOk: 'Your location stays in your browser: it is neither sent nor saved.',
@@ -214,7 +223,7 @@ window.TEXTES = {
     alVitesse: 'Speed of time', vitesses: { 1: 'Real time', 2: '× 2', 5: '× 5', 10: '× 10', 60: '× 60', nuit: 'Night in 1 min' }, suivre: 'Follow it', lacher: 'Stop following',
     evenements: 'Events', aSuivre: 'Coming up', prochainDans: d => 'next one ' + d, dansDuree: d => 'in ' + d, enCours: 'under way', aujourdhui: 'today', directSur: n => 'Official live stream on ' + n, pageOff: n => 'Official page, ' + n,
     passageDe: s => 'Pass: ' + s, vuDe: l => 'Seen from ' + l, voirPassage: 'Watch the pass in the sky', quiLance: 'Who is launching, or for whom', quiTous: n => `Everyone (${n})`,
-    decollages: 'Upcoming launches', orbiteHist: 'Stations and shuttles, then and now', engins: { station: 'Space station', satellite: 'Satellite', etage: 'Rocket stage' }, sorteHist: 'History',
+    decollages: 'Upcoming launches', orbiteHist: 'Stations and shuttles, then and now', engins: { station: 'Space station', satellite: 'Satellite', etage: 'Rocket stage', train: 'Satellite train' }, sorteHist: 'History',
     decollage: f => 'Launch: ' + f, vers2: (j, h) => `${j}, around ${h}`, trimestre: (n, a) => `quarter ${n} of ${a}`, chargeInconnue: 'payload not announced', avecRetour: '. Stage due to land',
     tirsVide: 'No launch announced for now.', tirsPanne: 'The launch calendar could not be loaded.', tirsTous: 'See all', tirsCarte: 'World map and calendar', tirsNb: n => `${n} launches, landings, spacewalks, docked spacecraft`, tirsListe: 'Calendar', tirsReset: 'All launch sites',
     tirVaisseau: v => 'spacecraft: ' + v, tirRetour: (n, o) => (n > 1 ? `${n} stages are due to come back and land` : 'the first stage is due to come back and land') + { terre: ', on land', mer: ', on a barge at sea', deux: ', on land and at sea' }[o], tirConfirmer: 'date to be confirmed',
@@ -275,13 +284,21 @@ window.TEXTES = {
     satPassages: l => 'Next visible passes: ' + l, satPassagesAide: 'Touch a pass to watch it cross the sky. Set the speed next to the play button.', satSansPassage: 'No pass visible to the naked eye from here in the coming days.',
     satPasse: (a, h, m, f, b, o) => `Appears ${a}, climbs to ${h}° ${m}, ${o ? 'then fades into the Earth’s shadow' : 'disappears'} at ${f}, ${b}.`,
     satNote: 'A pass counts if it climbs above 18°, at night, with the satellite in sunlight. Brightness is not predicted: only the largest are easy to see. A station can change orbit, and the time may then shift by a few minutes.', satDate: (d, n) => `, orbits recorded up to ${d}. ${n} of the brightest objects, out of thousands.`,
+    trains: 'Satellite trains', tousStarlink: 'All Starlink and Leo', langueNon: 'That language could not be loaded. Try again with a connection.', sorteLieu: 'Place', sorteEssaims: 'Satellite constellations', essaims: 'Starlink and Amazon Leo', essaimsAide: 'The map, the figures and the trains', essaimsMot: 'By the thousand',
+    trainTexte: (n, km, min) => `${n} satellites launched together, still in single file over about ${km} km. It takes nearly ${min} to see them all go by.`, trainsNb: n => n > 1 ? `${n} trains to watch at the moment: their times are further down.` : 'One train to watch at the moment: its times are further down.', trainsAucun: 'No train at the moment: the last satellites launched have already spread out. The next one will appear a day or two after a launch.',
+    trainLumiere: 'In sunlight: look for it under a dark sky, or with binoculars.', trainNb: n => n + ' satellites', trainFiche: 'Where it is now, and its passes', trainProchain: 'Next launches. A train may be visible in the days that follow.', trainSorte: (n, k, a) => `Satellite train, launch no. ${k} of ${a} worldwide`,
+    trainQui: { starlink: 'Starlink is the satellite internet network of the company SpaceX.', leo: 'Amazon Leo is Amazon’s satellite internet network. It was called Kuiper until November 2025.' },
+    trainNote: 'Passes worked out for the middle of the train, only a few days ahead: these satellites are slowly climbing, so the time may shift. Brightness is not predicted. Binoculars help.', trainConseil: (a, va, b, vb) => `A line of dots following one another, from ${a} (${va}) to ${b} (${vb}). They may be faint: a dark sky or binoculars help.`,
+    essaimsCharge: 'Loading the satellites…', essaimsAu: (a, b, c) => `Above the horizon: ${a} Starlink and ${b} Amazon Leo, ${c} of them in sunlight.`, essaimsDate: d => `, orbits read on ${d}.`, essaimsTout: 'Starlink and Amazon Leo: the map', essaimsVoir: 'Show them all in the sky', essaimsNon: 'Stop showing them in the sky',
+    essaimsRecit: (a, b) => [`About ${a} Starlink satellites and ${b} Amazon Leo satellites are circling the Earth. The first belong to SpaceX, the second to Amazon. All of them provide internet access from space.`, 'They are launched by the dozen. For the first few days they follow one another in single file: that is the “train”. Then each one fires its engine, climbs and moves to its own place. The line breaks up within a few weeks.', 'Astronomers are worried, because these dots leave streaks on their pictures. Both companies are trying to make them less bright.'],
+    essaimsCarte: 'Each dot is a satellite, where it is right now: blue for Starlink, orange for Amazon Leo. Positions are approximate.', carteEssaims: 'World map: every Starlink and Amazon Leo satellite right now', essaimsNote: 'Once in place, most are too faint for the naked eye in a city. A train is easier to see, soon after nightfall or before dawn.',
 
     zodiaque: 'Zodiac', ecliptique: 'Path of the Sun', sonHistoire: 'Its story', sorteZod: 'Constellation of the zodiac', figure: n => 'Map of the constellation ' + n + ', north up',
     figMois: (m, l, h) => `Highest at about 10 pm in ${m}, ${h}° up (${l}).`, figToujours: (l, h) => `Visible all year round, it never sets (${l}). It climbs to ${h}°.`, figJamais: l => `Almost or completely out of sight (${l}).`,
     figEtoile: (n, m) => `Brightest star: ${n}, magnitude ${m}.`, figSoleil: (a, b) => `The Sun really crosses it from ${a} to ${b}.`, figSigne: (a, b) => `In astrology, the sign of the same name runs from about ${a} to ${b}. The gap comes from the Earth’s axis, which has been slowly swinging round since ancient times.`,
     figDedans: 'Discover inside', figVoir: 'See it in the sky', figNote: 'The stars of a constellation are not neighbours: they only lie in the same direction, at very different distances.', sdo: 'Observation by the SDO satellite, coloured and reduced for this page',
 
-    libCherche: 'Look for a star, planet or constellation', libLueur: 'City lights', vise: 'Point your phone at the sky', viseFin: 'Stop pointing',
+    libCherche: 'Look for a star, planet, constellation or city', libLueur: 'City lights', vise: 'Point your phone at the sky', viseFin: 'Stop pointing',
     sorteConst: 'Constellation', unType: { naissance: 'Star birth', fin: 'Dead star', explosion: 'Explosion', naine: 'Red dwarf', trou: 'Black hole' }, laLune: 'Tonight it is mostly the Moon that hides them.',
     trouves: n => n + (n > 1 ? ' results' : ' result'), rien: 'Nothing by that name on this page.', couche: 'Set: see its next good night', jamais: 'Never visible here: see it from elsewhere', soleilAide: 'Its story, and its next eclipses here',
     plusTard: 'Too low or set that night: here is its next good night. ',

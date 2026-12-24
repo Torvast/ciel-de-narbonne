@@ -23,7 +23,7 @@ const FAMILLES = [
   ['US', 'Autres fusées américaines', 'Other American rockets', x => x.q !== 'SpaceX' && /United Launch|Blue Origin|Firefly|Astra Space|Stoke|Northrop|Rocket Lab|Relativity|ABL/i.test(x.q)],
   ['CN', 'Chine', 'China', x => x.c === 'CN'], ['RU', 'Russie', 'Russia', x => /Russia|ROSCOSMOS/i.test(x.q) || x.c === 'RU'], ['IN', 'Inde', 'India', x => x.c === 'IN'], ['JP', 'Japon', 'Japan', x => x.c === 'JP']
 ];
-const deux = (t, k, l) => t[k]?.[l === 'fr' ? 0 : 1];
+const deux = (t, k) => t[k] && dit(t[k][0], t[k][1]); // dit() : le texte dans la langue choisie, défini par la page
 let attente = null, terres = null;
 const API = window.lancements = {
   donnees: null,
@@ -31,10 +31,10 @@ const API = window.lancements = {
     if (!Array.isArray(j.lancements)) throw Error('format'); for (const x of [...j.lancements, ...j.evenements]) x.t0 = new Date(x.d); j.releve = new Date(j.releve); return API.donnees = j;
   }).catch(e => { attente = null; throw e }),
   terres: (v = '') => terres ? Promise.resolve(terres) : fetch('terres.json' + v).then(r => { if (!r.ok) throw Error(r.status); return r.json() }).then(j => terres = j),
-  base: (b, l) => { const f = BASES.find(x => x[0].test(b)); return f ? f[l === 'fr' ? 1 : 2] : deux(LIEUX, b, l) || b.split(',')[0] },
+  base: (b, l) => { const f = BASES.find(x => x[0].test(b)); return f ? dit(f[1], f[2]) : deux(LIEUX, b, l) || b.split(',')[0] },
   mission: (x, l) => deux(MISSIONS, x.t, l), orbite: (x, l) => deux(ORBITES, x.o, l), rendezvous: (x, l) => deux(RENDEZVOUS, x.t, l),
   // familles présentes dans une liste : [clé, nom, nombre], puis le tri lui-même
-  familles: (L, l) => { const R = FAMILLES.map(f => [f[0], f[l === 'fr' ? 1 : 2], L.filter(f[3]).length]).filter(f => f[2]), n = L.filter(x => !FAMILLES.some(f => f[3](x))).length; return n ? [...R, ['autres', l === 'fr' ? 'Autres pays' : 'Other countries', n]] : R },
+  familles: (L, l) => { const R = FAMILLES.map(f => [f[0], dit(f[1], f[2]), L.filter(f[3]).length]).filter(f => f[2]), n = L.filter(x => !FAMILLES.some(f => f[3](x))).length; return n ? [...R, ['autres', dit('Autres pays', 'Other countries'), n]] : R },
   dans: (x, k) => k === 'autres' ? !FAMILLES.some(f => f[3](x)) : FAMILLES.find(f => f[0] === k)?.[3](x),
   // le direct officiel, sinon la page officielle : [adresse, nom du site, vrai si c'est un direct]
   lien: (x, l) => { const u = (l === 'fr' && x.wf) || x.w || x.i; if (!/^https:\/\//.test(u || '')) return null; const h = new URL(u).hostname.replace(/^www\./, ''); return [u, { 'youtube.com': 'YouTube', 'x.com': 'X', 'plus.nasa.gov': 'NASA+' }[h] || h, !!x.w] },
@@ -51,6 +51,8 @@ const API = window.lancements = {
       for (let y = 0; y < h; y++) { const la = (84 - (y + .5) / h * 150) * R, a = Math.sin(la) * sd, b = Math.cos(la) * cd; for (let x = 0; x < w; x++) { const s = a + b * Math.cos(((x + .5) / w * 360 - 180 - o.soleil[1]) * R), i = (y * w + x) * 4; I.data[i] = 2; I.data[i + 1] = 6; I.data[i + 2] = 18; I.data[i + 3] = 165 * Math.max(0, Math.min(1, .5 - s / .3)) } }
       k.putImageData(I, 0, 0); q.imageSmoothingEnabled = true; q.drawImage(c, 0, 0, W, H);
     }
+    // satellites par milliers, ou perles d'un train : [latitude, longitude, famille]
+    if (o.points) { const r = W / 680 * (o.points.length > 99 ? 1.7 : 3); for (const f of [0, 1, 2]) { q.fillStyle = ['#8fc3ff', '#ffc46b', '#ffe9b0'][f]; for (const p of o.points) if (p[2] === f) q.fillRect(X(p[1]) - r / 2, Y(p[0]) - r / 2, r, r) } }
     for (const s of o.sats || []) {
       q.strokeStyle = s.vif ? 'rgba(157,245,214,.85)' : 'rgba(157,245,214,.4)'; q.lineWidth = 1.6; q.setLineDash([5, 4]); q.beginPath(); let av = null;
       for (const [la, lo] of s.trace || []) { q[av !== null && Math.abs(lo - av) < 180 ? 'lineTo' : 'moveTo'](X(lo), Y(la)); av = lo } q.stroke(); q.setLineDash([]);
@@ -69,6 +71,7 @@ const API = window.lancements = {
   symbole: (c, type, x, y, col, e = 1) => {
     c.save(); c.translate(x, y); c.scale(e, e); c.fillStyle = c.strokeStyle = col; c.lineWidth = 1.4;
     if (type === 'station') { c.fillRect(-9, -.55, 18, 1.1); for (const k of [-8.7, -5.5, 4.2, 7.4]) { c.fillRect(k, -5.6, 1.3, 4.2); c.fillRect(k, 1.4, 1.3, 4.2) } c.fillRect(-1.1, -3.4, 2.2, 6.8); c.beginPath(); c.arc(0, 0, 2.1, 0, 7); c.fill() }
+    else if (type === 'train') { for (const k of [-7.5, -2.5, 2.5, 7.5]) { c.beginPath(); c.arc(k, -k * .35, 1.7, 0, 7); c.fill() } }
     else if (type === 'fusee') { c.beginPath(); c.moveTo(0, -8); c.lineTo(4.6, 6); c.lineTo(0, 3); c.lineTo(-4.6, 6); c.closePath(); c.fill() }
     else if (type === 'etage') { c.rotate(.7); c.beginPath(); c.moveTo(-1.7, -4.5); c.lineTo(1.7, -4.5); c.lineTo(1.7, 3.4); c.lineTo(3, 5.4); c.lineTo(-3, 5.4); c.lineTo(-1.7, 3.4); c.closePath(); c.fill() }
     else { c.beginPath(); c.arc(0, 0, 2.2, 0, 7); c.fill(); c.beginPath(); c.moveTo(-7.4, 0); c.lineTo(-3.6, 0); c.moveTo(3.6, 0); c.lineTo(7.4, 0); c.stroke() }
