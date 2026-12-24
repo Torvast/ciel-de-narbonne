@@ -20,6 +20,8 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Touch a named star, a planet or the Moon to identify it.
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
+- Turn on the satellites: 155 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
+- Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
 And in the "More" panel:
@@ -30,6 +32,7 @@ And in the "More" panel:
 - Choose the city lights, from dark countryside to big city, and see how many stars are left.
 - Spot what not to miss: solar and lunar eclipses, full and new moons, shooting stars, planets side by side.
 - Follow a coming solar eclipse as seen from the chosen place, from start to finish, with advice for your eyes.
+- Highlight the zodiac, with the path of the Sun and the real dates when it crosses each constellation.
 - Switch to red mode, which spares your night vision outdoors.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
 - Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
@@ -62,6 +65,9 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
+| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv`. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
+| Constellations | Usual figures, with the official boundaries of the International Astronomical Union to decide what they contain. The stories sum up the best-known versions of the myths |
+| Photos of the Sun | Raw observations from the SDO satellite, coloured for this page: this ultraviolet light is invisible to the eye |
 | Phone pointing | Depends on the device's compass, often a few degrees off, especially near metal. It gives magnetic north |
 | The Sun in 3D | Colour from the measured temperature; spots and bubbling invented |
 | Shooting star nights | Calculated from the Sun's longitude, using the [IMO 2027 calendar](https://imo.net/files/meteor-shower/cal2027.pdf) |
@@ -103,7 +109,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, and the guided tour in `guide.js`. Code comments are in French.
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` (to refresh it, replace the file with `https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv`). Code comments are in French.
 
 ## Its twin
 
@@ -125,4 +131,5 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 - Calculations: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
 - Stars and constellations: data adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD 3-clause licence
 - Photos: NASA, ESA, CSA, ESO and the Event Horizon Telescope Collaboration. The exact credit is shown under each picture, and the full list is in [LICENCES-TIERCES.md](LICENCES-TIERCES.md). None of these organisations took part in the project or endorses it
+- Satellites: orbits from [CelesTrak](https://celestrak.org/) (T.S. Kelso), calculation by [satellite.js](https://github.com/shashwatak/satellite-js), MIT licence
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

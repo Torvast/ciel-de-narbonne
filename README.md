@@ -20,6 +20,8 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 - Tourner la vue au doigt ou à la souris, zoomer en pinçant ou à la molette.
 - Toucher une étoile nommée, une planète ou la Lune pour l'identifier.
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
+- Allumer les satellites : 155 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
+- Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
 
 Et dans le panneau « Plus » :
@@ -30,6 +32,7 @@ Et dans le panneau « Plus » :
 - Choisir la lumière des villes, de la campagne noire à la grande ville, et voir combien d'étoiles il reste.
 - Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte.
 - Suivre une éclipse de Soleil à venir, vue du lieu choisi, du début à la fin, avec les précautions pour les yeux.
+- Mettre en valeur le zodiaque, avec le chemin du Soleil et les vraies dates où il traverse chaque constellation.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
 - Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
@@ -62,6 +65,9 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
+| Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv`. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
+| Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes |
+| Photos du Soleil | Observations brutes du satellite SDO, mises en couleurs pour cette page : cette lumière ultraviolette est invisible à l'œil |
 | Pointage au téléphone | Dépend de la boussole de l'appareil, souvent fausse de quelques degrés, surtout près du métal. Elle donne le nord magnétique |
 | Le Soleil en 3D | Couleur tirée de la température mesurée, taches et bouillons inventés |
 | Nuits d'étoiles filantes | Calculées d'après la longitude du Soleil, valeurs du [calendrier 2027 de l'IMO](https://imo.net/files/meteor-shower/cal2027.pdf) |
@@ -118,6 +124,8 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
 - `sons.js` : les sons, calculés en direct, sans fichier audio
+- `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Pour les rafraîchir, remplace le fichier par `https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv`
+- `figures.js` : l'histoire des 88 constellations
 - `guide.js` : les astres de la visite guidée et leurs conseils
 - `eclipses.js` : les éclipses de Soleil vues d'un lieu, et la fiche du Soleil
 - `images/` : les photos, réduites, et les cartes des planètes (`carte-*.webp`)
@@ -150,4 +158,5 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
+- Satellites : orbites de [CelesTrak](https://celestrak.org/) (T.S. Kelso), calcul par [satellite.js](https://github.com/shashwatak/satellite-js), licence MIT
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)

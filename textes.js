@@ -21,7 +21,7 @@ window.TEXTES = {
     alN: 'Regarder au nord', alE: 'Regarder à l\'est', alS: 'Regarder au sud', alO: 'Regarder à l\'ouest',
 
     chargement: 'Les étoiles n’ont pas pu se charger. Recharge la page.',
-    eteindre: 'Éteindre la Lune', rallumer: 'Rallumer la Lune',
+    boutonLune: 'Lune',
     nuitDu: d => 'Nuit du ' + d,
     jour: (h, ici, debut) => `Il fait jour ${ici ? 'ici ' : ''}à ${h} : voici ${debut ? 'le début' : 'la fin'} de la nuit. `,
     cardinaux: ['Nord', 'Nord-est', 'Est', 'Sud-est', 'Sud', 'Sud-ouest', 'Ouest', 'Nord-ouest'],
@@ -107,6 +107,22 @@ window.TEXTES = {
     guideLune: 'La Lune éclaire presque toute la nuit : vise plutôt les astres brillants.', guideLunePart: 'La Lune éclaire une partie de la nuit.', guideSansLune: 'Peu ou pas de Lune : c’est une bonne nuit pour les étoiles faibles.',
     guideFilantes: c => `Des étoiles filantes semblent partir d’ici, près de la constellation « ${c} ». Allonge-toi, laisse tes yeux s’habituer 20 minutes, et regarde large.`,
     guideNote: 'Choix fait selon le lieu, la saison, la Lune et la lumière des villes, chaque astre étant pris au mieux de la soirée, ou plus tard s’il le faut. La météo et les collines ne sont pas prises en compte.',
+    // satellites
+    satellites: 'Satellites', sorteSat: 'Satellite', satFiche: 'Fiche et passages', satLumiere: 'En plein soleil, donc visible à l’œil nu.', satOmbre: 'Invisible pour l’instant : dans l’ombre de la Terre, ou ciel encore trop clair.', satPerdu: 'Position inconnue à cette date.', satCouche: 'Sous l’horizon : voir ses prochains passages',
+    satVol: (h, v) => `Altitude : ${h} km. Vitesse : ${v} km/h.`, satPanne: 'Les orbites n’ont pas pu se charger. ', satAucun: 'Aucun satellite brillant n’est visible en ce moment : ils se montrent surtout dans les deux heures après le coucher du Soleil, ou avant son lever. ', satCombien: n => n > 1 ? `${n} satellites visibles à cet instant. ` : 'Un satellite visible à cet instant. ',
+    satVieux: d => `Orbites relevées le ${d} : trop loin de la date affichée pour placer les satellites. `, satConseil: (a, va, b, vb) => `Un point brillant qui avance sans clignoter, de ${a} (${va}) à ${b} (${vb}). Aucun bruit, aucun feu rouge : ce n’est pas un avion.`,
+    satSorte: a => 'Satellite, lancement en ' + a, satMaintenant: 'En ce moment', satDirect: (h, v, km, ou, l) => `À ${h} km d’altitude, à ${v} km/h et à ${km} km de toi, ${ou}${l ? ', en plein soleil' : ', dans l’ombre de la Terre'}.`,
+    satTour: (m, n) => `Un tour de la Terre en ${m} minutes, soit ${n} par jour.`, satInc: i => `Orbite inclinée de ${i}° sur l’équateur.`, satCode: c => 'Numéro international : ' + c,
+    satPassages: l => 'Prochains passages visibles : ' + l, satPassagesAide: 'Touche un passage pour le voir traverser le ciel, quinze fois plus vite.', satSansPassage: 'Aucun passage visible à l’œil nu d’ici dans les prochains jours.',
+    satPasse: (a, h, m, f, b, o) => `Apparaît ${a}, monte à ${h}° ${m}, ${o ? 'puis s’éteint dans l’ombre de la Terre' : 'disparaît'} à ${f}, ${b}.`,
+    satNote: 'Un passage compte s’il dépasse 18° de hauteur, de nuit, avec le satellite au soleil. L’éclat n’est pas prévu : seuls les plus gros sont faciles à voir. Une station peut changer d’orbite : l’heure peut alors bouger de quelques minutes.', satDate: d => `, orbites relevées jusqu’au ${d}. 155 objets parmi les plus brillants, sur des milliers.`,
+
+    // zodiaque et constellations
+    zodiaque: 'Zodiaque', ecliptique: 'Chemin du Soleil', sonHistoire: 'Son histoire', sorteZod: 'Constellation du zodiaque', figure: n => 'Carte de la constellation ' + n + ', nord en haut',
+    figMois: (m, l, h) => `Au plus haut vers 22 h en ${m}, à ${h}° de hauteur (${l}).`, figToujours: (l, h) => `Visible toute l’année, elle ne se couche jamais (${l}). Elle monte jusqu’à ${h}°.`, figJamais: l => `Presque ou totalement invisible (${l}).`,
+    figEtoile: (n, m) => `Étoile la plus brillante : ${n}, magnitude ${m}.`, figSoleil: (a, b) => `Le Soleil la traverse vraiment du ${a} au ${b}.`, figSigne: (a, b) => `En astrologie, le signe du même nom va du ${a} au ${b} environ. Le décalage vient de l’axe de la Terre, qui pivote lentement depuis l’Antiquité.`,
+    figDedans: 'À découvrir dedans', figVoir: 'La voir dans le ciel', figNote: 'Les étoiles d’une constellation ne sont pas voisines : elles sont seulement dans la même direction, à des distances très différentes.', sdo: 'Observation du satellite SDO, mise en couleurs et réduite pour cette page',
+
     libCherche: 'Chercher un astre ou une constellation', libLueur: 'Lumière des villes', vise: 'Pointer le ciel avec le téléphone', viseFin: 'Arrêter de pointer',
     sorteConst: 'Constellation', unType: { naissance: 'Naissance d’étoiles', fin: 'Étoile morte', explosion: 'Explosion', naine: 'Naine rouge', trou: 'Trou noir' }, laLune: 'Ce soir, c’est surtout la Lune qui les efface.',
     trouves: n => n + (n > 1 ? ' résultats' : ' résultat'), rien: 'Aucun astre de ce nom dans cette page.', couche: 'Couché : voir sa prochaine bonne nuit', jamais: 'Jamais visible d’ici : voir d’ailleurs', soleilAide: 'Sa fiche, et ses prochaines éclipses ici',
@@ -148,7 +164,7 @@ window.TEXTES = {
     alN: 'Look north', alE: 'Look east', alS: 'Look south', alO: 'Look west',
 
     chargement: 'The stars could not be loaded. Reload the page.',
-    eteindre: 'Turn off the Moon', rallumer: 'Turn on the Moon',
+    boutonLune: 'Moon',
     nuitDu: d => 'Night of ' + d,
     jour: (h, ici, debut) => `It is daytime ${ici ? 'here ' : ''}at ${h}: this is the ${debut ? 'start' : 'end'} of the night. `,
     cardinaux: ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'],
@@ -227,6 +243,20 @@ window.TEXTES = {
     guideLune: 'The Moon lights up almost the whole night: go for the bright objects.', guideLunePart: 'The Moon lights up part of the night.', guideSansLune: 'Little or no Moon: a good night for faint stars.',
     guideFilantes: c => `Shooting stars seem to come from here, near the constellation ${c}. Lie down, give your eyes 20 minutes to adjust, and look wide.`,
     guideNote: 'Chosen for the place, the season, the Moon and the city lights, each object being taken at its best in the evening, or later if need be. Weather and hills are not taken into account.',
+    satellites: 'Satellites', sorteSat: 'Satellite', satFiche: 'Details and passes', satLumiere: 'In full sunlight, so visible to the naked eye.', satOmbre: 'Invisible for now: in the Earth’s shadow, or the sky is still too bright.', satPerdu: 'Position unknown on this date.', satCouche: 'Below the horizon: see its next passes',
+    satVol: (h, v) => `Altitude: ${h} km. Speed: ${v} km/h.`, satPanne: 'The orbits could not be loaded. ', satAucun: 'No bright satellite is visible right now: they mostly show up in the two hours after sunset, or before sunrise. ', satCombien: n => n > 1 ? `${n} satellites visible at this moment. ` : 'One satellite visible at this moment. ',
+    satVieux: d => `Orbits recorded on ${d}: too far from the date shown to place the satellites. `, satConseil: (a, va, b, vb) => `A bright point moving without blinking, from ${a} (${va}) to ${b} (${vb}). No noise, no red light: it is not a plane.`,
+    satSorte: a => 'Satellite, launched in ' + a, satMaintenant: 'Right now', satDirect: (h, v, km, ou, l) => `At an altitude of ${h} km, at ${v} km/h. It is ${km} km from you, ${ou}${l ? ', in full sunlight' : ', in the Earth’s shadow'}.`,
+    satTour: (m, n) => `Once round the Earth in ${m} minutes, ${n} times a day.`, satInc: i => `Orbit tilted ${i}° to the equator.`, satCode: c => 'International number: ' + c,
+    satPassages: l => 'Next visible passes: ' + l, satPassagesAide: 'Touch a pass to watch it cross the sky, fifteen times faster.', satSansPassage: 'No pass visible to the naked eye from here in the coming days.',
+    satPasse: (a, h, m, f, b, o) => `Appears ${a}, climbs to ${h}° ${m}, ${o ? 'then fades into the Earth’s shadow' : 'disappears'} at ${f}, ${b}.`,
+    satNote: 'A pass counts if it climbs above 18°, at night, with the satellite in sunlight. Brightness is not predicted: only the largest are easy to see. A station can change orbit, and the time may then shift by a few minutes.', satDate: d => `, orbits recorded up to ${d}. 155 of the brightest objects, out of thousands.`,
+
+    zodiaque: 'Zodiac', ecliptique: 'Path of the Sun', sonHistoire: 'Its story', sorteZod: 'Constellation of the zodiac', figure: n => 'Map of the constellation ' + n + ', north up',
+    figMois: (m, l, h) => `Highest at about 10 pm in ${m}, ${h}° up (${l}).`, figToujours: (l, h) => `Visible all year round, it never sets (${l}). It climbs to ${h}°.`, figJamais: l => `Almost or completely out of sight (${l}).`,
+    figEtoile: (n, m) => `Brightest star: ${n}, magnitude ${m}.`, figSoleil: (a, b) => `The Sun really crosses it from ${a} to ${b}.`, figSigne: (a, b) => `In astrology, the sign of the same name runs from about ${a} to ${b}. The gap comes from the Earth’s axis, which has been slowly swinging round since ancient times.`,
+    figDedans: 'Discover inside', figVoir: 'See it in the sky', figNote: 'The stars of a constellation are not neighbours: they only lie in the same direction, at very different distances.', sdo: 'Observation by the SDO satellite, coloured and reduced for this page',
+
     libCherche: 'Look for a star, planet or constellation', libLueur: 'City lights', vise: 'Point your phone at the sky', viseFin: 'Stop pointing',
     sorteConst: 'Constellation', unType: { naissance: 'Star birth', fin: 'Dead star', explosion: 'Explosion', naine: 'Red dwarf', trou: 'Black hole' }, laLune: 'Tonight it is mostly the Moon that hides them.',
     trouves: n => n + (n > 1 ? ' results' : ' result'), rien: 'Nothing by that name on this page.', couche: 'Set: see its next good night', jamais: 'Never visible here: see it from elsewhere', soleilAide: 'Its story, and its next eclipses here',

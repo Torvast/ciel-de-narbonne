@@ -45,13 +45,42 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+`orbites.min.js` contient trois fonctions de satellite.js 7.2.0, assemblées et réduites avec esbuild
+(https://github.com/shashwatak/satellite-js).
+
+```text
+MIT License
+
+Copyright (C) 2013 Shashwat Kandadai, UCSC Jack Baskin School of Engineering
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+`satellites.csv` vient de CelesTrak (https://celestrak.org/), qui diffuse les orbites publiées par l'armée américaine.
+
 `polices/` contient Alegreya et Alegreya Sans, sous SIL Open Font License 1.1, reproduite dans
 [polices/OFL.txt](polices/OFL.txt). Seuls les caractères latins sont inclus.
 
 ## Photos
 
 Les images du dossier `images/` ne sont pas sous la licence MIT du projet. Elles ont été réduites et converties
-en WebP, et celle de la nébuleuse de l'Aigle a été recadrée. Rien d'autre n'a été modifié.
+en WebP, et celle de la nébuleuse de l'Aigle a été recadrée. Les deux images du Soleil ont été développées à partir de mesures brutes. Rien d'autre n'a été modifié.
 
 - **NASA** : images diffusées par la NASA, en général libres de droits aux États-Unis et utilisables à des fins
   d'information, avec mention de la source ([règles d'usage](https://www.nasa.gov/nasa-brand-center/images-and-media/)).
@@ -97,6 +126,8 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `neptune.webp` | NASA/JPL | NASA | <https://images.nasa.gov/details/PIA01492> |
 | `alpha-centauri.webp` | ESA/NASA | NASA | <https://images.nasa.gov/details/GSFC_20171208_Archive_e000214> |
 | `fomalhaut.webp` | ESA/Herschel/PACS/Bram Acke, KU Leuven, Belgium | NASA | <https://images.nasa.gov/details/PIA15425> |
+| `soleil.webp` | NASA/SDO et l'équipe scientifique AIA, 7 juin 2011, 17,1 nm. Fichier brut du [projet SunPy](https://github.com/sunpy/data), mis en couleurs ici | NASA | <https://sdo.gsfc.nasa.gov/> |
+| `transit-venus.webp` | NASA/SDO et l'équipe scientifique AIA, 6 juin 2012, 160 nm. Fichier brut du [projet SunPy](https://github.com/sunpy/data), mis en couleurs et recadré ici | NASA | <https://sdo.gsfc.nasa.gov/> |
 | `carte-lune.webp` | NASA/GSFC Scientific Visualization Studio, sonde LRO | NASA | <https://svs.gsfc.nasa.gov/4720> |
 | `carte-mercure.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | NASA | <https://images.nasa.gov/details/PIA16298> |
 | `carte-venus.webp` | Caltech/JPL/USGS, sonde Magellan | NASA | <https://maps.jpl.nasa.gov/tmaps/venus.html> |
