@@ -73,7 +73,6 @@ with sync_playwright() as p:
         # les photos, les fusées et l'éphéméride
         verifie('fusées', q.evaluate("[...document.querySelectorAll('#corps .liste .l')].length>=FUSEES.length"), l)
         q.goto(ADRESSE + '?lang=' + l + '&voir=jour#narbonne-2026-12-24-2100')
-        q.reload()
         q.wait_for_selector('#corps figure img')
         verifie('ce jour-là', q.locator('#corps h2').count() == 3 and q.evaluate("(async()=>{const i=document.querySelector('#corps img');await i.decode();return i.naturalWidth})()") > 300, l)
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), str(q.evaluate('[...(window.manques||[])]'))[:300])

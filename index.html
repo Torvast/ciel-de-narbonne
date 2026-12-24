@@ -173,29 +173,29 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=29"></script>
-<script src="textes.js?v=29"></script>
-<script src="lieux.js?v=29"></script>
-<script src="merveilles.js?v=29"></script>
-<script src="recits.js?v=29"></script>
-<script src="films.js?v=29"></script>
-<script src="vue3d.js?v=29"></script>
-<script src="modeles.js?v=29"></script>
-<script src="astres.js?v=29"></script>
-<script src="sons.js?v=29"></script>
-<script src="eclipses.js?v=29"></script>
-<script src="guide.js?v=29"></script>
-<script src="figures.js?v=29"></script>
-<script src="orbites.min.js?v=29"></script>
-<script src="satellites.js?v=29"></script>
-<script src="essaims.js?v=29"></script>
-<script src="lancements.js?v=29"></script>
-<script src="espace.js?v=29"></script>
-<script src="stations.js?v=29"></script>
-<script src="agenda.js?v=29"></script>
+<script src="astronomy.browser.min.js?v=30"></script>
+<script src="textes.js?v=30"></script>
+<script src="lieux.js?v=30"></script>
+<script src="merveilles.js?v=30"></script>
+<script src="recits.js?v=30"></script>
+<script src="films.js?v=30"></script>
+<script src="vue3d.js?v=30"></script>
+<script src="modeles.js?v=30"></script>
+<script src="astres.js?v=30"></script>
+<script src="sons.js?v=30"></script>
+<script src="eclipses.js?v=30"></script>
+<script src="guide.js?v=30"></script>
+<script src="figures.js?v=30"></script>
+<script src="orbites.min.js?v=30"></script>
+<script src="satellites.js?v=30"></script>
+<script src="essaims.js?v=30"></script>
+<script src="lancements.js?v=30"></script>
+<script src="espace.js?v=30"></script>
+<script src="stations.js?v=30"></script>
+<script src="agenda.js?v=30"></script>
 <script type="module">
 {
-const VER='?v=29';
+const VER='?v=30';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -223,7 +223,7 @@ let place=PL[0],obs,TZ;
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=29').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=30').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -453,7 +453,7 @@ function card(pos){
   if(FIGURES.textes[sel]){const id=sel;bouton(X.sonHistoire,()=>conterFigure(id))}
   if(sel==='Bételgeuse')bouton(boom?X.paix:X.boom,()=>{boom=!boom;ask()});
   if(aNoter&&aNoter.id===sel&&aNoter.e&&!visite){const e=aNoter.e;bouton(X.agenda,()=>ouvreAgenda(e))}
-  if(visite){const fin=visite.i>=visite.L.length-1;bouton(fin?X.visiteFin:X.visiteSuite(visite.i+2,visite.L.length),()=>{if(fin){visite=null;return ask()}etape(visite.i+1)})}
+  if(visite){const fin=visite.i>=visite.L.length-1;bouton(fin?X.visiteFin:X.visiteSuite(visite.i+2,visite.L.length),()=>{if(fin||!visite){visite=null;return ask()}etape(visite.i+1)})}
   if(bt.length){const s=document.createElement('span');s.className='duo2';s.append(...bt);c.append(s)}
 }
 const ask=()=>{anim||=requestAnimationFrame(draw)};
