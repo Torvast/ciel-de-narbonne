@@ -22,7 +22,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
 - Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
 - Tap the International Space Station, Tiangong or Hubble to read its story, turn it round in 3D, see which spacecraft are docked and which region it is passing over.
-- Follow upcoming rocket launches on a world map: dates, launch sites, planned booster landings, spacewalks.
+- Open the events from the rocket button: upcoming launches from all over the world on a map, sorted by agency or country, spacewalks and station passes, with a link to the official live stream when there is one.
 - Go back in time, from Sputnik to Tiangong: Skylab, Mir and the Space Shuttle in 3D.
 - Run time at the speed you like, from real time to a whole night in one minute, and follow a satellite across the sky.
 - Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there.

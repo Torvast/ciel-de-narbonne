@@ -15,6 +15,14 @@ const MISSIONS = { 'Earth Science': ['Observation de la Terre', 'Earth observati
 const ORBITES = { LEO: ['orbite basse', 'low orbit'], SSO: ['orbite polaire, calée sur le Soleil', 'polar orbit, in step with the Sun'], PO: ['orbite polaire', 'polar orbit'], GTO: ['vers l’orbite géostationnaire', 'towards geostationary orbit'], GEO: ['orbite géostationnaire', 'geostationary orbit'], MEO: ['orbite moyenne', 'medium orbit'], LO: ['vers la Lune', 'to the Moon'], TLI: ['vers la Lune', 'to the Moon'], L2: ['point L2, à 1,5 million de km', 'point L2, 1.5 million km away'], L1: ['point L1, à 1,5 million de km', 'point L1, 1.5 million km away'], Elliptical: ['orbite très allongée', 'very elongated orbit'], Sub: ['vol suborbital', 'suborbital flight'], 'Helio-N/A': ['autour du Soleil', 'around the Sun'], Mars: ['vers Mars', 'to Mars'] };
 const RENDEZVOUS = { EVA: ['Sortie dans l’espace', 'Spacewalk'], Docking: ['Amarrage', 'Docking'], Berthing: ['Arrivée d’un cargo', 'Cargo arrival'], 'Spacecraft Undocking': ['Départ de la station', 'Undocking'], 'Spacecraft Release': ['Départ de la station', 'Release'], 'Spacecraft Landing': ['Atterrissage d’un vaisseau', 'Spacecraft landing'], Flyby: ['Survol d’un astre', 'Flyby'] };
 const LIEUX = { 'International Space Station': ['Station internationale', 'International Space Station'], 'Tiangong space station': ['Station Tiangong', 'Tiangong station'], Venus: ['Vénus', 'Venus'], Earth: ['Terre', 'Earth'], Moon: ['Lune', 'Moon'] };
+// qui lance, ou pour qui : un vol peut entrer dans plusieurs familles (une mission de la NASA sur une fusée SpaceX, par exemple)
+const EUROPE = new Set(['ESA', 'EUMETSAT', 'CNES', 'ASI', 'DLR', 'EU']), PAYS_EU = new Set(['GF', 'NO', 'SE', 'GB', 'ES', 'PT', 'FR', 'IT', 'DE']);
+const FAMILLES = [
+  ['SpaceX', 'SpaceX', 'SpaceX', x => x.q === 'SpaceX'], ['NASA', 'NASA', 'NASA', x => x.a?.includes('NASA')], ['Amazon', 'Amazon Leo', 'Amazon Leo', x => x.a?.includes('Amazon') || /Amazon Leo|Kuiper/i.test(x.m)],
+  ['Europe', 'Europe', 'Europe', x => PAYS_EU.has(x.c) || /Arianespace|Avio|Isar|Rocket Factory|Orbex|PLD|Maia|Skyrora/i.test(x.q) || x.a?.some(a => EUROPE.has(a))],
+  ['US', 'Autres fusées américaines', 'Other American rockets', x => x.q !== 'SpaceX' && /United Launch|Blue Origin|Firefly|Astra Space|Stoke|Northrop|Rocket Lab|Relativity|ABL/i.test(x.q)],
+  ['CN', 'Chine', 'China', x => x.c === 'CN'], ['RU', 'Russie', 'Russia', x => /Russia|ROSCOSMOS/i.test(x.q) || x.c === 'RU'], ['IN', 'Inde', 'India', x => x.c === 'IN'], ['JP', 'Japon', 'Japan', x => x.c === 'JP']
+];
 const deux = (t, k, l) => t[k]?.[l === 'fr' ? 0 : 1];
 let attente = null, terres = null;
 const API = window.lancements = {
@@ -25,6 +33,11 @@ const API = window.lancements = {
   terres: (v = '') => terres ? Promise.resolve(terres) : fetch('terres.json' + v).then(r => { if (!r.ok) throw Error(r.status); return r.json() }).then(j => terres = j),
   base: (b, l) => { const f = BASES.find(x => x[0].test(b)); return f ? f[l === 'fr' ? 1 : 2] : deux(LIEUX, b, l) || b.split(',')[0] },
   mission: (x, l) => deux(MISSIONS, x.t, l), orbite: (x, l) => deux(ORBITES, x.o, l), rendezvous: (x, l) => deux(RENDEZVOUS, x.t, l),
+  // familles présentes dans une liste : [clé, nom, nombre], puis le tri lui-même
+  familles: (L, l) => { const R = FAMILLES.map(f => [f[0], f[l === 'fr' ? 1 : 2], L.filter(f[3]).length]).filter(f => f[2]), n = L.filter(x => !FAMILLES.some(f => f[3](x))).length; return n ? [...R, ['autres', l === 'fr' ? 'Autres pays' : 'Other countries', n]] : R },
+  dans: (x, k) => k === 'autres' ? !FAMILLES.some(f => f[3](x)) : FAMILLES.find(f => f[0] === k)?.[3](x),
+  // le direct officiel, sinon la page officielle : [adresse, nom du site, vrai si c'est un direct]
+  lien: (x, l) => { const u = (l === 'fr' && x.wf) || x.w || x.i; if (!/^https:\/\//.test(u || '')) return null; const h = new URL(u).hostname.replace(/^www\./, ''); return [u, { 'youtube.com': 'YouTube', 'x.com': 'X', 'plus.nasa.gov': 'NASA+' }[h] || h, !!x.w] },
   // encore à venir : une heure annoncée passée depuis trois heures ne l'est plus, un « courant janvier » le reste jusqu'à sa fin
   avenir: (x, n) => +x.t0 + (x.p <= 2 ? 3 : x.p <= 4 ? 12 : 26) * 36e5 > n,
   // planisphère : o = { jour, soleil:[lat,lon], pas:[{lat,lon,n,vif}], sats:[{lat,lon,trace:[[lat,lon]…],nom,vif}], ici:{lat,lon} }

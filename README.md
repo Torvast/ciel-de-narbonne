@@ -22,7 +22,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
 - Allumer les satellites : environ 150 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
 - Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D, voir quels vaisseaux y sont amarrés et quelle région elle survole.
-- Suivre les prochains décollages de fusées sur un planisphère : dates, bases, retours prévus des étages, sorties dans l'espace.
+- Ouvrir les événements depuis le bouton à la fusée : prochains décollages du monde entier sur un planisphère, triés par agence ou par pays, sorties dans l'espace, passages des stations, avec le lien vers le direct officiel quand il existe.
 - Remonter l'histoire, de Spoutnik à Tiangong : Skylab, Mir et la navette spatiale en 3D.
 - Faire défiler le temps à la vitesse voulue, du temps réel à la nuit en une minute, et suivre un satellite du regard.
 - Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont.
