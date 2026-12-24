@@ -21,7 +21,10 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
 - Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
-- Tap the International Space Station, Tiangong or Hubble to read its story, walk around it in 3D and compare their sizes.
+- Tap the International Space Station, Tiangong or Hubble to read its story, turn it round in 3D, see which spacecraft are docked and which region it is passing over.
+- Follow upcoming rocket launches on a world map: dates, launch sites, planned booster landings, spacewalks.
+- Go back in time, from Sputnik to Tiangong: Skylab, Mir and the Space Shuttle in 3D.
+- Run time at the speed you like, from real time to a whole night in one minute, and follow a satellite across the sky.
 - Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
@@ -66,9 +69,10 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
-| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed every night. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
+| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed twice a day. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
 | Constellations | Usual figures, with the official boundaries of the International Astronomical Union to decide what they contain. The stories sum up the best-known versions of the myths |
-| Stations in 3D | International station and Hubble: NASA models, lightened and recoloured. Tiangong: a simplified scale model built for this page from the published dimensions |
+| Launches | Calendar from [Launch Library 2](https://thespacedevs.com/llapi), kept in `lancements.json` and refreshed twice a day. Dates often slip |
+| Stations and spacecraft in 3D | International station, Hubble, shuttle, Mir, Skylab and Apollo-Soyuz: NASA models, lightened and recoloured. Tiangong, Salyut 1, Sputnik 1 and the Falcon 9 stage: simplified models built for this page |
 | Photos of the Sun | Raw observations from the SDO satellite, coloured for this page: this ultraviolet light is invisible to the eye |
 | Phone pointing | Depends on the device's compass, often a few degrees off, especially near metal. It gives magnetic north |
 | The Sun in 3D | Colour from the measured temperature; spots and bubbling invented |
@@ -111,7 +115,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits every night, checks them (`outils/rafraichir-satellites.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar twice a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
 
 ## Its twin
 
@@ -133,5 +137,7 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 - Calculations: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
 - Stars and constellations: data adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD 3-clause licence
 - Photos: NASA, ESA, CSA, ESO and the Event Horizon Telescope Collaboration. The exact credit is shown under each picture, and the full list is in [LICENCES-TIERCES.md](LICENCES-TIERCES.md). None of these organisations took part in the project or endorses it
+- Launches: [Launch Library 2](https://thespacedevs.com/llapi), by The Space Devs
+- Map coastlines: [Natural Earth](https://www.naturalearthdata.com/), public domain
 - Satellites: orbits from [CelesTrak](https://celestrak.org/) (T.S. Kelso), calculation by [satellite.js](https://github.com/shashwatak/satellite-js), MIT licence
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

@@ -140,3 +140,12 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `carte-callisto.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
 | `iss.bin` | NASA, modèle « International Space Station (ISS) (B) », allégé et recoloré ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 | `hubble.bin` | NASA, modèle « Hubble Space Telescope (A) », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `navette.bin` | NASA, modèle « Space Shuttle (D) », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `mir.bin` | NASA, modèle « Mir », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `skylab.bin` | NASA, modèle « Skylab », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `apollosoyouz.bin` | NASA, modèle « Apollo Soyuz », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+
+## Données
+
+- `lancements.json` : calendrier spatial tiré de [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs, libre d'accès. Seuls les faits sont gardés (dates, noms, lieux).
+- `terres.json` : côtes de [Natural Earth](https://www.naturalearthdata.com/), domaine public, d'après le paquet [world-atlas](https://github.com/topojson/world-atlas) (ISC), arrondies au demi-degré.

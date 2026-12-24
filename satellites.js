@@ -64,6 +64,8 @@ const API = window.satellites = {
     const cs = -(p.x * so[0] + p.y * so[1] + p.z * so[2]) / r, ombre = cs > 0 && Math.acos(Math.min(1, cs)) < Math.asin(RT / r) - .0046; // cône d'ombre de la Terre
     return { v: [n / km, -e / km, u / km], az: (Math.atan2(e, n) / R + 360) % 360, al: Math.asin(u / km) / R, km, haut: r - 6371, vit: Math.hypot(w.x, w.y, w.z), eclaire: !ombre };
   },
+  // point de la Terre survolé, en degrés
+  sous: (s, d) => { let q; try { q = orbites.propagate(s.rec, d) } catch { return null } const p = q?.position; if (!p || !isFinite(p.x)) return null; const g = orbites.gstime(d), la = Math.atan2(p.z, Math.hypot(p.x, p.y)); return [Math.atan(Math.tan(la) / (1 - F) ** 2) / R, ((Math.atan2(p.y, p.x) - g) / R % 360 + 540) % 360 - 180] },
   // passages visibles à l'œil nu : satellite au soleil, observateur dans la nuit, à plus de 10° de hauteur
   passages: (A, s, la, lo, debut, fin, n = 5) => {
     const o = API.lieu(la, lo), obs = new A.Observer(la, lo, 0), L = []; let so = API.soleil(A, debut), tj = +debut, nuit = false, tn = 0, c = null;

@@ -21,7 +21,10 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 - Toucher une étoile nommée, une planète ou la Lune pour l'identifier.
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
 - Allumer les satellites : environ 150 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
-- Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D et comparer leurs tailles.
+- Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D, voir quels vaisseaux y sont amarrés et quelle région elle survole.
+- Suivre les prochains décollages de fusées sur un planisphère : dates, bases, retours prévus des étages, sorties dans l'espace.
+- Remonter l'histoire, de Spoutnik à Tiangong : Skylab, Mir et la navette spatiale en 3D.
+- Faire défiler le temps à la vitesse voulue, du temps réel à la nuit en une minute, et suivre un satellite du regard.
 - Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
 
@@ -66,9 +69,10 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
-| Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies chaque nuit. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
+| Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies deux fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
 | Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes |
-| Stations en 3D | Station internationale et Hubble : modèles de la NASA, allégés et recolorés. Tiangong : maquette simplifiée, construite pour cette page d'après les dimensions publiées |
+| Décollages | Calendrier de [Launch Library 2](https://thespacedevs.com/llapi), gardé dans `lancements.json` et rafraîchi deux fois par jour. Les dates glissent souvent |
+| Stations et vaisseaux en 3D | Station internationale, Hubble, navette, Mir, Skylab et Apollo-Soyouz : modèles de la NASA, allégés et recolorés. Tiangong, Saliout 1, Spoutnik 1 et l'étage de Falcon 9 : maquettes simplifiées, construites pour cette page |
 | Photos du Soleil | Observations brutes du satellite SDO, mises en couleurs pour cette page : cette lumière ultraviolette est invisible à l'œil |
 | Pointage au téléphone | Dépend de la boussole de l'appareil, souvent fausse de quelques degrés, surtout près du métal. Elle donne le nord magnétique |
 | Le Soleil en 3D | Couleur tirée de la température mesurée, taches et bouillons inventés |
@@ -126,8 +130,9 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
 - `sons.js` : les sons, calculés en direct, sans fichier audio
-- `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites chaque nuit, les contrôle (`outils/rafraichir-satellites.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
-- `stations.js` et `images/*.bin` : les fiches des stations spatiales et leurs modèles 3D
+- `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages deux fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
+- `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère
+- `stations.js` et `images/*.bin` : les fiches des stations et des vaisseaux, et leurs modèles 3D (fabriqués par `outils/generer-modeles.py` et `outils/generer-modeles-histoire.py`)
 - `figures.js` : l'histoire des 88 constellations
 - `guide.js` : les astres de la visite guidée et leurs conseils
 - `eclipses.js` : les éclipses de Soleil vues d'un lieu, et la fiche du Soleil
@@ -161,5 +166,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
+- Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs
+- Côtes du planisphère : [Natural Earth](https://www.naturalearthdata.com/), domaine public
 - Satellites : orbites de [CelesTrak](https://celestrak.org/) (T.S. Kelso), calcul par [satellite.js](https://github.com/shashwatak/satellite-js), licence MIT
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)

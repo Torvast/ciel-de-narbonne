@@ -1,4 +1,4 @@
-# Fabrique images/iss.bin, hubble.bin et tiangong.bin. Les deux .glb viennent de github.com/nasa/NASA-3D-Resources ; les poser à la racine du dépôt.
+# Fabrique images/iss.bin, hubble.bin et tiangong.bin. Les .glb viennent de github.com/nasa/NASA-3D-Resources ; les poser à la racine du dépôt.
 # pip install trimesh DracoPy fast-simplification pillow
 import trimesh,numpy as np,struct,json
 from PIL import Image

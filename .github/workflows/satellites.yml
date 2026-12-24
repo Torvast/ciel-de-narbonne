@@ -1,17 +1,17 @@
-# Une fois par jour, rafraîchit satellites.csv avec les orbites de CelesTrak.
+# Deux fois par jour, rafraîchit satellites.csv (orbites, CelesTrak) et lancements.json (calendrier spatial, Launch Library 2).
 # Ce robot ne touche à rien d'autre. Pour l'arrêter : onglet Actions, « Orbites des satellites », menu …, Disable workflow.
 name: Orbites des satellites
 
 on:
   schedule:
-    - cron: '41 3 * * *' # 3 h 41 UTC
+    - cron: '41 3,15 * * *' # 3 h 41 et 15 h 41 UTC
   workflow_dispatch: # bouton « Run workflow »
   push:
     branches: [main]
-    paths: ['.github/workflows/satellites.yml', 'outils/rafraichir-satellites.py']
+    paths: ['.github/workflows/satellites.yml', 'outils/rafraichir-*.py']
 
 permissions:
-  contents: write # pour enregistrer le nouveau fichier
+  contents: write # pour enregistrer les nouveaux fichiers
   pages: write # pour demander la remise en ligne du site, rien de plus
 
 concurrency: satellites
@@ -25,24 +25,28 @@ jobs:
       - name: Télécharger et contrôler les orbites
         id: orbites
         run: python3 outils/rafraichir-satellites.py
-      # une seule des trois étapes suivantes s'exécute : la liste des étapes dit ce qui s'est passé
-      - name: Rien de plus récent chez CelesTrak
-        if: steps.orbites.outputs.etat == 'rien'
-        run: echo "Le fichier est déjà à jour."
-      - name: CelesTrak n'a pas répondu comme prévu, nouvel essai demain
-        if: steps.orbites.outputs.etat == 'rate'
+      - name: Télécharger et contrôler le calendrier des décollages
+        id: calendrier
+        if: ${{ !cancelled() }}
+        run: python3 outils/rafraichir-lancements.py
+      # les étapes suivantes disent ce qui s'est passé : seules celles qui conviennent s'exécutent
+      - name: Orbites en retard, CelesTrak n'a pas répondu comme prévu
+        if: ${{ !cancelled() && steps.orbites.outputs.etat == 'rate' }}
         run: echo "La page garde les orbites précédentes."
-      - name: Enregistrer les nouvelles orbites et remettre le site en ligne
-        if: steps.orbites.outputs.etat == 'nouveau'
+      - name: Calendrier en retard, Launch Library n'a pas répondu comme prévu
+        if: ${{ !cancelled() && steps.calendrier.outputs.etat == 'rate' }}
+        run: echo "La page garde le calendrier précédent."
+      - name: Enregistrer les nouveautés et remettre le site en ligne
+        if: ${{ !cancelled() && (steps.orbites.outputs.etat == 'nouveau' || steps.calendrier.outputs.etat == 'nouveau') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add satellites.csv
-          git commit -m "Orbites des satellites du $(date -u +%d/%m/%Y)"
+          git add satellites.csv lancements.json
+          git commit -m "Orbites et décollages du $(date -u +%d/%m/%Y)"
           git pull --rebase origin main
           git push origin HEAD:main
           # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-          echo "Orbites enregistrées, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
+          echo "Fichiers enregistrés, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
