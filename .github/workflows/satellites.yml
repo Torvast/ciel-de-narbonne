@@ -23,12 +23,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Télécharger et contrôler les orbites
+        id: orbites
         run: python3 outils/rafraichir-satellites.py
-      - name: Enregistrer si elles ont changé, puis remettre le site en ligne
+      # une seule des trois étapes suivantes s'exécute : la liste des étapes dit ce qui s'est passé
+      - name: Rien de plus récent chez CelesTrak
+        if: steps.orbites.outputs.etat == 'rien'
+        run: echo "Le fichier est déjà à jour."
+      - name: CelesTrak n'a pas répondu comme prévu, nouvel essai demain
+        if: steps.orbites.outputs.etat == 'rate'
+        run: echo "La page garde les orbites précédentes."
+      - name: Enregistrer les nouvelles orbites et remettre le site en ligne
+        if: steps.orbites.outputs.etat == 'nouveau'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet -- satellites.csv && { echo "Rien de nouveau."; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add satellites.csv

@@ -18,6 +18,12 @@ def note(t):  # visible aussi dans le résumé du passage, sur GitHub
             f.write(t + '\n')
 
 
+def etat(e):  # nouveau, rien ou rate : l'étape suivante du robot en dépend
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+            f.write(f'etat={e}\n')
+
+
 def lire(texte):
     lignes = list(csv.reader(io.StringIO(texte.strip())))
     if not lignes or lignes[0] != COLONNES:
@@ -46,12 +52,15 @@ try:
         raise ValueError(f'date impossible : {nouveau}')
     if nouveau <= ancien:
         note(f'Rien de plus récent que le {ancien:%d/%m/%Y %H:%M} UTC.')
+        etat('rien')
     else:
         FICHIER.write_text('\n'.join(texte.strip().splitlines()) + '\n', 'utf-8')
         note(f'{len(R)} satellites, orbites jusqu’au {nouveau:%d/%m/%Y %H:%M} UTC (avant : {ancien:%d/%m/%Y %H:%M}).')
+        etat('nouveau')
 except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
     # un raté isolé n'a rien de grave : la page garde les orbites de la veille ; au bout de cinq jours, on alerte
     print(f'::warning::Orbites non rafraîchies : {e}')
     note(f'Orbites non rafraîchies : {e}')
+    etat('rate')
     if maintenant - ancien > datetime.timedelta(days=5):
         sys.exit(f'Aucune mise à jour depuis le {ancien:%d/%m/%Y}.')
