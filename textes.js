@@ -102,6 +102,11 @@ window.TEXTES = {
     // les noms français servent d'identifiants dans les données
     // recherche, lumière des villes et pointage
     signe: 'Imaginé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et',
+    guide: 'À voir cette nuit', guideAide: 'Visite guidée', guideTitre: d => 'À voir, nuit du ' + d, visiteDebut: 'Commencer la visite', visiteSuite: (i, n) => `Étape suivante (${i} sur ${n})`, visiteFin: 'Finir la visite',
+    guideNoir: (a, b) => `Nuit noire de ${a} à ${b}.`, guidePasNoir: 'Le ciel ne devient jamais tout à fait noir cette nuit.', guideClair: 'La nuit ne tombe pas vraiment ici à cette date : il n’y a rien à montrer. Essaie une autre date ou un autre lieu.',
+    guideLune: 'La Lune éclaire presque toute la nuit : vise plutôt les astres brillants.', guideLunePart: 'La Lune éclaire une partie de la nuit.', guideSansLune: 'Peu ou pas de Lune : c’est une bonne nuit pour les étoiles faibles.',
+    guideFilantes: c => `Des étoiles filantes semblent partir d’ici, près de la constellation « ${c} ». Allonge-toi, laisse tes yeux s’habituer 20 minutes, et regarde large.`,
+    guideNote: 'Choix fait selon le lieu, la saison, la Lune et la lumière des villes, chaque astre étant pris au mieux de la soirée, ou plus tard s’il le faut. La météo et les collines ne sont pas prises en compte.',
     libCherche: 'Chercher un astre ou une constellation', libLueur: 'Lumière des villes', vise: 'Pointer le ciel avec le téléphone', viseFin: 'Arrêter de pointer',
     sorteConst: 'Constellation', unType: { naissance: 'Naissance d’étoiles', fin: 'Étoile morte', explosion: 'Explosion', naine: 'Naine rouge', trou: 'Trou noir' }, laLune: 'Ce soir, c’est surtout la Lune qui les efface.',
     trouves: n => n + (n > 1 ? ' résultats' : ' résultat'), rien: 'Aucun astre de ce nom dans cette page.', couche: 'Couché : voir sa prochaine bonne nuit', jamais: 'Jamais visible d’ici : voir d’ailleurs', soleilAide: 'Sa fiche, et ses prochaines éclipses ici',
@@ -217,6 +222,11 @@ window.TEXTES = {
     dans: x => x < .5 ? 'Today' : `In ${x.toLocaleString('en-GB')} billion years`, soleil: 'Sun', naineRouge: 'Red dwarf',
 
     signe: 'Dreamed up together, on the night of 23 to 24 December 2026, by', et: 'and',
+    guide: 'What to see tonight', guideAide: 'Guided tour', guideTitre: d => 'What to see, night of ' + d, visiteDebut: 'Start the tour', visiteSuite: (i, n) => `Next stop (${i} of ${n})`, visiteFin: 'End the tour',
+    guideNoir: (a, b) => `Fully dark from ${a} to ${b}.`, guidePasNoir: 'The sky never gets completely dark tonight.', guideClair: 'Night does not really fall here on this date, so there is nothing to show. Try another date or another place.',
+    guideLune: 'The Moon lights up almost the whole night: go for the bright objects.', guideLunePart: 'The Moon lights up part of the night.', guideSansLune: 'Little or no Moon: a good night for faint stars.',
+    guideFilantes: c => `Shooting stars seem to come from here, near the constellation ${c}. Lie down, give your eyes 20 minutes to adjust, and look wide.`,
+    guideNote: 'Chosen for the place, the season, the Moon and the city lights, each object being taken at its best in the evening, or later if need be. Weather and hills are not taken into account.',
     libCherche: 'Look for a star, planet or constellation', libLueur: 'City lights', vise: 'Point your phone at the sky', viseFin: 'Stop pointing',
     sorteConst: 'Constellation', unType: { naissance: 'Star birth', fin: 'Dead star', explosion: 'Explosion', naine: 'Red dwarf', trou: 'Black hole' }, laLune: 'Tonight it is mostly the Moon that hides them.',
     trouves: n => n + (n > 1 ? ' results' : ' result'), rien: 'Nothing by that name on this page.', couche: 'Set: see its next good night', jamais: 'Never visible here: see it from elsewhere', soleilAide: 'Its story, and its next eclipses here',

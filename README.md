@@ -14,6 +14,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 ## Ce qu'on peut y faire
 
+- Suivre la visite guidée « À voir cette nuit » : jusqu'à huit astres choisis selon le lieu, la saison, la Lune et la lumière des villes, avec l'heure, la direction et un conseil pour chacun.
 - Faire défiler la nuit avec le curseur, du coucher au lever du Soleil.
 - Passer « Dans le puits » : [Le puits de Mímir](https://github.com/Torvast/puits-de-mimir) montre le même ciel, au même instant, reflété dans l'eau.
 - Tourner la vue au doigt ou à la souris, zoomer en pinçant ou à la molette.
@@ -81,7 +82,8 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Sons | Calculés à partir de mesures, souvent montés de plusieurs octaves, et la page dit de combien. Le bruit des explosions est inventé : l'espace est silencieux |
 | Étoiles filantes à l'écran | Tirées au hasard, 30 fois plus vite que dans la réalité. Leur fréquence suit l'essaim du moment, et elles partent bien de son radiant |
 | Supernova de Bételgeuse | Imaginaire, avec l'éclat que prévoient les simulations |
-| Lune | Agrandie 5 fois, taches dessinées à la main |
+| Lune | Agrandie 5 fois. Face d'après la carte de la sonde LRO (NASA), avec le balancement et l'inclinaison du moment, contraste renforcé |
+| Visite guidée | Heures et directions calculées. L'intérêt de chaque astre est un choix de l'auteur, et la visibilité une estimation |
 | Voie lactée | Stylisée, le long du vrai plan galactique |
 | Relief de Grenoble, de Perpignan et de La Réunion | Stylisé, mais les sommets nommés sont dans leur vraie direction et à leur vraie hauteur. La page signale un astre qu'il cache |
 | Relief de Narbonne | Stylisé, dans la bonne direction, mais hauteur très exagérée : le Canigou n'y dépasse en vrai que de 1,5° |
@@ -116,6 +118,7 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
 - `sons.js` : les sons, calculés en direct, sans fichier audio
+- `guide.js` : les astres de la visite guidée et leurs conseils
 - `eclipses.js` : les éclipses de Soleil vues d'un lieu, et la fiche du Soleil
 - `images/` : les photos, réduites, et les cartes des planètes (`carte-*.webp`)
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000

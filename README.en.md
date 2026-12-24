@@ -18,6 +18,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Go "In the well": [Mímir's well](https://github.com/Torvast/puits-de-mimir) shows the same sky, at the same moment, reflected in water.
 - Turn the view with a finger or the mouse; pinch or scroll to zoom.
 - Touch a named star, a planet or the Moon to identify it.
+- Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
@@ -81,7 +82,8 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Sounds | Computed from measurements, often raised by several octaves, and the page says by how many. The noise of the explosions is invented: space is silent |
 | Shooting stars on screen | Drawn at random, 30 times faster than in reality. Their frequency follows the current shower, and they do start from its radiant |
 | Betelgeuse supernova | Imaginary, with the brightness that simulations predict |
-| Moon | Drawn 5 times larger than life, markings drawn by hand |
+| Moon | Drawn 5 times larger than life. Its face comes from the LRO spacecraft map (NASA), with the rocking and tilt of the moment, contrast boosted |
+| Guided tour | Times and directions calculated. How interesting each object is remains the author's choice, and visibility is an estimate |
 | Milky Way | Stylised, along the real galactic plane |
 | Hills of Grenoble, Perpignan and Réunion | Stylised, but the named summits are in their true direction and at their true height. The page says when they hide something |
 | Hills of Narbonne | Stylised, in the right direction, but much too high: the Canigou really rises only 1.5° there |
@@ -101,7 +103,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, and solar eclipses in `eclipses.js`. Code comments are in French.
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, and the guided tour in `guide.js`. Code comments are in French.
 
 ## Its twin
 
