@@ -70,6 +70,12 @@ with sync_playwright() as p:
         clic(q, '#fus')
         q.wait_for_timeout(1500)
         verifie('événements', q.locator('dialog[open]').count() == 1, l)
+        # les photos, les fusées et l'éphéméride
+        verifie('fusées', q.evaluate("[...document.querySelectorAll('#corps .liste .l')].length>=FUSEES.length"), l)
+        q.goto(ADRESSE + '?lang=' + l + '&voir=jour#narbonne-2026-12-24-2100')
+        q.reload()
+        q.wait_for_selector('#corps figure img')
+        verifie('ce jour-là', q.locator('#corps h2').count() == 3 and q.evaluate("(async()=>{const i=document.querySelector('#corps img');await i.decode();return i.naturalWidth})()") > 300, l)
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), str(q.evaluate('[...(window.manques||[])]'))[:300])
         c.close()
 
@@ -109,6 +115,9 @@ with sync_playwright() as p:
 # 5. l'agenda des décollages suit bien le calendrier
 sys.path.insert(0, str(ICI / 'outils'))
 from agenda_decollages import agenda
+espace, licences = (ICI / 'espace.js').read_text('utf-8'), (ICI / 'LICENCES-TIERCES.md').read_text('utf-8')
+for photo in re.findall(r'^  "([\w-]+)": \["', espace, re.M):
+    verifie('photo présente et créditée', (ICI / f'images/{photo}.webp').exists() and f'`{photo}.webp`' in licences, photo)
 verifie('decollages.ics à jour', agenda(json.loads((ICI / 'lancements.json').read_text('utf-8')))[0].encode() == (ICI / 'decollages.ics').read_bytes())
 
 bilan = f'{MOTEUR} : {bons} vérifications réussies, {len(defauts)} défaut(s), graine {GRAINE}'

@@ -16,6 +16,8 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **Photos des stations, des fusées et des satellites**, toutes libres de droits ou sous licence ouverte, avec leur auteur, et une fiche pour dix fusées.
+- **Ce jour-là dans l'espace** : 76 anniversaires, de l'étoile de 1054 à Artemis II.
 - **Agenda** : un passage, une éclipse ou un décollage s'ajoute à l'agenda, avec un lien qui rouvre la page au bon moment. On peut aussi s'abonner à tous les décollages.
 - **Carte postale** du ciel affiché, à garder ou à envoyer.
 - **Banc d'essai** : la page est testée dans les moteurs de Chrome, Firefox et Safari à chaque modification.
@@ -61,6 +63,8 @@ Et dans le panneau « Plus » :
 - Mettre en valeur le zodiaque, avec le chemin du Soleil et les vraies dates où il traverse chaque constellation.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
+- Lire « Ce jour-là dans l'espace » : ce qui s'est passé à la date choisie, avec un lien vers la fiche de l'astre ou de l'engin.
+- Voir en photo les stations, dix fusées et quelques satellites, avec les prochains départs de chaque fusée.
 - Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
 - Ouvrir de la même façon la fiche du Soleil, de la Lune, des sept autres planètes et des 45 étoiles nommées.
 - Voir la Lune et les planètes telles qu'un télescope les montrerait à l'heure affichée : vraie face, vraie phase, anneaux de Saturne et lunes de Jupiter à leur place.
@@ -168,6 +172,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Deux fois par jour, il vérifie l'âge et la forme de ces données, et que le site les sert bien. Il relance le premier s'il a pris du retard, et ouvre un ticket si le retard dure
 - `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère
+- `espace.js` : les photos de l'espace et leurs crédits, les fiches des fusées et l'éphéméride « Ce jour-là dans l'espace »
 - `agenda.js` : les rendez-vous à ajouter à son agenda. `decollages.ics`, l'agenda auquel on s'abonne, est refait à chaque relevé par `outils/agenda_decollages.py`
 - `stations.js` et `images/*.bin` : les fiches des stations et des vaisseaux, et leurs modèles 3D (fabriqués par `outils/generer-modeles.py` et `outils/generer-modeles-histoire.py`)
 - `figures.js` : l'histoire des 88 constellations

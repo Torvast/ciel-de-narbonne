@@ -83,15 +83,23 @@ sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), arrondies
 ## Photos
 
 Les images du dossier `images/` ne sont pas sous la licence MIT du projet. Elles ont été réduites et converties
-en WebP, et celle de la nébuleuse de l'Aigle a été recadrée. Les deux images du Soleil ont été développées à partir de mesures brutes. Rien d'autre n'a été modifié.
+en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs photos de stations et de fusées. Les deux images du Soleil ont été développées à partir de mesures brutes. Rien d'autre n'a été modifié.
 
 - **NASA** : images diffusées par la NASA, en général libres de droits aux États-Unis et utilisables à des fins
   d'information, avec mention de la source ([règles d'usage](https://www.nasa.gov/nasa-brand-center/images-and-media/)).
 - **CC BY 4.0** : images diffusées par l'ESO sous
   [licence Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
-  ([règles d'usage](https://www.eso.org/public/outreach/copyright/)).
+  ([règles d'usage](https://www.eso.org/public/outreach/copyright/)), et trois photos d'autres auteurs, nommés dans le tableau.
+- **CC BY-SA** : `spoutnik.webp` ([version 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr)) et `starship.webp`
+  ([version 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)). Les versions réduites publiées ici restent sous ces mêmes licences.
+- **CC0 et domaine public** : images sans restriction d'auteur, créditées quand même.
+- **ISRO** : images de l'agence spatiale indienne, reproductibles gratuitement avec mention de la source
+  ([règles d'usage](https://www.isro.gov.in/Copyright_Policy.html)).
 
-Ni la NASA, ni l'ESA, ni la CSA, ni l'ESO, ni la collaboration Event Horizon Telescope n'ont participé au projet,
+Aucune personne reconnaissable ne figure sur les photos de stations et de fusées. Les photos de presse de SpaceX (licence non commerciale
+depuis 2019), de l'ESA (licence propre) et de l'agence spatiale chinoise ne sont pas utilisées.
+
+Ni la NASA, ni l'ESA, ni la CSA, ni l'ISRO, ni l'ESO, ni la collaboration Event Horizon Telescope n'ont participé au projet,
 et aucune ne le cautionne. Les animations sont dessinées par le programme et ne viennent d'aucun de ces organismes.
 
 | Fichier | Crédit | Licence | Page d'origine |
@@ -131,6 +139,31 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `fomalhaut.webp` | ESA/Herschel/PACS/Bram Acke, KU Leuven, Belgium | NASA | <https://images.nasa.gov/details/PIA15425> |
 | `soleil.webp` | NASA/SDO et l'équipe scientifique AIA, 7 juin 2011, 17,1 nm. Fichier brut du [projet SunPy](https://github.com/sunpy/data), mis en couleurs ici | NASA | <https://sdo.gsfc.nasa.gov/> |
 | `transit-venus.webp` | NASA/SDO et l'équipe scientifique AIA, 6 juin 2012, 160 nm. Fichier brut du [projet SunPy](https://github.com/sunpy/data), mis en couleurs et recadré ici | NASA | <https://sdo.gsfc.nasa.gov/> |
+| `iss.webp` | NASA | NASA | <https://images.nasa.gov/details/iss066e081311> |
+| `tiangong.webp` | Xiang Wang et al., Space: Science & Technology (2023), China Manned Space Engineering Office | CC BY 4.0 | <https://doi.org/10.34133/space.0035> |
+| `hubble.webp` | NASA | NASA | <https://images.nasa.gov/details/s125e012033> |
+| `mir.webp` | NASA | NASA | <https://images.nasa.gov/details/sts081-736-034> |
+| `skylab.webp` | NASA | NASA | <https://images.nasa.gov/details/sl4-143-4706> |
+| `soyouz-1975.webp` | NASA | NASA | <https://images.nasa.gov/details/ast-01-053> |
+| `navette.webp` | NASA | NASA | <https://images.nasa.gov/details/KSC-08pd0221> |
+| `spoutnik.webp` | Andrey Butko | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Первый_в_мире_искусственный_спутник_Земли.jpg> |
+| `falcon-retour.webp` | NASA/John Kraus | NASA | <https://images.nasa.gov/details/NHQ20261001_admin_0012> |
+| `falcon-9.webp` | NASA/Joel Kowsky | NASA | <https://images.nasa.gov/details/NHQ202112090012> |
+| `falcon-heavy.webp` | NASA/Aubrey Gemignani | NASA | <https://images.nasa.gov/details/NHQ202310130021> |
+| `starship.webp` | Shujianyang | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Starship_lifted_off_from_Starbase_during_flight_test_11.jpg> |
+| `soyouz.webp` | NASA/Bill Ingalls | NASA | <https://images.nasa.gov/details/NHQ202409110009> |
+| `ariane-5.webp` | NASA/Bill Ingalls | NASA | <https://images.nasa.gov/details/NHQ202112250014> |
+| `new-glenn.webp` | U.S. Space Force/Gwendolyn Kurzen | Domaine public | <https://commons.wikimedia.org/wiki/File:New_Glenn_-_BlueBird_7_Launch_(9628276).jpg> |
+| `atlas-v.webp` | NASA/Kim Shiflett | NASA | <https://images.nasa.gov/details/KSC-20170816-PH_KLS01_0214> |
+| `electron.webp` | Blervis | CC0 | <https://commons.wikimedia.org/wiki/File:RocketLab_Electron_California_Science_Center.jpg> |
+| `pslv.webp` | ISRO | ISRO | <https://commons.wikimedia.org/wiki/File:PSLV-C50,_CMS-01-_Midflight_vapor_cone_005.jpg> |
+| `lvm3.webp` | ISRO | ISRO | <https://commons.wikimedia.org/wiki/File:GSLV_Mk_III_M1,_Chandrayaan-2_Lifting_off_03.jpg> |
+| `starlink-train.webp` | Dktue | CC0 | <https://commons.wikimedia.org/wiki/File:Starlink_über_dem_Rathaus_in_Tübingen.jpg> |
+| `starlink-pile.webp` | SpaceX | CC0 | <https://commons.wikimedia.org/wiki/File:Starlink_Mission_(47926144123).jpg> |
+| `bluewalker.webp` | A. Block/IAU CPS | CC BY 4.0 | <https://commons.wikimedia.org/wiki/File:BlueWalker_3_near_Vega_on_20_November_2022_(ann22033d).jpg> |
+| `oao-2.webp` | NASA | NASA | <https://commons.wikimedia.org/wiki/File:Orbiting_Astronomical_Observatory_2.jpg> |
+| `terra-neige.webp` | NASA/Jeff Schmaltz, MODIS Rapid Response Team | NASA | <https://earthobservatory.nasa.gov/images/42237/snow-across-great-britain> |
+| `lever-de-terre.webp` | NASA/Bill Anders | NASA | <https://images.nasa.gov/details/as08-14-2383> |
 | `carte-lune.webp` | NASA/GSFC Scientific Visualization Studio, sonde LRO | NASA | <https://svs.gsfc.nasa.gov/4720> |
 | `carte-mercure.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | NASA | <https://images.nasa.gov/details/PIA16298> |
 | `carte-venus.webp` | Caltech/JPL/USGS, sonde Magellan | NASA | <https://maps.jpl.nasa.gov/tmaps/venus.html> |

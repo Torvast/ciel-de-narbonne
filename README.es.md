@@ -16,6 +16,8 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Fotos de las estaciones, los cohetes y los satélites**, todas libres de derechos o con licencia abierta, con su autor, y una ficha para diez cohetes.
+- **Tal día como hoy en el espacio**: 76 aniversarios, desde la estrella de 1054 hasta Artemis II.
 - **Calendario**: un paso, un eclipse o un despegue se añade a tu calendario, con un enlace que vuelve a abrir la página en el momento justo. También puedes suscribirte a todos los despegues.
 - **Postal** del cielo que ves, para guardar o enviar.
 - **Banco de pruebas**: la página se prueba en los motores de Chrome, Firefox y Safari después de cada cambio.
@@ -39,6 +41,8 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Encender los satélites: unos 150 de los más brillantes, en su sitio al segundo, con sus próximos pasos visibles desde tu lugar.
 - Ver pasar los trenes de satélites en los días siguientes a un lanzamiento. Como opción, mostrar de golpe los miles de satélites de cinco redes de internet (Starlink, Amazon Leo, OneWeb, Qianfan y Guowang), en el cielo y en un mapa del mundo.
 - Leer la historia de la Estación Espacial Internacional, de Tiangong y de Hubble, darles la vuelta en 3D y saber qué naves están acopladas.
+- Leer «Tal día como hoy en el espacio»: lo que ocurrió en la fecha elegida, con un enlace a la ficha del astro o de la nave.
+- Ver en fotos las estaciones, diez cohetes y algunos satélites, con los próximos despegues de cada cohete.
 - Abrir los eventos con el botón del cohete: próximos despegues de todo el mundo, paseos espaciales y pasos de las estaciones, con el enlace al directo oficial cuando existe.
 - Elegir entre 161 lugares, 66 de ellos en España: todas las capitales de provincia, Ceuta, Melilla y otras ciudades conocidas. Granada tiene su propio paisaje, con Sierra Nevada en su dirección y a su altura reales.
 - Buscar una ciudad o un astro por su nombre, también los nombres corrientes («el Carro», «lucero del alba», «las Tres Marías»).

@@ -16,6 +16,8 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in two days, on 23 and 24 December 2026. Most recent first:
 
+- **Photos of the stations, rockets and satellites**, all copyright-free or under an open licence, with their authors, and a page for ten rockets.
+- **This day in space**: 76 anniversaries, from the star of 1054 to Artemis II.
 - **Calendar**: add a pass, an eclipse or a launch to your calendar, with a link that reopens the page at the right moment. You can also subscribe to every launch.
 - **Postcard** of the sky on screen, to keep or send.
 - **Test bench**: the page is tested in the engines of Chrome, Firefox and Safari after every change.
@@ -61,6 +63,8 @@ And in the "More" panel:
 - Highlight the zodiac, with the path of the Sun and the real dates when it crosses each constellation.
 - Switch to red mode, which spares your night vision outdoors.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
+- Read “This day in space”: what happened on the chosen date, with a link to the page of the star, planet or spacecraft.
+- See photos of the stations, ten rockets and a few satellites, with each rocket's next launches.
 - Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
 - Open the same kind of page for the Sun, the Moon, the seven other planets and the 45 named stars.
 - See the Moon and planets as a telescope would show them at the time displayed: real face, real phase, Saturn's rings and Jupiter's moons in place.
