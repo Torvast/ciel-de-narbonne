@@ -5,7 +5,9 @@ B='https://fermi.gsfc.nasa.gov/FTP/glast/data/lat/catalogs/asp/current/lightcurv
 z=datetime.datetime(2001,1,1)
 idx=t.telecharge('https://fermi.gsfc.nasa.gov/ssc/data/access/lat/msl_lc/',2_000_000).decode('latin-1'); N=sorted(set(re.findall(r'source/([\w.+-]+)',idx))); print(len(N),'sources',[n for n in N if re.search('Oph|Nova|Cyg|CrB|454|273',n)])
 P='https://fermi.gsfc.nasa.gov/ssc/data/access/lat/msl_lc/source/'
-F=[re.findall(r'lightcurves/([^"]+_86400\.lc)',t.telecharge(P+n,2_000_000).decode('latin-1'))[0] for n in ('T_CrB','RS_Oph','3C_454d3','3C_273')]
+F=[]
+for n in ('T_CrB','RS_Oph','3C_454d3','3C_273'):
+    h=t.telecharge(P+n,2_000_000).decode('latin-1'); m=re.findall(r'([\w.+-]+_86400\.lc)',h); print(n,m[:1] or h[h.find('.lc')-200:h.find('.lc')+40]); F+=m[:1]
 for f in F:
     R=t.table_fits(t.telecharge(B+f,20_000_000)); K='FLUX_100_300000'; E='ERROR_100_300000'
     vals={r['UL_100_300000'] for r in R}; V=[r for r in R if r['UL_100_300000']!=b'T' and r[E]>0 and math.isfinite(r[K])]; H=[r for r in R if math.isfinite(r[K])]
