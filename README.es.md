@@ -16,6 +16,7 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **La nieve de las fiestas**: unos copos delante del cielo y algo de blanco en el horizonte, para las noches del 1 de diciembre al 6 de enero. Un botón del panel «Más» la apaga. Es solo un adorno, no un pronóstico.
 - **Todos los municipios de Francia**, como en El pozo de Mímir: escribe el nombre en el buscador. Las nubes también, incluso lejos de las ciudades.
 - **¿Un error, una idea?**: un enlace al final del menú para escribirnos, por correo o en GitHub.
 - **El cielo que viene**: el cometa Encke en enero de 2027, los acercamientos de la Luna y los planetas, y la cuenta atrás del eclipse del 2 de agosto de 2027, en «Eventos».
@@ -117,7 +118,7 @@ Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro vec
 
 El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él el cielo de tu ciudad. Los datos, las tipografías y las fotos conservan su propia licencia, detallada en [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
-- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección, las pruebas, la publicación y muchas de las ideas, entre ellas los satélites, los despegues, los trenes Starlink y Amazon Leo, los robots, el español, las citas para el calendario, las fotos de estaciones y cohetes, las imágenes para compartir, el relieve de Narbona a escala, las nubes de la noche con respeto a la privacidad los avisos cuando falla un robot y los mismos lugares que en El pozo de Mímir.
+- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección, las pruebas, la publicación y muchas de las ideas, entre ellas los satélites, los despegues, los trenes Starlink y Amazon Leo, los robots, el español, las citas para el calendario, las fotos de estaciones y cohetes, las imágenes para compartir, el relieve de Narbona a escala, las nubes de la noche con respeto a la privacidad, los avisos cuando falla un robot, los mismos lugares que en El pozo de Mímir y la nieve de las fiestas.
 - **[Claude](https://github.com/claude)**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos en los tres idiomas, el código, los robots, las pruebas y las ideas del cielo que viene: cometa, acercamientos, mejor noche, auroras y cuenta atrás.
 
 Los cambios firmados por `github-actions[bot]` son del robot que actualiza los datos.

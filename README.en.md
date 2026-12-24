@@ -16,6 +16,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in two days, on 23 and 24 December 2026. Most recent first:
 
+- **Holiday snow**: a few flakes in front of the sky and some white on the skyline, for the nights from 1 December to 6 January. A button in the “More” panel turns it off. It is only decoration, not a weather forecast.
 - **Every town and village in France**, as in Mímir's well: type its name in the search box. The clouds follow, even far from the cities.
 - **A mistake, an idea?**: a link at the bottom of the menu to write to us, by email or on GitHub.
 - **The sky ahead**: comet Encke in January 2027, close encounters of the Moon and planets, and the countdown to the eclipse of 2 August 2027, under "Events".
@@ -181,7 +182,7 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 
 ### Contributors
 
-- **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas: shooting stars, the life and death of stars, black holes, real photos, three-dimensional views, sounds, the zodiac, satellites and stations, launches and their “Events” button, time speeds, Starlink and Amazon Leo trains, the robots, Spanish, the choice of cities, events to add to a calendar, photos of stations and rockets, images to share, Narbonne's true-to-scale skyline, the night's clouds with privacy respected, alerts when a robot breaks down, and the same places as in Mímir's well.
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas: shooting stars, the life and death of stars, black holes, real photos, three-dimensional views, sounds, the zodiac, satellites and stations, launches and their “Events” button, time speeds, Starlink and Amazon Leo trains, the robots, Spanish, the choice of cities, events to add to a calendar, photos of stations and rockets, images to share, Narbonne's true-to-scale skyline, the night's clouds with privacy respected, alerts when a robot breaks down, the same places as in Mímir's well, and the holiday snow.
 - **[Claude](https://github.com/claude)**, Anthropic's AI: the original idea, the design, the calculations, the texts in all three languages, the code, the robots, the tests, the lookout for improvements, and the ideas behind the sky ahead: comet, close encounters, best night, auroras, countdown.
 
 Commits signed `github-actions[bot]` come from the robot that refreshes the data.

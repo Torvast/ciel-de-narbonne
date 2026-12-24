@@ -150,6 +150,37 @@ with sync_playwright() as p:
     verifie('lien direct vers la comète', 'Encke' in q.inner_text('body'))
     c.close()
 
+    # la neige des fêtes : elle tombe en saison, se fige derrière un menu, et s'efface quand on le demande
+    TOMBE = 'neige.enCours()'
+    BLANC = "(()=>{const c=document.getElementById('flocons'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])return true;return false})()"
+    for l, mot in (('fr', 'Neige'), ('en', 'Snow'), ('es', 'Nieve')):
+        c, q = ouvre('?lang=' + l + '#narbonne-2026-12-24-2200')
+        verifie('la neige tombe', q.evaluate(TOMBE) and q.evaluate(BLANC), l)
+        clic(q, '#more')
+        q.wait_for_timeout(300)
+        verifie('neige figée derrière le menu', not q.evaluate(TOMBE) and q.evaluate(BLANC), l)
+        verifie('bouton de la neige', q.locator('#nei').is_visible() and mot in q.inner_text('#nei'), l)
+        q.locator('#nei').click()
+        q.keyboard.press('Escape')
+        q.wait_for_timeout(300)
+        verifie('neige arrêtée', not q.evaluate(TOMBE) and not q.evaluate(BLANC), l)
+        q.reload()
+        q.wait_for_function('window.pret===true', timeout=60000)
+        q.wait_for_timeout(500)
+        verifie('neige toujours arrêtée à la visite suivante', not q.evaluate(TOMBE), l)
+        clic(q, '#nei')
+        q.wait_for_timeout(300)
+        verifie('neige rallumée', q.evaluate(TOMBE), l)
+        clic(q, '#red')
+        q.wait_for_timeout(300)
+        verifie('pas de neige en mode rouge', not q.evaluate(TOMBE) and not q.evaluate(BLANC), l)
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' neige')
+        c.close()
+    c, q = ouvre('#narbonne-2026-08-12-2300')
+    clic(q, '#more')
+    verifie('pas de neige en août', not q.evaluate(TOMBE) and not q.evaluate(BLANC) and not q.locator('#nei').is_visible())
+    c.close()
+
     # écrire aux auteurs : le message est prêt, complet, et rien n'est parti
     for l in ('fr', 'en', 'es'):
         c, q = ouvre('?lang=' + l + '#madrid-2027-01-20-2100')

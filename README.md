@@ -16,6 +16,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **La neige des fêtes** : quelques flocons devant le ciel et du blanc sur l'horizon, pour les nuits du 1er décembre au 6 janvier. Un bouton du panneau « Plus » l'arrête.
 - **Toutes les communes de France**, comme dans Le puits de Mímir : écris le nom de ton village dans la recherche. Les nuages suivent, même loin des villes.
 - **Une erreur, une idée ?** : un lien en bas du menu pour nous écrire, par mail ou sur GitHub.
 - **Le ciel à venir** : la comète Encke de janvier 2027, les rapprochements de la Lune et des planètes, et le compte à rebours de l'éclipse du 2 août 2027, dans « Événements ».
@@ -72,6 +73,7 @@ Et dans le panneau « Plus » :
 - Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte.
 - Suivre une éclipse de Soleil à venir, vue du lieu choisi, du début à la fin, avec les précautions pour les yeux.
 - Mettre en valeur le zodiaque, avec le chemin du Soleil et les vraies dates où il traverse chaque constellation.
+- Arrêter la neige des fêtes, ou la rallumer. C'est un décor : elle n'annonce pas la météo, et s'efface en mode rouge.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
 - Lire « Ce jour-là dans l'espace » : ce qui s'est passé à la date choisie, avec un lien vers la fiche de l'astre ou de l'engin.
@@ -188,6 +190,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `vue3d.js` : le moteur des vues en trois dimensions (WebGL, sans bibliothèque)
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
+- `neige.js` : la neige des fêtes, dessinée devant le ciel
 - `sons.js` : les sons, calculés en direct, sans fichier audio
 - `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages quatre fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
@@ -226,7 +229,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 
 ### Contributeurs
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager, relief de Narbonne à l'échelle, nuages de la nuit dans le respect de la vie privée, alertes quand un robot tombe en panne, et mêmes lieux que dans Le puits de Mímir.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager, relief de Narbonne à l'échelle, nuages de la nuit dans le respect de la vie privée, alertes quand un robot tombe en panne, mêmes lieux que dans Le puits de Mímir, et neige des fêtes.
 - **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots, les essais, la veille, et les idées du ciel à venir : comète, rapprochements, meilleure nuit, aurores, compte à rebours.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.

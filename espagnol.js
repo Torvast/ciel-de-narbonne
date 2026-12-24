@@ -67,7 +67,7 @@ window.TEXTES.es = {
     traceAide: 'El punto que sobrevuela en este momento y, en línea de puntos, su próxima vuelta. La parte oscura está de noche.', rendezvous: 'Otras citas en el espacio', amarres: 'Naves acopladas en este momento', amarre: (n, k) => `${n}: ${k === 'cargo' ? 'carguero de abastecimiento' : 'nave para tripulación'}`,
     tirsNote: 'Horas del lugar elegido. Un despegue suele retrasarse unas horas o unos días.', tirsLoin: ' Ninguno se ve desde el lugar elegido: las bases están demasiado lejos.', tirsPres: b => ` Desde el lugar elegido, con tiempo despejado, se puede ver subir un cohete lanzado desde: ${b}.`, tirsDate: (d, h) => `, consultado el ${d} a las ${h}.`,
     passeCourt: (h, m, f) => `sube a ${h}° ${m}, hasta las ${f}`, passeAucun: 'Desde aquí, no', passeAucunAide: 'Ningún paso a simple vista en los próximos días. Ver la ficha',
-    vies: 'Vidas de estrellas', meteores: 'Estrellas fugaces', explosions: 'Cuando explotaron estrellas',
+    vies: 'Vidas de estrellas', meteores: 'Estrellas fugaces', neige: 'Nieve', explosions: 'Cuando explotaron estrellas',
     types: { comete: 'Cometas', naissance: 'Nacimientos de estrellas', fin: 'Estrellas muertas', explosion: 'Explosiones', naine: 'Enanas rojas', trou: 'Agujeros negros' },
     alors: m => `Visible a simple vista aquella noche, magnitud ${m}.`, auMieux: m => 'Magnitud ' + m + ' en su máximo',
     ailleurs: (a, b) => `Demasiado bajo desde ${a}: ahora estás en ${b}. `,
