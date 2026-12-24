@@ -35,7 +35,12 @@ jobs:
         run: |
           python3 -m venv /tmp/essais
           /tmp/essais/bin/pip install --quiet playwright==1.63.0
-          /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }}
+          # il arrive que ce téléchargement reste bloqué : on le coupe et on recommence, deux fois au plus
+          for essai in 1 2 3; do
+            timeout --kill-after=10 240 /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }} && exit 0
+            echo "::warning::Installation bloquée ou ratée, essai $essai sur 3"
+          done
+          exit 1
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
   prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
