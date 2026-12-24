@@ -212,7 +212,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 
 ### Contributeurs
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager et relief de Narbonne à l'échelle.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager, relief de Narbonne à l'échelle, nuages de la nuit dans le respect de la vie privée, et alertes quand un robot tombe en panne.
 - **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots et les essais.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.

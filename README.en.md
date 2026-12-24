@@ -170,7 +170,7 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 
 ### Contributors
 
-- **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas: shooting stars, the life and death of stars, black holes, real photos, three-dimensional views, sounds, the zodiac, satellites and stations, launches and their “Events” button, time speeds, Starlink and Amazon Leo trains, the robots, Spanish, the choice of cities and events to add to a calendar.
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas: shooting stars, the life and death of stars, black holes, real photos, three-dimensional views, sounds, the zodiac, satellites and stations, launches and their “Events” button, time speeds, Starlink and Amazon Leo trains, the robots, Spanish, the choice of cities, events to add to a calendar, photos of stations and rockets, images to share, Narbonne's true-to-scale skyline, the night's clouds with privacy respected, and alerts when a robot breaks down.
 - **[Claude](https://github.com/claude)**, Anthropic's AI: the original idea, the design, the calculations, the texts in all three languages, the code, the robots and the tests.
 
 Commits signed `github-actions[bot]` come from the robot that refreshes the data.
