@@ -19,7 +19,8 @@ const API = window.nuages = {
   // pourcentage de ciel couvert à un instant, entre deux valeurs voisines ; null hors de la prévision
   a: (id, x) => {
     const d = API.donnees, L = d?.villes[id]; if (!L) return null;
-    const k = (x - d.debut) / 36e5 / d.pas, i = Math.floor(k); if (k < 0 || k > L.length - 1) return null;
+    const n = (d.nombre || L.length) - 1, h = (x - d.debut) / 36e5, k = h <= n * d.pas ? h / d.pas : n + (h - n * d.pas) / (d.pas2 || 6); // toutes les 3 h, puis toutes les 6 h
+    const i = Math.floor(k); if (k < 0 || k > L.length - 1) return null;
     return L[i] + (L[Math.min(i + 1, L.length - 1)] - L[i]) * (k - i);
   }
 };

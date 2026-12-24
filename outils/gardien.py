@@ -46,12 +46,18 @@ def agenda():
 
 def nuages():
     j = json.loads((ICI / 'nuages.json').read_text('utf-8'))
-    assert len(j['villes']) >= 150 and all(len(v) >= 16 and all(isinstance(n, int) and 0 <= n <= 100 for n in v) for v in j['villes'].values()), 'prévision incomplète'
+    assert len(j['villes']) >= 150 and all(len(v) == j['nombre'] + 18 and all(isinstance(n, int) and 0 <= n <= 100 for n in v) for v in j['villes'].values()), 'prévision incomplète'
     return datetime.datetime.fromisoformat(j['passe'].replace('Z', '+00:00'))
 
 
+def aurores():
+    j = json.loads((ICI / 'aurores.json').read_text('utf-8'))
+    assert len(j['kp']) >= 12 and all(0 <= k <= 9 for _, k in j['kp']), 'prévision incomplète'
+    return datetime.datetime.fromisoformat(j['releve'].replace('Z', '+00:00'))
+
+
 # fichier, nom, contrôle, âge en heures à partir duquel on relance, puis on alerte
-FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26), ('nuages.json', 'Nuages', nuages, 18, 30)]
+FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26), ('nuages.json', 'Nuages', nuages, 18, 30), ('aurores.json', 'Aurores', aurores, 18, 30)]
 relance, alertes = [], []
 for f, nom, controle, tard, grave in FICHIERS:
     try:
@@ -101,12 +107,12 @@ def arrete(robot):
     return gh('api', f'repos/{DEPOT}/actions/workflows/{robot}', '--jq', '.state') == 'disabled_manually'
 
 
-for robot, siens in (('nuages.yml', [n for n in relance if n == 'Nuages']), ('satellites.yml', [n for n in relance if n != 'Nuages'])):
+for robot, siens in (('nuages.yml', [n for n in relance if n in ('Nuages', 'Aurores')]), ('satellites.yml', [n for n in relance if n not in ('Nuages', 'Aurores')])):
     if not siens:
         continue
     if arrete(robot):
         note(f'{robot} a été arrêté à la main : rien n\'est relancé, aucun ticket.')
-        alertes = [a for a in alertes if ('nuages.json' in a) != (robot == 'nuages.yml')]
+        alertes = [a for a in alertes if ('nuages.json' in a or 'aurores.json' in a) != (robot == 'nuages.yml')]
         relance = [n for n in relance if n not in siens]
     else:
         note('Robot relancé pour : ' + ', '.join(siens) + '.')

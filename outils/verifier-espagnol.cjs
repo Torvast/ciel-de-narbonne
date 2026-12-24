@@ -4,7 +4,7 @@
    SPDX-License-Identifier: MIT */
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..') + '/';
 global.window = global; global.dit = (fr, en) => en;
-for (const f of ['textes', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'espace', 'stations', 'lancements']) require(D + f + '.js');
+for (const f of ['textes', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'espace', 'stations', 'lancements', 'cometes']) require(D + f + '.js');
 const L = new Map(), vus = new Set(), note = (fr, en) => { if (typeof en === 'string' && /\p{L}/u.test(en) && !L.has(en)) L.set(en, fr) };
 const paire = a => Array.isArray(a) && a.length === 2 && a.every(x => typeof x === 'string') && !/^https?:/.test(a[1]) && !/^#/.test(a[0]);
 const fouille = o => { // objets { fr, en }, { tfr, ten } et paires [français, anglais]

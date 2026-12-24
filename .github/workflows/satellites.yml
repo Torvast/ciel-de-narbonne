@@ -10,7 +10,7 @@ on:
   workflow_dispatch: # bouton « Run workflow »
   push:
     branches: [main]
-    paths: ['.github/workflows/satellites.yml', 'outils/rafraichir-*.py']
+    paths: ['.github/workflows/satellites.yml', 'outils/rafraichir-satellites.py', 'outils/rafraichir-lancements.py', 'outils/rafraichir-trains.py', 'outils/agenda_decollages.py']
 
 permissions:
   contents: read

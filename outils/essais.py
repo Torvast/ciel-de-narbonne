@@ -104,6 +104,52 @@ with sync_playwright() as p:
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' nuages')
         c.close()
 
+    # la semaine, les aurores, la comète, les rapprochements et les comptes à rebours : horloge et données fixes
+    t = datetime.datetime(2027, 1, 14, 10, tzinfo=datetime.timezone.utc)
+    iso = lambda d: f'{d:%Y-%m-%dT%H:%MZ}'
+    semaine = [100] * 12 + [0] * 8 + [80] * 18  # couvert ce soir, dégagé le lendemain
+    fauxN = json.dumps({'passe': iso(t - datetime.timedelta(hours=4)), 'debut': iso(t), 'pas': 3, 'nombre': 20, 'pas2': 6, 'villes': {v: semaine for v in base['villes']}})
+    fauxA = lambda kp: json.dumps({'source': 'NOAA SWPC', 'releve': iso(t), 'pas': 3, 'kp': [[iso(t + datetime.timedelta(hours=3 * k - 1)), kp] for k in range(24)]})
+    for l, lieu, kp, possible, demain in (('fr', 'narbonne', 4, False, 'Mieux vaut'), ('en', 'tromso', 4, True, 'Better wait'), ('es', 'paris', 8.7, True, 'Mejor esperar')):
+        def prepare(q):
+            q.clock.install(time=t)
+            q.route('**/nuages.json*', lambda r: r.fulfill(body=fauxN, content_type='application/json'))
+            q.route('**/aurores.json*', lambda r: r.fulfill(body=fauxA(kp), content_type='application/json'))
+        c, q = ouvre('?lang=' + l, avant=prepare)
+        if lieu != 'narbonne':  # la ville déjà choisie
+            q.evaluate("v=>{const s=document.querySelector('#place');s.value=v;s.dispatchEvent(new Event('change'))}", lieu)
+        q.wait_for_timeout(3500)
+        phrase = q.inner_text('#card')
+        verifie('une meilleure nuit que ce soir', demain in phrase, l + ' ' + phrase[-120:])
+        verifie('aurore dans la phrase', ('auror' in phrase) == possible, l + ' ' + phrase[-200:])
+        verifie('bouton des aurores', q.locator('#aurores').is_visible() == possible, l)
+        clic(q, '#nuages')
+        verifie('les sept soirées', q.locator('#corps .liste button').count() >= 6 and q.locator('#corps .mieux').count() == 1, l)
+        q.keyboard.press('Escape')
+        if possible:
+            clic(q, '#aurores')
+            verifie('aurores heure par heure', q.locator('.aur li').count() >= 3 and 'NOAA' in q.inner_text('#corps'), l)
+            q.keyboard.press('Escape')
+        clic(q, '#fus')
+        q.wait_for_timeout(1500)
+        e = q.inner_text('#corps')
+        verifie('le ciel à venir', 'Encke' in e and '2027' in e and bool(re.search(r'\d\s?%', e)) and '°' in e, l + ' ' + e[:300])
+        verifie('compte à rebours', q.locator('#corps .reb').count() >= 3 and all(x.strip() for x in q.locator('#corps .reb').all_inner_texts()), l)
+        q.evaluate("[...document.querySelectorAll('#corps li')].find(e=>/Encke/.test(e.textContent)).querySelector('button').click()")
+        q.wait_for_timeout(1500)
+        verifie('la comète se montre', 'Encke' in q.inner_text('#card'), l + ' ' + q.inner_text('#card')[:120])
+        for k in range(12):  # chaque nuit à ne pas manquer s'ouvre, étoiles et comète comprises
+            clic(q, '#more')
+            q.wait_for_function("document.querySelectorAll('#best .l').length>3", timeout=20000)
+            q.evaluate("k=>{const L=document.querySelectorAll('#best .l');L[k%L.length].click()}", k)
+            q.wait_for_timeout(250)
+            q.keyboard.press('Escape')
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' ciel à venir')
+        c.close()
+    c, q = ouvre('?voir=Encke')
+    verifie('lien direct vers la comète', 'Encke' in q.inner_text('body'))
+    c.close()
+
     # 2. les liens directs, y compris abîmés ou périmés
     for s in ('?voir=evenements', '?voir=eclipse#narbonne-2027-08-01-1059', '?voir=Saturn', '?voir=sat25544#narbonne-2027-03-10-2000', '?voir=train1999-001', '?voir=%E0%A4%A', '?voir=%3Cimg%3E', '#tromso-2026-06-21-0100', '#ville-inconnue-2026-13-45-9999', '#la-reunion-1866-05-12-2300'):
         c, q = ouvre(s)

@@ -166,6 +166,7 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `bluewalker.webp` | A. Block/IAU CPS | CC BY 4.0 | <https://commons.wikimedia.org/wiki/File:BlueWalker_3_near_Vega_on_20_November_2022_(ann22033d).jpg> |
 | `oao-2.webp` | NASA | NASA | <https://commons.wikimedia.org/wiki/File:Orbiting_Astronomical_Observatory_2.jpg> |
 | `terra-neige.webp` | NASA/Jeff Schmaltz, MODIS Rapid Response Team | NASA | <https://earthobservatory.nasa.gov/images/42237/snow-across-great-britain> |
+| `encke.webp` | NASA/JPL-Caltech/M. Kelley (Univ. of Minnesota) | NASA | <https://images.nasa.gov/details/PIA07222> |
 | `lever-de-terre.webp` | NASA/Bill Anders | NASA | <https://images.nasa.gov/details/as08-14-2383> |
 | `carte-lune.webp` | NASA/GSFC Scientific Visualization Studio, sonde LRO | NASA | <https://svs.gsfc.nasa.gov/4720> |
 | `carte-mercure.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | NASA | <https://images.nasa.gov/details/PIA16298> |
@@ -188,4 +189,7 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 
 - `lancements.json` : calendrier spatial tiré de [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs, libre d'accès. Seuls les faits sont gardés (dates, noms, lieux).
 - `nuages.json` : nébulosité calculée pour chaque lieu d'après le [Global Forecast System de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), données ouvertes à tous et utilisables librement. Ce sont des valeurs dérivées (interpolées et arrondies), pas les données d'origine. La NOAA n'est ni partenaire ni garante de ce projet.
+- `aurores.json` : indice Kp prévu par le [centre de météo de l'espace de la NOAA](https://www.swpc.noaa.gov/), domaine public. La NOAA n'est ni partenaire ni garante de ce projet.
+- `aurores.js` : latitudes magnétiques calculées par `outils/latitudes-magnetiques.py` d'après le modèle international [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field), avec [ppigrf](https://github.com/IAGA-VMOD/ppigrf) (MIT), qui n'est pas inclus ici.
+- `cometes.js` : éléments orbitaux de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA) et formule d'éclat publiée par la British Astronomical Association. Seuls des faits et des nombres sont repris.
 - `terres.json` : côtes de [Natural Earth](https://www.naturalearthdata.com/), domaine public, d'après le paquet [world-atlas](https://github.com/topojson/world-atlas) (ISC), arrondies au demi-degré.

@@ -1,7 +1,8 @@
-# Quatre fois par jour : nuages.json, la couverture nuageuse prévue pour chaque lieu de la page, d'après le modèle GFS de la NOAA (utilisation libre).
-# Un robot à part : s'il tombe en panne, la phrase du soir dit simplement « Par ciel dégagé », et le reste de la page n'en sait rien.
-# Pour l'arrêter : onglet Actions, « Prévisions des nuages », menu …, Disable workflow.
-name: Prévisions des nuages
+# Quatre fois par jour, deux prévisions de la NOAA (utilisation libre) : nuages.json, la couverture nuageuse de chaque lieu de la page sur une semaine,
+# et aurores.json, l'activité magnétique sur trois jours, qui dit jusqu'où descendent les aurores.
+# Un robot à part : s'il tombe en panne, la phrase du soir dit simplement « Par ciel dégagé », sans aurores, et le reste de la page n'en sait rien.
+# Pour l'arrêter : onglet Actions, « Nuages et aurores », menu …, Disable workflow.
+name: Nuages et aurores
 
 on:
   schedule:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch: # bouton « Run workflow »
   push:
     branches: [main]
-    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'lieux.js']
+    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'outils/rafraichir-aurores.py', 'lieux.js']
 
 permissions:
   contents: read
@@ -25,21 +26,25 @@ jobs:
       pages: write # pour demander la remise en ligne du site, rien de plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Télécharger et contrôler les prévisions
+      - name: Télécharger et contrôler les prévisions de nuages
         id: nuages
         run: python3 outils/rafraichir-nuages.py
+      - name: Télécharger et contrôler la prévision des aurores
+        id: aurores
+        if: ${{ !cancelled() }}
+        run: python3 outils/rafraichir-aurores.py
       - name: Prévisions en retard, la NOAA n'a pas répondu comme prévu
-        if: ${{ !cancelled() && steps.nuages.outputs.etat == 'rate' }}
+        if: ${{ !cancelled() && (steps.nuages.outputs.etat == 'rate' || steps.aurores.outputs.etat == 'rate') }}
         run: echo "La page garde les prévisions précédentes, puis n'en montre plus."
       - name: Enregistrer les prévisions et remettre le site en ligne
-        if: ${{ !cancelled() && steps.nuages.outputs.etat == 'nouveau' }}
+        if: ${{ !cancelled() && (steps.nuages.outputs.etat == 'nouveau' || steps.aurores.outputs.etat == 'nouveau') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nuages.json
-          git commit -m "Nuages du $(date -u +"%d/%m/%Y, %H h %M UTC")"
+          git add nuages.json aurores.json
+          git commit -m "Nuages et aurores du $(date -u +"%d/%m/%Y, %H h %M UTC")"
           git pull --rebase origin main
           git push origin HEAD:main
           # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande

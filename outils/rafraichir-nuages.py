@@ -1,6 +1,6 @@
 """Prévisions de nuages pour les lieux de la page, d'après le modèle GFS de la NOAA, dans nuages.json.
 Données : NOAA Global Forecast System, https://registry.opendata.aws/noaa-gfs-bdp-pds (utilisation libre, sans compte ni clé).
-Le script ne télécharge que le champ « nébulosité totale » (0,8 Mo sur 500 par échéance), toutes les trois heures, sur deux nuits,
+Le script ne télécharge que le champ « nébulosité totale » (0,8 Mo sur 500 par échéance), toutes les trois heures sur deux nuits, puis toutes les six heures jusqu'à une semaine,
 et en tire un pourcentage par lieu : ce fichier n'est donc plus la donnée d'origine de la NOAA.
 Rien n'est remplacé si une échéance manque ou paraît douteuse. Aucun paquet à installer.
 Usage : python3 outils/rafraichir-nuages.py [dossier contenant f000.grib2, f003.grib2…, pour un essai sans réseau]
@@ -11,6 +11,8 @@ ICI = pathlib.Path(__file__).resolve().parent.parent
 FICHIER = ICI / 'nuages.json'
 BASE = 'https://noaa-gfs-bdp-pds.s3.amazonaws.com/'
 PAS, NOMBRE = 3, 20  # une valeur toutes les trois heures, pendant 57 heures
+PAS2, NOMBRE2 = 6, 18  # puis toutes les six heures : 165 heures en tout, soit les six ou sept prochaines nuits
+ECHEANCES = [i * PAS for i in range(NOMBRE)] + [(NOMBRE - 1) * PAS + (i + 1) * PAS2 for i in range(NOMBRE2)]
 utc = datetime.timezone.utc
 maintenant = datetime.datetime.now(utc)
 
@@ -153,7 +155,7 @@ def derniere():  # la passe la plus récente dont la dernière échéance utile 
     for _ in range(5):
         h0 = max(3, int((maintenant - p).total_seconds() // 3600 // PAS * PAS))
         try:
-            index(p, h0 + PAS * (NOMBRE - 1))
+            index(p, h0 + ECHEANCES[-1])
             return p, h0
         except urllib.error.HTTPError as e:
             if e.code not in (403, 404):
@@ -168,12 +170,13 @@ def principal(dossier=None):
         passe, h0 = None, 0
     else:
         passe, h0 = derniere()
-        if FICHIER.exists() and json.loads(FICHIER.read_text('utf-8')).get('passe') == f'{passe:%Y-%m-%dT%H:%MZ}':
+        vieux = json.loads(FICHIER.read_text('utf-8')) if FICHIER.exists() else {}
+        if vieux.get('passe') == f'{passe:%Y-%m-%dT%H:%MZ}' and vieux.get('pas2') == PAS2:
             note(f'Nuages : rien de plus récent que la passe du {passe:%d/%m/%Y à %H h} UTC.')
             return 'rien'
     villes = {i: [] for i, *_ in L}
-    for n in range(NOMBRE):
-        h = h0 + n * PAS
+    for e in ECHEANCES:
+        h = h0 + e
         if dossier:
             b = (pathlib.Path(dossier) / f'f{h:03d}.grib2').read_bytes()
         else:
@@ -188,11 +191,11 @@ def principal(dossier=None):
     debut = passe + datetime.timedelta(hours=h0)
     if len({tuple(v) for v in villes.values()}) < len(villes) * .7:
         raise ValueError('trop de lieux au même ciel')
-    T = '{"source":"d\'après NOAA GFS 0,25°","passe":"%s","debut":"%s","pas":%d,"villes":{\n%s}}\n' % (
-        f'{passe:%Y-%m-%dT%H:%MZ}', f'{debut:%Y-%m-%dT%H:%MZ}', PAS, ',\n'.join(f'"{i}":{json.dumps(v, separators=(",", ":"))}' for i, v in villes.items()))
+    T = '{"source":"d\'après NOAA GFS 0,25°","passe":"%s","debut":"%s","pas":%d,"nombre":%d,"pas2":%d,"villes":{\n%s}}\n' % (
+        f'{passe:%Y-%m-%dT%H:%MZ}', f'{debut:%Y-%m-%dT%H:%MZ}', PAS, NOMBRE, PAS2, ',\n'.join(f'"{i}":{json.dumps(v, separators=(",", ":"))}' for i, v in villes.items()))
     json.loads(T)
     FICHIER.write_text(T, 'utf-8')
-    note(f'Nuages : {len(L)} lieux, passe du {passe:%d/%m/%Y à %H h} UTC, prévisions jusqu’au {debut + datetime.timedelta(hours=PAS * (NOMBRE - 1)):%d/%m à %H h} UTC.')
+    note(f'Nuages : {len(L)} lieux, passe du {passe:%d/%m/%Y à %H h} UTC, prévisions jusqu’au {debut + datetime.timedelta(hours=ECHEANCES[-1]):%d/%m à %H h} UTC.')
     return 'nouveau'
 
 

@@ -2,7 +2,7 @@
 
 *[Read this in English](README.en.md) · [Leer en español](README.es.md)*
 
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbites et décollages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Gardien des données](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Prévisions des nuages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Banc d'essai](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbites et décollages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Gardien des données](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Nuages et aurores](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Banc d'essai](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
 
 Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonne, ou d'ailleurs, calculé pour la nuit de ton choix.
 
@@ -16,6 +16,9 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **Le ciel à venir** : la comète Encke de janvier 2027, les rapprochements de la Lune et des planètes, et le compte à rebours de l'éclipse du 2 août 2027, dans « Événements ».
+- **La meilleure nuit de la semaine** : sept soirées comparées, nuages, Lune et choses à voir.
+- **Les aurores**, prévues d'après la NOAA et dessinées dans le ciel quand elles sont possibles.
 - **Les nuages de la nuit** : dans la phrase du soir et heure par heure, pour les 161 villes, d'après la NOAA.
 - **Le ciel à partager** : une image au format story, publication, carré ou paysage, fabriquée sur ton appareil.
 - **La soirée en une phrase**, dès l'ouverture : la Lune, puis ce qui vaut la peine de lever les yeux.
@@ -38,7 +41,9 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 
 ## Ce qu'on peut y faire
 
-- Savoir en une phrase si la soirée vaut le coup d'œil : la Lune, les passages de stations, les planètes, les pluies d'étoiles filantes. Les nuages prévus sont annoncés, avec la prochaine éclaircie ; le bouton « Nuages » les donne heure par heure.
+- Savoir en une phrase si la soirée vaut le coup d'œil : la Lune, les passages de stations, les planètes, les pluies d'étoiles filantes. Les nuages prévus sont annoncés, avec la prochaine éclaircie ; le bouton « Nuages » les donne heure par heure. Il compare aussi les sept prochaines soirées, et si ce soir est bouché, la phrase dit quelle nuit attendre.
+- Chercher la comète Encke, visible aux jumelles en janvier 2027 si elle tient ses promesses : le bouton « Événements » mène à la meilleure soirée depuis ton lieu.
+- Savoir quand la Lune ou deux planètes se frôlent, et si une aurore est possible cette nuit, là où tu es ou ailleurs.
 - Suivre la visite guidée « À voir cette nuit » : jusqu'à huit astres choisis selon le lieu, la saison, la Lune et la lumière des villes, avec l'heure, la direction et un conseil pour chacun.
 - Faire défiler la nuit avec le curseur, du coucher au lever du Soleil.
 - Passer « Dans le puits » : [Le puits de Mímir](https://github.com/Torvast/puits-de-mimir) montre le même ciel, au même instant, reflété dans l'eau.
@@ -94,7 +99,7 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche.
 
 Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que tu choisisses une application, aucun module de réseau social n'est chargé, et ta position exacte n'y figure pas : seule la ville la plus proche entre dans le lien.
 
@@ -108,7 +113,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
 | Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies quatre fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
-| Nuages | Nébulosité totale du modèle [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), mailles d'environ 28 km, une valeur toutes les trois heures, moyenne des quatre points voisins (`nuages.json`, quatre fois par jour). C'est une tendance. Les voiles fins comptent comme des nuages. Une prévision de plus d'un jour et demi n'est plus montrée |
+| Nuages | Nébulosité totale du modèle [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), mailles d'environ 28 km, une valeur toutes les trois heures pendant deux jours et demi, puis toutes les six heures jusqu'à une semaine, moyenne des quatre points voisins (`nuages.json`, quatre fois par jour). C'est une tendance. Les voiles fins comptent comme des nuages. Une prévision de plus d'un jour et demi n'est plus montrée |
 | Trains de satellites | Orbites de CelesTrak, relevées deux fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
 | Tous les satellites des grands réseaux | Positions approchées : orbite supposée ronde, relevée une fois par jour (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
 | Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes |
@@ -126,6 +131,10 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Étoiles en 3D | Couleur tirée de la température mesurée, un peu renforcée ; durée du tour mesurée pour les naines rouges. Taches et bulles inventées |
 | Couples d'étoiles en 3D | Forme de l'étoile (lobe de Roche) et chute du gaz calculées à partir des masses publiées. Disque simplifié |
 | Trous noirs en 3D | Trajets de lumière calculés selon la relativité générale, sans rotation du trou noir. Le fond est le ciel de la page. Couleur du disque inventée |
+| Comète Encke | Position calculée d'après les éléments orbitaux du [JPL](https://ssd.jpl.nasa.gov/horizons/), à 1,1 seconde d'arc près sur quinze dates contrôlées entre décembre 2026 et mars 2027. L'éclat suit la formule de la [British Astronomical Association](https://britastro.org/) : c'est une prévision, à une ou deux magnitudes près. Sa queue est dessinée du bon côté, à l'opposé du Soleil, mais bien plus visible que la vraie |
+| Rapprochements | Calculés vus de ton lieu, pendant la nuit et astres levés. Lune à moins de 5°, planètes entre elles à moins de 2° |
+| Meilleure nuit de la semaine | Une note du projet : surtout les nuages, puis la Lune et ce qu'il y a à voir. Au-delà de trois jours, une prévision de nuages est fragile |
+| Aurores | Indice Kp prévu par la [NOAA](https://www.swpc.noaa.gov/products/planetary-k-index) (`aurores.json`, quatre fois par jour), comparé à la latitude magnétique de chaque lieu (modèle IGRF). Les seuils sont prudents et propres au projet. Le voile dessiné est inventé, sauf sa direction et sa hauteur |
 | La Lune et les planètes en 3D | Face visible, éclairage, inclinaison et anneaux calculés pour l'heure affichée. Surfaces d'après les cartes de LRO, MESSENGER, Magellan, Viking, Cassini, Voyager et Galileo. Les nuages de Jupiter datent de décembre 2000 |
 | Saturne en 3D | Éclat des anneaux et bandes mesurés sur des photos de Cassini, opacité des anneaux approchée. Pas de petits nuages : aucune carte libre et réelle n'existe |
 | Vénus, Uranus et Neptune en 3D | Couleur réaliste, dessin des nuages inventé |
@@ -180,6 +189,8 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages quatre fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
 - `nuages.js` et `nuages.json` : les nuages prévus. Un robot à part (`.github/workflows/nuages.yml`, `outils/rafraichir-nuages.py`) les prépare quatre fois par jour, sans aucun paquet à installer
+- `aurores.js` et `aurores.json` : où une aurore est possible. Le même robot relève l'indice magnétique (`outils/rafraichir-aurores.py`) ; `outils/latitudes-magnetiques.py` a servi à calculer la latitude magnétique des villes
+- `cometes.js` : l'orbite et l'éclat prévu de la comète Encke
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Toutes les deux heures, il vérifie l'âge et la forme de ces données, que le site les sert bien et que chaque robot démarre encore seul. Il relance ce qui a pris du retard
 - `outils/alerte.py` : l'alerte commune aux robots. Une panne, un retard qui dure ou un robot muet ouvre un ticket au nom du propriétaire, que GitHub prévient ; le ticket se referme seul. Pour essayer l'alerte : onglet Actions, « Gardien des données », « Run workflow », case « Envoyer une alerte d'essai »
@@ -213,7 +224,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 ### Contributeurs
 
 - **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager, relief de Narbonne à l'échelle, nuages de la nuit dans le respect de la vie privée, et alertes quand un robot tombe en panne.
-- **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots et les essais.
+- **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots, les essais, la veille, et les idées du ciel à venir : comète, rapprochements, meilleure nuit, aurores, compte à rebours.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.
 
@@ -227,5 +238,7 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Horizon de Narbonne : altitudes [RGE ALTI de l'IGN](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0
 - Côtes du planisphère : [Natural Earth](https://www.naturalearthdata.com/), domaine public
 - Nuages : calculés d'après le [Global Forecast System de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), données d'utilisation libre. La NOAA ne cautionne pas ce projet
+- Aurores : indice Kp prévu par le [centre de météo de l'espace de la NOAA](https://www.swpc.noaa.gov/), domaine public ; champ magnétique d'après le modèle [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field), calculé avec [ppigrf](https://github.com/IAGA-VMOD/ppigrf), licence MIT
+- Comète : éléments orbitaux de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), formule d'éclat de la [British Astronomical Association](https://britastro.org/)
 - Satellites : orbites de [CelesTrak](https://celestrak.org/) (T.S. Kelso), calcul par [satellite.js](https://github.com/shashwatak/satellite-js), licence MIT
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)
