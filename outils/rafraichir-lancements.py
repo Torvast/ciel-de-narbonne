@@ -5,6 +5,8 @@ Usage : python3 outils/rafraichir-lancements.py [dossier de fichiers déjà tél
 SPDX-License-Identifier: MIT"""
 import datetime, json, os, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
 
+from agenda_decollages import ecrire_agenda
+
 API = 'https://ll.thespacedevs.com/2.3.0/'
 APPELS = {'ll': 'launches/upcoming/?format=json&limit=60&mode=detailed&hide_recent_previous=true',
           'ev': 'events/upcoming/?format=json&limit=30&mode=normal',
@@ -126,7 +128,7 @@ try:
         T = '{"releve":%s,\n"amarres":%s,\n"evenements":[\n%s],\n"lancements":[\n%s]}\n' % (json.dumps(neuf['releve']), json.dumps(Q, ensure_ascii=False), ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in E), ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in L))
         json.loads(T)
         FICHIER.write_text(T, 'utf-8')
-        note(f'Calendrier spatial : {len(L)} décollages, {len(E)} rendez-vous.')
+        note(f'Calendrier spatial : {len(L)} décollages, {len(E)} rendez-vous, {ecrire_agenda()} décollages dans l’agenda à suivre.')
         ecrire('GITHUB_OUTPUT', 'etat=nouveau')
 except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError, AttributeError, OSError) as e:
     print(f'::warning::Calendrier spatial non rafraîchi : {type(e).__name__} {e}')

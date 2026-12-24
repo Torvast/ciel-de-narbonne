@@ -58,8 +58,14 @@ def lancements():
     return datetime.datetime.fromisoformat(j['releve'].replace('Z', '+00:00'))
 
 
+def agenda():
+    t = (ICI / 'decollages.ics').read_text('utf-8')
+    assert t.startswith('BEGIN:VCALENDAR') and t.rstrip().endswith('END:VCALENDAR') and t.count('BEGIN:VEVENT') >= 1, 'agenda vide ou coupé'
+    return datetime.datetime.strptime(t.split('DTSTAMP:')[1][:16], '%Y%m%dT%H%M%SZ').replace(tzinfo=utc)
+
+
 # fichier, nom, contrôle, âge en heures à partir duquel on relance, puis on alerte
-FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 24, 60), ('trains.csv', 'Trains de satellites', trains, 24, 60), ('essaims.bin', 'Grands réseaux', essaims, 44, 100), ('lancements.json', 'Décollages', lancements, 24, 60)]
+FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 24, 60), ('trains.csv', 'Trains de satellites', trains, 24, 60), ('essaims.bin', 'Grands réseaux', essaims, 44, 100), ('lancements.json', 'Décollages', lancements, 24, 60), ('decollages.ics', 'Agenda des décollages', agenda, 24, 60)]
 relance, alertes = [], []
 for f, nom, controle, tard, grave in FICHIERS:
     try:

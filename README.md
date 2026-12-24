@@ -2,7 +2,7 @@
 
 *[Read this in English](README.en.md) · [Leer en español](README.es.md)*
 
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbites et décollages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Gardien des données](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbites et décollages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Gardien des données](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Banc d'essai](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
 
 Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonne, ou d'ailleurs, calculé pour la nuit de ton choix.
 
@@ -47,11 +47,16 @@ Et dans le panneau « Plus » :
 - Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une étoile, les quatre lunes de Jupiter à l'octave, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
+- Ajouter un rendez-vous à son agenda : passage de station ou de train, éclipse, étoiles filantes, décollage. Le lien du rendez-vous rouvre la page au bon moment, et l'heure d'un passage y est recalculée.
+- S'abonner à tous les décollages dont l'heure est connue, avec l'adresse `https://torvast.github.io/ciel-de-narbonne/decollages.ics` : quand une date glisse, l'agenda se corrige à sa prochaine lecture.
+- Garder une carte postale du ciel affiché, avec le lieu, la date et l'heure.
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
 
 La page existe en français, en anglais et en espagnol. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
 
 Au clavier, les flèches tournent la vue ; `+` et `-` zooment.
+
+Il faut un navigateur de 2022 ou plus récent : Safari 15.4, Firefox 98, Chrome 87 ou leurs équivalents.
 
 Après une première visite, la page fonctionne aussi sans réseau. Les photos y restent visibles une fois ouvertes. On peut l'installer depuis le menu du navigateur (« Ajouter à l'écran d'accueil »).
 
@@ -59,7 +64,7 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche.
 
 ## Ce qui est exact, ce qui ne l'est pas
 
@@ -122,6 +127,8 @@ Puis ouvrir <http://localhost:8000>.
 
 Pour ajouter une ville, ajoute une ligne dans `lieux.js` : identifiant, nom, titre, latitude, longitude, fuseau horaire, puis noms anglais et espagnol s'ils diffèrent. Pour lui donner un paysage, ajoute une entrée dans `LAND`, dans `index.html`.
 
+`python3 outils/essais.py chromium` (ou `firefox`, `webkit`) ouvre la page dans un vrai navigateur et la secoue : langues, liens directs, agenda, tailles d'écran, gestes au hasard. GitHub le fait dans les trois moteurs à chaque modification et une fois par semaine (`.github/workflows/essais.yml`).
+
 Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui manque en espagnol.
 
 ## Fichiers
@@ -141,6 +148,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Deux fois par jour, il vérifie l'âge et la forme de ces données, et que le site les sert bien. Il relance le premier s'il a pris du retard, et ouvre un ticket si le retard dure
 - `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère
+- `agenda.js` : les rendez-vous à ajouter à son agenda. `decollages.ics`, l'agenda auquel on s'abonne, est refait à chaque relevé par `outils/agenda_decollages.py`
 - `stations.js` et `images/*.bin` : les fiches des stations et des vaisseaux, et leurs modèles 3D (fabriqués par `outils/generer-modeles.py` et `outils/generer-modeles-histoire.py`)
 - `figures.js` : l'histoire des 88 constellations
 - `guide.js` : les astres de la visite guidée et leurs conseils
@@ -167,7 +175,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 
 ### Contributeurs
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol et choix des villes.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes et rendez-vous à mettre dans son agenda.
 - **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code et les robots.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.

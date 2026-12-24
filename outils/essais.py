@@ -1,0 +1,118 @@
+"""Banc d'essai : ouvre la page dans un vrai navigateur et vérifie qu'elle tient debout.
+Usage : python3 outils/essais.py [chromium|firefox|webkit]   (pip install playwright, puis playwright install)
+Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: MIT"""
+import functools, http.server, json, os, pathlib, random, re, sys, threading, time
+from playwright.sync_api import sync_playwright
+
+ICI = pathlib.Path(__file__).resolve().parent.parent
+MOTEUR = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
+GESTES = int(os.environ.get('GESTES', '400'))
+GRAINE = int(os.environ.get('GRAINE', time.time()))
+defauts, bons = [], 0
+
+
+class Muet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Muet, directory=str(ICI)))
+threading.Thread(target=serveur.serve_forever, daemon=True).start()
+ADRESSE = f'http://127.0.0.1:{serveur.server_address[1]}/'
+
+
+def verifie(nom, vrai, detail=''):
+    global bons
+    if vrai:
+        bons += 1
+    else:
+        defauts.append(f'{nom} {detail}'.strip())
+        print('DÉFAUT', nom, detail, flush=True)
+
+
+with sync_playwright() as p:
+    options = {'args': ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']} if MOTEUR == 'chromium' else {}
+    nav = getattr(p, MOTEUR).launch(**options)
+    print(MOTEUR, nav.version, 'graine', GRAINE, flush=True)
+
+    def ouvre(suite='', largeur=390, hauteur=800):
+        c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True)
+        q = c.new_page()
+        q.on('pageerror', lambda e: verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
+        q.on('request', lambda r: verifie('adresse extérieure', False, r.url) if not r.url.startswith((ADRESSE, 'data:', 'blob:')) else None)
+        q.on('response', lambda r: verifie('fichier absent', False, r.url) if r.status >= 400 else None)
+        q.goto(ADRESSE + suite)
+        q.wait_for_function('window.pret===true', timeout=60000)
+        q.wait_for_timeout(1500)
+        return c, q
+
+    clic = lambda q, s: q.evaluate('s=>document.querySelector(s).click()', s)
+
+    # 1. les trois langues : accueil, menu, événements, agenda
+    for l in ('fr', 'en', 'es'):
+        c, q = ouvre('?lang=' + l)
+        verifie('langue', q.evaluate('document.documentElement.lang') == l, l)
+        verifie('titre', len(q.inner_text('#title')) > 5, l)
+        clic(q, '#more')
+        q.wait_for_timeout(3000)
+        verifie('menu', q.locator('.l').count() > 12, l)
+        q.evaluate("document.querySelector('.cal').click()")
+        with q.expect_download() as d:
+            clic(q, '#agc a[download]')
+        t = pathlib.Path(d.value.path()).read_bytes()
+        verifie('fichier d\'agenda', t.startswith(b'BEGIN:VCALENDAR\r\n') and t.endswith(b'END:VCALENDAR\r\n') and max(map(len, t.split(b'\r\n'))) <= 75 and re.search(rb'DTSTART:\d{8}T\d{6}Z', t), l)
+        verifie('lien Google', 'action=TEMPLATE' in q.evaluate("document.querySelector('#agc a').href"), l)
+        clic(q, '#agclose')
+        with q.expect_download(timeout=20000) as d:
+            clic(q, '#photo')
+        verifie('carte postale', pathlib.Path(d.value.path()).read_bytes()[:3] == b'\xff\xd8\xff', l)
+        clic(q, '#close')
+        clic(q, '#fus')
+        q.wait_for_timeout(1500)
+        verifie('événements', q.locator('dialog[open]').count() == 1, l)
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), str(q.evaluate('[...(window.manques||[])]'))[:300])
+        c.close()
+
+    # 2. les liens directs, y compris abîmés ou périmés
+    for s in ('?voir=evenements', '?voir=eclipse#narbonne-2027-08-01-1059', '?voir=Saturn', '?voir=sat25544#narbonne-2027-03-10-2000', '?voir=train1999-001', '?voir=%E0%A4%A', '?voir=%3Cimg%3E', '#tromso-2026-06-21-0100', '#ville-inconnue-2026-13-45-9999', '#la-reunion-1866-05-12-2300'):
+        c, q = ouvre(s)
+        verifie('ciel dessiné', q.evaluate("(()=>{const c=document.getElementById('sky'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,v=new Set;for(let i=0;i<d.length;i+=4004)v.add(d[i]+','+d[i+1]+','+d[i+2]);return v.size})()") > 20, s)
+        c.close()
+
+    # 3. rien ne dépasse, du petit téléphone au grand écran
+    for w, h in ((320, 568), (390, 800), (844, 390), (820, 1180), (1400, 900)):
+        c, q = ouvre('?lang=es', w, h)
+        for s in ('', '#more', '#fus'):
+            if s:
+                q.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+                clic(q, s)
+                q.wait_for_timeout(1200)
+            verifie('débordement', q.evaluate("Math.max(document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('dialog[open]')].map(d=>d.scrollWidth-d.clientWidth))") <= 1, f'{w}x{h} {s}')
+        c.close()
+
+    # 4. des gestes au hasard : la graine affichée permet de rejouer la même suite
+    random.seed(GRAINE)
+    for tour in range(4):
+        w, h = random.choice(((390, 800), (844, 390), (1400, 900)))
+        c, q = ouvre(f'?lang={random.choice(("fr", "en", "es"))}#' + random.choice(('narbonne', 'chamonix', 'madrid', 'tromso', 'noumea')) + f'-{random.randint(1900, 2100)}-{random.randint(1, 12):02}-{random.randint(1, 28):02}-{random.randint(0, 23):02}30', w, h)
+        for _ in range(GESTES // 4):
+            if random.random() < .8:
+                q.evaluate("""r=>{const d=[...document.querySelectorAll('dialog[open]')].pop()||document,L=[...d.querySelectorAll('button')].filter(e=>e.offsetParent&&!e.disabled&&!['geo','photo','share','pointe'].includes(e.id));L[Math.floor(r*L.length)]?.click()}""", random.random())
+            else:
+                q.mouse.click(random.random() * w, random.random() * h)
+            q.wait_for_timeout(random.choice((15, 60, 150)))
+        verifie('page vivante', q.evaluate('document.getElementById("title").textContent.length') > 5)
+        c.close()
+    nav.close()
+
+# 5. l'agenda des décollages suit bien le calendrier
+sys.path.insert(0, str(ICI / 'outils'))
+from agenda_decollages import agenda
+verifie('decollages.ics à jour', agenda(json.loads((ICI / 'lancements.json').read_text('utf-8')))[0].encode() == (ICI / 'decollages.ics').read_bytes())
+
+bilan = f'{MOTEUR} : {bons} vérifications réussies, {len(defauts)} défaut(s), graine {GRAINE}'
+print(bilan)
+if os.environ.get('GITHUB_STEP_SUMMARY'):
+    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+        f.write('\n'.join(['### ' + bilan, *('- ' + d for d in defauts)]) + '\n')
+sys.exit(1 if defauts else 0)

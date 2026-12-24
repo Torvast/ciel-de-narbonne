@@ -26,6 +26,8 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 - Apuntar al cielo con el móvil, elegir la luz de las ciudades, resaltar el zodiaco o pasar al modo rojo, que cuida la visión nocturna.
 - Localizar eclipses, lunas llenas, estrellas fugaces y planetas juntos, y seguir un eclipse de Sol visto desde el lugar elegido.
 - Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 92 vistas en tres dimensiones y sonidos calculados.
+- Añadir una cita a tu calendario (un paso de la estación, un eclipse, un despegue), con un enlace que vuelve a abrir la página en el momento justo, o suscribirte a todos los despegues: `https://torvast.github.io/ciel-de-narbonne/decollages.ics`.
+- Guardar una postal del cielo que ves, con el lugar, la fecha y la hora.
 
 La página existe en francés, inglés y español. Sigue el idioma del navegador, y se puede cambiar en el panel «Más».
 
@@ -33,7 +35,7 @@ Después de una primera visita, también funciona sin conexión. Se puede instal
 
 ## Privacidad
 
-Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio.
+Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas.
 
 ## Qué es exacto y qué no
 
@@ -68,7 +70,7 @@ Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la 
 
 El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él el cielo de tu ciudad. Los datos, las tipografías y las fotos conservan su propia licencia, detallada en [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
-- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección, las pruebas, la publicación y muchas de las ideas, entre ellas los satélites, los despegues, los trenes Starlink y Amazon Leo, los robots y el español.
+- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección, las pruebas, la publicación y muchas de las ideas, entre ellas los satélites, los despegues, los trenes Starlink y Amazon Leo, los robots, el español y las citas para el calendario.
 - **[Claude](https://github.com/claude)**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos en los tres idiomas, el código y los robots.
 
 Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=en), muestra el mismo cielo reflejado en el agua de un pozo (en francés e inglés).

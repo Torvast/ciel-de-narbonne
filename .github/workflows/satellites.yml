@@ -1,4 +1,4 @@
-# Quatre fois par jour : satellites.csv (orbites des plus brillants, CelesTrak) et lancements.json (calendrier spatial, Launch Library 2).
+# Quatre fois par jour : satellites.csv (orbites des plus brillants, CelesTrak) et lancements.json (calendrier spatial, Launch Library 2), d'où sort decollages.ics.
 # Deux fois par jour, les trains de satellites (trains.csv) ; une fois par jour, tous ceux des cinq grands réseaux (essaims.bin).
 # GitHub peut retarder ou sauter un passage : chaque script regarde l'âge de son fichier, et le gardien (gardien.yml) relance au besoin.
 # Ce robot ne touche à rien d'autre. Pour l'arrêter : onglet Actions, « Orbites des satellites », menu …, Disable workflow.
@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add satellites.csv lancements.json trains.csv essaims.bin
+          git add satellites.csv lancements.json decollages.ics trains.csv essaims.bin
           git commit -m "Orbites et décollages du $(date -u +"%d/%m/%Y, %H h %M UTC")"
           git pull --rebase origin main
           git push origin HEAD:main

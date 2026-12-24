@@ -1,0 +1,40 @@
+# À chaque modification de la page : on l'ouvre dans les moteurs de Chrome, Firefox et Safari, et on la secoue un peu.
+# Les relevés du robot ne déclenchent rien ; un passage par semaine vérifie que la page va toujours bien avec les données fraîches.
+name: Banc d'essai
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', '.github/workflows/gardien.yml', '.github/workflows/satellites.yml']
+  pull_request:
+  schedule:
+    - cron: '41 5 * * 1' # le lundi, heure UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  traductions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: L'espagnol est-il complet ?
+        run: node outils/verifier-espagnol.cjs
+  navigateurs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        moteur: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Installer le navigateur
+        run: |
+          python3 -m venv /tmp/essais
+          /tmp/essais/bin/pip install --quiet playwright==1.63.0
+          /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }}
+      - name: Essayer la page
+        run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
