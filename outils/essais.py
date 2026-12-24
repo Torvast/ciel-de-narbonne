@@ -150,6 +150,18 @@ with sync_playwright() as p:
     verifie('lien direct vers la comète', 'Encke' in q.inner_text('body'))
     c.close()
 
+    # écrire aux auteurs : le message est prêt, complet, et rien n'est parti
+    for l in ('fr', 'en', 'es'):
+        c, q = ouvre('?lang=' + l + '#madrid-2027-01-20-2100')
+        clic(q, '#more')
+        q.wait_for_timeout(400)
+        q.locator('#avis').click()
+        L = q.evaluate("[...document.querySelectorAll('#corps .acts a')].map(a=>a.href)")
+        verifie('écrire aux auteurs', len(L) == 2 and L[0].startswith('mailto:torvast' + chr(64) + 't-core.fr?subject=') and L[1].startswith('https://github.com/Torvast/ciel-de-narbonne/issues/new?') and all('madrid-2027-01-20-2100' in x and len(x) < 1900 for x in L), l + ' ' + str(L)[:300])
+        verifie('liens lisibles', q.evaluate("[...document.querySelectorAll('#corps .acts a')].every(a=>{const c=getComputedStyle(a);return c.color!==c.backgroundColor&&a.getBoundingClientRect().height>=40})"), l)
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' avis')
+        c.close()
+
     # 2. les liens directs, y compris abîmés ou périmés
     for s in ('?voir=evenements', '?voir=eclipse#narbonne-2027-08-01-1059', '?voir=Saturn', '?voir=sat25544#narbonne-2027-03-10-2000', '?voir=train1999-001', '?voir=%E0%A4%A', '?voir=%3Cimg%3E', '#tromso-2026-06-21-0100', '#ville-inconnue-2026-13-45-9999', '#la-reunion-1866-05-12-2300'):
         c, q = ouvre(s)

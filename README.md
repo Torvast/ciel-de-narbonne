@@ -16,6 +16,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **Une erreur, une idée ?** : un lien en bas du menu pour nous écrire, par mail ou sur GitHub.
 - **Le ciel à venir** : la comète Encke de janvier 2027, les rapprochements de la Lune et des planètes, et le compte à rebours de l'éclipse du 2 août 2027, dans « Événements ».
 - **La meilleure nuit de la semaine** : sept soirées comparées, nuages, Lune et choses à voir.
 - **Les aurores**, prévues d'après la NOAA et dessinées dans le ciel quand elles sont possibles.
@@ -99,7 +100,7 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi.
 
 Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que tu choisisses une application, aucun module de réseau social n'est chargé, et ta position exacte n'y figure pas : seule la ville la plus proche entre dans le lien.
 

@@ -16,6 +16,7 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **¿Un error, una idea?**: un enlace al final del menú para escribirnos, por correo o en GitHub.
 - **El cielo que viene**: el cometa Encke en enero de 2027, los acercamientos de la Luna y los planetas, y la cuenta atrás del eclipse del 2 de agosto de 2027, en «Eventos».
 - **La mejor noche de la semana**: siete noches comparadas, con las nubes, la Luna y lo que hay que ver.
 - **Las auroras**, previstas según datos de la NOAA y dibujadas en el cielo cuando son posibles.
@@ -72,7 +73,7 @@ Después de una primera visita, también funciona sin conexión. Se puede instal
 
 ## Privacidad
 
-Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. Tampoco las nubes ni las auroras: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas.
+Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. Tampoco las nubes ni las auroras: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas. «¿Un error, una idea?» prepara un mensaje con el cielo mostrado, la versión, el navegador y el tamaño de la pantalla: lo relees, y nada se envía sin ti.
 
 Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que elijas una aplicación, no se carga ningún módulo de redes sociales y tu ubicación exacta no aparece: en el enlace solo va la ciudad más cercana.
 
@@ -107,7 +108,7 @@ python3 -m http.server 8000
 
 Luego abre <http://localhost:8000/?lang=es>.
 
-Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
+Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, usa «¿Un error, una idea?» al final del menú, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
 
 Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; otro prepara las nubes y las auroras, y un tercero comprueba cada dos horas que los datos son recientes y que cada robot sigue arrancando solo. Una avería o un retraso que dura abre una incidencia a nombre del propietario, a quien GitHub avisa; se cierra sola. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba.
 
