@@ -29,6 +29,8 @@ Et dans le panneau « Plus » :
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
 - Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
+- Faire tourner 25 vues en trois dimensions : nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite.
+- Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une naine rouge, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
@@ -57,6 +59,12 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Explosions passées | Dates et éclat maximal réels, déclin simplifié |
 | Photos | Réelles, sauf trois vues d'artiste, signalées sous l'image. Les couleurs traduisent souvent une lumière que l'œil ne voit pas |
 | Animations | Simplifiées : ni les tailles ni les durées ne sont à l'échelle |
+| Nébuleuses en 3D | Couleurs et contours de la vraie photo. La profondeur suit une forme publiée quand elle existe (Lyre, Hélice, Crabe, Persée), sinon une forme supposée. Orion, l'Aigle et la Carène : relief seulement estimé, donc rotation limitée |
+| Étoiles en 3D | Couleur tirée de la température mesurée, un peu renforcée ; durée du tour mesurée pour les naines rouges. Taches et bulles inventées |
+| Couples d'étoiles en 3D | Forme de l'étoile (lobe de Roche) et chute du gaz calculées à partir des masses publiées. Disque simplifié |
+| Trous noirs en 3D | Trajets de lumière calculés selon la relativité générale, sans rotation du trou noir. Le fond est le ciel de la page. Couleur du disque inventée |
+| Orbite de S2 | Calculée avec les mesures de la collaboration GRAVITY |
+| Sons | Calculés à partir de mesures, souvent montés de plusieurs octaves, et la page dit de combien. Le bruit des explosions est inventé : l'espace est silencieux |
 | Étoiles filantes à l'écran | Tirées au hasard, 30 fois plus vite que dans la réalité. Leur fréquence suit l'essaim du moment, et elles partent bien de son radiant |
 | Supernova de Bételgeuse | Imaginaire, avec l'éclat que prévoient les simulations |
 | Lune | Agrandie 5 fois, taches dessinées à la main |
@@ -90,6 +98,9 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `merveilles.js` : naissances, morts et explosions d'étoiles, naines rouges et trous noirs, avec leurs textes
 - `recits.js` : les récits, les crédits des photos et les étapes des animations
 - `films.js` : les animations, dessinées en direct
+- `vue3d.js` : le moteur des vues en trois dimensions (WebGL, sans bibliothèque)
+- `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
+- `sons.js` : les sons, calculés en direct, sans fichier audio
 - `images/` : les photos, réduites
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation

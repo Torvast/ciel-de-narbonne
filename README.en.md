@@ -29,6 +29,8 @@ And in the "More" panel:
 - Switch to red mode, which spares your night vision outdoors.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
 - Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
+- Turn 25 three-dimensional views: nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit.
+- Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a red dwarf, a photo swept from left to right.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
 - Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
@@ -57,6 +59,12 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Past explosions | Real dates and peak brightness, simplified fading |
 | Photos | Real, except for three artist's impressions, flagged under the picture. The colours often translate light the eye cannot see |
 | Animations | Simplified: neither sizes nor durations are to scale |
+| Nebulae in 3D | Colours and outlines from the real photo. Depth follows a published shape where there is one (Ring, Helix, Crab, Perseus), otherwise an assumed one. Orion, the Eagle and Carina: depth is only estimated, so the rotation is limited |
+| Stars in 3D | Colour from the measured temperature, slightly boosted; length of a turn measured for the red dwarfs. Spots and bubbles are invented |
+| Pairs of stars in 3D | Shape of the star (Roche lobe) and fall of the gas worked out from published masses. Simplified disc |
+| Black holes in 3D | Light paths worked out with general relativity, for a black hole that does not spin. The background is the page's own sky. Disc colour invented |
+| Orbit of S2 | Worked out from the GRAVITY collaboration's measurements |
+| Sounds | Computed from measurements, often raised by several octaves, and the page says by how many. The noise of the explosions is invented: space is silent |
 | Shooting stars on screen | Drawn at random, 30 times faster than in reality. Their frequency follows the current shower, and they do start from its radiant |
 | Betelgeuse supernova | Imaginary, with the brightness that simulations predict |
 | Moon | Drawn 5 times larger than life, markings drawn by hand |
@@ -79,7 +87,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. Code comments are in French.
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js`, and the sounds in `sons.js`. Code comments are in French.
 
 ## Its twin
 
