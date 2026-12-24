@@ -1,0 +1,34 @@
+# Une fois par jour, rafraîchit satellites.csv avec les orbites de CelesTrak.
+# Ce robot ne touche à rien d'autre. Pour l'arrêter : onglet Actions, « Orbites des satellites », menu …, Disable workflow.
+name: Orbites des satellites
+
+on:
+  schedule:
+    - cron: '41 3 * * *' # 3 h 41 UTC
+  workflow_dispatch: # bouton « Run workflow »
+  push:
+    branches: [main]
+    paths: ['.github/workflows/satellites.yml', 'outils/rafraichir-satellites.py']
+
+permissions:
+  contents: write # pour enregistrer le nouveau fichier, rien de plus
+
+concurrency: satellites
+
+jobs:
+  rafraichir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Télécharger et contrôler les orbites
+        run: python3 outils/rafraichir-satellites.py
+      - name: Enregistrer si elles ont changé
+        run: |
+          git diff --quiet -- satellites.csv && { echo "Rien de nouveau."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add satellites.csv
+          git commit -m "Orbites des satellites du $(date -u +%d/%m/%Y)"
+          git pull --rebase origin main
+          git push origin HEAD:main
