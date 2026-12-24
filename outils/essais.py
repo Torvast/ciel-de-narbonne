@@ -176,6 +176,7 @@ with sync_playwright() as p:
         q.evaluate("document.querySelector('#trouve button').click()")
         q.wait_for_timeout(3500)
         verifie('le ciel d\'un village', q.inner_text('#title') == de and q.evaluate("document.querySelector('#place').value") == 'c48104', l + ' ' + q.inner_text('#title'))
+        verifie('le puits du village', '#c48104-' in q.get_attribute('#well', 'href'), l + ' ' + q.get_attribute('#well', 'href'))
         clic(q, '#nuages')
         verifie('les nuages du village', '100' not in q.inner_text('#corps .nuages') and de in q.inner_text('#corps'), l + ' ' + q.inner_text('#corps')[:160])
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' village')
@@ -188,6 +189,13 @@ with sync_playwright() as p:
         q.wait_for_timeout(2500)
         verifie('lien vers une commune', q.inner_text('#title') == titre, lien + ' ' + q.inner_text('#title'))
         c.close()
+    # avec « Ma position », le puits ne reçoit que la ville la plus proche, jamais la position
+    c, q = ouvre('?lang=fr', avant=lambda q: q.add_init_script("navigator.geolocation.getCurrentPosition=f=>f({coords:{latitude:43.2312,longitude:3.0571}})"))
+    clic(q, '#geo')
+    q.wait_for_timeout(1500)
+    puits = q.get_attribute('#well', 'href')
+    verifie('le puits depuis ma position', q.inner_text('#title') != 'Le ciel de Narbonne' and re.search(r'#narbonne-\d{4}-\d\d-\d\d-\d{4}$', puits), q.inner_text('#title') + ' ' + puits)
+    c.close()
 
     # 2. les liens directs, y compris abîmés ou périmés
     for s in ('?voir=evenements', '?voir=eclipse#narbonne-2027-08-01-1059', '?voir=Saturn', '?voir=sat25544#narbonne-2027-03-10-2000', '?voir=train1999-001', '?voir=%E0%A4%A', '?voir=%3Cimg%3E', '#tromso-2026-06-21-0100', '#ville-inconnue-2026-13-45-9999', '#la-reunion-1866-05-12-2300'):

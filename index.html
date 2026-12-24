@@ -225,8 +225,7 @@ const cv=$('sky'),g=cv.getContext('2d'),URL0='https://torvast.github.io/ciel-de-
 const PL=LIEUX.flatMap((L,gr)=>L.map(([id,n,de,la,lo,tz,en,es])=>({id,n,de,la,lo,tz,gr,en,es:es||n})));
 const byId=i=>PL.find(p=>p.id===(i==='saint-denis'?'la-reunion':i)); // ancien identifiant gardé pour les liens déjà copiés
 const globe=p=>{const c=Math.cos(p.la*R);return new A.Vector(c*Math.cos(p.lo*R),c*Math.sin(p.lo*R),Math.sin(p.la*R),A.MakeTime(0))};
-// Lieux ajoutés ici avant de l'être dans le puits : on y ouvre la ville la plus proche, jusqu'à ce que sa page les connaisse
-const PUITS='https://torvast.github.io/puits-de-mimir/'; // il connaît les mêmes villes, avec les mêmes identifiants
+const PUITS='https://torvast.github.io/puits-de-mimir/'; // il connaît les mêmes villes et les mêmes communes, avec les mêmes identifiants
 let place=PL[0],obs,TZ;
 // une commune hors de la liste, retrouvée par son code Insee ; si c'est une ville de la liste, on garde celle-ci, avec ses noms et son paysage
 const lieuDe=c=>{const p=PL.find(p=>p.gr<2&&Math.abs(p.la-c.la)<.2&&Math.abs(p.lo-c.lo)<.3&&p.n.split(/ \(|\)/).some(n=>communes.simple(n)===c.cle));return p||communes.lieu(c)};
@@ -452,7 +451,7 @@ function draw(){
   if(vise&&sel&&!hits.some(h=>h.id===sel&&h.p[0]>20&&h.p[0]<W-20&&h.p[1]>20&&h.p[1]<H-20)){const v=pos[sel]?pos[sel].v:sky(vecteur(sel)),p=pr(v,-.995);if(p){const a=Math.atan2(p[1]-H/2,p[0]-W/2),x=W/2+Math.cos(a)*Math.min(W*.38,190),y=H*.42+Math.sin(a)*Math.min(H*.2,150);g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#f6e9c4';g.beginPath();g.moveTo(16,0);g.lineTo(-9,-11);g.lineTo(-4,0);g.lineTo(-9,11);g.fill();g.restore();g.textAlign='center';text(nom(sel),x,y+30,'#f6e9c4','700 16px "Alegreya Sans",sans-serif',1);g.textAlign='start'}}
   $('clock').textContent=f(now,{weekday:'long',day:'numeric',month:'long',...(now.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})+', '+hm(now);
   // même nuit, même minute, dans l'autre projet ; « Ma position » y devient la ville la plus proche
-  $('well').href=PUITS+(lang==='es'?'?lang=es':'')+'#'+proche().id+'-'+day+'-'+f(now,{hour:'2-digit',minute:'2-digit'}).replace(/\D/g,'');
+  $('well').href=PUITS+(lang==='es'?'?lang=es':'')+'#'+ville().id+'-'+day+'-'+f(now,{hour:'2-digit',minute:'2-digit'}).replace(/\D/g,'');
   $('well').hidden=day<'1800'||day>'2051'; // le puits s'arrête à 2050
   $('t').setAttribute('aria-valuetext',hm(now));
   card(pos);window.pret=true;dessineSats();
