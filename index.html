@@ -173,28 +173,28 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=27"></script>
-<script src="textes.js?v=27"></script>
-<script src="lieux.js?v=27"></script>
-<script src="merveilles.js?v=27"></script>
-<script src="recits.js?v=27"></script>
-<script src="films.js?v=27"></script>
-<script src="vue3d.js?v=27"></script>
-<script src="modeles.js?v=27"></script>
-<script src="astres.js?v=27"></script>
-<script src="sons.js?v=27"></script>
-<script src="eclipses.js?v=27"></script>
-<script src="guide.js?v=27"></script>
-<script src="figures.js?v=27"></script>
-<script src="orbites.min.js?v=27"></script>
-<script src="satellites.js?v=27"></script>
-<script src="essaims.js?v=27"></script>
-<script src="lancements.js?v=27"></script>
-<script src="stations.js?v=27"></script>
-<script src="agenda.js?v=27"></script>
+<script src="astronomy.browser.min.js?v=28"></script>
+<script src="textes.js?v=28"></script>
+<script src="lieux.js?v=28"></script>
+<script src="merveilles.js?v=28"></script>
+<script src="recits.js?v=28"></script>
+<script src="films.js?v=28"></script>
+<script src="vue3d.js?v=28"></script>
+<script src="modeles.js?v=28"></script>
+<script src="astres.js?v=28"></script>
+<script src="sons.js?v=28"></script>
+<script src="eclipses.js?v=28"></script>
+<script src="guide.js?v=28"></script>
+<script src="figures.js?v=28"></script>
+<script src="orbites.min.js?v=28"></script>
+<script src="satellites.js?v=28"></script>
+<script src="essaims.js?v=28"></script>
+<script src="lancements.js?v=28"></script>
+<script src="stations.js?v=28"></script>
+<script src="agenda.js?v=28"></script>
 <script type="module">
 {
-const VER='?v=27';
+const VER='?v=28';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -217,13 +217,12 @@ const PL=LIEUX.flatMap((L,gr)=>L.map(([id,n,de,la,lo,tz,en,es])=>({id,n,de,la,lo
 const byId=i=>PL.find(p=>p.id===(i==='saint-denis'?'la-reunion':i)); // ancien identifiant gardé pour les liens déjà copiés
 const globe=p=>{const c=Math.cos(p.la*R);return new A.Vector(c*Math.cos(p.lo*R),c*Math.sin(p.lo*R),Math.sin(p.la*R),A.MakeTime(0))};
 // Lieux ajoutés ici avant de l'être dans le puits : on y ouvre la ville la plus proche, jusqu'à ce que sa page les connaisse
-const PUITS='https://torvast.github.io/puits-de-mimir/',absents=new Set(PL.filter(p=>p.gr===2||/^(aix-en-provence|albi|amiens|angers|annecy|arcachon|arles|avignon|bastia|besancon|biarritz|bourges|caen|calais|cannes|chambery|chamonix|cherbourg|clermont-ferrand|colmar|dijon|dunkerque|la-rochelle|le-havre|le-mans|limoges|lorient|metz|mulhouse|nancy|nimes|orleans|pau|poitiers|quimper|reims|rennes|rouen|saint-etienne|saint-malo|toulon|tours|troyes|valence|versailles|gruissan|sete|rodez|montauban|tarbes|gap|vannes|londres|new-york|mexico|bogota|lima|buenos-aires|santiago)$/.test(p.id)).map(p=>p.id));
-const sonder=()=>{if(absents.size&&PUITS.startsWith(location.origin))fetch(PUITS).then(r=>r.ok?r.text():'').then(t=>{for(const i of[...absents])if(t.includes(`['${i}',`))absents.delete(i);if(now)ask()}).catch(()=>{})};
+const PUITS='https://torvast.github.io/puits-de-mimir/'; // il connaît les mêmes villes, avec les mêmes identifiants
 let place=PL[0],obs,TZ;
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=27').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=28').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -427,7 +426,7 @@ function draw(){
   if(vise&&sel&&!hits.some(h=>h.id===sel&&h.p[0]>20&&h.p[0]<W-20&&h.p[1]>20&&h.p[1]<H-20)){const v=pos[sel]?pos[sel].v:sky(vecteur(sel)),p=pr(v,-.995);if(p){const a=Math.atan2(p[1]-H/2,p[0]-W/2),x=W/2+Math.cos(a)*Math.min(W*.38,190),y=H*.42+Math.sin(a)*Math.min(H*.2,150);g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#f6e9c4';g.beginPath();g.moveTo(16,0);g.lineTo(-9,-11);g.lineTo(-4,0);g.lineTo(-9,11);g.fill();g.restore();g.textAlign='center';text(nom(sel),x,y+30,'#f6e9c4','700 16px "Alegreya Sans",sans-serif',1);g.textAlign='start'}}
   $('clock').textContent=f(now,{weekday:'long',day:'numeric',month:'long',...(now.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})+', '+hm(now);
   // même nuit, même minute, dans l'autre projet ; « Ma position » y devient la ville la plus proche
-  $('well').href=PUITS+(lang==='es'?'?lang=en':'')+'#'+(place.id==='ici'||absents.has(place.id)?PL.filter(p=>!absents.has(p.id)).reduce((a,b)=>A.AngleBetween(globe(b),globe(place))<A.AngleBetween(globe(a),globe(place))?b:a):place).id+'-'+day+'-'+f(now,{hour:'2-digit',minute:'2-digit'}).replace(/\D/g,'');
+  $('well').href=PUITS+(lang==='es'?'?lang=es':'')+'#'+ville().id+'-'+day+'-'+f(now,{hour:'2-digit',minute:'2-digit'}).replace(/\D/g,'');
   $('well').hidden=day<'1800'||day>'2051'; // le puits s'arrête à 2050
   $('t').setAttribute('aria-valuetext',hm(now));
   card(pos);window.pret=true;dessineSats();
@@ -989,7 +988,7 @@ const link=()=>{const m=/^#([a-z-]+)-(\d{4}-\d\d-\d\d)(?:-([01]\d|2[0-3])([0-5]\
 const face=()=>{const o=hor('Moon',now);az=o.az;al=Math.max(24,Math.min(66,o.al-6))};
 addEventListener('hashchange',()=>{stop();if(link())look('Moon')});
 const start=s=>{
-  speak();sonder();
+  speak();
   if(s?.day){setPlace(byId(s.pl)||PL[0]);setNight(s.day,new Date(s.now));({az,al,zoom,sel}=s)}
   else{if(!link()){setPlace(byId(gard('ciel-lieu'))||PL[0]);tonight()}face()}
   const voir=new URLSearchParams(location.search).get('voir');if(voir&&!s?.day)setTimeout(()=>ouvreLien(voir),500);

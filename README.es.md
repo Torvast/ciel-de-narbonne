@@ -73,4 +73,4 @@ El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él e
 - **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección, las pruebas, la publicación y muchas de las ideas, entre ellas los satélites, los despegues, los trenes Starlink y Amazon Leo, los robots, el español y las citas para el calendario.
 - **[Claude](https://github.com/claude)**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos en los tres idiomas, el código y los robots.
 
-Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=en), muestra el mismo cielo reflejado en el agua de un pozo (en francés e inglés).
+Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=es), muestra el mismo cielo reflejado en el agua de un pozo, también en español.

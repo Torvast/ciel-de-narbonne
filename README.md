@@ -165,7 +165,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 
 [Le puits de Mímir](https://torvast.github.io/puits-de-mimir/) ([code](https://github.com/Torvast/puits-de-mimir)) montre le même ciel, mais reflété dans l'eau d'un puits, où chaque étoile donne l'année où sa lumière est partie. Les deux pages se renvoient l'une à l'autre en gardant le lieu, la nuit et la minute.
 
-Elles partagent pour cela le même format de lien, `#ville-AAAA-MM-JJ-HHMM`, à garder identique des deux côtés, comme la liste des lieux. Un lieu que le puits ne connaît pas encore y ouvre la ville la plus proche. Le choix de la langue est partagé ; le puits n'existe pas en espagnol, il s'ouvre alors en anglais. La date est celle du soir : une heure d'avant midi désigne le lendemain matin. Le puits couvre les années 1800 à 2050, le ciel 1800 à 2100.
+Elles partagent pour cela le même format de lien, `#ville-AAAA-MM-JJ-HHMM`, à garder identique des deux côtés, comme la liste des lieux. Le choix de la langue est partagé : français, anglais ou espagnol. La date est celle du soir : une heure d'avant midi désigne le lendemain matin. Le puits couvre les années 1800 à 2050, le ciel 1800 à 2100.
 
 ## Licence
 
