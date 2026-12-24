@@ -38,3 +38,18 @@ jobs:
           /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }}
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
+  prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
+    needs: [traductions, navigateurs]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write # pour le ticket
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prévenir en cas de panne
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.traductions.result }} ${{ needs.navigateurs.result }}
+        run: python3 outils/alerte.py essais.yml

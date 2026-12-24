@@ -25,7 +25,7 @@ Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más recien
 - **Banco de pruebas**: la página se prueba en los motores de Chrome, Firefox y Safari después de cada cambio.
 - **Español**, y 125 ciudades más, sobre todo en Francia y España.
 - **Trenes de satélites** de Starlink, Amazon Leo y Guowang, y los miles de satélites de cinco grandes redes.
-- **Robots** que mantienen los datos al día y se vigilan entre ellos.
+- **Robots** que mantienen los datos al día, se vigilan entre ellos y avisan si algo falla.
 - **Eventos**: despegues de todo el mundo, paseos espaciales y directos oficiales.
 - **Estaciones y naves** en 3D, del Sputnik a Tiangong, y satélites en tiempo real.
 - **Constelaciones** que se tocan, el zodiaco e imágenes reales del Sol.
@@ -99,7 +99,7 @@ Luego abre <http://localhost:8000/?lang=es>.
 
 Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
 
-Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; un segundo robot comprueba dos veces al día que los datos son recientes. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba.
+Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; un segundo robot comprueba cada dos horas que los datos son recientes y que cada robot sigue arrancando solo. Una avería o un retraso que dura abre una incidencia a nombre del propietario, a quien GitHub avisa; se cierra sola. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba.
 
 ## Licencia y créditos
 

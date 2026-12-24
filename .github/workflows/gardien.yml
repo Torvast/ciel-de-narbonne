@@ -1,15 +1,21 @@
-# Deux fois par jour, vérifie que les données de la page sont fraîches, bien formées et réellement en ligne.
-# Un retard : il relance le robot des orbites. Un retard qui dure : il ouvre un ticket (onglet Issues), et le referme quand tout va mieux.
+# Toutes les deux heures, vérifie que les données de la page sont fraîches, bien formées et réellement en ligne, et que chaque robot démarre bien seul.
+# GitHub peut sauter des passages : il y en a donc beaucoup, tous très courts. Un retard : il relance le robot des orbites.
+# Un retard qui dure, ou un robot qui ne démarre plus : il ouvre un ticket au nom du propriétaire, que GitHub prévient, et le referme quand tout va mieux.
 # Il n'enregistre rien dans le projet. Pour l'arrêter : onglet Actions, « Gardien des données », menu …, Disable workflow.
 name: Gardien des données
 
 on:
   schedule:
-    - cron: '53 7,19 * * *' # heures UTC
+    - cron: '47 1-23/2 * * *' # heures UTC
   workflow_dispatch: # bouton « Run workflow »
+    inputs:
+      essai:
+        description: "Envoyer une alerte d'essai"
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ['.github/workflows/gardien.yml', 'outils/gardien.py']
+    paths: ['.github/workflows/gardien.yml', 'outils/gardien.py', 'outils/alerte.py']
 
 permissions:
   contents: read
@@ -40,3 +46,14 @@ jobs:
       - name: Un retard qui dure, un ticket est ouvert
         if: ${{ steps.gardien.outputs.etat == 'alerte' }}
         run: echo "Voir l'onglet Issues."
+      - name: Alerte d'essai demandée
+        if: ${{ !cancelled() && inputs.essai }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 outils/alerte.py --essai-reel
+      - name: Prévenir si le gardien lui-même est en panne
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ steps.gardien.outcome }}
+        run: python3 outils/alerte.py gardien.yml

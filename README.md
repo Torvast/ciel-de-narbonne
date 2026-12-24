@@ -25,7 +25,7 @@ Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au
 - **Banc d'essai** : la page est testée dans les moteurs de Chrome, Firefox et Safari à chaque modification.
 - **Espagnol**, et 125 villes de plus, surtout en France et en Espagne.
 - **Trains de satellites** Starlink, Amazon Leo et Guowang, et les milliers de satellites de cinq grands réseaux.
-- **Robots** qui tiennent les données à jour et se surveillent.
+- **Robots** qui tiennent les données à jour, se surveillent et préviennent en cas de panne.
 - **Événements** : décollages du monde entier, sorties dans l'espace, directs officiels.
 - **Stations et vaisseaux** en 3D, de Spoutnik à Tiangong, et satellites en temps réel.
 - **Constellations** à toucher, zodiaque et vraies images du Soleil.
@@ -178,7 +178,8 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages quatre fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
-- `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Deux fois par jour, il vérifie l'âge et la forme de ces données, et que le site les sert bien. Il relance le premier s'il a pris du retard, et ouvre un ticket si le retard dure
+- `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Toutes les deux heures, il vérifie l'âge et la forme de ces données, que le site les sert bien et que chaque robot démarre encore seul. Il relance ce qui a pris du retard
+- `outils/alerte.py` : l'alerte commune aux robots. Une panne, un retard qui dure ou un robot muet ouvre un ticket au nom du propriétaire, que GitHub prévient ; le ticket se referme seul. Pour essayer l'alerte : onglet Actions, « Gardien des données », « Run workflow », case « Envoyer une alerte d'essai »
 - `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère
 - `espace.js` : les photos de l'espace et leurs crédits, les fiches des fusées et l'éphéméride « Ce jour-là dans l'espace »
 - `agenda.js` : les rendez-vous à ajouter à son agenda. `decollages.ics`, l'agenda auquel on s'abonne, est refait à chaque relevé par `outils/agenda_decollages.py`

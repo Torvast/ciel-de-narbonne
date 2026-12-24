@@ -13,8 +13,7 @@ on:
     paths: ['.github/workflows/satellites.yml', 'outils/rafraichir-*.py']
 
 permissions:
-  contents: write # pour enregistrer les nouveaux fichiers
-  pages: write # pour demander la remise en ligne du site, rien de plus
+  contents: read
 
 concurrency: satellites
 
@@ -22,6 +21,9 @@ jobs:
   rafraichir:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    permissions:
+      contents: write # pour enregistrer les nouveaux fichiers
+      pages: write # pour demander la remise en ligne du site, rien de plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Télécharger et contrôler les orbites
@@ -61,3 +63,19 @@ jobs:
           # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           echo "Fichiers enregistrés, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
+  prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
+    needs: rafraichir
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write # pour le ticket
+      actions: write # pour relancer un autre robot qui ne démarre plus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prévenir en cas de panne, et veiller sur les autres robots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.rafraichir.result }}
+        run: python3 outils/alerte.py satellites.yml --veille

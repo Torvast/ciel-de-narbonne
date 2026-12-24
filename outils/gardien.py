@@ -1,34 +1,14 @@
-"""Vérifie que les données de la page sont fraîches, bien formées et en ligne. Lancé deux fois par jour par gardien.yml.
+"""Vérifie que les données de la page sont fraîches, bien formées et en ligne. Lancé toutes les deux heures par gardien.yml.
 Un fichier trop vieux : le robot des orbites est relancé. Un retard qui dure : un ticket est ouvert, puis refermé quand tout va mieux.
 Usage : python3 outils/gardien.py [--essai]   (--essai : dit ce qu'il ferait, sans rien faire)
 SPDX-License-Identifier: MIT"""
-import csv, datetime, hashlib, json, os, pathlib, struct, subprocess, sys, time, urllib.error, urllib.request
+import csv, datetime, hashlib, json, os, pathlib, struct, sys, time, urllib.error, urllib.request
+
+from alerte import DEPOT, essai, fermer, gh, maintenant, note, surveiller_tous, ticket, utc
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
-DEPOT = os.environ.get('GITHUB_REPOSITORY', 'Torvast/ciel-de-narbonne')
 SITE = 'https://torvast.github.io/ciel-de-narbonne/'
 TITRE = 'Les données de la page ont pris du retard'
-essai = '--essai' in sys.argv
-maintenant = datetime.datetime.now(datetime.timezone.utc)
-utc = datetime.timezone.utc
-
-
-def note(t):
-    print(t)
-    if os.environ.get('GITHUB_STEP_SUMMARY'):
-        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-            f.write('- ' + t + '\n')
-
-
-def gh(*a):  # une action refusée n'arrête pas le contrôle
-    if essai and '-X' in a or essai and a[0] != 'api':
-        note('(essai) gh ' + ' '.join(a[:4]))
-        return ''
-    r = subprocess.run(['gh', *a], capture_output=True, text=True)
-    if r.returncode:
-        print(f'::warning::gh {a[0]} {a[1]} : {r.stderr.strip()[:200]}')
-        return ''
-    return r.stdout.strip()
 
 
 # --- âge et contenu de chaque fichier : chaque fonction rend la date du relevé, ou échoue
@@ -65,7 +45,7 @@ def agenda():
 
 
 # fichier, nom, contrôle, âge en heures à partir duquel on relance, puis on alerte
-FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 24, 60), ('trains.csv', 'Trains de satellites', trains, 24, 60), ('essaims.bin', 'Grands réseaux', essaims, 44, 100), ('lancements.json', 'Décollages', lancements, 24, 60), ('decollages.ics', 'Agenda des décollages', agenda, 24, 60)]
+FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26)]
 relance, alertes = [], []
 for f, nom, controle, tard, grave in FICHIERS:
     try:
@@ -110,11 +90,8 @@ if D:
 elif not muets:
     note('Le site en ligne sert bien ces fichiers.')
 
-# --- le robot : réveillé si GitHub l'a endormi, jamais si quelqu'un l'a arrêté exprès
+# --- le robot des données : relancé si un fichier vieillit, sauf si quelqu'un l'a arrêté exprès
 etat = gh('api', f'repos/{DEPOT}/actions/workflows/satellites.yml', '--jq', '.state')
-if etat == 'disabled_inactivity':
-    note('GitHub avait endormi le robot : il est réactivé.')
-    gh('api', '-X', 'PUT', f'repos/{DEPOT}/actions/workflows/satellites.yml/enable', '--silent')
 arrete = etat == 'disabled_manually'
 if arrete:
     note('Le robot a été arrêté à la main : rien n\'est relancé, aucun ticket.')
@@ -122,21 +99,17 @@ elif relance:
     note('Robot relancé pour : ' + ', '.join(relance) + '.')
     gh('workflow', 'run', 'satellites.yml', '--repo', DEPOT, '--ref', 'main')
 
-# --- un seul ticket, ouvert puis refermé
-ouvert = gh('api', f'repos/{DEPOT}/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100', '--jq', f'[.[]|select(.title=="{TITRE}")][0].number // empty')
+# --- les alertes : un ticket par sujet, ouvert puis refermé
+envoye = True
 if alertes and not arrete:
-    if ouvert:
-        note(f'Le ticket {ouvert} est déjà ouvert.')
-    else:
-        texte = 'Le gardien a trouvé un retard que les relances automatiques n\'ont pas encore rattrapé :\n\n' + '\n'.join('- ' + a for a in alertes) + '\n\nLe plus souvent, la source ne répond pas et tout rentre dans l\'ordre seul : ce ticket se fermera alors de lui-même. Sinon, le détail est dans l\'onglet Actions.'
-        gh('api', '-X', 'POST', f'repos/{DEPOT}/issues', '-f', f'title={TITRE}', '-f', f'body={texte}', '--silent')
-        note('Ticket ouvert.')
-elif ouvert:
-    gh('api', '-X', 'POST', f'repos/{DEPOT}/issues/{ouvert}/comments', '-f', 'body=Les données sont de nouveau à jour.', '--silent')
-    gh('api', '-X', 'PATCH', f'repos/{DEPOT}/issues/{ouvert}', '-f', 'state=closed', '--silent')
-    note(f'Ticket {ouvert} refermé.')
+    envoye = ticket(TITRE, 'les relances automatiques n\'ont pas encore rattrapé ce retard :\n\n' + '\n'.join('- ' + a for a in alertes) + '\n\nLe plus souvent, la source ne répond pas et tout rentre dans l\'ordre seul : ce ticket se fermera alors de lui-même. Sinon, le détail est dans l\'onglet Actions.')
+else:
+    fermer(TITRE, 'Les données sont de nouveau à jour.')
+envoye = surveiller_tous('gardien.yml') and envoye
 
 fin = 'alerte' if alertes and not arrete else 'relance' if relance and not arrete else 'bon'
 if os.environ.get('GITHUB_OUTPUT'):
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
         f.write(f'etat={fin}\n')
+if not envoye:
+    sys.exit('Une alerte n\'a pas pu partir : ce passage échoue exprès, pour que GitHub envoie son courriel d\'échec.')
