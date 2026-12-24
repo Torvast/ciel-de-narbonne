@@ -47,6 +47,8 @@ def agenda():
 def nuages():
     j = json.loads((ICI / 'nuages.json').read_text('utf-8'))
     assert len(j['villes']) >= 150 and all(len(v) == j['nombre'] + 18 and all(isinstance(n, int) and 0 <= n <= 100 for n in v) for v in j['villes'].values()), 'prévision incomplète'
+    f = json.loads((ICI / 'nuages-france.json').read_text('utf-8'))  # la grille des villages vient du même calcul
+    assert f['passe'] == j['passe'] and len(f['points']) >= 300 and all(len(v) == j['nombre'] + 18 for v in f['points'].values()), 'grille des villages incomplète'
     return datetime.datetime.fromisoformat(j['passe'].replace('Z', '+00:00'))
 
 
