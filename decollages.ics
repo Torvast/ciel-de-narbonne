@@ -9,22 +9,9 @@ URL:https://torvast.github.io/ciel-de-narbonne/
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:long-march-2c-unknown-payload-xichang-satellite-launch-center-people-s
- -republic-of-china-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
-DTSTART:20261224T142500Z
-DTEND:20261224T145500Z
-SUMMARY:🚀 Long March 2C : Unknown Payload
-LOCATION:Xichang Satellite Launch Center\, People's Republic of China
-DESCRIPTION:L’heure peut glisser. / The time may slip. / La hora puede c
- ambiar.\nhttps://torvast.github.io/ciel-de-narbonne/?voir=evenements
-URL:https://torvast.github.io/ciel-de-narbonne/?voir=evenements
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:long-march-4b-unknown-payload-jiuquan-satellite-launch-center-people-s
  -republic-of-china-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20261226T114000Z
 DTEND:20261226T121000Z
 SUMMARY:🚀 Long March 4B : Unknown Payload
@@ -37,7 +24,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:electron-blacksky-gen-3-7-rocket-lab-launch-complex-1-mahia-peninsula-
  new-zealand-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20261226T124500Z
 DTEND:20261226T131500Z
 SUMMARY:🚀 Electron : BlackSky Gen-3 7
@@ -50,7 +37,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:falcon-9-block-5-starlink-group-15-21-vandenberg-sfb-ca-usa-1@ciel-de-
  narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20261226T191800Z
 DTEND:20261226T194800Z
 SUMMARY:🚀 Falcon 9 Block 5 : Starlink Group 15-21
@@ -64,7 +51,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:smart-dragon-3-geely-constellation-group-07-haiyang-oriental-spaceport
  -1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20261227T005000Z
 DTEND:20261227T012000Z
 SUMMARY:🚀 Smart Dragon 3 : Geely Constellation Group 07?
@@ -75,21 +62,8 @@ URL:https://torvast.github.io/ciel-de-narbonne/?voir=evenements
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:falcon-9-block-5-ussf-494-vandenberg-sfb-ca-usa-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
-DTSTART:20261228T014800Z
-DTEND:20261228T021800Z
-SUMMARY:🚀 Falcon 9 Block 5 : USSF-494
-LOCATION:Vandenberg SFB\, CA\, USA
-DESCRIPTION:L’heure peut glisser. / The time may slip. / La hora puede c
- ambiar.\nhttps://x.com/i/broadcasts/2VNzaXJAnLvKld\nhttps://torvast.githu
- b.io/ciel-de-narbonne/?voir=evenements
-URL:https://torvast.github.io/ciel-de-narbonne/?voir=evenements
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:vega-c-iride-1-guiana-space-centre-french-guiana-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20261228T094425Z
 DTEND:20261228T101425Z
 SUMMARY:🚀 Vega-C : IRIDE 1
@@ -101,22 +75,35 @@ URL:https://torvast.github.io/ciel-de-narbonne/?voir=evenements
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:falcon-9-block-5-ussf-494-vandenberg-sfb-ca-usa-1@ciel-de-narbonne
+DTSTAMP:20261224T172100Z
+DTSTART:20261230T012000Z
+DTEND:20261230T015000Z
+SUMMARY:🚀 Falcon 9 Block 5 : USSF-494
+LOCATION:Vandenberg SFB\, CA\, USA
+DESCRIPTION:L’heure peut glisser. / The time may slip. / La hora puede c
+ ambiar.\nhttps://www.youtube.com/watch?v=uIQvVStUl_k\nhttps://torvast.git
+ hub.io/ciel-de-narbonne/?voir=evenements
+URL:https://torvast.github.io/ciel-de-narbonne/?voir=evenements
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:falcon-9-block-5-starlink-group-15-19-vandenberg-sfb-ca-usa-1@ciel-de-
  narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20261230T182100Z
 DTEND:20261230T185100Z
 SUMMARY:🚀 Falcon 9 Block 5 : Starlink Group 15-19
 LOCATION:Vandenberg SFB\, CA\, USA
 DESCRIPTION:L’heure peut glisser. / The time may slip. / La hora puede c
- ambiar.\nhttps://x.com/i/broadcasts/2LPlgaVYRjNkQa\nhttps://torvast.githu
- b.io/ciel-de-narbonne/?voir=evenements
+ ambiar.\nhttps://www.youtube.com/watch?v=MZD8P9Wz-BY\nhttps://torvast.git
+ hub.io/ciel-de-narbonne/?voir=evenements
 URL:https://torvast.github.io/ciel-de-narbonne/?voir=evenements
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:falcon-9-block-5-nrol-195-vandenberg-sfb-ca-usa-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20270103T085000Z
 DTEND:20270103T092000Z
 SUMMARY:🚀 Falcon 9 Block 5 : NROL-195
@@ -129,7 +116,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:h3-30-igs-optical-time-diversification-1-tanegashima-space-center-japa
  n-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20270110T230000Z
 DTEND:20270110T233000Z
 SUMMARY:🚀 H3-30 : IGS Optical Time Diversification 1
@@ -142,7 +129,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:long-march-12-satnet-leo-group-tbd-wenchang-space-launch-site-people-s
  -republic-of-china-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20270116T140000Z
 DTEND:20270116T143000Z
 SUMMARY:🚀 Long March 12 : SatNet LEO Group TBD?
@@ -154,7 +141,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:atlas-v-n22-starliner-1-cape-canaveral-sfs-fl-usa-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20270119T193500Z
 DTEND:20270119T200500Z
 SUMMARY:🚀 Atlas V N22 : Starliner-1
@@ -167,7 +154,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kairos-jsdf-sda-demonstration-satellite-spaceport-kii-japan-1@ciel-de-
  narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20270122T060000Z
 DTEND:20270122T063000Z
 SUMMARY:🚀 KAIROS : JSDF SDA Demonstration satellite
@@ -179,7 +166,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:epsilon-s-demo-flight-uchinoura-space-center-japan-1@ciel-de-narbonne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20270201T033000Z
 DTEND:20270201T040000Z
 SUMMARY:🚀 Epsilon S : Demo Flight
@@ -192,7 +179,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:h3-22-jsdf-sda-satellite-tanegashima-space-center-japan-1@ciel-de-narb
  onne
-DTSTAMP:20261224T082400Z
+DTSTAMP:20261224T172100Z
 DTSTART:20270227T065000Z
 DTEND:20270227T072000Z
 SUMMARY:🚀 H3-22 : JSDF SDA satellite
