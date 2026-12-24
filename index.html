@@ -99,7 +99,7 @@ select,input[type=date],input[type=search]{display:block;width:100%;height:46px;
 .acts [aria-pressed=true],.acts button[aria-pressed=true]:hover{background:var(--moon);color:#12253b}
 #leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;padding:0;list-style:none;color:var(--soft)}#leg li{display:flex;align-items:center;gap:6px}#leg canvas{position:static;width:24px;height:24px;cursor:auto}
 #msg{margin:10px 0 0;min-height:1.4em;color:var(--moon)}
-#best,#boums,.liste{display:grid;margin-top:6px}.liste:empty{display:none}body.vise :is(#ev,nav>.row:not(:last-child),nav>.row>span:not(:last-child),#off){display:none}#vise{background:#28425f}input[type=search]{appearance:none}.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#best,#boums,.liste{display:grid;margin-top:6px}.liste:empty{display:none}#credit{margin:22px 0 0;padding-top:14px;border-top:1px solid #28425f;font-size:15px;color:var(--soft)}#credit a{color:var(--moon)}body.vise :is(#ev,nav>.row:not(:last-child),nav>.row>span:not(:last-child),#off){display:none}#vise{background:#28425f}input[type=search]{appearance:none}.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .alerte{margin:12px 0!important;padding:10px 12px;border-radius:10px;background:#3b2a12;color:#ffe2ab;max-width:none!important}#hist input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none}#hist input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#4a6480}#hist input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#4a6480}#hist input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--moon)}#hist input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--moon)}
 #best button,#boums button,.liste button{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:12px;text-align:start;border-radius:10px;padding:9px 10px;line-height:1.3}
 #best button+button,#boums button+button,.liste button+button{border-top:1px solid #28425f}
@@ -141,6 +141,7 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
   <div id="best"></div>
   <h2 data-t="explosions">Quand des étoiles ont explosé</h2>
   <div id="boums"></div>
+  <p id="credit"><span data-t="signe">Imaginé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast" target="_blank" rel="noopener">Torvast</a> <span data-t="et">et</span> Claude.</p>
 </dialog>
 <dialog id="hist" aria-labelledby="ht">
   <div class="top"><h2 id="ht"></h2><button id="hclose" data-t="fermer">Fermer</button></div>
@@ -151,16 +152,16 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=16"></script>
-<script src="textes.js?v=16"></script>
-<script src="merveilles.js?v=16"></script>
-<script src="recits.js?v=16"></script>
-<script src="films.js?v=16"></script>
-<script src="vue3d.js?v=16"></script>
-<script src="modeles.js?v=16"></script>
-<script src="astres.js?v=16"></script>
-<script src="sons.js?v=16"></script>
-<script src="eclipses.js?v=16"></script>
+<script src="astronomy.browser.min.js?v=17"></script>
+<script src="textes.js?v=17"></script>
+<script src="merveilles.js?v=17"></script>
+<script src="recits.js?v=17"></script>
+<script src="films.js?v=17"></script>
+<script src="vue3d.js?v=17"></script>
+<script src="modeles.js?v=17"></script>
+<script src="astres.js?v=17"></script>
+<script src="sons.js?v=17"></script>
+<script src="eclipses.js?v=17"></script>
 <script type="module">
 {
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
@@ -186,7 +187,7 @@ let place=PL[0],obs,TZ;
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=16').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=17').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));

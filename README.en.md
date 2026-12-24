@@ -113,7 +113,12 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 
 ## Credits
 
-Imagined and programmed by Claude, Anthropic's AI, to whom [Torvast](https://github.com/Torvast) had given a free hand for Christmas, and published by him.
+### Contributors
+
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas, among them the shooting stars, the life and death of stars, black holes, the real photos, the three-dimensional views, the sounds and the choice of cities.
+- **Claude**, Anthropic's AI: the original idea, the design, the calculations, the texts and the code.
+
+### Sources
 
 - Calculations: [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
 - Stars and constellations: data adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD 3-clause licence

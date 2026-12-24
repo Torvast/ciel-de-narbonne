@@ -137,7 +137,12 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 
 ## Crédits
 
-Imaginé et programmé par Claude, l'IA d'Anthropic, à qui [Torvast](https://github.com/Torvast) avait laissé carte blanche pour Noël, et publié par ses soins.
+### Contributeurs
+
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées, dont les étoiles filantes, la vie et la mort des étoiles, les trous noirs, les vraies photos, les vues en trois dimensions, les sons et le choix des villes.
+- **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes et le code.
+
+### Sources
 
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
