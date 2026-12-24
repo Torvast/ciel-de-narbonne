@@ -72,6 +72,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+`index.html` : l'horizon de Narbonne est calculé d'après les altitudes RGE ALTI de l'IGN (https://geoservices.ign.fr/rgealti), relevées le 24 décembre 2026,
+Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+
 `lieux.js` : les coordonnées des villes ajoutées en décembre 2026 viennent de GeoNames (https://www.geonames.org/),
 sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), arrondies au millième de degré.
 

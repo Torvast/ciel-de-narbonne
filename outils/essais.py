@@ -51,6 +51,8 @@ with sync_playwright() as p:
     # 1. les trois langues : accueil, menu, événements, agenda
     for l in ('fr', 'en', 'es'):
         c, q = ouvre('?lang=' + l)
+        q.wait_for_function("document.querySelector('#card b')?.nextSibling.data.length>40", timeout=20000)
+        verifie('la soirée en une phrase', any(q.inner_text('#card').startswith(x) for x in ('Ce soir', 'Tonight', 'Esta noche', 'Nuit du', 'Night of', 'Noche del')), l)
         verifie('langue', q.evaluate('document.documentElement.lang') == l, l)
         verifie('titre', len(q.inner_text('#title')) > 5, l)
         clic(q, '#more')
@@ -63,10 +65,14 @@ with sync_playwright() as p:
         verifie('fichier d\'agenda', t.startswith(b'BEGIN:VCALENDAR\r\n') and t.endswith(b'END:VCALENDAR\r\n') and max(map(len, t.split(b'\r\n'))) <= 75 and re.search(rb'DTSTART:\d{8}T\d{6}Z', t), l)
         verifie('lien Google', 'action=TEMPLATE' in q.evaluate("document.querySelector('#agc a').href"), l)
         clic(q, '#agclose')
+        clic(q, '#photo')
+        for forme, (large, haut) in enumerate(((1080, 1920), (1080, 1350), (1080, 1080), (1600, 900))):
+            q.locator('#corps [role=group] button').nth(forme).click()
+            q.wait_for_function(f"(i=>i.naturalWidth==={large}&&i.naturalHeight==={haut})(document.querySelector('.apercu img'))", timeout=20000)
         with q.expect_download(timeout=20000) as d:
-            clic(q, '#photo')
-        verifie('carte postale', pathlib.Path(d.value.path()).read_bytes()[:3] == b'\xff\xd8\xff', l)
-        clic(q, '#close')
+            q.locator('#corps .acts').nth(1).locator('button:visible').first.click() if MOTEUR == 'chromium' else q.locator('#corps .acts').nth(1).locator('button:visible').nth(-2).click()
+        verifie('image à partager', pathlib.Path(d.value.path()).read_bytes()[:3] == b'\xff\xd8\xff', l)
+        clic(q, '#hclose')
         clic(q, '#fus')
         q.wait_for_timeout(1500)
         verifie('événements', q.locator('dialog[open]').count() == 1, l)
@@ -103,7 +109,7 @@ with sync_playwright() as p:
         q.evaluate("addEventListener('click',e=>{const a=e.target.closest?.('a[href^=http]');if(a)e.preventDefault()},true)")  # un clic au hasard ne doit pas quitter la page, par exemple vers le puits
         for _ in range(GESTES // 4):
             if random.random() < .8:
-                q.evaluate("""r=>{const d=[...document.querySelectorAll('dialog[open]')].pop()||document,L=[...d.querySelectorAll('button')].filter(e=>e.offsetParent&&!e.disabled&&!['geo','photo','share','pointe'].includes(e.id));L[Math.floor(r*L.length)]?.click()}""", random.random())
+                q.evaluate("""r=>{const d=[...document.querySelectorAll('dialog[open]')].pop()||document,L=[...d.querySelectorAll('button')].filter(e=>e.offsetParent&&!e.disabled&&!['geo','photo','part','share','pointe'].includes(e.id));L[Math.floor(r*L.length)]?.click()}""", random.random())
             else:
                 q.mouse.click(random.random() * w, random.random() * h)
             q.wait_for_timeout(random.choice((15, 60, 150)))

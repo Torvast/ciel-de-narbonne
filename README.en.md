@@ -16,10 +16,12 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in two days, on 23 and 24 December 2026. Most recent first:
 
+- **Share the sky**: a picture in story, post, square or landscape format, made on your device.
+- **The evening in one sentence**, as soon as the page opens: the Moon, then what is worth looking up for.
+- **Narbonne to scale**: the horizon follows real elevations, and the Canigou rises 1.5°.
 - **Photos of the stations, rockets and satellites**, all copyright-free or under an open licence, with their authors, and a page for ten rockets.
 - **This day in space**: 76 anniversaries, from the star of 1054 to Artemis II.
 - **Calendar**: add a pass, an eclipse or a launch to your calendar, with a link that reopens the page at the right moment. You can also subscribe to every launch.
-- **Postcard** of the sky on screen, to keep or send.
 - **Test bench**: the page is tested in the engines of Chrome, Firefox and Safari after every change.
 - **Spanish**, and 125 more cities, mostly in France and Spain.
 - **Satellite trains** from Starlink, Amazon Leo and Guowang, and the thousands of satellites of five large networks.
@@ -39,6 +41,7 @@ Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commi
 - Go "In the well": [Mímir's well](https://github.com/Torvast/puits-de-mimir) shows the same sky, at the same moment, reflected in water.
 - Turn the view with a finger or the mouse; pinch or scroll to zoom.
 - Touch a named star, a planet or the Moon to identify it.
+- Know in one sentence whether the evening is worth a look: the Moon, station passes, planets, meteor showers. Clouds are not taken into account.
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
 - Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
@@ -72,7 +75,10 @@ And in the "More" panel:
 - Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a star, Jupiter's four moons an octave apart, a photo swept from left to right.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
-- Keep a postcard of the sky on screen, with the place, date and time.
+- Share the sky on screen: story (1080 × 1920), post (1080 × 1350), square (1080 × 1080) or landscape (1600 × 900), with the place, date, time and the evening in one sentence. On a phone, the picture goes to the app of your choice.
+
+  ![The same sky as a story, a post, a landscape and a square](images/partage.webp)
+
 - Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
 
 The page exists in French, English and Spanish. It follows the browser's language, and the "More" panel lets you change it.
@@ -86,6 +92,8 @@ The night of 24 December holds one detail that is not scientific at all.
 ## Privacy
 
 No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" only passes on the nearest city in the list. The page loads nothing from any other site. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it.
+
+Pictures to share are made on your device. Nothing leaves before you choose an app, no social network module is loaded, and your exact location is not in them: only the nearest city goes into the link.
 
 ## What is accurate, and what is not
 
@@ -127,7 +135,7 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Guided tour | Times and directions calculated. How interesting each object is remains the author's choice, and visibility is an estimate |
 | Milky Way | Stylised, along the real galactic plane |
 | Hills of Grenoble, Perpignan, Chamonix, Pau, Granada and Réunion | Stylised, but the named summits are in their true direction and at their true height. The page says when they hide something |
-| Hills of Narbonne | Stylised, in the right direction, but much too high: the Canigou really rises only 1.5° there |
+| Hills of Narbonne | To scale: horizon calculated every 4° from the elevations of IGN, the French mapping agency, with the curvature of the Earth and refraction. Real buildings and trees ignored; the pines are decorative |
 | Hills of Nice | Stylised: hills to the north, sea to the south |
 | Hills elsewhere, and all trees | Invented |
 | Weather | Ignored |
@@ -172,6 +180,7 @@ Commits signed `github-actions[bot]` come from the robot that refreshes the data
 - Photos: NASA, ESA, CSA, ESO and the Event Horizon Telescope Collaboration. The exact credit is shown under each picture, and the full list is in [LICENCES-TIERCES.md](LICENCES-TIERCES.md). None of these organisations took part in the project or endorses it
 - Launches: [Launch Library 2](https://thespacedevs.com/llapi), by The Space Devs
 - Map coastlines: [Natural Earth](https://www.naturalearthdata.com/), public domain
+- Horizon of Narbonne: [RGE ALTI elevations by IGN](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0
 - Coordinates of the cities added in December 2026: [GeoNames](https://www.geonames.org/), CC BY 4.0
 - Satellites: orbits from [CelesTrak](https://celestrak.org/) (T.S. Kelso), calculation by [satellite.js](https://github.com/shashwatak/satellite-js), MIT licence
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

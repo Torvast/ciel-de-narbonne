@@ -16,10 +16,12 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Compartir el cielo**: una imagen en formato historia, publicación, cuadrado u horizontal, creada en tu dispositivo.
+- **La noche en una frase**, nada más abrir la página: la Luna y lo que merece la pena mirar.
+- **Narbona a escala**: el horizonte sigue las altitudes reales, y el Canigó sube 1,5°.
 - **Fotos de las estaciones, los cohetes y los satélites**, todas libres de derechos o con licencia abierta, con su autor, y una ficha para diez cohetes.
 - **Tal día como hoy en el espacio**: 76 aniversarios, desde la estrella de 1054 hasta Artemis II.
 - **Calendario**: un paso, un eclipse o un despegue se añade a tu calendario, con un enlace que vuelve a abrir la página en el momento justo. También puedes suscribirte a todos los despegues.
-- **Postal** del cielo que ves, para guardar o enviar.
 - **Banco de pruebas**: la página se prueba en los motores de Chrome, Firefox y Safari después de cada cambio.
 - **Español**, y 125 ciudades más, sobre todo en Francia y España.
 - **Trenes de satélites** de Starlink, Amazon Leo y Guowang, y los miles de satélites de cinco grandes redes.
@@ -35,6 +37,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 
 ## Qué se puede hacer
 
+- Saber en una frase si la noche merece un vistazo: la Luna, los pasos de las estaciones, los planetas, las lluvias de estrellas. No se tienen en cuenta las nubes.
 - Seguir la visita guiada «Qué ver esta noche»: hasta ocho astros elegidos según el lugar, la estación, la Luna y la luz de las ciudades, con la hora, la dirección y un consejo para cada uno.
 - Recorrer la noche, de la puesta a la salida del Sol, a la velocidad que quieras: desde el tiempo real hasta la noche entera en un minuto.
 - Girar la vista con el dedo o el ratón y tocar una estrella, un planeta, la Luna o una constelación para conocer su historia. Están las 88 constelaciones.
@@ -50,7 +53,10 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Localizar eclipses, lunas llenas, estrellas fugaces y planetas juntos, y seguir un eclipse de Sol visto desde el lugar elegido.
 - Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 92 vistas en tres dimensiones y sonidos calculados.
 - Añadir una cita a tu calendario (un paso de la estación, un eclipse, un despegue), con un enlace que vuelve a abrir la página en el momento justo, o suscribirte a todos los despegues: `https://torvast.github.io/ciel-de-narbonne/decollages.ics`.
-- Guardar una postal del cielo que ves, con el lugar, la fecha y la hora.
+- Compartir el cielo que ves: historia (1080 × 1920), publicación (1080 × 1350), cuadrado (1080 × 1080) u horizontal (1600 × 900), con el lugar, la fecha, la hora y la noche en una frase. En el móvil, la imagen va a la aplicación que elijas.
+
+  ![El mismo cielo como historia, publicación, imagen horizontal y cuadrada](images/partage.webp)
+
 
 La página existe en francés, inglés y español. Sigue el idioma del navegador, y se puede cambiar en el panel «Más».
 
@@ -61,6 +67,8 @@ Después de una primera visita, también funciona sin conexión. Se puede instal
 ## Privacidad
 
 Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas.
+
+Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que elijas una aplicación, no se carga ningún módulo de redes sociales y tu ubicación exacta no aparece: en el enlace solo va la ciudad más cercana.
 
 ## Qué es exacto y qué no
 

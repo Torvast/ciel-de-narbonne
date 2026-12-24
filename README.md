@@ -16,10 +16,12 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
 
+- **Le ciel à partager** : une image au format story, publication, carré ou paysage, fabriquée sur ton appareil.
+- **La soirée en une phrase**, dès l'ouverture : la Lune, puis ce qui vaut la peine de lever les yeux.
+- **Narbonne à l'échelle** : l'horizon suit les vraies altitudes, et le Canigou monte à 1,5°.
 - **Photos des stations, des fusées et des satellites**, toutes libres de droits ou sous licence ouverte, avec leur auteur, et une fiche pour dix fusées.
 - **Ce jour-là dans l'espace** : 76 anniversaires, de l'étoile de 1054 à Artemis II.
 - **Agenda** : un passage, une éclipse ou un décollage s'ajoute à l'agenda, avec un lien qui rouvre la page au bon moment. On peut aussi s'abonner à tous les décollages.
-- **Carte postale** du ciel affiché, à garder ou à envoyer.
 - **Banc d'essai** : la page est testée dans les moteurs de Chrome, Firefox et Safari à chaque modification.
 - **Espagnol**, et 125 villes de plus, surtout en France et en Espagne.
 - **Trains de satellites** Starlink, Amazon Leo et Guowang, et les milliers de satellites de cinq grands réseaux.
@@ -35,6 +37,7 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 
 ## Ce qu'on peut y faire
 
+- Savoir en une phrase si la soirée vaut le coup d'œil : la Lune, les passages de stations, les planètes, les pluies d'étoiles filantes. Les nuages ne sont pas pris en compte.
 - Suivre la visite guidée « À voir cette nuit » : jusqu'à huit astres choisis selon le lieu, la saison, la Lune et la lumière des villes, avec l'heure, la direction et un conseil pour chacun.
 - Faire défiler la nuit avec le curseur, du coucher au lever du Soleil.
 - Passer « Dans le puits » : [Le puits de Mímir](https://github.com/Torvast/puits-de-mimir) montre le même ciel, au même instant, reflété dans l'eau.
@@ -72,7 +75,10 @@ Et dans le panneau « Plus » :
 - Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une étoile, les quatre lunes de Jupiter à l'octave, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
-- Garder une carte postale du ciel affiché, avec le lieu, la date et l'heure.
+- Partager le ciel affiché : story (1080 × 1920), publication (1080 × 1350), carré (1080 × 1080) ou paysage (1600 × 900), avec le lieu, la date, l'heure et la soirée en une phrase. Au téléphone, l'image part vers l'application de ton choix.
+
+  ![Le même ciel en story, en publication, en paysage et en carré](images/partage.webp)
+
 - Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
 
 La page existe en français, en anglais et en espagnol. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
@@ -88,6 +94,8 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 ## Vie privée
 
 Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche.
+
+Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que tu choisisses une application, aucun module de réseau social n'est chargé, et ta position exacte n'y figure pas : seule la ville la plus proche entre dans le lien.
 
 ## Ce qui est exact, ce qui ne l'est pas
 
@@ -129,7 +137,7 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Visite guidée | Heures et directions calculées. L'intérêt de chaque astre est un choix de l'auteur, et la visibilité une estimation |
 | Voie lactée | Stylisée, le long du vrai plan galactique |
 | Relief de Grenoble, Perpignan, Chamonix, Pau, Grenade et La Réunion | Stylisé, mais les sommets nommés sont dans leur vraie direction et à leur vraie hauteur. La page signale un astre qu'il cache |
-| Relief de Narbonne | Stylisé, dans la bonne direction, mais hauteur très exagérée : le Canigou n'y dépasse en vrai que de 1,5° |
+| Relief de Narbonne | À l'échelle : horizon calculé tous les 4° d'après les altitudes de l'IGN, avec la courbure de la Terre et la réfraction. Bâtiments et arbres réels ignorés ; les pins sont décoratifs |
 | Relief de Nice | Stylisé : collines au nord, mer au sud |
 | Relief ailleurs | Collines inventées |
 | Heures de lever et de coucher | Pour un horizon dégagé : en montagne, l'astre apparaît plus tard |
@@ -200,7 +208,7 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 
 ### Contributeurs
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes et rendez-vous à mettre dans son agenda.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol, choix des villes, rendez-vous à mettre dans son agenda, photos des stations et des fusées, images à partager et relief de Narbonne à l'échelle.
 - **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code, les robots et les essais.
 
 Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.
@@ -212,6 +220,7 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs
 - Coordonnées des villes ajoutées en décembre 2026 : [GeoNames](https://www.geonames.org/), licence CC BY 4.0
+- Horizon de Narbonne : altitudes [RGE ALTI de l'IGN](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0
 - Côtes du planisphère : [Natural Earth](https://www.naturalearthdata.com/), domaine public
 - Satellites : orbites de [CelesTrak](https://celestrak.org/) (T.S. Kelso), calcul par [satellite.js](https://github.com/shashwatak/satellite-js), licence MIT
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)
