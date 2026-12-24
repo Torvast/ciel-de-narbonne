@@ -162,22 +162,22 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=22"></script>
-<script src="textes.js?v=22"></script>
-<script src="merveilles.js?v=22"></script>
-<script src="recits.js?v=22"></script>
-<script src="films.js?v=22"></script>
-<script src="vue3d.js?v=22"></script>
-<script src="modeles.js?v=22"></script>
-<script src="astres.js?v=22"></script>
-<script src="sons.js?v=22"></script>
-<script src="eclipses.js?v=22"></script>
-<script src="guide.js?v=22"></script>
-<script src="figures.js?v=22"></script>
-<script src="orbites.min.js?v=22"></script>
-<script src="satellites.js?v=22"></script>
-<script src="lancements.js?v=22"></script>
-<script src="stations.js?v=22"></script>
+<script src="astronomy.browser.min.js?v=23"></script>
+<script src="textes.js?v=23"></script>
+<script src="merveilles.js?v=23"></script>
+<script src="recits.js?v=23"></script>
+<script src="films.js?v=23"></script>
+<script src="vue3d.js?v=23"></script>
+<script src="modeles.js?v=23"></script>
+<script src="astres.js?v=23"></script>
+<script src="sons.js?v=23"></script>
+<script src="eclipses.js?v=23"></script>
+<script src="guide.js?v=23"></script>
+<script src="figures.js?v=23"></script>
+<script src="orbites.min.js?v=23"></script>
+<script src="satellites.js?v=23"></script>
+<script src="lancements.js?v=23"></script>
+<script src="stations.js?v=23"></script>
 <script type="module">
 {
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
@@ -200,11 +200,11 @@ const globe=p=>{const c=Math.cos(p.la*R);return new A.Vector(c*Math.cos(p.lo*R),
 // Lieux ajoutés ici avant de l'être dans le puits : on y ouvre la ville la plus proche, jusqu'à ce que sa page les connaisse
 const PUITS='https://torvast.github.io/puits-de-mimir/',absents=new Set([]);
 const sonder=()=>{if(absents.size&&PUITS.startsWith(location.origin))fetch(PUITS).then(r=>r.ok?r.text():'').then(t=>{for(const i of[...absents])if(t.includes(`['${i}',`))absents.delete(i);if(now)ask()}).catch(()=>{})};
-const VER='?v=22';let place=PL[0],obs,TZ;
+const VER='?v=23';let place=PL[0],obs,TZ;
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=22').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=23').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -572,10 +572,11 @@ async function conterTirs(cible){
   const filtre=b=>{quoi.vif=b;const S=b?L.filter(x=>lancements.base(x.b,lang)===b):L;titre.textContent=b||X.tirsListe;tout.hidden=!b;ol.replaceChildren(...S.map(fiche));carte.trace()};
   const carte=mappemonde(quoi,b=>filtre(b===quoi.vif?null:b)),n=cible||L.find(x=>x.p<=2&&x.t0>Date.now());
   const rebours=()=>{if(!n||n.p>2)return compte.remove();const s=Math.round((n.t0-Date.now())/1e3),j=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);compte.textContent=typo(s<0?X.tirParti(fusee(n)):X.tirDans(fusee(n),n.p>1?X.duree(j,h):X.duree(j,h,m)))};
+  const loin=x=>{const[a,b]=x.l;return 6371*Math.acos(Math.min(1,Math.sin(a*R)*Math.sin(place.la*R)+Math.cos(a*R)*Math.cos(place.la*R)*Math.cos((b-place.lo)*R)))},proches=[...new Set(L.filter(x=>loin(x)<300).map(x=>lancements.base(x.b,lang)))]; // une fusée se voit monter à quelques centaines de kilomètres
   const E=D.evenements.filter(x=>lancements.avenir(x,Date.now())&&x.t0-Date.now()<200*864e5),q=(l,t)=>lancements.donnees.amarres[l]?.length?[el('h3',{textContent:t}),...amarresA(l)]:[];
   ouvre(X.decollages,compte,carte,aide(X.carteAide),acts,titre,ol,
     ...(E.length?[el('h2',{textContent:X.rendezvous}),el('ol',{className:'tirs'},...E.map(x=>el('li',{},el('b',{textContent:quandTir(x)}),el('span',{},el('strong',{textContent:lancements.rendezvous(x,lang)}),el('small',{textContent:x.n}),el('small',{textContent:lancements.base(x.b,lang)})))))]:[]),
-    el('h2',{textContent:X.amarres}),...q('sat25544','ISS'),...q('sat48274','Tiangong'),aide(X.tirsNote),el('p',{className:'aide'},X.source,el('a',{href:'https://thespacedevs.com/llapi',target:'_blank',rel:'noopener',textContent:'Launch Library 2, The Space Devs'}),typo(X.tirsDate(f(D.releve,{day:'numeric',month:'long',year:'numeric'}),hm(D.releve)))));
+    el('h2',{textContent:X.amarres}),...q('sat25544','ISS'),...q('sat48274','Tiangong'),aide(X.tirsNote+(proches.length?X.tirsPres(proches.join(', ')):X.tirsLoin)),el('p',{className:'aide'},X.source,el('a',{href:'https://thespacedevs.com/llapi',target:'_blank',rel:'noopener',textContent:'Launch Library 2, The Space Devs'}),typo(X.tirsDate(f(D.releve,{day:'numeric',month:'long',year:'numeric'}),hm(D.releve)))));
   filtre(quoi.vif);rebours();const h=setInterval(()=>{if(!compte.isConnected)return clearInterval(h);rebours()},1000);
 }
 const amarresA=id=>{const L=lancements.donnees?.amarres?.[id]||[];return L.length?[el('ul',{className:'mesures'},...L.map(k=>el('li',{textContent:typo(X.amarre(k.n,k.k))})))]:[]};
