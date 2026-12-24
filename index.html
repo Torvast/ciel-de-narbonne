@@ -153,21 +153,21 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=20"></script>
-<script src="textes.js?v=20"></script>
-<script src="merveilles.js?v=20"></script>
-<script src="recits.js?v=20"></script>
-<script src="films.js?v=20"></script>
-<script src="vue3d.js?v=20"></script>
-<script src="modeles.js?v=20"></script>
-<script src="astres.js?v=20"></script>
-<script src="sons.js?v=20"></script>
-<script src="eclipses.js?v=20"></script>
-<script src="guide.js?v=20"></script>
-<script src="figures.js?v=20"></script>
-<script src="orbites.min.js?v=20"></script>
-<script src="satellites.js?v=20"></script>
-<script src="stations.js?v=20"></script>
+<script src="astronomy.browser.min.js?v=21"></script>
+<script src="textes.js?v=21"></script>
+<script src="merveilles.js?v=21"></script>
+<script src="recits.js?v=21"></script>
+<script src="films.js?v=21"></script>
+<script src="vue3d.js?v=21"></script>
+<script src="modeles.js?v=21"></script>
+<script src="astres.js?v=21"></script>
+<script src="sons.js?v=21"></script>
+<script src="eclipses.js?v=21"></script>
+<script src="guide.js?v=21"></script>
+<script src="figures.js?v=21"></script>
+<script src="orbites.min.js?v=21"></script>
+<script src="satellites.js?v=21"></script>
+<script src="stations.js?v=21"></script>
 <script type="module">
 {
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
@@ -190,11 +190,11 @@ const globe=p=>{const c=Math.cos(p.la*R);return new A.Vector(c*Math.cos(p.lo*R),
 // Lieux ajoutés ici avant de l'être dans le puits : on y ouvre la ville la plus proche, jusqu'à ce que sa page les connaisse
 const PUITS='https://torvast.github.io/puits-de-mimir/',absents=new Set([]);
 const sonder=()=>{if(absents.size&&PUITS.startsWith(location.origin))fetch(PUITS).then(r=>r.ok?r.text():'').then(t=>{for(const i of[...absents])if(t.includes(`['${i}',`))absents.delete(i);if(now)ask()}).catch(()=>{})};
-const VER='?v=20';let place=PL[0],obs,TZ;
+const VER='?v=21';let place=PL[0],obs,TZ;
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=20').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=21').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -405,6 +405,8 @@ function card(pos){
   else{const k=K.find(x=>x.n===sel),st=!k&&S.find(x=>x.n===sel);if(!k&&!st){c.textContent=c.dataset.k='';return}t=k?X.constellation(ou(k.v)):X.etoile(cap(ou(st.v)),dec(st.m,1))+(DESTINS[sel]?' '+DESTINS[sel][lang]:'');if(boom&&sel==='Bételgeuse')t=X.boomTexte}
   const et=visite&&visite.L[visite.i];if(et&&et.id===sel)t=cap(ou2(pos,et.id))+'. '+et.t;
   const cle=lang+sel+boom+note+(visite?visite.i:'')+t;if(c.dataset.k===cle)return;c.dataset.k=cle;
+  // en direct, seul le texte change : un bouton refait chaque seconde perdrait le doigt posé dessus
+  const cb=lang+sel+boom+(visite?visite.i+'/'+visite.L.length:'');if(c.dataset.b===cb&&c.childNodes[1]){c.childNodes[1].data='  '+note+t;return}c.dataset.b=cb;
   const b=document.createElement('b');b.textContent=nom(sel)+'.';c.replaceChildren(b,'  '+note+t);
   const bt=[],bouton=(s,f)=>{const x=document.createElement('button');x.textContent=s;x.onclick=f;bt.push(x)},q=RECITS[sel];
   if(q&&!q.station){const id=sel;bouton(MODELES[id]?(q.photos.length?X.photo3d:X.recit3d):q.photos.length?X.photoRecit:X.recitSeul,()=>conter(id))}
