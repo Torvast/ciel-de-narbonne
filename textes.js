@@ -13,7 +13,7 @@ window.TEXTES = {
     // textes fixes de la page
     puits: 'Dans le puits', constellations: 'Constellations', plus: 'Plus', choisir: 'Choisir son ciel', fermer: 'Fermer',
     libLieu: 'Lieu', libNuit: 'Nuit du', libAstre: 'Trouver un astre levé', position: 'Utiliser ma position', rouge: 'Mode rouge',
-    partager: 'Copier le lien de cet instant', maintenant: 'Revenir à maintenant', nuits: 'Nuits à ne pas manquer', o: 'O',
+    partager: 'Copier le lien de cet instant', maintenant: 'Revenir à maintenant', nuits: 'À ne pas manquer', o: 'O',
     // textes lus par les lecteurs d'écran
     alCiel: 'Ciel à l\'heure choisie. Les flèches tournent la vue, plus et moins zooment.',
     alPuits: 'Dans le puits : le même ciel, reflété dans Le puits de Mímir',
@@ -100,7 +100,28 @@ window.TEXTES = {
     dans: x => x < .5 ? 'Aujourd’hui' : `Dans ${x.toLocaleString('fr-FR')} milliard${x < 2 ? '' : 's'} d’années`, soleil: 'Soleil', naineRouge: 'Naine rouge',
 
     // les noms français servent d'identifiants dans les données
-    noms: { Moon: 'La Lune', Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne', Uranus: 'Uranus', Neptune: 'Neptune' }
+    // recherche, lumière des villes et pointage
+    libCherche: 'Chercher un astre ou une constellation', libLueur: 'Lumière des villes', vise: 'Pointer le ciel avec le téléphone', viseFin: 'Arrêter de pointer',
+    sorteConst: 'Constellation', unType: { naissance: 'Naissance d’étoiles', fin: 'Étoile morte', explosion: 'Explosion', naine: 'Naine rouge', trou: 'Trou noir' }, laLune: 'Ce soir, c’est surtout la Lune qui les efface.',
+    trouves: n => n + (n > 1 ? ' résultats' : ' résultat'), rien: 'Aucun astre de ce nom dans cette page.', couche: 'Couché : voir sa prochaine bonne nuit', jamais: 'Jamais visible d’ici : voir d’ailleurs', soleilAide: 'Sa fiche, et ses prochaines éclipses ici',
+    plusTard: 'Trop bas ou couché cette nuit-là : voici sa prochaine bonne nuit. ',
+    lueurs: ['Campagne, ciel noir', 'Village', 'Banlieue', 'Grande ville'], tropClair: 'Le ciel est trop clair à cette heure pour compter les étoiles. Le réglage est gardé.',
+    combien: (n, max, ville) => `Environ ${n} étoiles visibles à cette heure${ville || n !== max ? `, contre ${max} sous un ciel noir sans Lune` : ''}.`,
+    viseCherche: 'Bouge un peu le téléphone…', viseNon: 'Ton téléphone ou ton navigateur ne donne pas accès à ses capteurs d’orientation.',
+    viseAide: 'Lève le téléphone vers le ciel : la vue le suit. Décalée ? Glisse le doigt pour la recaler. La flèche mène à l’astre choisi. ', viseJour: h => `Il fait jour : voici le ciel de la nuit, à ${h}. `, viseSansNord: 'Ton navigateur ne donne pas le nord : vise un astre que tu reconnais, puis glisse le doigt pour caler la vue. ',
+
+    // Soleil et éclipses
+    sorteSoleil: 'Notre étoile', soleilPhoto: 'La vue plus bas est calculée. Des liens vers les vraies images du jour se trouvent en bas de cette fiche.',
+    soleilRayon: 'Rayon : 109 fois celui de la Terre. Elle y entrerait 1,3 million de fois.', soleilChaud: 'Environ 5 500 °C en surface, et près de 16 millions de degrés au centre.', soleilTour: 'Il tourne sur lui-même en 25 jours environ, plus lentement près des pôles.',
+    soleilLoin: (mk, mn) => `À l’heure affichée, il est à ${mk} millions de km : sa lumière met ${mn} minutes à venir.`,
+    eclSoleil: { totale: 'Éclipse totale de Soleil', annulaire: 'Éclipse annulaire de Soleil', partielle: 'Éclipse partielle de Soleil' }, eclPart: (p, h) => `${p} % du Soleil caché à ${h}`, auCoucher: '(au coucher du Soleil)', auLever: '(dès le lever du Soleil)',
+    ici: 'chez toi', eclIci: l => 'Éclipses de Soleil : ' + l, eclAucune: 'Aucune éclipse de Soleil visible d’ici dans les 25 ans qui viennent.', eclLire: 'Lire l’éclipse', eclCurseur: 'Moment de l’éclipse',
+    eclDirect: (h, p, ou) => `${h} : ${p} % du disque caché. Soleil ${ou}.`,
+    eclHeures: (s, d, a, m, b, p, leve, couche) => `${s}, ${d}. ${leve ? `Déjà commencée quand le Soleil se lève, à ${a}` : `Début à ${a}`}, maximum visible à ${m} (${p} % du disque), ${couche ? `puis le Soleil se couche à ${b}, encore éclipsé` : `fin à ${b}`}.`,
+    eclDanger: 'Attention aux yeux. Regarder le Soleil sans protection, même presque caché, peut brûler la rétine sans douleur, et pour toujours. Il faut des lunettes d’éclipse marquées CE et ISO 12312-2, neuves : on ne réutilise pas celles d’une éclipse passée. Jamais de jumelles ni de lunette sans filtre solaire à l’avant, même avec ces lunettes.',
+    eclNote: 'Vue calculée pour ce lieu, zénith en haut, à une minute près environ. Les collines et les nuages ne sont pas pris en compte. Même à 75 %, il fait encore grand jour.', eclConseils: 'Conseils officiels pour observer sans danger (info.gouv.fr)',
+
+    noms: { Sun: 'Le Soleil', Moon: 'La Lune', Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne', Uranus: 'Uranus', Neptune: 'Neptune' }
   },
 
   en: {
@@ -114,7 +135,7 @@ window.TEXTES = {
 
     puits: 'In the well', constellations: 'Constellations', plus: 'More', choisir: 'Choose your sky', fermer: 'Close',
     libLieu: 'Place', libNuit: 'Night of', libAstre: 'Find something that has risen', position: 'Use my location', rouge: 'Red mode',
-    partager: 'Copy a link to this moment', maintenant: 'Back to now', nuits: 'Nights not to miss', o: 'W',
+    partager: 'Copy a link to this moment', maintenant: 'Back to now', nuits: 'Not to be missed', o: 'W',
     alCiel: 'The sky at the chosen time. Arrow keys turn the view, plus and minus zoom.',
     alPuits: 'In the well: the same sky, reflected in Mímir\'s well',
     alCommandes: 'Controls', alLecture: 'Play through the night', alHeure: 'Time of night', alAvant: 'Previous night', alApres: 'Next night',
@@ -193,6 +214,25 @@ window.TEXTES = {
     credit: 'Credit: ', nasa: 'Image released by NASA, reduced for this page', eso: 'CC BY 4.0 licence, image reduced for this page', photoAbsente: 'The photo could not be loaded. It needs a connection the first time.',
     lire: 'Play the animation', pause: 'Pause', revoir: d => 'See the sky of ' + d,
     dans: x => x < .5 ? 'Today' : `In ${x.toLocaleString('en-GB')} billion years`, soleil: 'Sun', naineRouge: 'Red dwarf',
+
+    libCherche: 'Look for a star, planet or constellation', libLueur: 'City lights', vise: 'Point your phone at the sky', viseFin: 'Stop pointing',
+    sorteConst: 'Constellation', unType: { naissance: 'Star birth', fin: 'Dead star', explosion: 'Explosion', naine: 'Red dwarf', trou: 'Black hole' }, laLune: 'Tonight it is mostly the Moon that hides them.',
+    trouves: n => n + (n > 1 ? ' results' : ' result'), rien: 'Nothing by that name on this page.', couche: 'Set: see its next good night', jamais: 'Never visible here: see it from elsewhere', soleilAide: 'Its story, and its next eclipses here',
+    plusTard: 'Too low or set that night: here is its next good night. ',
+    lueurs: ['Countryside, dark sky', 'Village', 'Suburbs', 'Big city'], tropClair: 'The sky is too bright at this hour to count the stars. Your setting is kept.',
+    combien: (n, max, ville) => `About ${n} stars visible at this hour${ville || n !== max ? `, against ${max} under a dark, moonless sky` : ''}.`,
+    viseCherche: 'Move the phone a little…', viseNon: 'Your phone or browser does not give access to its orientation sensors.',
+    viseAide: 'Lift the phone to the sky: the view follows it. Out of line? Slide a finger to correct it. The arrow leads to the chosen object. ', viseJour: h => `It is daytime: this is the night sky at ${h}. `, viseSansNord: 'Your browser does not give north: aim at something you recognise, then slide a finger to line up the view. ',
+
+    sorteSoleil: 'Our star', soleilPhoto: 'The view below is calculated. Links to today’s real images are at the bottom of this sheet.',
+    soleilRayon: 'Radius: 109 times that of the Earth, which would fit inside 1.3 million times.', soleilChaud: 'About 5,500 °C at the surface, and nearly 16 million degrees at the centre.', soleilTour: 'It turns once in about 25 days, more slowly near the poles.',
+    soleilLoin: (mk, mn) => `At the time shown it is ${mk} million km away: its light takes ${mn} minutes to arrive.`,
+    eclSoleil: { totale: 'Total solar eclipse', annulaire: 'Annular solar eclipse', partielle: 'Partial solar eclipse' }, eclPart: (p, h) => `${p}% of the Sun hidden at ${h}`, auCoucher: '(at sunset)', auLever: '(from sunrise)',
+    ici: 'where you are', eclIci: l => 'Solar eclipses: ' + l, eclAucune: 'No solar eclipse visible from here in the next 25 years.', eclLire: 'Play the eclipse', eclCurseur: 'Moment of the eclipse',
+    eclDirect: (h, p, ou) => `${h}: ${p}% of the disc hidden. Sun ${ou}.`,
+    eclHeures: (s, d, a, m, b, p, leve, couche) => `${s}, ${d}. ${leve ? `Already under way when the Sun rises at ${a}` : `Starts at ${a}`}, visible maximum at ${m} (${p}% of the disc), ${couche ? `then the Sun sets at ${b}, still eclipsed` : `ends at ${b}`}.`,
+    eclDanger: 'Mind your eyes. Looking at the Sun without protection, even when it is almost hidden, can burn the retina painlessly and for good. You need eclipse glasses marked ISO 12312-2 (and CE in Europe), and new ones: do not reuse a pair from a past eclipse. Never use binoculars or a telescope without a solar filter on the front, even while wearing the glasses.',
+    eclNote: 'View calculated for this place, zenith up, to within about a minute. Hills and clouds are not taken into account. Even at 75%, it is still broad daylight.', eclConseils: 'Official advice for watching safely (info.gouv.fr, in French)',
 
     noms: {
       Moon: 'The Moon', Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn', Uranus: 'Uranus', Neptune: 'Neptune',

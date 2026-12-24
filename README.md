@@ -24,14 +24,17 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 Et dans le panneau « Plus » :
 
 - Changer de ciel : 36 lieux, de Tromsø à Ushuaïa, ou ta position. Narbonne, Perpignan, Nice, Grenoble et La Réunion ont leur propre paysage.
-- Trouver un astre ou une constellation déjà levés.
-- Repérer les nuits à ne pas manquer : pleine et nouvelle lune, éclipses de Lune, étoiles filantes, planètes côte à côte.
+- Chercher n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est.
+- Pointer le ciel avec le téléphone : la vue suit l'appareil, et une flèche mène à l'astre choisi. Un glissement du doigt recale la boussole.
+- Choisir la lumière des villes, de la campagne noire à la grande ville, et voir combien d'étoiles il reste.
+- Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte.
+- Suivre une éclipse de Soleil à venir, vue du lieu choisi, du début à la fin, avec les précautions pour les yeux.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
 - Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
-- Ouvrir de la même façon la fiche de la Lune, des sept autres planètes et des 45 étoiles nommées. Uranus et Neptune se cherchent dans « Trouver un astre levé ».
+- Ouvrir de la même façon la fiche du Soleil, de la Lune, des sept autres planètes et des 45 étoiles nommées.
 - Voir la Lune et les planètes telles qu'un télescope les montrerait à l'heure affichée : vraie face, vraie phase, anneaux de Saturne et lunes de Jupiter à leur place.
-- Faire tourner 91 vues en trois dimensions : planètes et lunes d'après les cartes des sondes, nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite, éclipses d'Algol, étoiles aplaties par leur vitesse.
+- Faire tourner 92 vues en trois dimensions : planètes et lunes d'après les cartes des sondes, nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite, éclipses d'Algol, étoiles aplaties par leur vitesse.
 - Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une étoile, les quatre lunes de Jupiter à l'octave, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
@@ -47,7 +50,7 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » n'emporte que la ville la plus proche de la liste. La page ne charge rien depuis un autre site.
 
 ## Ce qui est exact, ce qui ne l'est pas
 
@@ -56,6 +59,10 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Position de la Lune, des planètes et des 5 044 étoiles | Calculée |
 | Horaires de lever, de coucher et de phase | Calculés, affichés à l'heure du lieu choisi |
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
+| Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
+| Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
+| Pointage au téléphone | Dépend de la boussole de l'appareil, souvent fausse de quelques degrés, surtout près du métal. Elle donne le nord magnétique |
+| Le Soleil en 3D | Couleur tirée de la température mesurée, taches et bouillons inventés |
 | Nuits d'étoiles filantes | Calculées d'après la longitude du Soleil, valeurs du [calendrier 2027 de l'IMO](https://imo.net/files/meteor-shower/cal2027.pdf) |
 | Vies d'étoiles | Position exacte, symbole inventé : la plupart sont invisibles à l'œil nu, et la page le dit. Distances approximatives |
 | Explosions passées | Dates et éclat maximal réels, déclin simplifié |
@@ -109,6 +116,7 @@ Pour ajouter une ville, complète la liste `PL` dans `index.html` : identifiant,
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
 - `sons.js` : les sons, calculés en direct, sans fichier audio
+- `eclipses.js` : les éclipses de Soleil vues d'un lieu, et la fiche du Soleil
 - `images/` : les photos, réduites, et les cartes des planètes (`carte-*.webp`)
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation

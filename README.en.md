@@ -24,14 +24,17 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 And in the "More" panel:
 
 - Change sky: 36 places, from Tromsø to Ushuaia, or your location. Narbonne, Perpignan, Nice, Grenoble and Réunion have their own landscape.
-- Find a star, planet or constellation that has already risen.
-- Spot the nights not to miss: full and new moons, lunar eclipses, shooting stars, planets side by side.
+- Look for any object by name, everyday names included ("Big Dipper", "evening star"). If it has set, the page jumps to its next good night; if it is never visible from there, it takes you somewhere it is.
+- Point your phone at the sky: the view follows the device, and an arrow leads to the chosen object. Slide a finger to correct the compass.
+- Choose the city lights, from dark countryside to big city, and see how many stars are left.
+- Spot what not to miss: solar and lunar eclipses, full and new moons, shooting stars, planets side by side.
+- Follow a coming solar eclipse as seen from the chosen place, from start to finish, with advice for your eyes.
 - Switch to red mode, which spares your night vision outdoors.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
 - Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
-- Open the same kind of page for the Moon, the seven other planets and the 45 named stars. Look for Uranus and Neptune in the list of objects that are up.
+- Open the same kind of page for the Sun, the Moon, the seven other planets and the 45 named stars.
 - See the Moon and planets as a telescope would show them at the time displayed: real face, real phase, Saturn's rings and Jupiter's moons in place.
-- Turn 91 three-dimensional views: planets and moons from spacecraft maps, nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit, the eclipses of Algol, stars flattened by their spin.
+- Turn 92 three-dimensional views: planets and moons from spacecraft maps, nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit, the eclipses of Algol, stars flattened by their spin.
 - Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a star, Jupiter's four moons an octave apart, a photo swept from left to right.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
@@ -56,6 +59,10 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Position of the Moon, the planets and the 5,044 stars | Calculated |
 | Rising, setting and phase times | Calculated, shown in the chosen place's local time, for a clear horizon: among mountains, things appear later |
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
+| Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
+| City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
+| Phone pointing | Depends on the device's compass, often a few degrees off, especially near metal. It gives magnetic north |
+| The Sun in 3D | Colour from the measured temperature; spots and bubbling invented |
 | Shooting star nights | Calculated from the Sun's longitude, using the [IMO 2027 calendar](https://imo.net/files/meteor-shower/cal2027.pdf) |
 | Lives of stars | True position, invented symbol: most are invisible to the naked eye, and the page says so. Distances are approximate |
 | Past explosions | Real dates and peak brightness, simplified fading |
@@ -94,7 +101,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, and the sounds in `sons.js`. Code comments are in French.
+To add a city, extend the `PL` list in `index.html`. To give it a landscape, add an entry to `LAND`. All texts are in `textes.js`, in both languages, with the same keys. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, and solar eclipses in `eclipses.js`. Code comments are in French.
 
 ## Its twin
 
