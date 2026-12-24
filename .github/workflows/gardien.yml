@@ -1,0 +1,42 @@
+# Deux fois par jour, vérifie que les données de la page sont fraîches, bien formées et réellement en ligne.
+# Un retard : il relance le robot des orbites. Un retard qui dure : il ouvre un ticket (onglet Issues), et le referme quand tout va mieux.
+# Il n'enregistre rien dans le projet. Pour l'arrêter : onglet Actions, « Gardien des données », menu …, Disable workflow.
+name: Gardien des données
+
+on:
+  schedule:
+    - cron: '53 7,19 * * *' # heures UTC
+  workflow_dispatch: # bouton « Run workflow »
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gardien.yml', 'outils/gardien.py']
+
+permissions:
+  contents: read
+  actions: write # pour relancer le robot
+  issues: write # pour ouvrir et refermer le ticket
+  pages: write # pour redemander la mise en ligne
+
+concurrency: gardien
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Vérifier les données et le site
+        id: gardien
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 outils/gardien.py
+      # ces étapes ne font que dire le résultat, lisible sans compte GitHub
+      - name: Tout est à jour
+        if: ${{ steps.gardien.outputs.etat == 'bon' }}
+        run: echo "Rien à faire."
+      - name: Un retard, le robot est relancé
+        if: ${{ steps.gardien.outputs.etat == 'relance' }}
+        run: echo "Le prochain passage dira si cela a suffi."
+      - name: Un retard qui dure, un ticket est ouvert
+        if: ${{ steps.gardien.outputs.etat == 'alerte' }}
+        run: echo "Voir l'onglet Issues."

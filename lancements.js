@@ -52,7 +52,7 @@ const API = window.lancements = {
       k.putImageData(I, 0, 0); q.imageSmoothingEnabled = true; q.drawImage(c, 0, 0, W, H);
     }
     // satellites par milliers, ou perles d'un train : [latitude, longitude, famille]
-    if (o.points) { const r = W / 680 * (o.points.length > 99 ? 1.7 : 3); for (const f of [0, 1, 2]) { q.fillStyle = ['#8fc3ff', '#ffc46b', '#ffe9b0'][f]; for (const p of o.points) if (p[2] === f) q.fillRect(X(p[1]) - r / 2, Y(p[0]) - r / 2, r, r) } }
+    if (o.points) { const r = W / 680 * (o.points.length > 99 ? 1.7 : 3); for (const f of [0, 1, 2, 3, 4, 9]) { q.fillStyle = f === 9 ? '#ffe9b0' : essaims.RESEAUX[f][3]; for (const p of o.points) if (p[2] === f) q.fillRect(X(p[1]) - r / 2, Y(p[0]) - r / 2, r, r) } }
     for (const s of o.sats || []) {
       q.strokeStyle = s.vif ? 'rgba(157,245,214,.85)' : 'rgba(157,245,214,.4)'; q.lineWidth = 1.6; q.setLineDash([5, 4]); q.beginPath(); let av = null;
       for (const [la, lo] of s.trace || []) { q[av !== null && Math.abs(lo - av) < 180 ? 'lineTo' : 'moveTo'](X(lo), Y(la)); av = lo } q.stroke(); q.setLineDash([]);

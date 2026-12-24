@@ -1,11 +1,12 @@
-# Deux fois par jour, rafraîchit satellites.csv (orbites, CelesTrak) et lancements.json (calendrier spatial, Launch Library 2).
-# Une fois par jour, cherche les trains de satellites Starlink et Amazon Leo (trains.csv) ; tous les trois jours, essaims.bin.
+# Quatre fois par jour : satellites.csv (orbites des plus brillants, CelesTrak) et lancements.json (calendrier spatial, Launch Library 2).
+# Deux fois par jour, les trains de satellites (trains.csv) ; une fois par jour, tous ceux des cinq grands réseaux (essaims.bin).
+# GitHub peut retarder ou sauter un passage : chaque script regarde l'âge de son fichier, et le gardien (gardien.yml) relance au besoin.
 # Ce robot ne touche à rien d'autre. Pour l'arrêter : onglet Actions, « Orbites des satellites », menu …, Disable workflow.
 name: Orbites des satellites
 
 on:
   schedule:
-    - cron: '41 3,15 * * *' # 3 h 41 et 15 h 41 UTC
+    - cron: '23 4,10,16,22 * * *' # heures UTC ; une minute tranquille, loin des heures rondes
   workflow_dispatch: # bouton « Run workflow »
   push:
     branches: [main]
@@ -20,7 +21,7 @@ concurrency: satellites
 jobs:
   rafraichir:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Télécharger et contrôler les orbites
@@ -30,7 +31,7 @@ jobs:
         id: calendrier
         if: ${{ !cancelled() }}
         run: python3 outils/rafraichir-lancements.py
-      - name: Chercher les trains Starlink et Amazon Leo
+      - name: Chercher les trains et tous les satellites des grands réseaux
         id: trains
         if: ${{ !cancelled() }}
         env:
@@ -54,7 +55,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add satellites.csv lancements.json trains.csv essaims.bin
-          git commit -m "Orbites et décollages du $(date -u +%d/%m/%Y)"
+          git commit -m "Orbites et décollages du $(date -u +"%d/%m/%Y, %H h %M UTC")"
           git pull --rebase origin main
           git push origin HEAD:main
           # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande

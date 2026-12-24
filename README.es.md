@@ -18,7 +18,7 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 - Recorrer la noche, de la puesta a la salida del Sol, a la velocidad que quieras: desde el tiempo real hasta la noche entera en un minuto.
 - Girar la vista con el dedo o el ratón y tocar una estrella, un planeta, la Luna o una constelación para conocer su historia. Están las 88 constelaciones.
 - Encender los satélites: unos 150 de los más brillantes, en su sitio al segundo, con sus próximos pasos visibles desde tu lugar.
-- Ver pasar los trenes de satélites Starlink y Amazon Leo en los días siguientes a un lanzamiento. Como opción, mostrar todos los satélites de estas dos familias, en el cielo y en un mapa del mundo.
+- Ver pasar los trenes de satélites en los días siguientes a un lanzamiento. Como opción, mostrar de golpe los miles de satélites de cinco redes de internet (Starlink, Amazon Leo, OneWeb, Qianfan y Guowang), en el cielo y en un mapa del mundo.
 - Leer la historia de la Estación Espacial Internacional, de Tiangong y de Hubble, darles la vuelta en 3D y saber qué naves están acopladas.
 - Abrir los eventos con el botón del cohete: próximos despegues de todo el mundo, paseos espaciales y pasos de las estaciones, con el enlace al directo oficial cuando existe.
 - Elegir entre 161 lugares, 66 de ellos en España: todas las capitales de provincia, Ceuta, Melilla y otras ciudades conocidas. Granada tiene su propio paisaje, con Sierra Nevada en su dirección y a su altura reales.
@@ -41,9 +41,9 @@ Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una déc
 | --- | --- |
 | Posición de la Luna, los planetas y las 5044 estrellas | Calculada |
 | Eclipses, salidas, puestas y fases | Calculados para el lugar elegido, sin tener en cuenta el relieve ni las nubes |
-| Satélites brillantes | Calculados con las órbitas de [CelesTrak](https://celestrak.org/), actualizadas dos veces al día. El brillo no se predice |
-| Trenes de satélites | Órbitas consultadas una vez al día. Los satélites van subiendo: pasados cuatro días, la página deja de mostrarlos |
-| Todos los Starlink y Amazon Leo | Posiciones aproximadas, consultadas cada tres días |
+| Satélites brillantes | Calculados con las órbitas de [CelesTrak](https://celestrak.org/), actualizadas cuatro veces al día. El brillo no se predice |
+| Trenes de satélites | Órbitas consultadas dos veces al día. Los satélites van subiendo: pasados cuatro días, la página deja de mostrarlos |
+| Todos los satélites de las grandes redes | Posiciones aproximadas, consultadas una vez al día |
 | Despegues | Calendario de [Launch Library 2](https://thespacedevs.com/llapi). Las fechas cambian a menudo |
 | Fotos | Reales, salvo tres ilustraciones, señaladas bajo la imagen |
 | Vistas en 3D y sonidos | Calculados a partir de mediciones publicadas; las superficies de las estrellas son inventadas. Cada ficha dice qué es real |
@@ -68,7 +68,7 @@ Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la 
 
 El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él el cielo de tu ciudad. Los datos, las tipografías y las fotos conservan su propia licencia, detallada en [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
-- **[Torvast](https://github.com/Torvast)**: la dirección, las pruebas y muchas de las ideas.
-- **Claude**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos y el código.
+- **[Torvast](https://github.com/Torvast)**: la carta blanca, la dirección, las pruebas, la publicación y muchas de las ideas, entre ellas los satélites, los despegues, los trenes Starlink y Amazon Leo, los robots y el español.
+- **[Claude](https://github.com/claude)**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos en los tres idiomas, el código y los robots.
 
 Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=en), muestra el mismo cielo reflejado en el agua de un pozo (en francés e inglés).

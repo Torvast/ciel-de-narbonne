@@ -120,7 +120,7 @@ try:
         raise ValueError('aucun décollage avant 45 jours : données douteuses')
     neuf = {'releve': maintenant.strftime('%Y-%m-%dT%H:%MZ'), 'lancements': L, 'evenements': E, 'amarres': Q}
     vieux = json.loads(FICHIER.read_text('utf-8')) if FICHIER.exists() else {}
-    if {**vieux, 'releve': 0} == {**neuf, 'releve': 0} and maintenant - instant(vieux['releve']) < datetime.timedelta(hours=20):
+    if {**vieux, 'releve': 0} == {**neuf, 'releve': 0} and maintenant - instant(vieux['releve']) < datetime.timedelta(hours=10):
         note('Calendrier spatial : rien de changé.')
     else:
         T = '{"releve":%s,\n"amarres":%s,\n"evenements":[\n%s],\n"lancements":[\n%s]}\n' % (json.dumps(neuf['releve']), json.dumps(Q, ensure_ascii=False), ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in E), ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in L))

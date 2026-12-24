@@ -2,7 +2,7 @@
 
 *[Read this in English](README.en.md) · [Leer en español](README.es.md)*
 
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbites et décollages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Gardien des données](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml)
 
 Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonne, ou d'ailleurs, calculé pour la nuit de ton choix.
 
@@ -21,7 +21,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 - Toucher une étoile nommée, une planète ou la Lune pour l'identifier.
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
 - Allumer les satellites : environ 150 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
-- Voir passer les trains de satellites Starlink et Amazon Leo, dans les jours qui suivent un lancement, avec leurs horaires. En option, montrer tous les satellites de ces deux familles, dans le ciel et sur un planisphère.
+- Voir passer les trains de satellites dans les jours qui suivent un lancement, avec leurs horaires. En option, montrer d'un coup les milliers de satellites de cinq réseaux internet (Starlink, Amazon Leo, OneWeb, Qianfan et Guowang), dans le ciel et sur un planisphère.
 - Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D, voir quels vaisseaux y sont amarrés et quelle région elle survole.
 - Ouvrir les événements depuis le bouton à la fusée : prochains décollages du monde entier sur un planisphère, triés par agence ou par pays, sorties dans l'espace, passages des stations, avec le lien vers le direct officiel quand il existe.
 - Remonter l'histoire, de Spoutnik à Tiangong : Skylab, Mir et la navette spatiale en 3D.
@@ -70,11 +70,11 @@ Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixi�
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
-| Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies deux fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
-| Trains de satellites | Orbites de CelesTrak, relevées une fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
-| Tous les Starlink et Amazon Leo | Positions approchées : orbite supposée ronde, relevée tous les trois jours (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
+| Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies quatre fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
+| Trains de satellites | Orbites de CelesTrak, relevées deux fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
+| Tous les satellites des grands réseaux | Positions approchées : orbite supposée ronde, relevée une fois par jour (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
 | Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes |
-| Décollages | Calendrier de [Launch Library 2](https://thespacedevs.com/llapi), gardé dans `lancements.json` et rafraîchi deux fois par jour. Les dates glissent souvent |
+| Décollages | Calendrier de [Launch Library 2](https://thespacedevs.com/llapi), gardé dans `lancements.json` et rafraîchi quatre fois par jour. Les dates glissent souvent |
 | Stations et vaisseaux en 3D | Station internationale, Hubble, navette, Mir, Skylab et Apollo-Soyouz : modèles de la NASA, allégés et recolorés. Tiangong, Saliout 1, Spoutnik 1 et l'étage de Falcon 9 : maquettes simplifiées, construites pour cette page |
 | Photos du Soleil | Observations brutes du satellite SDO, mises en couleurs pour cette page : cette lumière ultraviolette est invisible à l'œil |
 | Pointage au téléphone | Dépend de la boussole de l'appareil, souvent fausse de quelques degrés, surtout près du métal. Elle donne le nord magnétique |
@@ -137,8 +137,9 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
 - `sons.js` : les sons, calculés en direct, sans fichier audio
-- `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages deux fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
-- `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des Starlink et des Amazon Leo, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
+- `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages quatre fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
+- `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
+- `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Deux fois par jour, il vérifie l'âge et la forme de ces données, et que le site les sert bien. Il relance le premier s'il a pris du retard, et ouvre un ticket si le retard dure
 - `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère
 - `stations.js` et `images/*.bin` : les fiches des stations et des vaisseaux, et leurs modèles 3D (fabriqués par `outils/generer-modeles.py` et `outils/generer-modeles-histoire.py`)
 - `figures.js` : l'histoire des 88 constellations
@@ -166,8 +167,10 @@ Le projet est sous [licence MIT](LICENSE) : tu peux le réutiliser et en faire l
 
 ### Contributeurs
 
-- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées, dont les étoiles filantes, la vie et la mort des étoiles, les trous noirs, les vraies photos, les vues en trois dimensions, les sons et le choix des villes.
-- **Claude**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes et le code.
+- **[Torvast](https://github.com/Torvast)** : la carte blanche, la direction, les essais sur téléphone et sur Firefox, la publication et bien des idées : étoiles filantes, vie et mort des étoiles, trous noirs, vraies photos, vues en trois dimensions, sons, zodiaque, satellites et stations, décollages et leur bouton « Événements », vitesses du temps, trains Starlink et Amazon Leo, robots, espagnol et choix des villes.
+- **[Claude](https://github.com/claude)**, l'IA d'Anthropic : l'idée de départ, le dessin, les calculs, les textes dans les trois langues, le code et les robots.
+
+Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraîchit les données.
 
 ### Sources
 

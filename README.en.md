@@ -21,7 +21,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
 - Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
-- Watch trains of Starlink and Amazon Leo satellites go by in the days after a launch, with their times. As an option, show every satellite of these two families, in the sky and on a world map.
+- Watch satellite trains go by in the days after a launch, with their times. As an option, show at once the thousands of satellites of five internet networks (Starlink, Amazon Leo, OneWeb, Qianfan and Guowang), in the sky and on a world map.
 - Tap the International Space Station, Tiangong or Hubble to read its story, turn it round in 3D, see which spacecraft are docked and which region it is passing over.
 - Open the events from the rocket button: upcoming launches from all over the world on a map, sorted by agency or country, spacewalks and station passes, with a link to the official live stream when there is one.
 - Go back in time, from Sputnik to Tiangong: Skylab, Mir and the Space Shuttle in 3D.
@@ -70,11 +70,11 @@ No account, no tracker. Your location, if you give it, is rounded to a tenth of 
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
-| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed twice a day. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
-| Satellite trains | CelesTrak orbits, read once a day (`trains.csv`). A launch counts as a train while its satellites follow one another over less than an eighth of an orbit. They climb little by little: beyond four days, the page shows nothing |
-| Every Starlink and Amazon Leo | Approximate positions: the orbit is taken as round and read every three days (`essaims.bin`). Most are off by about ten kilometres on the first day, and by more later or while changing orbit |
+| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed four times a day. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
+| Satellite trains | CelesTrak orbits, read twice a day (`trains.csv`). A launch counts as a train while its satellites follow one another over less than an eighth of an orbit. They climb little by little: beyond four days, the page shows nothing |
+| Every satellite of the large networks | Approximate positions: the orbit is taken as round and read once a day (`essaims.bin`). Most are off by about ten kilometres on the first day, and by more later or while changing orbit |
 | Constellations | Usual figures, with the official boundaries of the International Astronomical Union to decide what they contain. The stories sum up the best-known versions of the myths |
-| Launches | Calendar from [Launch Library 2](https://thespacedevs.com/llapi), kept in `lancements.json` and refreshed twice a day. Dates often slip |
+| Launches | Calendar from [Launch Library 2](https://thespacedevs.com/llapi), kept in `lancements.json` and refreshed four times a day. Dates often slip |
 | Stations and spacecraft in 3D | International station, Hubble, shuttle, Mir, Skylab and Apollo-Soyuz: NASA models, lightened and recoloured. Tiangong, Salyut 1, Sputnik 1 and the Falcon 9 stage: simplified models built for this page |
 | Photos of the Sun | Raw observations from the SDO satellite, coloured for this page: this ultraviolet light is invisible to the eye |
 | Phone pointing | Depends on the device's compass, often a few degrees off, especially near metal. It gives magnetic north |
@@ -118,7 +118,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To add a city, add a line to `lieux.js`. To give it a landscape, add an entry to `LAND` in `index.html`. Interface texts are in `textes.js`, in French and English, with the same keys. All the Spanish is in `espagnol.js`, loaded only when chosen: after changing a text, `node outils/verifier-espagnol.cjs` lists what is missing. Satellite trains and the whole Starlink and Amazon Leo families are in `essaims.js`, `trains.csv` and `essaims.bin`, kept up to date by `outils/rafraichir-trains.py`. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar twice a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
+To add a city, add a line to `lieux.js`. To give it a landscape, add an entry to `LAND` in `index.html`. Interface texts are in `textes.js`, in French and English, with the same keys. All the Spanish is in `espagnol.js`, loaded only when chosen: after changing a text, `node outils/verifier-espagnol.cjs` lists what is missing. Satellite trains and the large networks are in `essaims.js`, `trains.csv` and `essaims.bin`, kept up to date by `outils/rafraichir-trains.py`. A second robot, `outils/gardien.py`, checks twice a day that all the data is fresh, well formed and really online. It restarts the first one when it falls behind, and opens an issue if the delay lasts. The 3D views are in `vue3d.js`, their measurements and sources in `modeles.js` and `astres.js`, the sounds in `sons.js`, solar eclipses in `eclipses.js`, the guided tour in `guide.js`, the constellation stories in `figures.js`, and the satellites in `satellites.js`, with their orbits in `satellites.csv` and the space station pages in `stations.js`, with their 3D models in `images/*.bin`. Launches are in `lancements.js`, with their calendar in `lancements.json` and the map coastlines in `terres.json`. A GitHub robot (`.github/workflows/satellites.yml`) downloads new orbits and the launch calendar twice a day, checks them (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) and saves them; to stop it, open the Actions tab, “Orbites des satellites”, then “Disable workflow”. Code comments are in French.
 
 ## Its twin
 
@@ -132,8 +132,10 @@ The project is under the [MIT licence](LICENSE): reuse it, and make it the sky o
 
 ### Contributors
 
-- **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas, among them the shooting stars, the life and death of stars, black holes, the real photos, the three-dimensional views, the sounds and the choice of cities.
-- **Claude**, Anthropic's AI: the original idea, the design, the calculations, the texts and the code.
+- **[Torvast](https://github.com/Torvast)**: the free hand, the direction, the testing on phone and in Firefox, the publishing and many of the ideas: shooting stars, the life and death of stars, black holes, real photos, three-dimensional views, sounds, the zodiac, satellites and stations, launches and their “Events” button, time speeds, Starlink and Amazon Leo trains, the robots, Spanish and the choice of cities.
+- **[Claude](https://github.com/claude)**, Anthropic's AI: the original idea, the design, the calculations, the texts in all three languages, the code and the robots.
+
+Commits signed `github-actions[bot]` come from the robot that refreshes the data.
 
 ### Sources
 

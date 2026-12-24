@@ -1,16 +1,17 @@
-"""Télécharge les orbites des satellites Starlink et Amazon Leo (CelesTrak) et en tire deux fichiers :
-- trains.csv : les satellites lancés il y a peu et encore groupés en « train », avec leur orbite complète (une fois par jour) ;
-- essaims.bin : tous les satellites des deux familles, en très abrégé, pour les montrer d'un coup (tous les trois jours).
-Rien n'est remplacé si les données reçues sont incomplètes ou mal formées.
+"""Télécharge les orbites des grands réseaux internet par satellite (CelesTrak) et en tire deux fichiers :
+- trains.csv : les satellites lancés il y a peu et encore groupés en « train », avec leur orbite complète (deux fois par jour) ;
+- essaims.bin : tous les satellites de ces réseaux, en très abrégé, pour les montrer d'un coup (une fois par jour).
+Rien n'est remplacé si les données de Starlink ou d'Amazon Leo sont incomplètes ou mal formées ; un des trois autres réseaux peut manquer un jour.
 Règles de CelesTrak : format CSV, un téléchargement par mise à jour, aucun nouvel essai après une erreur.
-Usage : python3 outils/rafraichir-trains.py [dossier contenant starlink.csv et kuiper.csv, pour un essai sans réseau]
+Usage : python3 outils/rafraichir-trains.py [dossier contenant starlink.csv, kuiper.csv…, pour un essai sans réseau]
 SPDX-License-Identifier: MIT"""
 import csv, datetime, gzip, io, math, os, pathlib, re, struct, sys, urllib.error, urllib.request
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
 TRAINS, ESSAIMS = ICI / 'trains.csv', ICI / 'essaims.bin'
 # Amazon Leo s'est d'abord appelé Kuiper : CelesTrak garde l'ancien nom
-GROUPES = [('starlink', 'STARLINK', 5000, 60000), ('kuiper', 'KUIPER', 100, 20000)]
+# groupe CelesTrak, début du nom, nombre minimal et maximal attendu ; le même ordre que RESEAUX dans essaims.js
+GROUPES = [('starlink', 'STARLINK', 5000, 60000), ('kuiper', 'KUIPER', 100, 20000), ('oneweb', 'ONEWEB', 300, 5000), ('qianfan', 'QIANFAN', 50, 20000), ('hulianwang', 'HULIANWANG', 50, 20000)]
 COLONNES = 'OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT'.split(',')
 essai = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 maintenant = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
@@ -51,7 +52,7 @@ def lire(groupe, nom, mini, maxi):
         v = {c: float(r[c]) for c in COLONNES[3:9] + COLONNES[14:]}
         if not all(math.isfinite(x) for x in v.values()):
             raise ValueError(f'{groupe} : nombre inattendu')
-        if not r['OBJECT_NAME'].startswith(nom) or not 14 < v['MEAN_MOTION'] < 17 or v['ECCENTRICITY'] > .02:
+        if not r['OBJECT_NAME'].startswith(nom) or not 12.5 < v['MEAN_MOTION'] < 16.9 or v['ECCENTRICITY'] > .02:
             continue  # orbite particulière : la formule abrégée ne lui irait pas
         r.update(v=v, quand=datetime.datetime.fromisoformat(r['EPOCH']))
         R.append(r)
@@ -89,14 +90,23 @@ def train(L, date):  # le groupe serré d'un lancement, ou rien s'il s'est déj�
 
 
 try:
-    if not essai and not os.environ.get('FORCER') and TRAINS.exists() and ESSAIMS.exists():  # une fois par jour suffit : le fichier fait 1,7 Mo
+    if not essai and not os.environ.get('FORCER') and TRAINS.exists() and ESSAIMS.exists():  # deux fois par jour suffisent : les fichiers font 2 Mo
         t = TRAINS.read_text('utf-8').splitlines()[0]
         d = datetime.datetime.fromisoformat(t.split(' ')[-1])
-        if maintenant - d < datetime.timedelta(hours=16):
+        if maintenant - d < datetime.timedelta(hours=10):
             note(f'Trains déjà relevés le {d:%d/%m/%Y %H:%M} UTC.')
             etat('rien')
             sys.exit()
-    F = [lire(*g) for g in GROUPES]
+    F, rates = [], []
+    for g in GROUPES:
+        try:
+            F.append(lire(*g))
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
+            if g[0] in ('starlink', 'kuiper'):
+                raise
+            print(f'::warning::{g[0]} : {e}')
+            rates.append(g[0])
+            F.append([])
     date = max(r['quand'] for L in F for r in L)
     if not maintenant - datetime.timedelta(days=8) < date < maintenant + datetime.timedelta(days=3):
         raise ValueError(f'date impossible : {date}')
@@ -111,23 +121,24 @@ try:
                 sortie += T
                 noms.append(f'{g} {code} ({len(T)})')
     # première ligne : date du relevé ; ensuite, des lignes CelesTrak, de la tête à la queue de chaque train
-    corps = [f'# {len(F[0])} Starlink, {len(F[1])} Amazon Leo, {maintenant:%Y-%m-%dT%H:%M}', ','.join(COLONNES)]
+    corps = ['# ' + ', '.join(f'{len(L)} {g[0]}' for g, L in zip(GROUPES, F)) + f', {maintenant:%Y-%m-%dT%H:%M}', ','.join(COLONNES)]
     corps += [','.join(r[c] for c in COLONNES) for r in reversed(sortie)]
     TRAINS.write_text('\n'.join(corps) + '\n', 'utf-8')
     note(f'{len(noms)} train(s) : ' + (', '.join(noms) or 'aucun') + '.')
     vieux = None
     if ESSAIMS.exists() and not essai:
         vieux = datetime.datetime.fromtimestamp(struct.unpack('<4sI', ESSAIMS.read_bytes()[:8])[1], datetime.timezone.utc).replace(tzinfo=None)
-    if not vieux or maintenant - vieux > datetime.timedelta(days=2, hours=18):
+    ancien = not ESSAIMS.exists() or ESSAIMS.read_bytes()[:4] != b'ESS2'
+    if ancien or not vieux or maintenant - vieux > datetime.timedelta(hours=60 if rates else 20):  # un réseau manquant : on garde un peu l'ancien fichier
         d0 = maintenant.replace(minute=0, second=0, microsecond=0)
-        t = b'ESS1' + struct.pack('<III', int(d0.replace(tzinfo=datetime.timezone.utc).timestamp()), len(F[0]), len(F[1]))
+        t = b'ESS2' + struct.pack(f'<{len(F) + 2}I', int(d0.replace(tzinfo=datetime.timezone.utc).timestamp()), len(F), *map(len, F))
         q = lambda x, m: min(65535, round(x / m * 65536) % 65536)
         for L in F:
             for r in L:  # inclinaison, nœud, angle depuis le nœud, tours par jour
                 n, u = avance(r, d0)
-                t += struct.pack('<HHHH', q(r['v']['INCLINATION'], 180), q(n, 360), q(u, 360), round((r['v']['MEAN_MOTION'] - 14) / 3 * 65535))
+                t += struct.pack('<HHHH', q(r['v']['INCLINATION'], 180), q(n, 360), q(u, 360), round((r['v']['MEAN_MOTION'] - 12) / 5 * 65535))
         ESSAIMS.write_bytes(t)
-        note(f'Tous les satellites : {len(F[0])} Starlink et {len(F[1])} Amazon Leo, {len(t) // 1024} Ko.')
+        note('Tous les satellites : ' + ', '.join(f'{len(L)} {g[0]}' for g, L in zip(GROUPES, F)) + f', {len(t) // 1024} Ko.')
     etat('nouveau')
 except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
     # un raté n'a rien de grave : la page cesse simplement de montrer des trains trop vieux
