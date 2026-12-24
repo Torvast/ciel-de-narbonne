@@ -68,6 +68,7 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 - Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont, avec une photo réelle, l'origine de la figure et des images d'autrefois.
 - Écouter une constellation : ses étoiles sonnent une à une pendant que le tracé se dessine.
 - Se faire lire les histoires à voix haute : constellations, étoiles, planètes, satellites, fusées et « Ce jour-là dans l'espace ». Le paragraphe lu s'éclaire. Dans « À voir cette nuit », « Écouter la visite » lit chaque étape, pour garder les yeux au ciel. Il faut une voix de ta langue installée sur ton appareil ; le texte n'en sort pas.
+- Vérifier par toi-même : sous les récits, « Les sources de ce récit » ouvre les pages auxquelles ils ont été comparés, celles de la NASA, de l'ESA et de l'ESO d'abord.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
 
 Et dans le panneau « Plus » :
@@ -195,6 +196,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `communes.js` et `communes.txt` : les communes de France, lues seulement quand on cherche un nom. Une fois par semaine, un robot (`.github/workflows/communes.yml`, `outils/rafraichir-communes.py`) vérifie que les 161 villes sont les mêmes que dans [Le puits de Mímir](https://github.com/Torvast/puits-de-mimir) et reprend sa liste de communes ; une différence ouvre un ticket
 - `merveilles.js` : naissances, morts et explosions d'étoiles, naines rouges et trous noirs, avec leurs textes
 - `recits.js` : les récits, les crédits des photos et les étapes des animations
+- `sources.js` : les pages auxquelles chaque récit a été comparé, et la date de la dernière relecture
 - `films.js` : les animations, dessinées en direct
 - `vue3d.js` : le moteur des vues en trois dimensions (WebGL, sans bibliothèque)
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
@@ -251,6 +253,7 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos des constellations : Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, licence CC BY 4.0, avec les gravures de Johannes Hevelius (1690). Manuscrit d'al-Sufi : The Metropolitan Museum of Art, New York, CC0
 - Origine des constellations : textes écrits pour la page, comparés à [Star Tales](http://www.ianridpath.com/startales/contents.html) d'Ian Ridpath
+- Récits des étoiles, des nébuleuses, des planètes et des stations : textes écrits pour la page, relus le 24 décembre 2026 et comparés à des pages de la NASA, de l'ESA, de l'ESO, à des articles et à Wikipédia. Chaque fiche relue donne ses liens, rangés dans `sources.js`
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs

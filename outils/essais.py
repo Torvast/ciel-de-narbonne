@@ -373,6 +373,21 @@ with sync_playwright() as p:
             verifie('voix coupée', len(lus()) == 2, lus())
         c.close()
 
+    # les sources sous les récits : chaque adresse complète, chaque langue servie, aucun récit inconnu
+    c, q = ouvre('?lang=fr')
+    F = q.evaluate("""()=>Object.entries(SOURCES.PAGES).filter(([id,L])=>!RECITS[id]||!L.length||L.some(s=>s.length!==4||s.some(t=>!t)||!s[3].startsWith('https://'))).map(e=>e[0])""")
+    verifie('sources complètes', not F, F)
+    c.close()
+    for l, mot in (('fr', 'Les 3 sources de ce récit'), ('en', 'The 3 sources of this story'), ('es', 'Las 3 fuentes de este relato')):
+        c, q = ouvre('?lang=' + l + '&voir=GK%20Per')
+        q.locator('#card button', has_text=re.compile('récit|story|relato')).first.click(timeout=20000)
+        q.wait_for_selector('#corps .sources')
+        verifie('sources repliées', q.inner_text('#corps .sources summary') == mot and not q.locator('#corps .sources a').first.is_visible(), l)
+        q.click('#corps .sources summary')
+        verifie('sources ouvertes', q.locator('#corps .sources a:visible').count() == 3 and q.locator('#corps .sources a[target=_blank][rel=noopener]').count() == 3, l)
+        verifie('sources dans l’écran', q.evaluate("document.getElementById('hist').scrollWidth<=document.getElementById('hist').clientWidth+1"), l)
+        c.close()
+
     # 2. les liens directs, y compris abîmés ou périmés
     for s in ('?voir=evenements', '?voir=eclipse#narbonne-2027-08-01-1059', '?voir=Saturn', '?voir=sat25544#narbonne-2027-03-10-2000', '?voir=train1999-001', '?voir=%E0%A4%A', '?voir=%3Cimg%3E', '#tromso-2026-06-21-0100', '#ville-inconnue-2026-13-45-9999', '#la-reunion-1866-05-12-2300'):
         c, q = ouvre(s)

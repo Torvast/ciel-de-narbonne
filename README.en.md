@@ -68,6 +68,7 @@ Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commi
 - Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there, with a real photo, the origin of the figure and pictures from the past.
 - Listen to a constellation: its stars ring one by one while its lines are drawn.
 - Have the stories read aloud: constellations, stars, planets, satellites, rockets and “This day in space”. The paragraph being read lights up. In “What to see tonight”, “Listen to the tour” reads each stop, so you can keep your eyes on the sky. This needs a voice in your language installed on your device; the text never leaves it.
+- Check for yourself: under the stories, “The sources of this story” opens the pages they were checked against, starting with NASA, ESA and ESO.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
 And in the "More" panel:
