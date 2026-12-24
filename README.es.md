@@ -31,7 +31,7 @@ Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más recien
 - **La noche en una frase**, nada más abrir la página: la Luna y lo que merece la pena mirar.
 - **Narbona a escala**: el horizonte sigue las altitudes reales, y el Canigó sube 1,5°.
 - **Fotos de las estaciones, los cohetes y los satélites**, todas libres de derechos o con licencia abierta, con su autor, y una ficha para diez cohetes.
-- **Tal día como hoy en el espacio**: 76 aniversarios, desde la estrella de 1054 hasta Artemis II.
+- **Tal día como hoy en el espacio**: 79 aniversarios, desde la estrella de 1054 hasta Artemis II.
 - **Calendario**: un paso, un eclipse o un despegue se añade a tu calendario, con un enlace que vuelve a abrir la página en el momento justo. También puedes suscribirte a todos los despegues.
 - **Banco de pruebas**: la página se prueba en los motores de Chrome, Firefox y Safari después de cada cambio.
 - **Español**, y 125 ciudades más, sobre todo en Francia y España.
@@ -55,7 +55,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Recorrer la noche, de la puesta a la salida del Sol, a la velocidad que quieras: desde el tiempo real hasta la noche entera en un minuto.
 - Girar la vista con el dedo o el ratón y tocar una estrella, un planeta, la Luna o una constelación para conocer su historia. Están las 88 constelaciones.
 - Escuchar los relatos leídos en voz alta: constelaciones, estrellas, planetas, satélites, cohetes y «Tal día como hoy en el espacio». El párrafo leído se ilumina. En «Qué ver esta noche», «Escuchar la visita» lee cada etapa, para no apartar los ojos del cielo. Hace falta una voz en español instalada en el dispositivo; el texto no sale de él.
-- Comprobarlo por ti mismo: bajo los relatos, «Las fuentes de este relato» abre las páginas con las que se han comparado, empezando por las de la NASA, la ESA y el ESO.
+- Comprobarlo por ti mismo: bajo los relatos y cada fecha de «Tal día como hoy en el espacio», «Las fuentes de este relato» abre las páginas con las que se han comparado, empezando por las de la NASA, la ESA y el ESO.
 - Encender los satélites: unos 150 de los más brillantes, en su sitio al segundo, con sus próximos pasos visibles desde tu lugar.
 - Ver pasar los trenes de satélites en los días siguientes a un lanzamiento. Como opción, mostrar de golpe los miles de satélites de cinco redes de internet (Starlink, Amazon Leo, OneWeb, Qianfan y Guowang), en el cielo y en un mapa del mundo.
 - Leer la historia de la Estación Espacial Internacional, de Tiangong y de Hubble, darles la vuelta en 3D y saber qué naves están acopladas.

@@ -31,7 +31,7 @@ Everything was made in two days, on 23 and 24 December 2026. Most recent first:
 - **The evening in one sentence**, as soon as the page opens: the Moon, then what is worth looking up for.
 - **Narbonne to scale**: the horizon follows real elevations, and the Canigou rises 1.5°.
 - **Photos of the stations, rockets and satellites**, all copyright-free or under an open licence, with their authors, and a page for ten rockets.
-- **This day in space**: 76 anniversaries, from the star of 1054 to Artemis II.
+- **This day in space**: 79 anniversaries, from the star of 1054 to Artemis II.
 - **Calendar**: add a pass, an eclipse or a launch to your calendar, with a link that reopens the page at the right moment. You can also subscribe to every launch.
 - **Test bench**: the page is tested in the engines of Chrome, Firefox and Safari after every change.
 - **Spanish**, and 125 more cities, mostly in France and Spain.
@@ -68,7 +68,7 @@ Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commi
 - Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there, with a real photo, the origin of the figure and pictures from the past.
 - Listen to a constellation: its stars ring one by one while its lines are drawn.
 - Have the stories read aloud: constellations, stars, planets, satellites, rockets and “This day in space”. The paragraph being read lights up. In “What to see tonight”, “Listen to the tour” reads each stop, so you can keep your eyes on the sky. This needs a voice in your language installed on your device; the text never leaves it.
-- Check for yourself: under the stories, “The sources of this story” opens the pages they were checked against, starting with NASA, ESA and ESO.
+- Check for yourself: under the stories and every date of “This day in space”, “The sources of this story” opens the pages they were checked against, starting with NASA, ESA and ESO.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
 And in the "More" panel:

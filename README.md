@@ -31,7 +31,7 @@ Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au
 - **La soirée en une phrase**, dès l'ouverture : la Lune, puis ce qui vaut la peine de lever les yeux.
 - **Narbonne à l'échelle** : l'horizon suit les vraies altitudes, et le Canigou monte à 1,5°.
 - **Photos des stations, des fusées et des satellites**, toutes libres de droits ou sous licence ouverte, avec leur auteur, et une fiche pour dix fusées.
-- **Ce jour-là dans l'espace** : 76 anniversaires, de l'étoile de 1054 à Artemis II.
+- **Ce jour-là dans l'espace** : 79 anniversaires, de l'étoile de 1054 à Artemis II.
 - **Agenda** : un passage, une éclipse ou un décollage s'ajoute à l'agenda, avec un lien qui rouvre la page au bon moment. On peut aussi s'abonner à tous les décollages.
 - **Banc d'essai** : la page est testée dans les moteurs de Chrome, Firefox et Safari à chaque modification.
 - **Espagnol**, et 125 villes de plus, surtout en France et en Espagne.
@@ -68,7 +68,7 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 - Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont, avec une photo réelle, l'origine de la figure et des images d'autrefois.
 - Écouter une constellation : ses étoiles sonnent une à une pendant que le tracé se dessine.
 - Se faire lire les histoires à voix haute : constellations, étoiles, planètes, satellites, fusées et « Ce jour-là dans l'espace ». Le paragraphe lu s'éclaire. Dans « À voir cette nuit », « Écouter la visite » lit chaque étape, pour garder les yeux au ciel. Il faut une voix de ta langue installée sur ton appareil ; le texte n'en sort pas.
-- Vérifier par toi-même : sous les récits, « Les sources de ce récit » ouvre les pages auxquelles ils ont été comparés, celles de la NASA, de l'ESA et de l'ESO d'abord.
+- Vérifier par toi-même : sous les récits et sous chaque date de « Ce jour-là dans l'espace », « Les sources de ce récit » ouvre les pages auxquelles ils ont été comparés, celles de la NASA, de l'ESA et de l'ESO d'abord.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
 
 Et dans le panneau « Plus » :

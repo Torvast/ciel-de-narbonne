@@ -377,6 +377,12 @@ with sync_playwright() as p:
     c, q = ouvre('?lang=fr')
     F = q.evaluate("""()=>Object.entries(SOURCES.PAGES).filter(([id,L])=>!RECITS[id]||!L.length||L.some(s=>s.length!==4||s.some(t=>!t)||!s[3].startsWith('https://'))).map(e=>e[0])""")
     verifie('sources complètes', not F, F)
+    F = q.evaluate("""()=>{const K=JOURS.map(e=>e[0]+'-'+e[1]),S=SOURCES.JOURS;return[...K.filter(k=>!S[k]?.length),...Object.keys(S).filter(k=>!K.includes(k)),...K.filter((k,i)=>i&&k.slice(0,4)<K[i-1].slice(0,4)),...Object.entries(S).filter(([k,L])=>L.some(s=>s.length!==4||s.some(t=>!t)||!s[3].startsWith('https://'))).map(e=>e[0])]}""")
+    verifie('calendrier : une source par date', not F, F)
+    c.close()
+    c, q = ouvre('?lang=fr&voir=jour#narbonne-2026-12-23-2100')
+    q.wait_for_selector('#corps .sources')
+    verifie('calendrier : la source sous le jour', q.locator('#corps .sources').count() == 1 and 'Curiosity' in q.locator('#corps .sources a').first.text_content())
     c.close()
     for l, mot in (('fr', 'Les 3 sources de ce récit'), ('en', 'The 3 sources of this story'), ('es', 'Las 3 fuentes de este relato')):
         c, q = ouvre('?lang=' + l + '&voir=GK%20Per')
