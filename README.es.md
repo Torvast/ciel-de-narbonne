@@ -54,6 +54,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Seguir la visita guiada «Qué ver esta noche»: hasta ocho astros elegidos según el lugar, la estación, la Luna y la luz de las ciudades, con la hora, la dirección y un consejo para cada uno.
 - Recorrer la noche, de la puesta a la salida del Sol, a la velocidad que quieras: desde el tiempo real hasta la noche entera en un minuto.
 - Girar la vista con el dedo o el ratón y tocar una estrella, un planeta, la Luna o una constelación para conocer su historia. Están las 88 constelaciones.
+- Escuchar los relatos leídos en voz alta: constelaciones, estrellas, planetas, satélites, cohetes y «Tal día como hoy en el espacio». El párrafo leído se ilumina. En «Qué ver esta noche», «Escuchar la visita» lee cada etapa, para no apartar los ojos del cielo. Hace falta una voz en español instalada en el dispositivo; el texto no sale de él.
 - Encender los satélites: unos 150 de los más brillantes, en su sitio al segundo, con sus próximos pasos visibles desde tu lugar.
 - Ver pasar los trenes de satélites en los días siguientes a un lanzamiento. Como opción, mostrar de golpe los miles de satélites de cinco redes de internet (Starlink, Amazon Leo, OneWeb, Qianfan y Guowang), en el cielo y en un mapa del mundo.
 - Leer la historia de la Estación Espacial Internacional, de Tiangong y de Hubble, darles la vuelta en 3D y saber qué naves están acopladas.

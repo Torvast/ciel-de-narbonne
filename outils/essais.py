@@ -317,7 +317,7 @@ with sync_playwright() as p:
 
     # la lecture à voix haute n'existe qu'avec une voix installée sur l'appareil : une voix en ligne enverrait le texte ailleurs
     for locale in (True, False):
-        faux = "window.dits=[];Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'fr-FR',name:'x',localService:%s,default:true}],speak:m=>dits.push(m.text),cancel(){},addEventListener(){}}});window.SpeechSynthesisUtterance=function(t){this.text=t}" % str(locale).lower()
+        faux = "window.dits=[];window.paroles=[];Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'fr-FR',name:'x',localService:%s,default:true}],speak:m=>{paroles.push(m);dits.push(m.text)},cancel(){},addEventListener(){}}});window.SpeechSynthesisUtterance=function(t){this.text=t}" % str(locale).lower()
         c, q = ouvre('?lang=fr', avant=lambda q: q.add_init_script(faux))
         q.evaluate("()=>{const c=document.getElementById('cherche');c.value='Lion';c.oninput();[...document.querySelectorAll('#trouve button')].find(b=>/onstel/.test(b.textContent)).click()}")
         q.wait_for_timeout(600)
@@ -331,6 +331,46 @@ with sync_playwright() as p:
             verifie('histoire lue en entier', len(D) >= 3 and D[0] == 'Lion.' and 'Copernic' in D[-1], D)
             q.get_by_role('button', name='Arrêter la lecture', exact=True).click()
             verifie('lecture arrêtée', b.count() == 1)
+        c.close()
+        # les autres fiches se lisent aussi, le paragraphe lu s'éclaire, et ouvrir une autre fiche fait taire la voix
+        c, q = ouvre('?lang=fr&voir=Sun', avant=lambda q: q.add_init_script(faux))
+        for nom, mot in (('Soleil', 'Le Soleil.'), ('jour', '24 décembre.'), ('fusée', 'Ariane 6.'), ('satellites', None)):
+            if nom == 'jour':
+                c.close()
+                c, q = ouvre('?lang=fr&voir=jour#narbonne-2027-12-24-2000', avant=lambda q: q.add_init_script(faux))
+            elif nom == 'fusée':
+                q.locator('#corps button', has_text='fiche').last.click()
+            elif nom == 'satellites':
+                q.evaluate("()=>{document.getElementById('hist').close();const c=document.getElementById('cherche');c.value='starlink';c.oninput();document.querySelector('#trouve button').click()}")
+            q.wait_for_timeout(1200)
+            q.evaluate('dits.length=0')
+            b = q.locator('#corps .voix button:visible')
+            verifie('fiche à écouter', b.count() == int(locale), f'{nom}, voix installée : {locale}')
+            if b.count():
+                verifie('voix arrêtée par une autre fiche', b.inner_text() == 'Lire à voix haute', nom)
+                b.click()
+                D = q.evaluate('dits')
+                verifie('fiche lue', len(D) >= 2 and all(D) and mot in (None, D[0]), f'{nom} {D}')
+                verifie('paragraphe éclairé', q.evaluate("(paroles.at(-1).onstart(),document.querySelectorAll('#corps p.lu').length)") == 1, nom)
+        c.close()
+        # la visite guidée à écouter
+        c, q = ouvre('?lang=fr#narbonne-2027-01-15-2200', avant=lambda q: q.add_init_script(faux))
+        clic(q, '#guide')
+        q.wait_for_selector('#hist .etapes2')
+        b = q.get_by_role('button', name='Écouter la visite', exact=True)
+        verifie('visite à écouter', b.count() == int(locale), f'voix installée : {locale}')
+        if b.count():
+            lus = lambda: [x for x in q.evaluate('dits') if x]
+            b.click()
+            q.wait_for_timeout(1500)
+            verifie('première étape lue une fois', len(lus()) == 1 and len(lus()[0]) > 20, lus())
+            q.locator('#card button', has_text='Étape suivante').click()
+            q.wait_for_timeout(1500)
+            verifie('étape suivante lue', len(lus()) == 2 and lus()[0] != lus()[1], lus())
+            q.locator('#card button', has_text='Couper la voix').click()
+            q.locator('#card button', has_text='Étape suivante').click()
+            q.wait_for_timeout(1000)
+            verifie('voix coupée', len(lus()) == 2, lus())
         c.close()
 
     # 2. les liens directs, y compris abîmés ou périmés

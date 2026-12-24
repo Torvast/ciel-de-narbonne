@@ -66,7 +66,8 @@ Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commi
 - Subscribe to every launch with a known time, at `https://torvast.github.io/ciel-de-narbonne/decollages.ics`: when a date slips, your calendar corrects itself the next time it reads the address.
 - Run time at the speed you like, from real time to a whole night in one minute, and follow a satellite across the sky.
 - Touch a constellation, its name or its lines, to open its map, its story and what it contains. All 88 are there, with a real photo, the origin of the figure and pictures from the past.
-- Listen to a constellation: its stars ring one by one while its lines are drawn. And have its story read aloud, if a voice in your language is installed on your device.
+- Listen to a constellation: its stars ring one by one while its lines are drawn.
+- Have the stories read aloud: constellations, stars, planets, satellites, rockets and “This day in space”. The paragraph being read lights up. In “What to see tonight”, “Listen to the tour” reads each stop, so you can keep your eyes on the sky. This needs a voice in your language installed on your device; the text never leaves it.
 - Turn off the Moon, to see the Milky Way and the stars drowned by its glare.
 
 And in the "More" panel:

@@ -1,7 +1,7 @@
 /* Sons calculés dans la page (Web Audio), sans aucun fichier audio.
    sons.joue(spec, {fin, avance}) → arrête le son précédent et joue le nouveau ; sons.stop() ; sons.duree(spec)
    spec.sorte : 'pulsar' {f}, 'isco' {M}, 'note' {M,R,T}, 'eclat' {courbe}, 'photo' {img}, 'explosion' {force}, 'constellation' {duree, notes}
-   sons.voix(langue) → une voix installée sur l'appareil, ou rien ; sons.lire(textes, langue, fin) → lecture à voix haute
+   sons.voix(langue) → une voix installée sur l'appareil, ou rien ; sons.lire(textes, langue, fin, quand) → lecture à voix haute ; quand(i) prévient au début de chaque texte
    Rien ne voyage dans le vide : chaque son est une traduction de mesures, sauf « explosion », imaginé.
    SPDX-License-Identifier: MIT */
 {
@@ -63,11 +63,11 @@ const chaine = c => { const g = c.createGain(), k = c.createDynamicsCompressor()
 const parole = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null; let lecture = null;
 const voix = l => { const V = parole ? parole.getVoices().filter(v => v.localService && v.lang.toLowerCase().startsWith(l)) : []; return V.find(v => v.default) || V[0] };
 const tais = () => { if (!lecture) return; const k = lecture; lecture = null; parole.cancel(); k.fin?.() };
-const lire = (textes, l, fin) => { stop(); const v = voix(l); if (!v) return false; const k = lecture = { fin }; parole.cancel();
-  k.M = textes.map((x, i) => { const m = new SpeechSynthesisUtterance(x); m.voice = v; m.lang = v.lang; m.rate = .95; m.onerror = () => { if (lecture === k) tais() }; if (i === textes.length - 1) m.onend = m.onerror; return m }); k.M.forEach(m => parole.speak(m)); return true };
+const lire = (textes, l, fin, quand) => { stop(); const v = voix(l); if (!v) return false; const k = lecture = { fin }; parole.cancel();
+  k.M = textes.map((x, i) => { const m = new SpeechSynthesisUtterance(x.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1').replace(/\u00a0/g, ' ')); m.onstart = () => { if (lecture === k) quand?.(i) }; m.voice = v; m.lang = v.lang; m.rate = .95; m.onerror = () => { if (lecture === k) tais() }; if (i === textes.length - 1) m.onend = m.onerror; return m }); k.M.forEach(m => parole.speak(m)); return true };
 const stop = () => { tais(); if (!cours) return; const k = cours; cours = null; cancelAnimationFrame(k.id); k.g.gain.cancelScheduledValues(ctx.currentTime); k.g.gain.setTargetAtTime(0, ctx.currentTime, .03); setTimeout(() => k.g.disconnect(), 250); k.fin?.() };
 window.sons = {
-  possible: !!(window.AudioContext || window.webkitAudioContext), duree: m => m.duree || DUREE[m.sorte], voix, lire, quandVoix: f => parole?.addEventListener?.('voiceschanged', f, { once: true }), lit, isco, note, reveil: () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.() }, octaves, HAUT, FAIT, chaine, stop,
+  possible: !!(window.AudioContext || window.webkitAudioContext), duree: m => m.duree || DUREE[m.sorte], voix, lire, amorce: () => parole?.speak(new SpeechSynthesisUtterance('')), quandVoix: f => parole?.addEventListener?.('voiceschanged', f, { once: true }), lit, isco, note, reveil: () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.() }, octaves, HAUT, FAIT, chaine, stop,
   joue(m, { fin, avance } = {}) {
     stop(); ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.();
     const g = chaine(ctx), t = ctx.currentTime + .06, D = m.duree || DUREE[m.sorte], k = cours = { g, fin, id: 0 }; FAIT[m.sorte](ctx, g, t, m);

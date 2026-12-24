@@ -66,7 +66,8 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 - S'abonner à tous les décollages dont l'heure est connue, depuis le bas du calendrier des événements ou avec l'adresse `https://torvast.github.io/ciel-de-narbonne/decollages.ics` : quand une date glisse, l'agenda se corrige à sa prochaine lecture.
 - Faire défiler le temps à la vitesse voulue, du temps réel à la nuit en une minute, et suivre un satellite du regard.
 - Toucher une constellation, son nom ou ses traits, pour ouvrir sa carte, son histoire et les astres qu'elle contient. Les 88 y sont, avec une photo réelle, l'origine de la figure et des images d'autrefois.
-- Écouter une constellation : ses étoiles sonnent une à une pendant que le tracé se dessine. Et faire lire son histoire à voix haute, si une voix de ta langue est installée sur ton appareil.
+- Écouter une constellation : ses étoiles sonnent une à une pendant que le tracé se dessine.
+- Se faire lire les histoires à voix haute : constellations, étoiles, planètes, satellites, fusées et « Ce jour-là dans l'espace ». Le paragraphe lu s'éclaire. Dans « À voir cette nuit », « Écouter la visite » lit chaque étape, pour garder les yeux au ciel. Il faut une voix de ta langue installée sur ton appareil ; le texte n'en sort pas.
 - Éteindre la Lune, pour voir la Voie lactée et les étoiles que son éclat noie.
 
 Et dans le panneau « Plus » :
@@ -249,7 +250,7 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos des constellations : Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, licence CC BY 4.0, avec les gravures de Johannes Hevelius (1690). Manuscrit d'al-Sufi : The Metropolitan Museum of Art, New York, CC0
-- Origine des constellations : textes écrits pour la page, vérifiés en partie dans [Star Tales](http://www.ianridpath.com/startales/contents.html) d'Ian Ridpath
+- Origine des constellations : textes écrits pour la page, comparés à [Star Tales](http://www.ianridpath.com/startales/contents.html) d'Ian Ridpath
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs
