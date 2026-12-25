@@ -24,7 +24,7 @@ jobs:
         run: node outils/verifier-espagnol.cjs && node outils/verifier-voyageurs.cjs
   navigateurs:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -35,10 +35,10 @@ jobs:
         run: |
           python3 -m venv /tmp/essais
           /tmp/essais/bin/pip install --quiet playwright==1.63.0
-          # il arrive que ce téléchargement reste bloqué : on le coupe et on recommence, deux fois au plus
-          for essai in 1 2 3; do
-            timeout --kill-after=10 240 /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }} && exit 0
-            echo "::warning::Installation bloquée ou ratée, essai $essai sur 3"
+          # les serveurs d'Ubuntu sont parfois très lents : quatorze minutes par essai, et chaque essai garde ce que le précédent a téléchargé
+          for essai in 1 2; do
+            timeout --kill-after=10 840 /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }} && exit 0
+            echo "::warning::Installation bloquée ou ratée, essai $essai sur 2"
             # l'installation coupée tourne encore et garde le verrou d'apt : sans cela, les essais suivants échouent aussitôt
             sudo pkill -9 -x apt-get || true
             sudo pkill -9 -x dpkg || true
