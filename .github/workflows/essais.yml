@@ -39,6 +39,11 @@ jobs:
           for essai in 1 2 3; do
             timeout --kill-after=10 240 /tmp/essais/bin/playwright install --with-deps ${{ matrix.moteur }} && exit 0
             echo "::warning::Installation bloquée ou ratée, essai $essai sur 3"
+            # l'installation coupée tourne encore et garde le verrou d'apt : sans cela, les essais suivants échouent aussitôt
+            sudo pkill -9 -x apt-get || true
+            sudo pkill -9 -x dpkg || true
+            sleep 3
+            sudo dpkg --configure -a || true
           done
           exit 1
       - name: Essayer la page
