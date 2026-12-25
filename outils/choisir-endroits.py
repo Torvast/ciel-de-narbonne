@@ -8,6 +8,7 @@ Les fichiers téléchargés restent dans --dossier et resservent la fois suivant
 
 En France : points de vue et plages de l'IGN, cols, plages et caps de Wikidata et GeoNames. On garde ceux qui sont sombres, dont
 l'horizon sud est bas et qu'une route ouverte aux voitures approche à moins de 250 m, puis un seul tous les 11 km.
+Les endroits de outils/endroits-locaux.txt, conseillés par des gens du coin, s'y ajoutent.
 Ailleurs : la liste relue de outils/endroits-ailleurs.txt, sans contrôle de la route.
 SPDX-License-Identifier: MIT
 """
@@ -15,6 +16,7 @@ import argparse, concurrent.futures as F, functools, io, json, math, pathlib, re
 import numpy as np
 import rasterio
 
+CENTRES = []
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 AGENT = {'User-Agent': 'planetarium-data-prep/1.0'}
 NUIT = 'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144897/BlackMarble_2016_3km_gray_geo.tif'
@@ -23,10 +25,15 @@ WIKIDATA = {'col': 'Q133056', 'vue': 'Q6017969', 'plage': 'Q40080', 'cap': 'Q185
 FRANCE = [(41.2, 51.3, -5.5, 9.8), (14.2, 16.7, -62, -60.6), (2, 6, -55, -51.5), (-21.6, -20.7, 55, 56), (-13.1, -12.5, 44.9, 45.4), (46.6, 47.3, -56.6, -56)]
 # des lieux de ville, gardés la nuit ou de recueillement : pas des endroits où poser une chaise longue
 ECARTES = re.compile(r'^(beffroi|tour |hôtel|phare|terril|gratte|arc |église|cathéd|donjon|clocher|musée|gold beach|juno|sword|omaha|Q\d)', re.I)
+# départements dont les préfectures ferment des massifs l'été, d'après https://www.prevention-incendie-foret.com/connaitre-les-regles/acces-en-foret (lu le 25 décembre 2026)
+FEUX = {'04', '06', '07', '11', '13', '17', '26', '2A', '2B', '30', '34', '66', '81', '83', '84'}
+# espaces boisés brûlés à l'été 2025 (feu de Ribaute), interdits jusqu'à nouvel ordre : arrêté DDTM-SAFEB-UFCB-2026-024 de l'Aude. À relire à chaque préparation.
+FERMEES = {'Albas', "Camplong-d'Aude", 'Coustouge', 'Durban-Corbières', 'Fabrezan', 'Fontjoncouse', 'Fraissé-des-Corbières', 'Jonquières', 'Lagrasse', 'Ribaute', 'Roquefort-des-Corbières',
+           'Saint-Laurent-de-la-Cabrerisse', 'Talairan', 'Thézan-des-Corbières', 'Tournissan', 'Villesèque-des-Corbières'}
 ENTETE = """# Où observer le ciel : une ligne par endroit. Préparé une fois, le {date}, par outils/choisir-endroits.py ; la page le lit seulement quand on ouvre « Où observer ».
 # Points de vue, plages, routes et parkings de France : IGN, BD TOPO (Licence Ouverte 2.0). Autres noms et positions : Wikidata (CC0) et GeoNames (CC BY 4.0).
 # Lumière : calculée d'après Black Marble 2016 (NASA). Horizon et altitude : calculés d'après le modèle Copernicus GLO-90. Une route ouverte aux voitures passe à moins de 250 m en France ; ailleurs, l'accès n'a pas été contrôlé.
-# latitude,longitude,genre (v point de vue, c col, p plage, k cap, h château),altitude,lumière des villes,côté le plus éclairé (0 nord, 2 est...),parking (1 à moins de 500 m, 0 aucun connu, 2 non contrôlé),route fermée l'hiver,nom|commune
+# latitude,longitude,genre (v point de vue, c col, p plage, k cap, h château),altitude,lumière des villes,côté le plus éclairé (0 nord, 2 est...),parking (1 à moins de 500 m, 0 aucun connu, 2 non contrôlé),accès (somme : 1 route fermée l'hiver, 2 massif parfois fermé l'été, 4 conseillé par quelqu'un du coin),nom|commune
 """
 
 
@@ -259,9 +266,37 @@ def ailleurs():
     return o
 
 
+def locaux():
+    o = []
+    for l in (RACINE / 'outils/endroits-locaux.txt').read_text().splitlines():
+        if l[0] == '#':
+            continue
+        la, lo, genre, reste = l.split(' ', 3)
+        la, lo, (nom, commune) = float(la), float(lo), reste.split('|')
+        c = dict(genre=genre, la=la, lo=lo, nom=nom, commune=None, ville=commune, local=True, alt=horizon(la, lo)[0])
+        c['lum'], c['cote'] = lueur(la, lo)
+        a = acces(c)
+        if a:
+            o.append({**c, **a})
+        else:
+            print('pas de route contrôlée, laissé de côté :', nom, file=sys.stderr)
+    return o
+
+
 def communes():
     L = (re.match(r'(\w{5}) (-?\d+) (-?\d+) (.+)', l) for l in (RACINE / 'communes.txt').read_text().splitlines())
-    return {m[1]: m[4] for m in L if m}
+    L = [m for m in L if m]
+    # les centres, au dixième de degré, servent à trouver le département d'un col ou d'un cap sans commune connue
+    CENTRES.extend((int(m[2]) / 10, int(m[3]) / 10, m[1]) for m in L)
+    return {m[1]: m[4] for m in L}
+
+
+def feux(c):
+    """Vrai si le massif peut être fermé l'été ; une plage ne l'est pas."""
+    if c['genre'] == 'plage':
+        return False
+    k = c['commune'] or min(((c['la'] - a) ** 2 + ((c['lo'] - b) * .73) ** 2, k) for a, b, k in CENTRES)[1]
+    return k[:2] in FEUX
 
 
 def ligne(c, noms):
@@ -269,11 +304,13 @@ def ligne(c, noms):
     k = '75056' if k.startswith('751') else '69123' if k.startswith('6938') else '13055' if k.startswith('132') else k
     n = re.sub(r'\s+', ' ', (c['nom'] or '').replace('’', "'")).strip()
     n = re.sub(r',? *(point de vue|panorama)$', '', n, flags=re.I) or n
-    n, commune = n[:1].upper() + n[1:], noms.get(k, '')
+    n, commune = n[:1].upper() + n[1:], c.get('ville') or noms.get(k, '')
+    if commune in FERMEES:
+        return None
     if not n and not commune:
         return None
     lum = round(c['lum']) if c['lum'] >= 10 else round(c['lum'], 1)
-    return (round(c['la'], 4), round(c['lo'], 4), GENRES[c['genre']], round(c['alt']), lum, c['cote'], int(c['parking']), int(c['hiver']), f'{n}|{commune}')
+    return (round(c['la'], 4), round(c['lo'], 4), GENRES[c['genre']], round(c['alt']), lum, c['cote'], int(c['parking']), int(c['hiver']) + 2 * (c['parking'] != 2 and feux(c)) + 4 * bool(c.get('local')), f'{n}|{commune}')
 
 
 if __name__ == '__main__':
@@ -286,7 +323,7 @@ if __name__ == '__main__':
     with rasterio.open(garde('nuit.tif', lambda: demande(NUIT, 120))) as r:
         NUITS = r.read(1).astype(np.float32)
     noms = communes()
-    L = sorted(l for l in (ligne(c, noms) for c in france()) if l)
+    L = sorted(l for l in (ligne(c, noms) for c in france() + ([] if ZONE else locaux())) if l)
     if not ZONE:
         L += sorted(l for l in (ligne(c, noms) for c in ailleurs()) if l)
     texte = '\n'.join(','.join(map(str, l)) for l in L) + '\n'

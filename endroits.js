@@ -1,4 +1,4 @@
-/* Où observer : quelques endroits sombres et dégagés près du lieu choisi, tirés de endroits.txt (1 465 endroits préparés d'avance).
+/* Où observer : quelques endroits sombres et dégagés près du lieu choisi, tirés de endroits.txt (1 466 endroits préparés d'avance).
    Le fichier n'est lu que si l'on ouvre « Où observer », et le choix se fait sur l'appareil : la position n'est envoyée à personne.
    Sources et méthode : voir l'en-tête de endroits.txt et LICENCES-TIERCES.md.
    SPDX-License-Identifier: MIT */
@@ -17,23 +17,24 @@ const API = window.endroits = {
   charge: (v = '') => attente ||= fetch('endroits.txt' + v, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(r.status); return r.text() }).then(t => {
     const L = t.trimEnd().split('\n').filter(l => l[0] !== '#').map(l => {
       const c = l.split(','), [nom, commune] = c.slice(8).join(',').split('|');
-      return { la: +c[0], lo: +c[1], genre: c[2], alt: +c[3], lum: +c[4], cote: +c[5], parking: +c[6], hiver: c[7] === '1', nom, commune, ile: ile(+c[0], +c[1]) };
+      return { la: +c[0], lo: +c[1], genre: c[2], alt: +c[3], lum: +c[4], cote: +c[5], parking: +c[6], hiver: !!(c[7] & 1), ete: !!(c[7] & 2), local: !!(c[7] & 4), nom, commune, ile: ile(+c[0], +c[1]) };
     });
     if (L.length < 1000 || L.some(e => !(e.lum >= 0) || !(e.nom || e.commune))) throw Error('format');
     return API.liste = L;
   }).catch(e => { attente = null; throw e }),
   // 0 très sombre, 1 sombre, 2 assez sombre, 3 encore éclairé. Repères : le pic du Midi vaut 4, le mont Aigoual 6, le centre de Narbonne 185, Paris 612
   niveau: e => e.lum < 8 ? 0 : e.lum < 25 ? 1 : e.lum < 70 ? 2 : 3,
-  // trois endroits au plus : le meilleur tout près, un bon compromis, le plus sombre à une heure de route environ ; du plus proche au plus loin
+  // trois endroits au plus, et jusqu'à deux conseillés par quelqu'un du coin à moins de 15 km : le meilleur tout près, un bon compromis, le plus sombre à une heure de route environ ; du plus proche au plus loin
   pres(p) {
     const ici = ile(p.la, p.lo), O = [];
     const L = (API.liste || []).filter(e => e.ile === ici && Math.abs(e.la - p.la) < .6).map(e => ({ ...e, km: km(p.la, p.lo, e.la, e.lo), cap: cap(p.la, p.lo, e.la, e.lo) })).filter(e => e.km < LOIN);
     for (const d of [9, 24, 70]) {
       const note = e => Math.log(Math.max(e.lum, 2)) + e.km / d + (e.parking ? 0 : .25) + (e.hiver ? .3 : 0) - (e.nom ? .1 : 0);
       // plus loin, oui, mais pas pour un ciel nettement plus clair
-      const m = L.filter(e => O.every(o => km(o.la, o.lo, e.la, e.lo) > 7 && !(e.km > o.km && e.lum > o.lum * 1.25))).sort((a, b) => note(a) - note(b))[0];
+      const m = L.filter(e => !e.local && O.every(o => km(o.la, o.lo, e.la, e.lo) > 7 && !(e.km > o.km && e.lum > o.lum * 1.25))).sort((a, b) => note(a) - note(b))[0];
       if (m) O.push(m);
     }
+    L.filter(e => e.local && e.km < 15).sort((a, b) => a.km - b.km).slice(0, 2).forEach(e => O.push(e));
     return O.sort((a, b) => a.km - b.km);
   }
 };

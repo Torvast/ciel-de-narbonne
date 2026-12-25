@@ -355,8 +355,8 @@ with sync_playwright() as p:
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' carnet')
         c.close()
 
-    # où observer : trois endroits au plus, dits honnêtement, choisis sur l'appareil, sans rien demander ailleurs
-    for l, h, combien in (('fr', '#narbonne-2027-01-20-2100', 3), ('es', '#c11095-2027-01-20-2100', 3), ('en', '#new-york-2027-01-20-2100', 0)):
+    # où observer : trois endroits au plus, et deux de gens du coin, dits honnêtement, choisis sur l'appareil, sans rien demander ailleurs
+    for l, h, combien in (('fr', '#narbonne-2027-01-20-2100', 5), ('es', '#c11095-2027-01-20-2100', 3), ('en', '#new-york-2027-01-20-2100', 0)):
         c, q = ouvre('?lang=' + l + h, 320, 640)
         dehors = []
         q.on('request', lambda r: dehors.append(r.url) if 'openstreetmap' in r.url or 'endroits.txt' in r.url else None)
@@ -367,9 +367,10 @@ with sync_playwright() as p:
         verifie('où observer', q.locator('#corps .endroit').count() == combien and q.locator('#corps ul li').count() == 4 and len(q.inner_text('#ht')) > 12, l + ' ' + q.inner_text('#corps')[:200])
         verifie('où observer : rien ne part', len(dehors) == 1 and 'endroits.txt' in dehors[0], l + ' ' + str(dehors))
         verifie('où observer : liens de carte', q.evaluate("[...document.querySelectorAll('#corps .liens a')].filter(a=>a.href.startsWith('https://www.openstreetmap.org/?mlat=')&&a.rel.includes('noreferrer')&&a.target==='_blank'&&a.getBoundingClientRect().height>=40).length") == combien, l)
+        verifie('où observer : fermetures d\'été', q.evaluate("(()=>{const n=document.querySelectorAll('#corps .liens a[href=\"https://www.risque-prevention-incendie.fr/\"]').length,L=[...document.querySelectorAll('#corps .endroit')].filter(e=>/incendi/.test(e.innerText)).length;return n===L&&n>=%d})()" % (1 if combien else 0)) and (l != 'fr' or 'Clape' in q.inner_text('#corps')), l)
         verifie('où observer tient en largeur', q.evaluate("document.getElementById('hist').scrollWidth<=document.getElementById('hist').clientWidth"), l)
-        # chaque lieu du site : au plus trois endroits, du plus proche au plus loin, à moins de 60 km, et presque toujours au moins deux en France
-        verifie('où observer partout', q.evaluate("LIEUX.flat().every(x=>{const L=endroits.pres({la:x[3],lo:x[4]});return L.length<=3&&L.every((e,i)=>e.km<60&&(!i||e.km>=L[i-1].km))})&&LIEUX[0].every(x=>endroits.pres({la:x[3],lo:x[4]}).length>1)"), l)
+        # chaque lieu du site : quelques endroits, du plus proche au plus loin, à moins de 60 km, et presque toujours au moins deux en France
+        verifie('où observer partout', q.evaluate("LIEUX.flat().every(x=>{const L=endroits.pres({la:x[3],lo:x[4]});return L.length<=5&&L.filter(e=>!e.local).length<=3&&L.every((e,i)=>e.km<60&&(!i||e.km>=L[i-1].km))})&&LIEUX[0].every(x=>endroits.pres({la:x[3],lo:x[4]}).length>1)"), l)
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' où observer')
         c.close()
 

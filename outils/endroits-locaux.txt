@@ -1,0 +1,3 @@
+# Endroits conseillés par des gens du coin, puis contrôlés sur les photos aériennes et la carte de l'IGN : latitude longitude genre nom|commune. Lu par choisir-endroits.py.
+43.1691 3.1295 vue Montagne de la Clape, route de Narbonne-Plage|Narbonne
+43.1475 3.1549 plage Plage au sud de Narbonne-Plage|Narbonne

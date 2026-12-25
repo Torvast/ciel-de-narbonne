@@ -179,39 +179,39 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=49"></script>
-<script src="textes.js?v=49"></script>
-<script src="lieux.js?v=49"></script>
-<script src="merveilles.js?v=49"></script>
-<script src="recits.js?v=49"></script>
-<script src="films.js?v=49"></script>
-<script src="vue3d.js?v=49"></script>
-<script src="modeles.js?v=49"></script>
-<script src="astres.js?v=49"></script>
-<script src="sons.js?v=49"></script>
-<script src="eclipses.js?v=49"></script>
-<script src="guide.js?v=49"></script>
-<script src="figures.js?v=49"></script>
-<script src="orbites.min.js?v=49"></script>
-<script src="satellites.js?v=49"></script>
-<script src="essaims.js?v=49"></script>
-<script src="lancements.js?v=49"></script>
-<script src="nuages.js?v=49"></script>
-<script src="communes.js?v=49"></script>
-<script src="endroits.js?v=49"></script>
-<script src="aurores.js?v=49"></script>
-<script src="cometes.js?v=49"></script>
-<script src="voyageurs.js?v=49"></script>
-<script src="espace.js?v=49"></script>
-<script src="stations.js?v=49"></script>
-<script src="sources.js?v=49"></script>
-<script src="agenda.js?v=49"></script>
-<script src="neige.js?v=49"></script>
-<script src="carnet.js?v=49"></script>
-<script src="tcrb.js?v=49"></script>
+<script src="astronomy.browser.min.js?v=50"></script>
+<script src="textes.js?v=50"></script>
+<script src="lieux.js?v=50"></script>
+<script src="merveilles.js?v=50"></script>
+<script src="recits.js?v=50"></script>
+<script src="films.js?v=50"></script>
+<script src="vue3d.js?v=50"></script>
+<script src="modeles.js?v=50"></script>
+<script src="astres.js?v=50"></script>
+<script src="sons.js?v=50"></script>
+<script src="eclipses.js?v=50"></script>
+<script src="guide.js?v=50"></script>
+<script src="figures.js?v=50"></script>
+<script src="orbites.min.js?v=50"></script>
+<script src="satellites.js?v=50"></script>
+<script src="essaims.js?v=50"></script>
+<script src="lancements.js?v=50"></script>
+<script src="nuages.js?v=50"></script>
+<script src="communes.js?v=50"></script>
+<script src="endroits.js?v=50"></script>
+<script src="aurores.js?v=50"></script>
+<script src="cometes.js?v=50"></script>
+<script src="voyageurs.js?v=50"></script>
+<script src="espace.js?v=50"></script>
+<script src="stations.js?v=50"></script>
+<script src="sources.js?v=50"></script>
+<script src="agenda.js?v=50"></script>
+<script src="neige.js?v=50"></script>
+<script src="carnet.js?v=50"></script>
+<script src="tcrb.js?v=50"></script>
 <script type="module">
 {
-const VER='?v=49';
+const VER='?v=50';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -243,7 +243,7 @@ const reprend=()=>{const t=gard('ciel-lieu')||'';if(t[0]==='[')try{const[code,no
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=49').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=50').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -884,9 +884,9 @@ $('carn').onclick=()=>{dlg.close();satellites.charge(VER).catch(()=>0).then(()=>
 function montreEndroits(){
   const ici=X.lieu(place).replace(/ \(.*/,''),T=t=>typo(t),rose=c=>X.vers[Math.round(c/45)%8],P=(t,c='')=>el('p',{textContent:T(t).replace(/'/g,'’'),className:c});
   const fiche=e=>{const la=e.la.toFixed(4),lo=e.lo.toFixed(4),g=X.ouGenre[e.genre],nom=e.nom?e.nom+(e.commune&&!e.nom.includes(e.commune)?` (${e.commune})`:''):`${e.commune}, ${g}`,n=endroits.niveau(e),lien=(h,t)=>{const a=el('a',{href:h,textContent:t});if(h[0]==='h'){a.target='_blank';a.rel='noopener noreferrer'}return a};
-    const notes=[X.ouLueur(X.vers[e.cote]),X.ouParking[e.parking],e.hiver?X.ouHiver:e.alt>1100&&Math.abs(e.la)>35?X.ouNeige:''].filter(Boolean).join(' ');
+    const notes=[e.local?X.ouLocal:'',X.ouLueur(X.vers[e.cote]),X.ouParking[e.parking],e.hiver?X.ouHiver:e.alt>1100&&Math.abs(e.la)>35?X.ouNeige:'',e.ete?X.ouEte:''].filter(Boolean).join(' ');
     return el('section',{className:'endroit'},el('h2',{textContent:nom}),P([X.ouLoin(Math.max(1,Math.round(e.km)),rose(e.cap)),X.ouNoir[n],X.ouAlt(e.alt)].join(' · ')),P(notes,'aide'),
-      el('p',{className:'liens'},lien(`https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=14/${la}/${lo}`,X.ouCarte),...(/Android/.test(navigator.userAgent)?[lien(`geo:${la},${lo}?q=${la},${lo}`,X.ouAppli)]:[])))};
+      el('p',{className:'liens'},lien(`https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=14/${la}/${lo}`,X.ouCarte),...(/Android/.test(navigator.userAgent)?[lien(`geo:${la},${lo}?q=${la},${lo}`,X.ouAppli)]:[]),...(e.ete?[lien('https://www.risque-prevention-incendie.fr/',X.ouMassifs)]:[])))};
   const L=endroits.pres(place),conseils=el('ul',{},...X.ouConseils.map(t=>el('li',{textContent:T(t)})));
   ouvre(X.ouTitre(ici),P(L.length?X.ouIntro:X.ouRien),...L.map(fiche),el('h2',{textContent:X.ouAvant}),conseils,P(X.ouAide,'aide'));
 }
