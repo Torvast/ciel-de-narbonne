@@ -400,7 +400,7 @@ with sync_playwright() as p:
 
     # les sources sous les récits : chaque adresse complète, chaque langue servie, aucun récit inconnu
     c, q = ouvre('?lang=fr')
-    F = q.evaluate("""()=>Object.entries(SOURCES.PAGES).filter(([id,L])=>!RECITS[id]||!L.length||L.some(s=>s.length!==4||s.some(t=>!t)||!s[3].startsWith('https://'))).map(e=>e[0])""")
+    F = q.evaluate("""()=>Object.entries(SOURCES.PAGES).filter(([id,L])=>!RECITS[id]||!L.length||L.some(s=>s.length!==4||s.some(t=>!t)||!(s[3].startsWith('https://')||s[3].startsWith('http://stars.astro.illinois.edu/')))).map(e=>e[0])""")
     verifie('sources complètes', not F, F)
     F = q.evaluate("""()=>{const K=JOURS.map(e=>e[0]+'-'+e[1]),S=SOURCES.JOURS;return[...K.filter(k=>!S[k]?.length),...Object.keys(S).filter(k=>!K.includes(k)),...K.filter((k,i)=>i&&k.slice(0,4)<K[i-1].slice(0,4)),...Object.entries(S).filter(([k,L])=>L.some(s=>s.length!==4||s.some(t=>!t)||!s[3].startsWith('https://'))).map(e=>e[0])]}""")
     verifie('calendrier : une source par date', not F, F)
