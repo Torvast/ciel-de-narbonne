@@ -209,6 +209,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `merveilles.js` : naissances, morts et explosions d'étoiles, naines rouges et trous noirs, avec leurs textes
 - `recits.js` : les récits, les crédits des photos et les étapes des animations
 - `sources.js` : les pages auxquelles chaque récit a été comparé, et la date de la dernière relecture
+- `outils/relecture.cjs` et `outils/relecture.json` : le registre des relectures. Chaque texte y a son empreinte et ses jours de vérification. Un texte nouveau ou modifié passe en tête ; ce qui se périme est revu toutes les deux semaines ; un texte confirmé trois fois sur près de trois mois n'est plus revu que deux fois par an, puis une
 - `films.js` : les animations, dessinées en direct
 - `vue3d.js` : le moteur des vues en trois dimensions (WebGL, sans bibliothèque)
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos

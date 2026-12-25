@@ -284,6 +284,15 @@ with sync_playwright() as p:
     verifie('page laissée ouverte', q.input_value('#date') == '2026-12-25', q.input_value('#date'))
     c.close()
 
+    # partager une nuit revue : la phrase du soir est toujours là (défaut trouvé par les gestes au hasard, graine 1798189541)
+    c, q = ouvre('?lang=fr#tromso-1909-01-06-1030')
+    q.locator('#sky').click(position={'x': 200, 'y': 300})
+    q.evaluate("()=>{const d=document.querySelector('#date');d.dispatchEvent(new Event('change'))}")
+    clic(q, '#part')
+    q.wait_for_timeout(1200)
+    verifie('partage d’une nuit revue', q.locator('#hist[open] img, #hist[open] canvas').count() >= 1)
+    c.close()
+
     # planètes au plus beau, T Coronae Borealis au calme et annoncée, et le carnet
     for l, beau, jamais, vu in (('fr', 'au plus beau', 'Aucun signe', 'Je l’ai vu'), ('en', 'at its best', 'No sign', 'I saw it'), ('es', 'en su mejor momento', 'Ninguna señal', 'Lo he visto')):
         etats = {'etat': 'calme', 'releve': iso(t)}

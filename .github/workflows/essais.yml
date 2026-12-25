@@ -5,7 +5,7 @@ name: Banc d'essai
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', '.github/workflows/gardien.yml', '.github/workflows/satellites.yml', '.github/workflows/nuages.yml', '.github/workflows/communes.yml']
+    paths-ignore: ['**.md', 'outils/relecture.*', '.github/workflows/gardien.yml', '.github/workflows/satellites.yml', '.github/workflows/nuages.yml', '.github/workflows/communes.yml']
   pull_request:
   schedule:
     - cron: '41 5 * * 1' # le lundi, heure UTC

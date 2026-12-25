@@ -179,38 +179,38 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=47"></script>
-<script src="textes.js?v=47"></script>
-<script src="lieux.js?v=47"></script>
-<script src="merveilles.js?v=47"></script>
-<script src="recits.js?v=47"></script>
-<script src="films.js?v=47"></script>
-<script src="vue3d.js?v=47"></script>
-<script src="modeles.js?v=47"></script>
-<script src="astres.js?v=47"></script>
-<script src="sons.js?v=47"></script>
-<script src="eclipses.js?v=47"></script>
-<script src="guide.js?v=47"></script>
-<script src="figures.js?v=47"></script>
-<script src="orbites.min.js?v=47"></script>
-<script src="satellites.js?v=47"></script>
-<script src="essaims.js?v=47"></script>
-<script src="lancements.js?v=47"></script>
-<script src="nuages.js?v=47"></script>
-<script src="communes.js?v=47"></script>
-<script src="aurores.js?v=47"></script>
-<script src="cometes.js?v=47"></script>
-<script src="voyageurs.js?v=47"></script>
-<script src="espace.js?v=47"></script>
-<script src="stations.js?v=47"></script>
-<script src="sources.js?v=47"></script>
-<script src="agenda.js?v=47"></script>
-<script src="neige.js?v=47"></script>
-<script src="carnet.js?v=47"></script>
-<script src="tcrb.js?v=47"></script>
+<script src="astronomy.browser.min.js?v=48"></script>
+<script src="textes.js?v=48"></script>
+<script src="lieux.js?v=48"></script>
+<script src="merveilles.js?v=48"></script>
+<script src="recits.js?v=48"></script>
+<script src="films.js?v=48"></script>
+<script src="vue3d.js?v=48"></script>
+<script src="modeles.js?v=48"></script>
+<script src="astres.js?v=48"></script>
+<script src="sons.js?v=48"></script>
+<script src="eclipses.js?v=48"></script>
+<script src="guide.js?v=48"></script>
+<script src="figures.js?v=48"></script>
+<script src="orbites.min.js?v=48"></script>
+<script src="satellites.js?v=48"></script>
+<script src="essaims.js?v=48"></script>
+<script src="lancements.js?v=48"></script>
+<script src="nuages.js?v=48"></script>
+<script src="communes.js?v=48"></script>
+<script src="aurores.js?v=48"></script>
+<script src="cometes.js?v=48"></script>
+<script src="voyageurs.js?v=48"></script>
+<script src="espace.js?v=48"></script>
+<script src="stations.js?v=48"></script>
+<script src="sources.js?v=48"></script>
+<script src="agenda.js?v=48"></script>
+<script src="neige.js?v=48"></script>
+<script src="carnet.js?v=48"></script>
+<script src="tcrb.js?v=48"></script>
 <script type="module">
 {
-const VER='?v=47';
+const VER='?v=48';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -242,7 +242,7 @@ const reprend=()=>{const t=gard('ciel-lieu')||'';if(t[0]==='[')try{const[code,no
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=47').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=48').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -507,7 +507,7 @@ const ask=()=>{anim||=requestAnimationFrame(draw)};
 function paris(ymd,h,mi=0){const[y,m,d]=ymd.split('-').map(Number),u=Date.UTC(y,m-1,d,h,mi);const off=x=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(x).map(o=>[o.type,+o.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-x};return new Date(u-off(new Date(u-off(u))))}
 const shift=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 let evs=[];
-let tSoir=0;const direSoir=()=>{soir.t=soir.cn='';bn.hidden=ba.hidden=bt.hidden=true;clearTimeout(tSoir);tSoir=setTimeout(async()=>{if(!accueil)return;phraseSoir();montreAurore();ask();nuages.charge(VER).catch(()=>0).then(ask);aurores.charge(VER).then(()=>{phraseSoir();montreAurore();ask()}).catch(()=>0);tcrb.charge(VER).then(()=>{phraseSoir();montreTcrb();ask()}).catch(()=>0);if(!satellites.liste.length){await satellites.charge(VER).catch(()=>0);if(trains)await essaims.charge(VER).catch(()=>0);phraseSoir();ask()}},60)};
+let tSoir=0;const direSoir=()=>{soir.t=soir.cn=soir.cle='';bn.hidden=ba.hidden=bt.hidden=true;clearTimeout(tSoir);tSoir=setTimeout(async()=>{if(!accueil)return;phraseSoir();montreAurore();ask();nuages.charge(VER).catch(()=>0).then(ask);aurores.charge(VER).then(()=>{phraseSoir();montreAurore();ask()}).catch(()=>0);tcrb.charge(VER).then(()=>{phraseSoir();montreTcrb();ask()}).catch(()=>0);if(!satellites.liste.length){await satellites.charge(VER).catch(()=>0);if(trains)await essaims.charge(VER).catch(()=>0);phraseSoir();ask()}},60)};
 let note='',aNoter=null; // aNoter : rendez-vous affiché, à proposer pour l'agenda
 function puces(){ // les rendez-vous de la nuit, décollages compris
   evs=evs.filter(e=>!e[2].f);for(const x of tirs())if(x.p<=2&&x.t0>=t0&&x.t0<=t1)evs.push([x.t0,X.decollage(fusee(x)),x]);
