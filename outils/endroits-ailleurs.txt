@@ -1,0 +1,156 @@
+# Endroits d'Espagne et du reste du monde relus un par un le 25 décembre 2026 : identifiant Wikidata, genre, nom affiché. Lu par choisir-endroits.py.
+Q24003099 plage Praia de Baldaio
+Q9705448 chateau Castelo de Mesía
+Q23993434 cap Cabo Prioriño
+Q49233631 chateau Peñas de San Pedro
+Q1049162 chateau Castillo de Chinchilla
+Q2104795 col Port de la Carrasqueta
+Q24023318 plage Playa del Xarco
+Q2932431 cap Cabo de Gata
+Q998997 plage Ensenada de Mónsul
+Q1026264 vue Calar Alto
+Q16623230 col Puerto de Navalmoral
+Q122168346 col Puerto de la Paramera
+Q50675743 vue Ermita de Bótoa
+Q5049780 chateau Castelo de Juromenha
+Q5049807 chateau Castelo de Ouguela
+Q8342351 chateau Castell de Granera
+Q24023457 plage Platja de Garraf
+Q5757662 vue Tàrbena
+Q669894 cap Cabo Matxitxako
+Q8558909 col Puerto de Los Tornos
+Q12254767 col Puerto de Barazar
+Q12268639 col Puerto de Orduña
+Q27608855 chateau Castillo de Lara de los Infantes
+Q1049217 chateau Castillo de Monasterio de Rodilla
+Q6092458 col Puerto de la Brújula
+Q5757455 chateau Castillo de Monroy
+Q6162922 vue Villarreal de San Carlos (Monfragüe)
+Q203950 cap Cabo de Trafalgar
+Q24024472 plage Playa de El Palmar
+Q23988110 plage Playa de Calblanque
+Q23978861 cap Cabo Tiñoso
+Q11942412 col Port del Remolcador
+Q17137556 vue Culla
+Q371063 vue Calatrava la Vieja
+Q2933633 chateau Castillo de Calatrava la Nueva
+Q5757196 chateau Castillo de Caracuel
+Q24055016 chateau Castillo de El Vacar
+Q626232 chateau Castillo de Almodóvar del Río
+Q4745109 vue Torreparedones
+Q57984383 vue Ventano del Diablo
+Q4667536 vue Abia de la Obispalía
+Q28036938 chateau Castell de l'Almisrà
+Q24021765 plage Platja des Caials
+Q1034193 cap Cap de Creus
+Q22893365 chateau Castell de Rocacorba
+Q18003836 vue Colomers
+Q6078968 plage Playa de Rodiles
+Q766448 cap Cabo de Peñas
+Q5823006 col El Purche
+Q5757533 chateau Castillo de Píñar
+Q1049190 chateau Castillo de Jadraque
+Q50206039 vue Cogolludo
+Q104698935 plage Playa del Parador de Mazagón
+Q105883585 plage Playa de Torre del Loro
+Q1049259 chateau Castillo de Loarre
+Q5757427 chateau Castillo de Marcuello
+Q18008506 vue Torre des Savinar
+Q917594 plage Portinatx
+Q1850763 plage Cala d'Hort
+Q24050143 chateau Castillo de Arenas
+Q22969966 chateau Castillo del Berrueco
+Q5757340 vue Gibalbín
+Q97619217 vue Espera
+Q1865509 vue Pico de las Nieves
+Q41118503 col Puerto de Aralla
+Q21155947 vue Villapadierna
+Q21899369 vue Parc Astronòmic Montsec
+Q372127 vue Àger
+Q23993858 col Puerto de Piqueras
+Q12259064 col Puerto de Herrera
+Q29512030 vue Balcón de Pilatos
+Q3394519 vue Castroverde
+Q2840478 col Alto do Riocabo
+Q960162 col Puerto de la Morcuera
+Q3925444 col Puerto de Canencia
+Q3925446 col Puerto de Cotos
+Q5757241 vue Chinchón
+Q8254534 cap Cap de Cavalleria
+Q23985848 cap Cap de Favàritx
+Q97633997 vue Comares
+Q141989930 col Puerto del Madroño
+Q97633040 vue Casares
+Q130306152 vue Pinares de Rostrogordo
+Q23988086 col Puerto de la Cadena
+Q12385635 vue Castro Caldelas
+Q3397856 vue Sandiás
+Q3326333 vue Maceda
+Q100975263 col Alto de la Cobertoria
+Q122413742 col Puerto de San Lorenzo
+Q5050428 vue Torremormojón
+Q29993048 vue Las Cabañas de Castilla
+Q11912068 cap Cap Blanc
+Q111708909 col Coll dels Reis
+Q1361596 col Puerto de Erro
+Q23991935 col Puerto de Belate
+Q23991318 cap Cabo Udra
+Q23999219 cap Cabo Home
+Q12317226 cap Cabo Silleiro
+Q7258845 col Puerto del Boyar
+Q97633437 vue Cañete la Real
+Q23911702 vue Peñausende
+Q5757771 chateau Castillo del Buen Amor
+Q2982075 col Lizarrieta
+Q2982002 col Puerto de Otxondo
+Q113564065 vue Mirador del Time
+Q956785 vue Roque de los Muchachos
+Q6078698 plage Playa de Echentive
+Q125400506 vue Mirador del Tabonal Negro
+Q96678995 vue Mirador de las Minas de San José
+Q116281618 vue Mirador de La Crucita
+Q2883582 col Puerto de Alisas
+Q6083188 col Portillo de Lunada
+Q7258846 col Puerto del Escudo
+Q101110179 vue Mirador de Ézaro
+Q3925447 col Puerto de Navafría
+Q5050435 vue Turégano
+Q97653651 vue El Castillo de las Guardas
+Q5757740 chateau Castillo de las Aguzaderas
+Q8344279 vue Cerro del Hierro
+Q23994122 col Puerto de Oncala
+Q5757072 vue Almenar de Soria
+Q22696339 vue Hinojosa de la Sierra
+Q11913100 vue Siurana
+Q20679324 vue Ermita de l'Abellera
+Q48790790 col Puerto de Escandón
+Q5836259 vue Alfambra
+Q2968061 chateau Castillo de Almonacid
+Q8342466 chateau Castillo de Montalbán
+Q6079107 plage Playa de la Devesa
+Q1917976 vue Aras de los Olmos
+Q5757671 vue Urueña
+Q1049226 vue Montealegre de Campos
+Q24045497 vue Castrotorafe
+Q75839433 vue Miradouro de São João das Arribas
+Q16796159 chateau Castillo de Sora
+Q43090942 vue Ermita de Nuestra Señora de la Sagrada
+Q2897008 col Berendries
+Q967925 plage Popenguine
+Q634397 col Col du Marchairuz
+Q2351129 vue Ashdown Forest
+Q5096598 vue Chiddingstone
+Q3090623 vue Oukaïmeden
+Q22383179 vue Belvédère Debartzch
+Q25049114 cap Pointe Vénus
+Q586144 vue Lac de Yaté
+Q31791213 vue Mont Dzumac
+Q107370 vue Þingvellir
+Q574165 vue Kleifarvatn
+Q3118633 cap Grótta
+Q11457112 cap Cape Futtsu
+Q1754449 vue Lake Okutama
+Q2649679 vue Ersfjordbotn
+Q3118640 vue Grøtfjord
+Q2413274 vue Sommarøy
+Q963398 vue Lago Escondido

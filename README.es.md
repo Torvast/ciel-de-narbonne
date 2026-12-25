@@ -16,6 +16,7 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en tres días, del 23 al 25 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Dónde observar**: para cada lugar del sitio, hasta tres rincones más oscuros y despejados a menos de 60 km, con la distancia, la dirección, el aparcamiento y el lado de las luces. Una idea de Torvast. Botón «Dónde observar» del panel «Más».
 - **Plutón y Caronte, una pareja**: los dos mundos a su tamaño y a su distancia reales, girando alrededor de su punto común, en el vacío que los separa. Su posición se calcula a partir de las masas, según la [ficha de la NASA](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html).
 - **Siempre la noche correcta**: una página que se deja abierta pasa sola al día siguiente, la visita guiada empieza a la hora que es y cada noche lleva sus dos fechas («noche del 25 al 26»).
 - **Plutón y Caronte, para girar con el dedo**: los mismos mapas en dos globos en tres dimensiones, desde el corazón de Plutón hasta la cara que la sonda solo vio de lejos. La parte que quedó en la noche se deja lisa y oscura, sin relieve inventado.
@@ -79,6 +80,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 110 vistas en tres dimensiones y sonidos calculados.
 - Añadir una cita a tu calendario (un paso de la estación, un eclipse, un despegue), con un enlace que vuelve a abrir la página en el momento justo, o suscribirte a todos los despegues: `https://torvast.github.io/ciel-de-narbonne/decollages.ics`.
 - Compartir el cielo que ves: historia (1080 × 1920), publicación (1080 × 1350), cuadrado (1080 × 1080) u horizontal (1600 × 900), con el lugar, la fecha, la hora y la noche en una frase. En el móvil, la imagen va a la aplicación que elijas.
+- Encontrar dónde observar: hasta tres rincones despejados cerca del lugar elegido, pueblos incluidos, un enlace al mapa y algunos consejos antes de salir. Si no hay nada seguro cerca, la página lo dice.
 
   ![El mismo cielo como historia, publicación, imagen horizontal y cuadrada](images/partage.webp)
 
@@ -93,6 +95,8 @@ Después de una primera visita, también funciona sin conexión. Se puede instal
 
 Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio: las fotos y las pequeñas películas de las sondas se guardan con ella, y una película solo se carga si la pones en marcha. Tampoco las nubes ni las auroras: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas. «¿Un error, una idea?» prepara un mensaje con el cielo mostrado, la versión, el navegador y el tamaño de la pantalla: lo relees, y nada se envía sin ti. Las sondas lejanas no cambian nada: su posición se calcula en tu dispositivo, y nunca se contacta con la NASA.
 
+«Dónde observar» elige los lugares en tu dispositivo, en una lista que viene con la página. Tu ubicación no se envía a nadie. Si tocas «Ver en el mapa», se abre el sitio OpenStreetMap con la posición del lugar, no la tuya; como cualquier sitio, ve entonces tu visita. «Abrir en mi aplicación de mapas» da esa misma posición a la aplicación de tu teléfono.
+
 Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que elijas una aplicación, no se carga ningún módulo de redes sociales y tu ubicación exacta no aparece: en el enlace solo va la ciudad más cercana.
 
 ## Qué es exacto y qué no
@@ -104,6 +108,7 @@ Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que 
 | Nubes | Nubosidad total del modelo [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), celdas de unos 28 km, un valor cada tres horas durante dos días y medio y luego cada seis hasta una semana (`nuages.json`, cuatro veces al día). Es una tendencia. Una previsión de más de un día y medio ya no se muestra |
 | Cometa Encke | Posición calculada con los elementos orbitales del [JPL](https://ssd.jpl.nasa.gov/horizons/). El brillo sigue la fórmula de la [British Astronomical Association](https://britastro.org/): es una previsión, con una o dos magnitudes de margen |
 | Sondas lejanas y coche del espacio | Posición y velocidad del 1 de enero de 2027 según [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), prolongadas por cálculo. Diferencia con Horizons: menos de 0,01° para las sondas de 2020 a 2050, menos de 0,1° para el coche de 2021 a 2033. El símbolo es inventado: ninguna se ve, ni con telescopio |
+| Dónde observar | 1465 lugares elegidos por cálculo (`endroits.txt`), 1310 de ellos en Francia, donde una carretera abierta a los coches pasa a menos de 250 m según el IGN francés. En los demás países, el acceso no está comprobado, y la página lo dice. La oscuridad se estima con las luces vistas por la NASA en 2016: ordena los lugares, no es una medición. No se conocen árboles, edificios, barreras ni cierres nocturnos. Nadie ha ido a comprobarlo |
 | Mejor noche de la semana | Una nota propia del proyecto: sobre todo las nubes, luego la Luna y lo que hay que ver. Más allá de tres días, una previsión de nubes es frágil |
 | Auroras | Índice Kp previsto por la [NOAA](https://www.swpc.noaa.gov/products/planetary-k-index), comparado con la latitud magnética de cada lugar (modelo IGRF). El velo dibujado es inventado, salvo su dirección y su altura |
 | Satélites brillantes | Calculados con las órbitas de [CelesTrak](https://celestrak.org/), actualizadas cuatro veces al día. El brillo no se predice |
@@ -141,5 +146,7 @@ El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él e
 Los cambios firmados por `github-actions[bot]` son del robot que actualiza los datos.
 
 Fuentes: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (cálculos), [d3-celestial](https://github.com/ofrohn/d3-celestial) (estrellas y constelaciones), [NOAA GFS](https://registry.opendata.aws/noaa-gfs-bdp-pds/) (nubes, datos de uso libre; la NOAA no respalda este proyecto), [NOAA SWPC](https://www.swpc.noaa.gov/) (auroras, dominio público), [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field) (campo magnético), [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (cometa), [CelesTrak](https://celestrak.org/) y [satellite.js](https://github.com/shashwatak/satellite-js) (satélites), [Launch Library 2](https://thespacedevs.com/llapi) (despegues), [GeoNames](https://www.geonames.org/) (ciudades), [Insee](https://www.insee.fr/fr/statistiques/1893255) e [IGN](https://www.data.gouv.fr/dataservices/api-decoupage-administratif-api-geo) (municipios de Francia, Licence Ouverte 2.0), [Wikidata](https://www.wikidata.org/) (municipios de ultramar, CC0), [IGN, RGE ALTI](https://geoservices.ign.fr/rgealti) (altitudes alrededor de Narbona, Licence Ouverte 2.0), [Natural Earth](https://www.naturalearthdata.com/) (costas), y fotos de la NASA, la ESA, la CSA, el ESO y el Event Horizon Telescope. Ninguno de estos organismos ha participado en el proyecto ni lo avala.
+
+Dónde observar: [BD TOPO del IGN francés](https://geoservices.ign.fr/bdtopo) (Licence Ouverte 2.0), [Wikidata](https://www.wikidata.org/) (CC0), [GeoNames](https://www.geonames.org/) (CC BY 4.0), luces nocturnas [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) de la NASA y relieve Copernicus GLO-90; mención completa en [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
 
 Su gemelo, [El pozo de Mímir](https://torvast.github.io/puits-de-mimir/?lang=es), muestra el mismo cielo reflejado en el agua de un pozo, también en español.

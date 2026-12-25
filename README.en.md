@@ -16,6 +16,7 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in three days, from 23 to 25 December 2026. Most recent first:
 
+- **Where to observe**: for each place on the site, up to three darker, open spots within 60 km, with the distance, the direction, the car park and the side the lights are on. Torvast's idea. “Where to observe” button in the “More” panel.
 - **Pluto and Charon, a couple**: the two worlds at their true size and true distance, going round their shared point, in the empty space between them. Its position is computed from their masses.
 - **Always the right night**: a page left open moves on to the next day by itself, the guided tour starts from the current time, and each night carries both its dates (“night of 25 to 26”).
 - **Pluto and Charon to turn with a finger**: the same maps on two three-dimensional globes, from the heart of Pluto to the side the probe only saw from afar. The part that stayed in the night is left plain and dark, with no invented terrain.
@@ -90,6 +91,7 @@ And in the "More" panel:
 - Follow a coming solar eclipse as seen from the chosen place, from start to finish, with advice for your eyes.
 - Highlight the zodiac, with the path of the Sun and the real dates when it crosses each constellation.
 - Switch to red mode, which spares your night vision outdoors.
+- Find where to observe: up to three open spots near the chosen place, villages included, from the nearest to the darkest, a link to the map and some advice before you go. If there is nothing reliable nearby, the page says so.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
 - Find in the sky the five probes that are leaving the Solar System, and the car in space, watch their distance tick up and read their story. Voyager 2 never rises in mainland France: the page takes you to Réunion.
 - Read “This day in space”: what happened on the chosen date, with a link to the page of the star, planet or spacecraft.
@@ -119,6 +121,8 @@ The night of 24 December holds one detail that is not scientific at all.
 
 No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" passes on the city or village you chose; with "My location", only the nearest city in the list. The page loads nothing from any other site: the photos and the probes' short films are kept with it, and a film loads only if you play it. That includes the cloud and aurora forecasts: a robot prepares them in advance for every city, and NOAA knows nothing of your visits. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it. "A mistake, an idea?" prepares a message with the sky on display, the version, the browser and the screen size: you read it, and nothing is sent without you. The distant probes change none of this: their position is worked out on your device, and NASA is never contacted.
 
+“Where to observe” picks its spots on your device, from a list delivered with the page. Your location is sent to nobody. If you touch “See on the map”, the OpenStreetMap site opens with the position of the spot, not yours; like any site, it then sees your visit. “Open in my maps app” gives that same position to the app on your phone.
+
 Pictures to share are made on your device. Nothing leaves before you choose an app, no social network module is loaded, and your exact location is not in them: only the nearest city goes into the link.
 
 ## What is accurate, and what is not
@@ -130,6 +134,7 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
+| Where to observe | 1,465 spots chosen by calculation (`endroits.txt`), 1,310 of them in France, where a road open to cars passes within 250 m according to the IGN mapping agency. Elsewhere, access is not checked, and the page says so. Darkness is estimated from the lights seen by NASA in 2016: it ranks the spots, it is not a measurement. Trees, buildings, barriers and night closures are not known. Nobody has been there to check. Distances are as the crow flies, within a few kilometres for a village |
 | Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed four times a day. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
 | Clouds | Total cloud cover from [NOAA's GFS model](https://registry.opendata.aws/noaa-gfs-bdp-pds/), cells of about 28 km, one value every three hours for two and a half days, then every six hours up to a week, average of the four nearest points (`nuages.json`, four times a day). It is a trend. Thin veils count as clouds. A forecast older than a day and a half is not shown |
 | Satellite trains | CelesTrak orbits, read twice a day (`trains.csv`). A launch counts as a train while its satellites follow one another over less than an eighth of an orbit. They climb little by little: beyond four days, the page shows nothing |
@@ -213,6 +218,7 @@ Commits signed `github-actions[bot]` come from the robot that refreshes the data
 - Stars and constellations: data adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD 3-clause licence
 - Photos: NASA, ESA, CSA, ESO and the Event Horizon Telescope Collaboration. The exact credit is shown under each picture, and the full list is in [LICENCES-TIERCES.md](LICENCES-TIERCES.md). None of these organisations took part in the project or endorses it
 - Launches: [Launch Library 2](https://thespacedevs.com/llapi), by The Space Devs
+- Where to observe: viewpoints, beaches, roads and car parks from the [IGN BD TOPO](https://geoservices.ign.fr/bdtopo), Licence Ouverte 2.0; other places from [Wikidata](https://www.wikidata.org/) (CC0) and [GeoNames](https://www.geonames.org/) (CC BY 4.0); NASA [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) night lights; Copernicus GLO-90 terrain, full notice in [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Map coastlines: [Natural Earth](https://www.naturalearthdata.com/), public domain
 - Horizon of Narbonne: [RGE ALTI elevations by IGN](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0
 - Coordinates of the cities added in December 2026: [GeoNames](https://www.geonames.org/), CC BY 4.0

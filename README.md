@@ -16,6 +16,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en trois jours, du 23 au 25 décembre 2026. Du plus récent au plus ancien :
 
+- **Où observer** : pour chaque lieu du site, jusqu'à trois endroits plus sombres et bien dégagés, à moins de 60 km, avec la distance, la direction, le parking et le côté des lumières. Une idée de Torvast. Bouton « Où observer » du panneau « Plus ».
 - **Pluton et Charon, un couple** : les deux mondes à leur vraie taille et à leur vraie distance, tournant autour de leur point commun, dans le vide entre eux. Sa place est calculée d'après leurs masses.
 - **La bonne nuit, toujours** : une page laissée ouverte passe d'elle-même au jour suivant, la visite guidée part de l'heure qu'il est, et chaque nuit porte ses deux dates (« nuit du 25 au 26 »).
 - **Pluton et Charon à faire tourner au doigt** : les mêmes cartes sur deux globes en trois dimensions, du cœur de Pluton jusqu'à la face que la sonde n'a vue que de loin. La partie restée dans la nuit est laissée unie et sombre, sans relief inventé.
@@ -89,6 +90,7 @@ Et dans le panneau « Plus » :
 - Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte, planètes au plus près de la Terre.
 - Suivre une éclipse de Soleil à venir, vue du lieu choisi, du début à la fin, avec les précautions pour les yeux.
 - Mettre en valeur le zodiaque, avec le chemin du Soleil et les vraies dates où il traverse chaque constellation.
+- Trouver où observer : jusqu'à trois endroits dégagés près du lieu choisi, village compris, du plus proche au plus sombre, un lien vers la carte et quelques conseils avant de partir. S'il n'y a rien de sûr à proximité, la page le dit.
 - Tenir ton carnet « Je l'ai vu » : douze astres pour commencer, puis tout ce que tu veux noter, avec la nuit et le lieu. Tu peux en enregistrer une copie et la reprendre sur un autre appareil.
 - Arrêter la neige des fêtes, ou la rallumer. C'est un décor : elle n'annonce pas la météo, et s'efface en mode rouge.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
@@ -123,6 +125,8 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site : les photos et les petits films des sondes sont gardés avec elle, et un film ne se charge que si tu le lances. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi. Les sondes lointaines n'y changent rien : leur position est calculée sur ton appareil, et la NASA n'est jamais contactée.
 
+« Où observer » choisit ses endroits sur ton appareil, dans une liste livrée avec la page. Ta position n'est envoyée à personne. Si tu touches « Voir sur la carte », le site OpenStreetMap s'ouvre avec la position de l'endroit, pas la tienne ; comme tout site, il voit alors ta visite. « Ouvrir dans mon appli de cartes » donne cette même position à l'application de ton téléphone.
+
 Le carnet « Je l'ai vu » est écrit dans ton navigateur et n'en sort que si tu enregistres une copie. Avec « Ma position », il note l'astre et la nuit, mais pas l'endroit.
 
 Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que tu choisisses une application, aucun module de réseau social n'est chargé, et ta position exacte n'y figure pas : seule la ville la plus proche entre dans le lien.
@@ -136,6 +140,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
+| Où observer | 1 465 endroits choisis par le calcul (`endroits.txt`), dont 1 310 en France où une route ouverte aux voitures passe à moins de 250 m d'après l'IGN. Ailleurs, l'accès n'est pas contrôlé, et la page le dit. La noirceur est estimée d'après les lumières vues par la NASA en 2016 : elle classe les endroits entre eux, ce n'est pas une mesure. Arbres, bâtiments, barrières et fermetures de nuit ne sont pas connus. Personne n'est allé vérifier sur place. Distances à vol d'oiseau, à quelques kilomètres près pour un village |
 | Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies quatre fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
 | Nuages | Nébulosité totale du modèle [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), mailles d'environ 28 km, une valeur toutes les trois heures pendant deux jours et demi, puis toutes les six heures jusqu'à une semaine, moyenne des quatre points voisins (`nuages.json`, quatre fois par jour). Pour un village, le point le plus proche d'une grille d'un demi-degré (`nuages-france.json`), à une trentaine de kilomètres au plus. C'est une tendance. Les voiles fins comptent comme des nuages. Une prévision de plus d'un jour et demi n'est plus montrée |
 | Trains de satellites | Orbites de CelesTrak, relevées deux fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
@@ -223,6 +228,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `aurores.js` et `aurores.json` : où une aurore est possible. Le même robot relève l'indice magnétique (`outils/rafraichir-aurores.py`) ; `outils/latitudes-magnetiques.py` a servi à calculer la latitude magnétique des villes
 - `tcrb.js` et `tcrb.json` : T Coronae Borealis a-t-elle explosé ? Le même robot le demande à la NASA (`outils/surveiller-tcrb.py`) : rayons gamma du satellite Fermi, et circulaires des astronomes. Une source sur deux, la page dit « peut-être » ; les deux, elle l'annonce. Un ticket prévient alors le propriétaire. L'éclat affiché suit l'explosion de 1946
 - `carnet.js` : le carnet « Je l'ai vu », gardé dans le navigateur
+- `endroits.js` et `endroits.txt` : « Où observer », le choix et la liste des endroits, lue seulement à l'ouverture. `outils/choisir-endroits.py` l'a préparée ; `outils/endroits-ailleurs.txt` est la liste relue pour l'Espagne et le reste du monde
 - `cometes.js` : l'orbite et l'éclat prévu de la comète Encke
 - `voyageurs.js` : les sondes lointaines et la voiture de l'espace, leur position et leurs récits. `outils/verifier-voyageurs.cjs` compare le calcul aux positions publiées par la NASA
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
@@ -274,6 +280,7 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs
 - Coordonnées des villes ajoutées en décembre 2026 : [GeoNames](https://www.geonames.org/), licence CC BY 4.0
 - Communes de France : noms et ordre d'après l'[Insee](https://www.insee.fr/fr/statistiques/1893255), centres d'après l'IGN ([API Découpage administratif](https://www.data.gouv.fr/dataservices/api-decoupage-administratif-api-geo)), Licence Ouverte 2.0 ; collectivités d'outre-mer d'après [Wikidata](https://www.wikidata.org/), domaine public (CC0)
+- Où observer : points de vue, plages, routes et parkings de la [BD TOPO de l'IGN](https://geoservices.ign.fr/bdtopo), Licence Ouverte 2.0 ; autres lieux d'après [Wikidata](https://www.wikidata.org/) (CC0) et [GeoNames](https://www.geonames.org/) (CC BY 4.0) ; lumières de nuit [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) de la NASA ; relief Copernicus GLO-90, mention complète dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Horizon de Narbonne : altitudes [RGE ALTI de l'IGN](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0
 - Côtes du planisphère : [Natural Earth](https://www.naturalearthdata.com/), domaine public
 - Nuages : calculés d'après le [Global Forecast System de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), données d'utilisation libre. La NOAA ne cautionne pas ce projet

@@ -18,6 +18,7 @@ const NOMBRES = [
   ['villes d\'outre-mer', LIEUX[1].length, { fr: `${N} outre-mer`, en: `${N} in French overseas` }],
   ['villes d\'Espagne', LIEUX[2].length, { fr: `${N} en Espagne`, en: `${N} in Spain`, es: `${N} de ellos en España` }],
   ['communes', lit('communes.txt').trim().split('\n').filter(l => !l.startsWith('#')).length - 1, { fr: `${N} communes de France`, en: `${N} communes of France`, es: `${N} municipios de Francia` }],
+  ['endroits où observer', lit('endroits.txt').trim().split('\n').filter(l => !l.startsWith('#')).length, { fr: `${N} endroits choisis`, en: `${N} spots chosen`, es: `${N} lugares elegidos` }],
   ['étoiles', etoiles.length, { fr: `des ${N} étoiles \\|`, en: `the ${N} stars \\|` }],
   ['étoiles nommées', etoiles.filter(e => e[4]).length, { fr: `${N} étoiles nommées`, en: `${N} named stars` }],
   ['constellations', Object.keys(FIGURES.textes).length, { fr: `(?:chacune des|Les) ${N}(?:,| y sont)|histoire des ${N} constellations`, en: `each of the ${N},|All ${N} are there`, es: `cada una de las ${N},` }],

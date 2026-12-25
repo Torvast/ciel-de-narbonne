@@ -1,0 +1,1469 @@
+# Où observer le ciel : une ligne par endroit. Préparé une fois, le 25 décembre 2026, par outils/choisir-endroits.py ; la page le lit seulement quand on ouvre « Où observer ».
+# Points de vue, plages, routes et parkings de France : IGN, BD TOPO (Licence Ouverte 2.0). Autres noms et positions : Wikidata (CC0) et GeoNames (CC BY 4.0).
+# Lumière : calculée d'après Black Marble 2016 (NASA). Horizon et altitude : calculés d'après le modèle Copernicus GLO-90. Une route ouverte aux voitures passe à moins de 250 m en France ; ailleurs, l'accès n'a pas été contrôlé.
+# latitude,longitude,genre (v point de vue, c col, p plage, k cap, h château),altitude,lumière des villes,côté le plus éclairé (0 nord, 2 est...),parking (1 à moins de 500 m, 0 aucun connu, 2 non contrôlé),route fermée l'hiver,nom|commune
+-21.3772,55.6772,p,32,8.7,6,1,0,La Rentrée|Saint-Joseph
+-21.3571,55.5617,v,337,41,6,1,0,|Petite-Île
+-21.3407,55.804,k,17,3.4,6,1,0,Dos de Baleine|
+-21.2635,55.6024,v,1716,31,5,1,0,|Saint-Joseph
+-21.219,55.7034,v,2310,8.8,5,0,0,|Sainte-Rose
+-21.1851,55.433,v,1568,31,3,1,0,Fenêtre des Makes|
+-21.1795,55.829,v,159,5.3,7,1,0,|Sainte-Rose
+-21.1183,55.2578,p,12,96,0,0,0,Plage de la Souris Chaude|
+-21.0783,55.6839,v,323,41,0,1,0,|Saint-Benoît
+-21.071,55.3879,v,2160,34,6,1,0,|Saint-Paul
+-21.0181,55.2367,k,0,121,3,1,0,Cap la Houssaye|
+-20.9727,55.5666,v,741,72,6,0,0,|Sainte-Suzanne
+-12.9655,45.091,v,51,6.1,0,0,0,|Kani-Kéli
+-12.8045,45.2847,p,10,57,7,1,0,Moya Mtiti|
+-12.7654,45.0746,p,10,15,0,0,0,Plage de la Pointe Chembényoumba|
+-12.733,45.2142,p,4,69,5,0,0,Plage de la Pointe de Koungou|
+4.5791,-52.4348,v,132,1.3,0,0,0,|Roura
+4.655,-52.3017,v,198,3.0,7,0,0,|Roura
+4.8121,-52.3337,v,38,55,0,0,0,|Matoury
+4.8702,-52.2487,p,21,85,5,1,0,Plage du Fort Diamant|Remire-Montjoly
+4.9421,-52.3365,k,12,124,3,1,0,Pointe Saint-Joseph|
+5.1599,-52.6263,p,4,61,6,1,0,Plage des Roches|
+5.7471,-53.9428,p,0,0.8,4,1,0,Plage des Hattes|Awala-Yalimapo
+14.3976,-60.8773,k,0,34,7,0,0,Pointe des Salines|
+14.4551,-61.0571,v,120,54,0,0,0,|Les Anses-d'Arlet
+14.4857,-60.8193,v,82,58,6,1,0,|Le Marin
+14.6798,-61.169,v,52,86,1,0,0,Point de Vue Norbert Maurice Monstin|Le Carbet
+14.736,-61.0644,v,610,63,3,0,0,|Le Marigot
+14.7599,-60.9022,v,117,51,4,0,0,|La Trinité
+14.8753,-61.1481,v,63,17,2,1,0,|Macouba
+15.8748,-61.5828,v,76,8.2,7,1,0,|Terre-de-Haut
+15.8794,-61.2346,p,9,6.0,6,0,0,Plage de Petite Anse|Capesterre-de-Marie-Galante
+15.9477,-61.6969,v,45,42,0,1,0,|Vieux-Fort
+15.9536,-61.3073,v,61,15,6,0,0,|Saint-Louis
+16.0014,-61.5986,k,15,38,0,0,0,Pointe des Bananiers|
+16.0846,-61.7676,p,11,29,3,0,0,Plage de la Voûte|
+16.0933,-61.5589,p,3,68,6,1,0,Plage de Roseau|
+16.1777,-61.7267,v,663,28,1,0,0,|Petit-Bourg
+16.2352,-61.3566,p,4,126,5,1,0,Congo|Sainte-Anne
+16.2468,-61.1766,p,1,11,6,1,0,Plage de la Pointe des Châteaux|Saint-François
+16.2589,-61.8058,v,6,15,2,0,0,|Pointe-Noire
+16.3234,-61.2959,v,0,73,3,1,0,|Le Moule
+16.3268,-61.0202,p,9,2.8,5,0,0,Plage de Petite Rivière|La Désirade
+16.3566,-61.7341,p,3,33,3,0,0,Plage de Nogent|
+16.3941,-61.4057,p,5,54,5,1,0,Plage de l'Anse Maurice|Petit-Canal
+16.4228,-61.5334,p,0,54,3,1,0,Plage du Souffleur|
+16.5099,-61.4659,v,76,13,4,1,0,|Anse-Bertrand
+17.9191,-62.8659,v,0,17,2,0,0,|Saint-Barthélemy
+18.1104,-63.033,v,0,91,3,0,0,|Saint-Martin
+41.3684,9.215,p,23,5.7,6,0,0,Plage du Grand Sperono|Bonifacio
+41.4264,9.1052,p,0,3.9,2,1,0,La Plage de la Tonnara|Bonifacio
+41.4685,9.2665,p,4,4.9,0,1,0,La Plage de Rondinara|Bonifacio
+41.4968,8.9478,v,150,2.1,7,1,0,|Monacia-d'Aullène
+41.5581,9.3258,p,0,25,6,0,0,Palombaggia|
+41.6265,9.013,v,631,6.8,5,1,0,|Foce
+41.6503,9.1906,v,906,6.8,2,1,0,|Porto-Vecchio
+41.7065,8.9092,v,369,13,3,0,0,|Olmeto
+41.7193,9.3519,v,302,12,4,0,0,|Conca
+41.7388,8.7818,p,7,4.9,0,1,0,Plage de Cupabia|Coti-Chiavari
+41.7538,9.1009,v,876,2.7,6,0,0,|Serra-di-Scopamène
+41.7959,9.224,c,1217,2.4,3,1,0,Col de Bavella|
+41.8338,9.3754,v,391,5.2,0,0,0,|Sari-Solenzara
+41.8542,8.8548,c,519,24,7,0,0,Bocca di Belle Valle|
+41.8861,9.0335,c,867,3.5,6,0,0,Bocca di Granaccia|
+41.9028,8.6168,v,23,10,1,1,0,|Ajaccio
+41.9488,9.3513,v,466,4.3,0,0,0,|Ventiseri
+42.0104,8.7678,v,402,22,3,0,0,|Appietto
+42.0421,9.037,v,1197,2.6,5,0,0,|Tavera
+42.1118,8.8771,v,724,3.2,4,0,0,|Rosazia
+42.1184,8.6508,p,2,3.3,3,0,0,Plage de Stagnoli|Cargèse
+42.1391,9.3428,v,633,2.0,0,0,0,|Casevecchie
+42.1874,9.1932,c,809,2.4,7,0,0,Col de Morello|
+42.2378,8.6192,v,593,1.9,3,0,0,|Piana
+42.2412,9.4412,v,508,3.0,0,0,0,|Tox
+42.253,8.8059,v,869,1.9,4,1,0,|Évisa
+42.2616,9.2828,v,737,2.8,0,0,0,|Erbajolo
+42.3217,9.546,p,0,9.7,7,0,0,Plage de Prunete|Cervione
+42.348,9.0094,v,1075,2.3,1,1,0,|Lozzi
+42.3638,8.6481,v,407,1.7,0,0,0,|Osani
+42.379,1.9919,v,1852,18,7,0,0,|Osséja
+42.4213,9.1464,c,691,3.1,1,0,0,Croce d'Arbitro|
+42.4218,2.8009,c,717,21,0,0,0,Coll de Manrella|
+42.4253,9.5425,p,1,25,7,0,0,Plage de Talasani|Talasani
+42.4275,9.3314,c,992,6.2,0,0,0,Col de Prato|
+42.4353,2.5672,v,822,10,1,0,0,Site Panoramique la Creu|Montferrer
+42.4362,3.1637,c,177,26,7,0,0,Coll de les Preses|
+42.4756,2.9364,c,1103,29,0,0,0,Coll del Pou|
+42.4758,8.7561,c,439,6.9,0,0,0,Col de Marsolino|
+42.5027,1.9774,v,1688,18,4,1,0,|Targasonne
+42.5357,8.8731,v,333,15,6,1,0,|Montegrosso
+42.5375,9.296,c,885,9.7,1,0,0,Col de Bigorno|
+42.551,2.8153,v,196,54,0,0,0,Plan de la Bataille du Boulou du 30 Avril au 1er Mai 1794|Tresserre
+42.5631,3.0466,p,6,114,4,1,0,Plage du Tamariguer|Argelès-sur-Mer
+42.5794,9.07,c,678,4.8,6,0,0,Col de San Colombano|
+42.6027,2.1425,v,1718,7.4,4,0,0,|Railleu
+42.6282,2.4163,c,402,46,5,0,0,Coll Roig|
+42.6349,8.9391,v,8,49,3,1,0,|L'Île-Rousse
+42.6506,9.4537,p,1,124,7,1,0,Banda Bianca|
+42.659,2.5656,c,281,24,2,1,0,Les Collades|
+42.6656,3.0341,p,2,106,7,0,0,Plage du Lido|Canet-en-Roussillon
+42.666,9.1414,v,328,4.3,2,1,0,|San-Gavino-di-Tenda
+42.6965,9.322,p,0,26,4,1,0,Olzu|
+42.7253,1.6909,c,1780,7.0,7,1,0,Plateau de Beille|
+42.7271,2.6999,v,476,36,2,1,0,|Montner
+42.7337,1.9927,c,2000,5.3,7,1,1,Port de Pailhères|
+42.7372,2.1524,c,1260,5.4,2,0,0,Col du Garabeil|
+42.7408,2.4514,v,759,8.5,2,0,0,|Prats-de-Sournia
+42.7634,0.5768,v,1793,9.6,0,1,0,|Saint-Aventin
+42.7878,1.3006,v,1512,4.7,0,0,0,Belvédère de Prat Mataou-Guzet|Ustou
+42.795,9.4895,k,39,15,4,0,0,Cap Sagro|
+42.7968,1.7998,v,1558,9.5,3,1,0,|Bestiac
+42.8,9.3409,p,15,6.7,3,0,0,Baracataggio|Nonza
+42.8332,0.2368,c,2209,3.7,2,1,1,Col de Portet|
+42.8422,3.0373,v,2,80,4,1,0,|Leucate
+42.8507,2.0762,v,957,5.7,2,0,0,|Belvis
+42.8742,0.5008,c,1750,3.5,0,1,1,Port de Balès|
+42.8789,2.7514,v,257,14,3,0,0,|Tuchan
+42.8859,0.9884,v,1092,3.9,0,0,0,|Balacet
+42.9185,1.3885,v,1364,5.3,0,1,1,|Boussenac
+42.9186,2.9468,v,214,22,4,0,0,|Treilles
+42.9362,1.2233,v,960,6.9,6,1,0,|Soulan
+42.9423,0.3274,c,1484,3.8,1,1,0,Col d'Aspin|
+42.9446,1.728,v,619,12,6,0,0,|Leychert
+42.9447,0.8542,c,1069,3.8,0,1,0,Col de Portet-d'Aspet|
+42.9692,-0.7675,c,1769,3.2,0,1,0,Col de la Pierre Saint-Martin|
+42.9736,2.5808,c,499,7.4,3,0,0,Col de Bedos|
+42.9737,-0.3373,v,1717,5.1,7,1,1,|Béost
+42.974,-0.994,c,1569,3.1,5,1,0,Port de Larrau|
+42.9745,9.3649,v,388,2.4,3,1,0,|Ersa
+42.9755,2.3796,c,703,7.4,6,0,0,Col de Valmigère|
+42.99,2.0083,v,495,7.5,5,0,0,|Chalabre
+42.991,-0.2029,c,1364,6.1,1,1,0,Col de Couraduque|
+42.991,0.694,c,813,5.8,0,0,0,Col des Ares|
+42.9998,6.2064,v,34,24,7,0,0,|Hyères
+43.0115,6.3848,v,71,12,6,0,0,|Hyères
+43.0261,1.8804,v,424,12,4,0,0,|Troye-d'Ariège
+43.0325,1.54,c,487,16,1,0,0,Pas du Portel|
+43.0399,2.8192,v,401,11,3,0,0,|Fontjoncouse
+43.0531,5.8472,v,334,119,0,0,0,|Six-Fours-les-Plages
+43.0698,0.0537,v,820,15,6,0,0,|Ossun-ez-Angles
+43.0791,1.0799,v,537,6.4,0,0,0,|Bagert
+43.0855,2.9721,v,37,28,0,1,0,|Peyriac-de-Mer
+43.091,-1.4211,v,485,6.0,4,0,0,|Aldudes
+43.0923,-1.1659,v,616,3.9,5,0,0,|Estérençuby
+43.0946,-1.0146,v,968,3.4,1,0,0,|Alçay-Alçabéhéty-Sunharette
+43.1098,6.2981,p,0,51,1,1,0,Plage de l'Estagnol|
+43.1186,0.2763,v,520,9.2,6,1,0,|Mauvezin
+43.1227,0.6632,v,430,21,2,0,0,|Villeneuve-de-Rivière
+43.1315,3.142,p,1,51,6,1,0,Plage des Ayguades|Gruissan
+43.1377,0.8586,v,411,7.7,5,0,0,|Castillon-de-Saint-Martory
+43.1426,1.7132,v,304,17,5,0,0,Belvédère du Coustou|La Bastide-de-Lordat
+43.1473,-0.8442,v,761,4.5,1,0,0,|Trois-Villes
+43.1498,1.3933,v,379,8.2,0,0,0,|Carla-Bayle
+43.1566,2.0293,v,335,8.1,1,0,0,|Fenouillet-du-Razès
+43.1576,6.4638,v,18,44,1,0,0,|Rayol-Canadel-sur-Mer
+43.1622,-0.4518,v,437,15,0,0,0,|Buziet
+43.1643,2.2728,v,225,32,1,0,0,|Roullens
+43.1756,5.5737,v,307,110,0,0,0,|La Ciotat
+43.1944,-0.6081,v,214,77,3,1,0,|Oloron-Sainte-Marie
+43.1997,-1.2919,v,789,5.5,7,0,0,Jarako Menditik|Irouléguy
+43.2017,6.6732,v,94,36,7,1,0,|Ramatuelle
+43.2026,5.7772,v,244,85,2,1,0,|Le Castellet
+43.2092,-0.3312,v,378,36,7,0,0,|Pardies-Piétat
+43.2117,5.3508,v,11,115,0,1,0,|Marseille
+43.2123,1.2352,v,314,9.9,0,1,0,Table d'Orientation du Castéra|Montesquieu-Volvestre
+43.2127,3.2381,v,1,47,0,1,0,|Fleury
+43.2279,1.4779,v,337,12,7,0,0,|Marliac
+43.2338,0.4334,v,473,5.1,6,0,0,|Sabarros
+43.2348,0.1976,v,273,20,6,1,0,|Coussan
+43.2468,0.5783,v,427,4.5,1,0,0,|Saint-Loup-en-Comminges
+43.2543,1.7781,v,345,10,7,0,0,|Mézerville
+43.2586,-1.0906,c,326,4.5,6,0,0,Col d'Ipharlatze|
+43.2599,0.9196,v,368,6.7,1,0,0,|Benque
+43.2608,-1.6186,v,434,17,6,0,0,|Sare
+43.2714,-0.1141,v,368,16,2,1,0,|Gardères
+43.2738,2.8561,v,104,20,2,0,0,|Sainte-Valière
+43.2749,3.5148,v,7,134,7,1,0,|Agde
+43.2777,3.3514,v,0,71,7,1,0,|Portiragnes
+43.2783,5.9669,v,315,36,3,0,0,|Méounes-lès-Montrieux
+43.2805,1.0658,v,300,9.5,0,0,0,|Le Fousseret
+43.2878,6.3875,v,648,22,1,0,0,|La Garde-Freinet
+43.2928,6.1078,v,397,47,4,0,0,|Puget-Ville
+43.2934,0.709,v,378,4.6,1,0,0,|Mondilhan
+43.2972,1.624,v,305,17,7,0,0,|Calmont
+43.3092,0.3264,v,365,5.9,5,1,0,|Lalanne-Trie
+43.3104,3.1169,v,105,68,1,1,0,|Nissan-lez-Enserune
+43.3121,-0.6811,v,278,14,0,0,0,|Ogenne-Camptort
+43.3154,5.6619,c,724,89,5,1,0,Col de l'Espigoulier|
+43.3284,5.0549,p,15,97,7,1,0,Plage Couronne - Vieille|Martigues
+43.33,5.2096,p,42,132,0,0,0,Plage Figuières|Ensuès-la-Redonne
+43.3309,2.4065,v,361,14,4,1,0,Belvédère du Moulin|Limousis
+43.3356,-1.4253,v,183,22,7,0,0,|Itxassou
+43.3478,4.784,p,0,52,0,1,0,Plage de Piémanson|Arles
+43.3497,1.8418,c,189,16,2,0,0,Col de Naurouse|
+43.354,0.5043,v,373,4.0,1,0,0,Table d'Orientation du Mont Cassin|Monlaur-Bernet
+43.3626,2.1691,v,518,10,6,1,0,|Saissac
+43.3724,0.0307,v,277,20,1,0,0,|Saint-Lézer
+43.3828,-0.8439,v,137,7.0,2,1,0,|Laàs
+43.3828,3.641,p,1,79,1,0,0,Plage de la Baleine|Sète
+43.3847,2.7665,v,419,8.4,2,0,0,|La Caunette
+43.3992,-1.6644,v,0,102,1,1,0,|Saint-Jean-de-Luz
+43.4,6.6167,c,451,59,1,0,0,Col de Valdingarde|
+43.4009,6.3483,v,230,47,5,0,0,|Le Cannet-des-Maures
+43.401,1.0136,v,302,9.4,1,0,0,|Le Pin-Murelet
+43.4025,1.3279,v,305,57,0,0,0,|Muret
+43.4152,-0.4056,v,199,30,3,0,0,|Caubios-Loos
+43.4176,2.9709,v,256,16,2,1,0,|Cébazan
+43.4179,0.242,v,330,6.2,5,0,0,Table d'Orientation du Puntous|Laguian-Mazous
+43.419,-0.5515,v,217,44,4,0,0,|Serres-Sainte-Marie
+43.4192,2.6222,v,708,7.7,6,1,0,Roc Suzadou|
+43.4239,2.4631,v,1207,12,7,1,0,|Pradelles-Cabardès
+43.4279,3.5195,v,72,51,4,0,0,|Montagnac
+43.4357,-1.5206,v,74,125,0,1,0,Bazterren Gozotasuna|Arcangues
+43.4464,3.2909,v,98,51,4,1,0,|Abeilhan
+43.4478,1.8893,v,327,14,6,0,0,|Saint-Félix-Lauragais
+43.4498,1.5719,v,230,66,7,0,0,|Montgiscard
+43.4498,6.0725,v,346,38,4,0,0,|Le Val
+43.4502,3.1439,v,138,43,3,0,0,|Murviel-lès-Béziers
+43.453,0.476,v,241,4.2,1,0,0,|Moncassin
+43.4565,0.8555,v,253,6.8,1,0,0,Table d'Orientation de Sauveterre|Sauveterre
+43.4598,2.2488,c,880,15,0,0,0,Col de Font-Bruno|
+43.466,6.915,v,279,74,0,0,0,|Saint-Raphaël
+43.4704,4.6465,v,0,20,2,0,0,Observatoire des Aigrettes|Arles
+43.4719,5.6428,v,245,102,6,0,0,|Rousset
+43.4751,0.1014,v,223,7.3,5,0,0,|Sauveterre
+43.4814,-1.2109,v,178,8.9,5,0,0,|Bardos
+43.4862,4.4074,v,0,19,3,1,0,Parc Ornithologique de Pont de Gau|Saintes-Maries-de-la-Mer
+43.4887,-0.7026,v,158,15,5,1,0,|Balansun
+43.4957,5.8866,v,377,40,4,1,0,|Seillons-Source-d'Argens
+43.4977,4.141,v,0,88,0,0,0,|Le Grau-du-Roi
+43.5002,6.5407,v,240,86,6,0,0,|La Motte
+43.506,0.7017,v,290,5.9,1,0,0,|Faget-Abbatial
+43.5105,-1.3528,v,3,33,5,0,0,|Saint-Martin-de-Seignanx
+43.5141,6.2402,v,222,20,2,1,0,|Entrecasteaux
+43.5216,6.7238,v,340,63,3,0,0,|Bagnols-en-Forêt
+43.5342,5.3015,v,229,129,5,1,0,|Ventabren
+43.5415,-0.4629,v,192,7.5,3,0,0,|Cabidos
+43.5441,3.3367,v,211,24,4,0,0,|Neffiès
+43.5547,5.1418,v,130,98,3,1,0,|Lançon-Provence
+43.5701,3.1007,v,409,27,0,1,0,|Les Aires
+43.571,2.0132,v,343,18,3,0,0,|Puylaurens
+43.5717,4.5419,v,0,21,0,1,0,Observatoire du Mas Neuf|Saintes-Maries-de-la-Mer
+43.5754,0.1612,v,246,4.3,4,0,0,|Courties
+43.5756,0.5953,v,227,14,0,0,0,|Lasseube-Propre
+43.5789,5.6197,c,614,35,5,0,0,Col du Grand-Sambuc|
+43.5869,6.102,v,530,13,5,0,0,|Fox-Amphoux
+43.5911,6.875,v,353,105,2,1,0,|Tanneron
+43.5938,0.9723,v,181,12,2,0,0,|Monferran-Savès
+43.5959,-0.3275,v,214,5.9,4,0,0,|Miramont-Sensacq
+43.5987,-0.1289,v,213,5.0,4,0,0,|Viella
+43.5999,-1.472,v,9,47,4,1,0,|Labenne
+43.6144,2.4056,v,656,14,5,0,0,|Saint-Salvy-de-la-Balme
+43.6188,6.485,v,650,26,3,0,0,|Montferrat
+43.6203,5.7509,v,443,23,4,0,0,|Rians
+43.634,3.2243,v,442,16,5,0,0,|Carlencas-et-Levas
+43.6349,4.2523,v,10,51,6,0,0,|Le Cailar
+43.6394,5.9309,v,447,14,5,1,0,|La Verdière
+43.6464,3.3859,v,138,33,2,1,0,|Clermont-l'Hérault
+43.647,3.564,v,121,62,4,0,0,|Gignac
+43.648,5.4364,v,429,60,4,1,0,|Le Puy-Sainte-Réparade
+43.6497,2.7558,v,901,6.9,2,1,0,|Nages
+43.6572,0.4178,v,216,5.3,2,0,0,|Le Brouilh-Monbert
+43.6584,6.2204,v,743,14,3,0,0,|Aups
+43.6711,-0.013,v,156,4.4,4,1,0,|Termes-d'Armagnac
+43.6893,6.7136,v,802,23,2,1,0,|Mons
+43.6919,5.1638,v,386,78,4,0,0,|Vernègues
+43.6926,3.0609,v,933,8.8,3,0,0,|Saint-Gervais-sur-Mare
+43.7046,2.1378,v,298,13,3,1,0,|Lautrec
+43.7066,3.8766,v,136,133,3,1,0,|Saint-Vincent-de-Barbeyrargues
+43.7115,-0.8363,v,104,5.7,5,1,0,|Montfort-en-Chalosse
+43.7194,6.9787,v,746,88,4,1,0,Table d'Orientation - Gourdon|Gourdon
+43.7202,0.2976,v,159,5.2,0,0,0,|Roquebrune
+43.7233,-1.4329,p,0,21,3,0,0,Plage des Casernes|Seignosse
+43.7299,6.5712,v,1062,12,2,1,0,|Bargème
+43.7327,5.6856,v,489,21,4,1,0,|Beaumont-de-Pertuis
+43.7401,-0.6595,v,115,6.4,0,0,0,|Montaut
+43.7422,3.4859,v,815,16,2,0,0,|Montpeyroux
+43.7424,4.7956,v,204,58,3,1,0,|Les Baux-de-Provence
+43.7479,6.3583,v,1185,8.9,3,0,0,Belvédère des Glacières|La Palud-sur-Verdon
+43.7526,4.5101,v,55,93,2,1,0,|Bellegarde
+43.7563,3.3424,v,405,27,5,0,0,|Fozières
+43.7633,1.7737,v,171,23,5,1,0,|Giroussens
+43.7635,6.1484,v,639,10,5,1,0,|Sainte-Croix-du-Verdon
+43.7702,1.5348,v,235,53,4,1,0,|Montjoire
+43.7755,0.0593,v,121,3.8,5,1,0,|Avéron-Bergelle
+43.7762,2.8275,c,805,5.3,2,0,0,Col de la Bataillole|
+43.7818,0.7397,v,223,6.5,2,0,0,Table d'Orientation de Taybosc|Taybosc
+43.7863,-1.3148,v,2,16,4,1,0,|Azur
+43.7863,5.042,v,189,120,0,1,0,|Orgon
+43.7875,6.8466,v,1263,20,3,1,0,|Andon
+43.799,2.6181,v,861,4.8,5,0,0,|Laval-Roquecezière
+43.8003,7.2931,c,636,120,3,1,0,Col de Châteauneuf de Contes|
+43.8007,7.4635,v,700,121,2,1,0,|Sainte-Agnès
+43.8015,2.3661,v,565,7.1,4,0,0,|Mont-Roc
+43.8072,5.2979,v,585,24,4,0,0,|Bonnieux
+43.809,0.916,v,159,7.5,2,0,0,|Maubec
+43.8197,3.0639,c,667,5.5,2,0,0,Col de Notre-Dame|
+43.8256,-0.2704,v,85,6.6,6,0,0,|Hontanx
+43.8317,3.2062,v,748,6.5,2,0,0,|Cornus
+43.8346,4.1909,v,170,61,2,0,0,|Saint-Côme-et-Maruéjols
+43.8407,0.326,v,201,4.5,0,0,0,|Lagardère
+43.8576,3.3855,v,805,7.7,2,0,0,|Saint-Michel
+43.8647,3.9021,v,195,23,3,1,0,|Claret
+43.8759,6.2046,v,963,8.6,5,0,0,|Moustiers-Sainte-Marie
+43.8763,6.5586,v,1140,8.4,2,0,0,|Demandolx
+43.8775,5.6593,v,555,15,2,1,0,|Reillanne
+43.8859,5.4836,v,536,16,5,1,0,|Caseneuve
+43.8904,-0.3909,v,53,19,5,1,0,|Bougue
+43.8917,0.7726,v,152,7.6,2,1,0,Point de Vue de Saint-Clar|Saint-Clar
+43.8931,4.0567,v,114,26,2,0,0,|Orthoux-Sérignac-Quilhan
+43.8963,7.1494,v,1505,26,3,0,0,|Revest-les-Roches
+43.898,4.9413,v,112,134,6,1,0,|Caumont-sur-Durance
+43.8998,3.515,v,618,8.5,2,1,0,Belvédère des Chênes|Blandas
+43.9015,-1.3109,p,9,8.3,4,1,0,Plage du Lac de Vielle|Vielle-Saint-Girons
+43.9018,5.8605,v,562,50,4,0,0,|Villeneuve
+43.9025,1.0708,v,194,11,3,0,0,|Belbèze-en-Lomagne
+43.9074,1.6088,v,214,15,4,0,0,|Montgaillard
+43.9084,5.1978,v,327,31,5,1,0,|Gordes
+43.9087,7.3498,v,1417,23,4,0,0,|Lucéram
+43.9102,6.9839,v,869,14,3,1,0,|Saint-Antonin
+43.9337,-0.0708,v,140,12,2,0,0,|Cazaubon
+43.9413,1.9492,v,212,20,4,1,0,|Senouillac
+43.9426,0.54,v,171,6.0,2,0,0,|Marsolan
+43.9592,2.8967,v,438,24,6,1,0,|Saint-Affrique
+43.9646,2.4214,v,452,6.5,5,0,0,|Assac
+43.9668,2.6412,v,647,4.5,5,1,0,|Montclar
+43.9674,4.4193,v,147,47,4,0,0,|Sanilhac-Sagriès
+43.9708,5.3296,v,567,16,3,0,0,|Lioux
+43.9739,4.6908,v,111,94,2,0,0,|Rochefort-du-Gard
+43.9755,6.021,v,714,17,7,0,0,|Puimichel
+43.9773,6.4912,v,1537,9.3,2,1,0,|Saint-André-les-Alpes
+43.9783,5.7733,v,723,24,3,1,0,|Forcalquier
+43.9862,1.1493,v,135,20,7,0,0,|Cordes-Tolosannes
+43.9916,-0.8529,v,74,6.5,6,1,0,Observatoire de Bedade|Morcenx-la-Nouvelle
+43.9949,6.7627,v,816,7.7,3,0,0,|Castellet-lès-Sausses
+43.9959,7.429,v,2054,13,4,1,1,|Moulinet
+44.0022,0.7634,v,213,8.0,7,1,0,Table d'Orientation au Point du Jour|Miradoux
+44.0043,5.4849,v,1088,10,4,0,0,|Lagarde-d'Apt
+44.0069,1.7969,v,298,8.1,4,0,0,|Sainte-Cécile-du-Cayrou
+44.0079,6.3202,c,1202,8.6,6,0,0,Col de Corobin|
+44.011,4.056,v,160,38,0,1,0,|Lézan
+44.019,2.1906,v,335,47,7,0,0,|Le Garric
+44.0264,2.7919,v,647,5.0,2,1,0,|Les Costes-Gozon
+44.0278,3.364,v,648,5.3,2,1,0,|Saint-Jean-du-Bruel
+44.0357,5.1883,v,388,32,6,0,0,|Blauvac
+44.0387,-1.341,p,0,3.8,0,1,0,Plage du Cap de l'Homy|Lit-et-Mixe
+44.0454,0.2544,v,130,5.6,1,0,0,|Mézin
+44.0576,4.8295,v,107,99,3,1,0,|Châteauneuf-du-Pape
+44.0641,6.1298,v,775,25,1,1,0,|Aiglun
+44.0712,5.3564,v,890,12,5,0,0,Belvédère de la Gabelle|Monieux
+44.094,1.0143,v,157,16,2,0,0,|Boudou
+44.1046,2.9038,v,803,6.1,2,0,0,|Montjaux
+44.1053,3.5465,v,1361,5.7,3,0,0,Belvédère de la Serreyrède|Val-d'Aigoual
+44.1105,0.5324,v,216,16,0,1,0,|Laplume
+44.1108,3.9988,v,303,36,1,0,0,|Saint-Sébastien-d'Aigrefeuille
+44.1144,5.7879,v,1655,8.9,2,1,0,|Saint-Étienne-les-Orgues
+44.1251,1.2414,v,185,15,3,1,0,|Lafrançaise
+44.1312,2.6988,v,894,5.1,3,1,0,|Alrance
+44.1331,4.2855,v,610,20,6,0,0,|Brouzet-lès-Alès
+44.1346,3.2043,v,793,6.8,5,1,0,|La Roque-Sainte-Marguerite
+44.1349,5.1463,v,432,31,4,0,0,|Crillon-le-Brave
+44.1362,3.8435,v,659,10,2,0,0,|Saint-Étienne-Vallée-Française
+44.1435,2.3898,v,506,6.6,7,0,0,|Centrès
+44.1468,5.4963,v,1163,7.9,5,0,0,|Ferrassières
+44.1497,7.5617,c,1865,13,7,1,0,Col de Tende|
+44.1516,4.4839,v,244,23,2,0,0,|Saint-André-d'Olérargues
+44.1566,1.7178,v,296,7.0,4,1,0,Belvédère du Cirque de Bône|Saint-Antonin-Noble-Val
+44.173,4.6708,v,217,70,3,1,0,|Chusclan
+44.174,5.2784,v,1888,12,5,1,1,La Rotonde|Brantes
+44.1958,0.9176,v,137,11,4,1,0,|Montjoi
+44.1973,3.642,v,991,5.4,2,0,0,|Le Pompidou
+44.1996,5.9398,v,538,55,6,1,0,|Sisteron
+44.2011,6.1511,v,1230,8.2,3,0,0,|Le Castellard-Mélan
+44.2039,-0.9102,p,72,20,5,0,0,Plage du Domaine du Parc de Peyre|Labouheyre
+44.2044,3.4596,v,1080,4.4,2,0,0,|Meyrueis
+44.2111,1.5019,v,277,12,3,0,0,|Montalzat
+44.2171,2.1453,v,615,5.7,3,0,0,|Lescure-Jaoul
+44.2184,-1.2971,p,0,26,0,1,0,Plage Remember|Mimizan
+44.2297,4.9787,v,241,34,5,0,0,|Rasteau
+44.2303,1.067,v,177,6.6,3,0,0,|Miramont-de-Quercy
+44.2459,0.4262,v,141,11,2,1,0,|Clermont-Dessous
+44.2593,0.2721,v,133,9.4,0,0,0,|Saint-Pierre-de-Buzet
+44.2641,1.8565,v,370,4.6,4,0,0,|Parisot
+44.2658,2.8102,v,935,5.3,6,0,0,|Prades-Salars
+44.2666,2.4753,v,751,11,0,0,0,|Manhac
+44.2678,1.3632,v,244,6.7,3,0,0,|Castelnau-Montratier
+44.2719,4.4803,v,279,18,3,1,0,|Issirac
+44.276,5.1811,c,535,16,5,0,0,Col de Propiac|
+44.2806,3.7878,c,835,6.2,2,0,0,Col de Jalcreste|
+44.2864,5.5506,v,1295,6.3,5,0,0,|Montauban-sur-l'Ouvèze
+44.2971,6.5936,v,2245,6.5,3,1,1,|Allos
+44.3123,3.243,v,846,4.4,2,1,0,Le Point Sublime|Massegros Causses Gorges
+44.3163,2.9307,v,995,5.4,1,0,0,|Sévérac d'Aveyron
+44.3167,2.2317,v,802,11,4,0,0,|Rieupeyroux
+44.3191,5.9582,v,798,9.1,4,1,0,|Sigoyer
+44.3215,6.8067,v,2813,5.7,1,1,1,|Jausiers
+44.3231,3.0692,v,778,33,6,1,0,|Sévérac d'Aveyron
+44.3266,4.7864,c,195,107,6,1,0,Col des Pieux|
+44.3294,-1.1472,p,19,15,1,1,0,Plage du Port|Gastes
+44.3375,5.0604,v,346,28,5,0,0,|Vinsobres
+44.3395,1.6503,v,318,4.3,4,0,0,|Vaylats
+44.3476,4.0743,v,465,11,3,0,0,|Malbosc
+44.3498,2.0485,v,369,46,7,1,0,|Villefranche-de-Rouergue
+44.3555,4.2818,v,379,12,4,0,0,|Bessas
+44.3589,3.9183,v,1275,6.9,3,0,0,Belvédère des Bouzèdes|Génolhac
+44.3689,1.2439,v,211,4.9,3,0,0,|Barguelonne-en-Quercy
+44.3707,3.7172,c,1087,5.0,2,0,0,Col du Pont-sans-Eau|
+44.3739,4.4396,v,316,17,2,1,0,Belvédère du Serre de Tourre|Vallon-Pont-d'Arc
+44.377,1.8804,v,342,4.8,2,0,0,|Laramière
+44.3882,5.7298,v,695,6.7,3,0,0,|Méreuil
+44.3887,0.3075,v,45,55,4,1,0,|Tonneins
+44.3899,0.8183,v,190,23,5,0,0,|Penne-d'Agenais
+44.3993,0.9954,v,205,8.0,7,0,0,|Tournon-d'Agenais
+44.4001,4.6081,v,363,35,3,0,0,|Bourg-Saint-Andéol
+44.4096,6.292,c,1321,6.4,1,0,0,Col des Fillys|
+44.415,5.5808,c,871,5.7,5,0,0,Col de la Saulce|
+44.4189,3.5436,c,1041,5.5,7,0,0,Col de Montmirat|
+44.4241,4.1697,v,303,10,4,1,0,|Les Assions
+44.4387,1.4349,v,209,74,6,1,0,|Cahors
+44.441,2.6231,v,596,20,4,0,0,|Rodelle
+44.4412,5.2283,v,691,8.6,4,0,0,|Saint-Ferréol-Trente-Pas
+44.443,4.8445,v,258,26,4,1,0,|Réauville
+44.4439,0.5286,v,171,7.9,2,0,0,|Monclar
+44.4494,2.9488,v,643,5.6,5,0,0,|Pierrefiche
+44.4656,1.1932,v,196,4.4,3,1,0,|Bélaye
+44.4667,2.3285,v,623,7.8,2,0,0,|Escandolières
+44.47,1.7304,v,287,3.4,4,0,0,|Saint-Martin-Labouval
+44.4754,5.9874,v,982,15,0,0,0,|Sigoyer
+44.4801,1.5773,v,251,5.8,5,1,0,|Saint Géry-Vers
+44.482,3.9354,v,845,5.5,3,1,0,Belvédère de Chassezac|Prévenchères
+44.4833,4.6899,v,79,51,0,1,0,|Viviers
+44.4835,-1.0961,p,19,26,1,1,0,Plage des Bardets|Sanguinet
+44.4849,1.9091,v,310,4.1,3,0,0,|Saujac
+44.4931,2.5033,v,532,8.1,3,0,0,|Mouret
+44.495,4.5504,v,464,16,3,0,0,|Valvignères
+44.496,4.3572,v,201,17,3,0,0,|Balazuc
+44.4961,6.2217,v,1704,9.6,6,0,0,|Théus
+44.5021,1.3233,v,231,8.2,2,0,0,|Crayssac
+44.5028,3.7029,v,1112,4.8,3,1,0,|Mont Lozère et Goulet
+44.5107,5.3436,v,997,6.4,4,1,0,|Chalancon
+44.5141,3.3367,v,990,11,7,0,0,|Grèzes
+44.522,5.7503,v,783,7.2,1,1,0,|Aspres-sur-Buëch
+44.5244,3.1716,c,1072,4.9,1,0,0,Col du Trébatut|
+44.5286,-1.2526,p,13,13,0,1,0,Plage de la Salie Nord|La Teste-de-Buch
+44.5333,0.7691,v,182,8.7,4,1,0,|Monflanquin
+44.5347,4.1718,v,633,8.1,1,0,0,|Beaumont
+44.5392,3.5714,c,821,13,5,0,0,Col de la Tourette|
+44.5478,0.5363,v,165,5.4,3,0,0,Butte de la Vierge à Monbahus|Monbahus
+44.5519,5.1323,v,726,9.2,4,0,0,|Orcinas
+44.5541,4.8681,v,192,25,5,1,0,|La Bâtie-Rolland
+44.5622,6.0706,v,886,101,4,1,0,|Gap
+44.5707,1.7933,v,223,3.2,1,0,0,|Saint-Sulpice
+44.5808,-0.2186,v,103,40,4,0,0,|Le Pian-sur-Garonne
+44.5813,2.0704,v,290,29,6,1,0,|Capdenac
+44.5836,-0.0274,v,72,22,4,0,0,|La Réole
+44.5867,0.9797,v,167,5.0,4,0,0,|Blanquefort-sur-Briolance
+44.587,4.6321,v,350,25,2,1,0,|Aubignas
+44.5904,3.0159,v,1339,3.2,2,0,0,|Prades-d'Aubrac
+44.6075,2.5762,v,675,4.2,4,0,0,|Golinhac
+44.6143,1.4967,v,431,3.7,4,0,0,|Lamothe-Cassel
+44.6425,2.8218,v,980,4.4,0,0,0,|Montpeyroux
+44.6425,3.5326,v,1542,4.6,4,0,0,|Monts-de-Randon
+44.6427,3.6745,v,1265,4.2,3,0,0,|Châteauneuf-de-Randon
+44.646,2.3545,v,479,4.9,4,0,0,|Cassaniouze
+44.6482,4.9403,v,327,15,7,0,0,|Roynac
+44.6484,3.2871,v,1140,5.3,3,0,0,|Peyre en Aubrac
+44.6512,4.0252,v,1425,4.9,3,0,0,|Saint-Étienne-de-Lugdarès
+44.6583,4.3809,v,461,44,3,0,0,|Ucel
+44.6735,0.1112,v,85,8.4,6,1,0,|Dieulivol
+44.6738,6.1643,v,1361,8.0,4,0,0,|Saint-Michel-de-Chaillol
+44.6834,4.5466,c,808,21,1,0,0,Col du Benas|
+44.6839,6.9794,c,2731,8.7,1,1,1,Col Agnel|
+44.6885,0.3262,v,168,6.4,6,0,0,Les Allées de Soumensac|Soumensac
+44.6892,4.2324,v,756,8.5,2,0,0,|Thueyts
+44.6916,5.4576,v,580,7.0,7,0,0,|Châtillon-en-Diois
+44.6959,1.289,v,206,4.1,1,0,0,|Salviac
+44.7052,1.9687,v,601,4.3,3,0,0,|Saint-Bressou
+44.7072,-1.054,p,3,89,3,1,0,Plage de Suzette|Lanton
+44.7122,-1.228,v,35,43,2,1,0,|Lège-Cap-Ferret
+44.7144,2.5037,v,814,3.8,7,0,0,|Montsalvy
+44.7213,1.6024,v,369,2.8,4,0,0,Site d'Observation Astronomique de Carlucet|Carlucet
+44.7363,5.9092,v,1357,6.7,7,1,0,|Dévoluy
+44.7546,3.9995,v,1285,4.9,0,1,0,|Lanarce
+44.756,4.4347,v,915,10,4,0,0,|Saint-Joseph-des-Bancs
+44.757,2.6534,v,762,3.3,4,0,0,|Lacroix-Barrez
+44.7639,4.9186,v,182,28,7,1,0,|Allex
+44.7683,3.5895,v,1264,3.6,0,0,0,|La Panouse
+44.777,5.1437,v,368,11,7,0,0,|Beaufort-sur-Gervanne
+44.8126,0.8719,v,192,3.8,6,1,0,|Le Buisson-de-Cadouin
+44.8158,4.2652,v,1363,6.6,3,0,0,|Saint-Andéol-de-Fourchades
+44.8169,5.7154,v,819,8.0,0,1,0,|Mens
+44.8248,-0.1596,v,43,30,7,0,0,|Cabara
+44.8279,4.7962,v,165,64,4,1,0,|Beauchastel
+44.8351,2.1226,v,765,3.2,1,0,0,|Labastide-du-Haut-Mont
+44.8454,1.8094,v,349,5.1,1,1,0,|Autoire
+44.857,2.656,v,802,4.2,6,0,0,|Taussac
+44.8584,1.1286,v,239,6.4,1,0,0,|Beynac-et-Cazenac
+44.8604,2.3033,v,766,11,1,1,0,|Saint-Mamet-la-Salvetat
+44.8669,1.5533,v,231,4.8,6,0,0,Roc Coulon|Saint-Sozy
+44.8704,3.0758,v,1024,3.4,3,0,0,|Maurines
+44.8713,4.3956,v,1180,14,0,0,0,|Accons
+44.8714,0.53,v,111,53,5,0,0,|Bergerac
+44.8797,4.5733,v,776,12,1,1,0,Le Château|Chalencon
+44.8838,2.4932,v,672,35,6,0,0,|Arpajon-sur-Cère
+44.8862,5.1598,c,1089,15,6,0,0,Col des Limouches|
+44.8944,-1.2158,p,18,9.6,3,1,0,Le Gressier|Le Porge
+44.8997,4.1861,v,1511,5.9,0,1,0,|Borée
+44.9017,5.0218,v,218,61,6,1,0,|Chabeuil
+44.9029,3.7947,v,1265,5.3,0,1,0,|Le Bouchet-Saint-Nicolas
+44.9072,5.3581,c,1342,9.2,6,1,0,Col de Lachau|
+44.91,5.5901,v,1583,10,0,1,0,|Gresse-en-Vercors
+44.9146,5.8279,v,765,22,6,0,0,|Nantes-en-Ratier
+44.9162,2.9278,v,962,2.8,0,0,0,Table d'Orientation du Cheyla|Neuvéglise-sur-Truyère
+44.9212,-0.0238,v,116,16,5,0,0,|Saint-Philippe-d'Aiguilhe
+44.9253,0.9668,v,139,7.7,5,1,0,|Les Eyzies
+44.9361,3.3594,c,1270,3.4,1,0,0,Col de la Croix du Fau|
+44.9443,4.7296,v,556,27,1,1,0,|Alboussière
+44.9449,3.9971,v,1016,7.7,7,0,0,|Le Monastier-sur-Gazeille
+44.948,-0.3488,v,37,74,5,0,0,|Lugon-et-l'Île-du-Carnay
+44.9623,6.6113,v,2405,19,3,1,1,|Saint-Chaffrey
+44.9757,3.1843,v,829,4.1,6,0,0,|Ruynes-en-Margeride
+44.9798,1.992,v,525,2.9,5,0,0,Le Rocher du Peintre|Camps-Saint-Mathurin-Léobazel
+44.9798,2.247,v,600,4.5,2,1,0,|Nieudan
+44.9856,2.82,v,1165,2.8,5,1,0,Belvédère de Vidèche|Brezons
+44.9944,-1.2032,p,0,32,1,1,0,Plage Sud|
+45.0044,1.7403,v,224,4.0,7,1,0,|Curemonte
+45.0069,-0.2238,v,74,41,4,0,0,|Bonzac
+45.0189,2.5578,v,879,5.7,4,1,0,|Laroquevieille
+45.0201,1.0745,v,220,4.1,1,0,0,|Saint-Léon-sur-Vézère
+45.0228,2.9998,v,1088,5.2,1,0,0,|Tanavelle
+45.0258,3.6419,v,1103,4.7,1,0,0,|Saint-Bérain
+45.0268,0.7138,v,195,7.3,0,1,0,Théâtre des Écureuils|Vergt
+45.03,4.0768,v,984,8.1,0,0,0,|Saint-Julien-Chapteuil
+45.0378,0.3702,v,47,21,4,0,0,|Mussidan
+45.039,4.5199,v,954,10,0,1,0,Point de Vue Rochebloine|Nozières
+45.0479,-0.5985,v,46,66,4,0,0,Panorama du Bec d'Ambès|Bayon-sur-Gironde
+45.0492,3.9273,v,635,76,6,1,0,|Brives-Charensac
+45.0539,6.4046,v,2440,7.6,6,0,1,|Le Monêtier-les-Bains
+45.0562,1.5834,v,299,10,7,1,0,|Turenne
+45.0582,5.2392,v,445,18,5,0,0,|Saint-Nazaire-en-Royans
+45.0716,5.8142,v,1160,44,6,0,0,|Séchilienne
+45.0817,1.9211,v,384,5.3,2,0,0,|Monceaux-sur-Dordogne
+45.0845,4.92,v,258,43,5,0,0,|Mercurol-Veaunes
+45.087,6.1494,v,1986,9.6,6,1,0,|Clavans-en-Haut-Oisans
+45.089,1.212,v,168,9.0,1,1,0,|Aubas
+45.094,-1.1377,v,27,9.5,2,1,0,|Carcans
+45.0952,5.3717,v,981,17,7,0,0,|Presles
+45.102,2.6701,v,1466,2.8,4,0,1,|Mandailles-Saint-Julien
+45.1043,1.3703,v,333,11,1,0,0,|Les Coteaux Périgourdins
+45.1044,4.67,v,720,17,0,1,0,|Saint-Victor
+45.1209,1.7891,v,611,4.6,6,1,0,|Albussac
+45.1232,2.8555,v,1175,3.5,3,1,0,|Murat
+45.1261,3.8105,v,831,13,3,0,0,|Saint-Paulien
+45.1344,1.0695,v,237,9.9,2,0,0,|Thenon
+45.136,2.4948,v,940,3.0,4,1,0,|Salers
+45.1456,-0.7182,v,2,30,3,0,0,|Saint-Julien-Beychevelle
+45.1487,4.0059,v,947,9.1,0,0,0,|Rosières
+45.1489,4.5019,c,1254,12,0,0,0,Col du Rouvey|
+45.1505,4.2107,v,824,10,0,0,0,|Saint-Jeures
+45.1525,0.2817,v,89,5.8,5,0,0,|La Jemaye-Ponteyraud
+45.1557,3.4367,v,520,4.3,1,1,0,|Chilhac
+45.1562,2.2564,v,728,3.4,0,0,0,|Barriac-les-Bosquets
+45.1633,5.2019,v,491,16,4,0,0,|Saint Antoine l'Abbaye
+45.1683,3.0948,v,1164,3.0,1,0,0,|Ferrières-Saint-Mary
+45.1887,2.0256,v,508,2.5,5,0,0,|Saint-Martin-la-Méanne
+45.198,5.5921,v,1630,57,2,1,0,|Engins
+45.202,3.7108,v,1091,4.9,1,0,0,|Allègre
+45.2072,3.2465,v,1027,3.9,7,0,0,|La Chapelle-Laurent
+45.2081,1.3681,v,336,10,2,1,0,|Yssandon
+45.2086,4.8704,c,342,36,7,0,0,Col du Grand Bœuf|
+45.217,-1.131,v,46,6.3,2,1,0,|Hourtin
+45.2228,1.5457,v,238,28,4,1,0,|Donzenac
+45.236,3.8993,v,950,6.6,1,0,0,|Saint-Pierre-du-Champ
+45.2437,-0.2728,v,140,8.8,4,1,0,Table de Lecture Tour de Guet|Montlieu-la-Garde
+45.2536,4.4567,c,1047,18,7,0,0,Col du Tracol|
+45.2576,2.5246,v,950,3.2,1,0,0,|Trizac
+45.269,2.1798,v,437,2.4,1,1,0,|Lapleau
+45.2791,2.7374,v,1001,4.5,5,0,0,|Marchastel
+45.2796,5.3909,c,693,21,1,0,0,Col Lachard|
+45.2879,4.9933,v,348,22,6,0,0,|Moras-en-Valloire
+45.3072,5.2201,v,508,18,7,0,0,|Viriville
+45.3087,4.0509,v,826,12,1,1,0,|Valprivas
+45.3112,5.7551,v,1629,37,4,0,1,|Saint-Pierre-de-Chartreuse
+45.3144,1.3265,v,336,4.8,3,0,0,|Juillac
+45.3263,0.5102,v,102,5.1,5,0,0,Point de Vue de la Zone Humide du Roc|Saint-Just
+45.3281,-0.7168,v,0,8.7,3,1,0,|Saint-Sorlin-de-Conac
+45.3292,2.336,v,535,3.4,1,1,0,Belvédère de Gratte-Bruyère|Sérandon
+45.3325,1.1801,v,354,3.7,2,0,0,|Génis
+45.3389,-0.3672,v,89,7.8,4,0,0,|Expiremont
+45.344,3.0302,v,1197,3.0,0,0,0,|Anzat-le-Luguet
+45.3449,1.814,v,313,4.8,4,0,0,|Bar
+45.3472,2.8786,v,1225,2.7,0,0,0,|Montgreleix
+45.3474,5.5338,v,392,70,2,1,0,|Charnècles
+45.3581,3.4506,v,717,4.8,1,0,0,|Agnat
+45.3617,3.2209,v,606,4.6,1,0,0,|Léotoing
+45.3661,4.9018,v,396,42,5,0,0,|Sonnay
+45.3887,4.1782,v,816,36,1,0,0,|Aurec-sur-Loire
+45.3898,1.4393,v,412,6.0,7,0,0,|Troche
+45.3924,6.1086,v,1419,20,6,1,0,|Allevard
+45.3927,4.6121,v,1331,37,6,1,0,|Pélussin
+45.3969,5.1133,v,489,22,7,1,0,|Pommier-de-Beaurepaire
+45.4015,5.2925,v,527,29,5,0,0,|Gillonnay
+45.4029,2.6666,v,884,2.9,0,1,0,|Trémouille
+45.4064,-1.1608,p,0,11,3,0,0,Plage Vensac|
+45.4273,3.7959,v,931,6.9,1,0,0,|Beurières
+45.4324,0.8424,v,233,4.5,2,0,0,Table d'Orientation du Montaud|Saint-Martin-de-Fressengeas
+45.4397,-0.9316,v,0,7.8,7,0,0,|Jau-Dignac-et-Loirac
+45.4397,3.308,v,465,7.3,7,1,0,|Auzat-la-Combelle
+45.4584,3.9954,v,1147,13,1,1,0,|Montarcher
+45.4627,5.7671,v,705,23,4,0,0,Belvédère de l'Écolu|Saint-Pierre-de-Genebroz
+45.4668,2.9979,v,1155,4.2,0,0,0,|Valbeleix
+45.4714,1.8425,v,902,2.4,4,0,0,Table d'Orientation des Monédières|Chaumeil
+45.4727,5.551,p,499,23,3,1,0,Plage Municipale de Paladru|Villages du Lac de Paladru
+45.4804,5.9149,c,1148,32,0,1,0,Col du Granier|
+45.4856,0.2687,v,136,6.0,7,1,0,|Villebois-Lavalette
+45.4868,2.5036,v,693,3.0,1,0,0,Site de la Vie|Monestier-Port-Dieu
+45.4901,6.2484,c,1237,16,6,1,0,Col du Grand Cucheron|
+45.493,5.3577,v,663,30,7,0,0,|Biol
+45.4949,-0.814,v,44,8.4,6,0,0,|Chenac-Saint-Seurin-d'Uzet
+45.4977,2.8229,c,1366,3.5,0,0,0,Col de la Geneste|
+45.5004,6.0565,v,355,61,1,1,0,|Montmélian
+45.5077,-0.285,v,102,8.4,7,0,0,Table de Lecture à Saint-Eugène|Saint-Eugène
+45.5085,-1.1337,v,0,65,3,1,0,|Soulac-sur-Mer
+45.5167,5.0831,v,437,45,7,0,0,|Beauvoir-de-Marc
+45.5168,4.741,v,519,66,0,0,0,|Les Haies
+45.517,2.3648,v,736,9.3,6,0,0,Site des Roches|Saint-Exupéry-les-Roches
+45.5181,3.1328,v,744,9.8,1,0,0,|Tourzel-Ronzières
+45.5261,3.8454,c,1212,8.3,1,0,0,Col des Pradeaux|
+45.5324,2.6895,v,960,3.0,1,1,0,|La Tour-d'Auvergne
+45.5379,4.0815,v,608,34,2,1,0,|Saint-Georges-Haute-Ville
+45.5411,1.5211,v,504,3.9,7,0,0,|Masseret
+45.5423,-0.0755,v,142,8.7,1,0,0,|Bellevigne
+45.5425,3.5568,v,1080,5.6,6,0,0,|Échandelys
+45.5518,4.4427,v,893,55,4,1,0,|Fontanès
+45.5521,3.3918,v,584,10,6,0,0,|Saint-Quentin-sur-Sauxillanges
+45.557,-0.9623,v,18,31,7,1,0,|Meschers-sur-Gironde
+45.5616,5.2154,v,505,94,7,0,0,|Chèzeneuve
+45.5689,2.124,v,972,4.0,3,1,0,|Meymac
+45.5697,2.9351,v,946,5.8,0,1,0,|Murol
+45.581,5.8258,v,998,56,1,1,1,|La Motte-Servolex
+45.5866,1.0498,v,528,4.7,0,1,0,|Bussière-Galant
+45.5993,4.5896,v,717,48,1,1,0,|Riverie
+45.6145,-0.1827,v,123,11,6,0,0,|Segonzac
+45.6193,1.6496,v,726,2.9,6,1,0,|Saint-Gilles-les-Forêts
+45.6246,2.4767,v,719,2.7,1,0,0,Belvédère du Chavanon|Merlines
+45.637,5.7016,v,785,22,2,0,0,Site de Pierre Vire|Saint-Genix-les-Villages
+45.6431,4.2273,v,338,55,4,1,0,|Montrond-les-Bains
+45.6457,2.2893,v,805,3.3,3,0,0,|Saint-Rémy
+45.6471,-1.1102,p,10,64,2,1,0,Plage du Concié|
+45.6582,0.8859,v,490,4.7,1,0,0,|Dournazac
+45.6618,-0.0388,v,85,12,2,0,0,|Moulidars
+45.6625,3.9455,v,1027,12,2,0,0,|Saint-Bonnet-le-Courreau
+45.6636,4.4295,v,699,40,3,0,0,|Grézieu-le-Marché
+45.6675,2.0963,v,899,2.0,2,0,0,|Saint-Setiers
+45.6686,1.9294,v,783,2.0,6,0,0,|Tarnac
+45.6688,6.306,c,907,34,2,1,0,Col de Tamié|
+45.6725,5.419,v,371,37,2,0,0,|Sermérieu
+45.6736,3.1067,v,529,42,0,1,0,|Saint-Amant-Tallende
+45.6772,2.8344,v,1017,6.2,1,0,0,|Orcival
+45.6819,5.9752,v,1534,64,6,1,0,|Les Déserts
+45.6829,0.4587,v,199,4.9,5,0,0,|Saint-Sornin
+45.6873,3.7786,v,1427,7.1,2,1,0,|Saint-Pierre-la-Bourlhonne
+45.6964,-1.2333,k,9,12,2,1,0,Pointe de la Coubre|
+45.7099,4.6543,v,527,95,1,0,0,Belvédère du Piragoy|Messimy
+45.7154,3.5309,v,414,8.0,6,0,0,|Sauviat
+45.7182,0.0874,v,113,25,3,0,0,|Vindelle
+45.7424,3.3753,v,517,17,6,0,0,|Glaine-Montaigut
+45.7456,4.3088,v,512,25,6,0,0,|Jas
+45.7474,6.5082,v,1918,21,5,1,0,|Villard-sur-Doron
+45.7792,6.3489,c,955,26,5,0,0,Col de l'Épine|
+45.783,6.6742,v,1986,14,7,1,0,|Hauteluce
+45.7857,5.5913,v,1038,20,2,0,0,|Innimond
+45.7874,-0.9757,v,22,13,4,0,0,|Saint-Sornin
+45.7875,0.938,v,252,9.0,1,0,0,|Saint-Auvent
+45.7899,1.8828,p,648,2.2,6,1,0,Plage de Nergout|Beaumont-du-Lac
+45.7904,2.6269,v,813,3.0,2,0,0,|Puy-Saint-Gulmier
+45.7963,3.2543,p,304,54,5,1,0,Plage des Palisses|Pont-du-Château
+45.7972,6.1047,v,1666,35,0,1,0,|Viuz-la-Chiésaz
+45.7993,2.8411,v,740,8.6,2,0,0,|Saint-Pierre-le-Chastel
+45.802,5.8727,v,917,25,3,1,1,|Entrelacs
+45.8028,4.5054,v,711,34,2,0,0,|Saint-Julien-sur-Bibost
+45.8033,3.9659,v,649,10,2,0,0,|Cezay
+45.807,3.6663,v,955,10,7,0,0,|Vollore-Montagne
+45.812,-1.2214,p,7,12,3,1,0,Plage de Gatseau|Saint-Trojan-les-Bains
+45.8369,4.2412,v,528,17,2,0,0,|Néronde
+45.8573,2.98,c,893,22,2,0,0,Col de la Nugère|
+45.8573,5.4916,v,1005,22,5,1,0,Calvaire de Portes|Bénonces
+45.8695,2.3676,v,755,2.0,2,0,0,|Crocq
+45.8729,-0.0052,v,143,4.9,3,0,0,|Mons
+45.8861,3.7543,c,938,8.4,5,0,0,Col Saint-Thomas|
+45.8923,3.5926,v,737,38,2,1,0,|Saint-Rémy-sur-Durolle
+45.9035,5.761,c,1497,18,3,1,1,Col du Grand Colombier|
+45.9055,3.9376,v,674,9.4,0,0,0,|Cremeaux
+45.9097,-1.0749,p,0,16,1,1,0,Plage de Saint-Froult|Saint-Froult
+45.9134,2.7414,v,659,5.5,2,0,0,Belvédère d'Andrivet|Miremont
+45.9156,4.3456,c,758,19,2,0,0,Col du Pin-Bouchain|
+45.9192,4.6119,v,440,50,2,1,0,|Bagnols
+45.932,5.3875,v,413,58,6,0,0,|Ambérieu-en-Bugey
+45.9476,3.3545,v,391,12,4,0,0,|Luzillat
+45.9481,-1.3776,p,1,5.1,0,0,0,Plage de la Conche Madame|Saint-Georges-d'Oléron
+45.9494,6.74,v,1351,42,4,1,0,|Passy
+45.955,5.6295,v,1222,25,6,0,0,Belvédère de Planachat|Plateau d'Hauteville
+45.9593,4.4806,v,748,22,2,0,0,|Dième
+45.9602,1.8497,v,674,3.7,5,1,0,|Soubrebost
+45.9803,0.2311,v,92,4.8,7,1,0,|Verteuil-sur-Charente
+45.9846,2.9901,v,665,8.8,3,1,0,|Charbonnières-les-Vieilles
+45.9847,2.2983,v,630,2.3,5,0,0,|Bellegarde-en-Marche
+46.0101,3.9202,v,634,16,1,0,0,|Saint-Alban-les-Eaux
+46.0102,2.8003,v,709,4.8,3,0,0,|Saint-Gervais-d'Auvergne
+46.0109,-1.1774,p,4,14,0,0,0,Plage de l'Anse de la Croix|
+46.0143,-0.9858,v,16,22,3,0,0,|Breuil-Magné
+46.029,1.5472,v,638,4.9,5,0,0,|Saint-Goussaud
+46.0308,1.296,p,361,8.3,4,1,0,|Razès
+46.0326,0.883,v,339,4.4,2,0,0,|Val d'Issoire
+46.0339,5.9582,v,596,28,0,0,0,|Chaumont
+46.0392,5.4965,v,841,17,5,0,0,|Corlier
+46.0436,2.6297,v,693,2.8,2,0,0,|Roche-d'Agoux
+46.0445,2.143,v,543,2.4,3,0,0,|Saint-Médard-la-Rochette
+46.0502,3.781,v,916,6.8,2,0,0,|Saint-Nicolas-des-Biefs
+46.0572,3.1124,v,580,7.5,3,0,0,|Champs
+46.058,5.6562,c,948,17,1,0,0,Col de la Cheminée|
+46.0774,6.1257,v,1329,58,7,1,0,|Vovray-en-Bornes
+46.0918,4.4392,c,795,14,2,0,0,Col de la Croix Nicelle|
+46.1032,3.4543,v,425,70,6,0,0,|Abrest
+46.1055,3.2978,v,360,12,1,1,0,|Cognat-Lyonne
+46.1057,-1.1363,p,0,83,0,1,0,La Platerre|
+46.1071,4.6549,v,474,30,3,0,0,|Saint-Lager
+46.108,3.6352,v,544,6.8,6,0,0,|Nizerolles
+46.1146,1.6337,v,534,3.8,4,0,0,|Bénévent-l'Abbaye
+46.116,6.3577,v,634,72,6,1,0,|Faucigny
+46.1292,1.2754,v,271,6.2,4,0,0,|Châteauponsac
+46.1442,-1.297,p,5,36,1,1,0,Plage de Port Notre-Dame|
+46.1472,2.972,v,602,4.0,3,0,0,|Nades
+46.1522,6.6321,v,1489,36,4,1,0,|Les Gets
+46.1695,4.2483,v,476,11,3,0,0,|Maizilly
+46.1811,3.1598,v,410,4.7,2,1,0,|Charroux
+46.1826,2.8081,v,640,6.7,2,1,0,Site du Château|Montaigut-en-Combraille
+46.1855,2.3096,v,379,2.6,1,0,0,Affût du Genévrier|Lussat
+46.1919,-1.4341,p,6,11,2,1,0,Plage du Peu Ragot|La Couarde-sur-Mer
+46.2023,4.0759,v,252,8.9,3,1,0,|Iguerande
+46.208,4.487,v,1006,9.8,3,0,0,Mont Saint-Rigaud|Deux-Grosnes
+46.2221,6.7727,v,1776,22,5,1,0,|Châtel
+46.2304,6.3552,v,1466,64,5,1,0,|Boëge
+46.2361,-1.1256,v,25,47,4,0,0,|Marsilly
+46.2378,-0.605,v,17,8.5,1,1,0,|Le Bourdet
+46.2411,5.6141,v,700,102,1,0,0,Belvédère du Golo|Bellignat
+46.2424,-1.5624,p,3,4.3,2,1,0,|Saint-Clément-des-Baleines
+46.2476,3.2692,v,282,6.5,3,1,0,|Bayet
+46.2683,6.4922,c,1184,32,0,0,0,Col des Arces|
+46.269,4.6693,v,740,17,1,0,0,|Cenves
+46.2735,5.3709,v,328,16,5,1,0,|Val-Revermont
+46.2858,2.2153,v,653,2.6,0,0,0,|Toulx-Sainte-Croix
+46.3009,1.8195,v,318,2.9,3,1,0,|Le Bourg-d'Hem
+46.3034,-1.2432,v,12,11,3,1,0,|Saint-Michel-en-l'Herm
+46.3265,4.4282,v,759,7.1,3,0,0,|Montmelard
+46.3291,0.3485,v,122,4.0,0,1,0,|Champagné-Saint-Hilaire
+46.3366,2.6345,v,315,83,5,1,0,|Montluçon
+46.3421,-1.4608,p,5,5.0,2,1,0,Plage du Phare|
+46.3447,-0.0857,v,112,5.3,5,0,0,|Exoudun
+46.3484,6.5905,v,894,54,6,0,0,|Féternes
+46.3553,6.3557,v,379,60,3,1,0,|Excenevex
+46.3563,2.3671,p,400,3.8,2,0,0,|Treignat
+46.3578,4.226,v,396,7.3,3,0,0,|Prizy
+46.3677,4.7047,v,441,15,2,1,0,|Berzé-la-Ville
+46.3763,5.4263,v,491,9.5,4,0,0,|Val Suran
+46.3823,-1.0087,v,2,7.8,4,0,0,Observatoire du Pain Béni|Chaillé-les-Marais
+46.3858,5.6957,v,687,15,4,0,0,Belvédère des Trois Escaliers|Martigna
+46.388,5.9158,v,1142,27,5,0,0,|Septmoncel les Molunes
+46.395,6.0901,v,1362,38,3,0,0,La Fenêtre du Léman|Divonne-les-Bains
+46.4032,3.312,v,265,4.9,0,1,0,|Châtel-de-Neuvre
+46.4049,3.7016,v,427,3.7,2,0,0,|Saint-Léon
+46.4076,-1.5695,p,10,7.6,7,1,0,Plage de Boisvinet|Jard-sur-Mer
+46.4193,-1.3547,v,3,5.5,3,1,0,|Saint-Benoist-sur-Mer
+46.428,2.1986,v,498,2.8,2,0,0,|Saint-Marien
+46.4283,-0.186,v,127,18,4,1,0,|Exireuil
+46.4332,4.4755,v,583,6.4,3,0,0,|Suin
+46.4544,1.616,v,234,2.9,0,1,0,|Cuzion
+46.4548,5.5165,v,586,8.3,4,0,0,Belvédère du Tilleul|Marigna-sur-Valouse
+46.4629,3.0944,v,480,3.6,1,0,0,|Noyant-d'Allier
+46.4659,5.8041,v,970,12,3,0,0,Belvédère du Mont Pelan|Les Crozets
+46.492,4.7543,v,571,8.1,3,0,0,|Blanot
+46.5036,2.7119,v,216,3.8,4,1,0,|Hérisson
+46.5044,2.9106,p,239,3.0,5,0,0,|Vieure
+46.5059,3.8084,p,226,4.2,2,0,0,|Pierrefitte-sur-Loire
+46.5074,-0.7148,v,101,9.8,5,0,0,|Foussais-Payré
+46.5108,0.4153,v,115,31,7,1,0,|Nouaillé-Maupertuis
+46.5135,-1.8189,p,0,42,1,1,0,Plage des Graviers|Les Sables-d'Olonne
+46.5181,-1.3849,v,34,7.2,7,1,0,|Saint-Vincent-sur-Graon
+46.5559,1.3781,v,156,3.6,1,0,0,|Luzeret
+46.5628,6.0697,v,1088,12,3,1,0,Belvédère du Sacré Coeur|Bellefontaine
+46.5685,0.6525,v,85,43,0,1,0,|Chauvigny
+46.5693,5.6965,v,483,9.1,3,1,0,Sous les Côtes|Pont-de-Poitte
+46.6004,5.5111,v,488,12,0,0,0,|La Chailleuse
+46.6032,-0.1467,v,267,7.0,6,0,0,|Saint-Martin-du-Fouilloux
+46.6113,-1.8598,p,0,8.4,7,1,0,Plage des Dunes|
+46.6155,5.852,v,740,8.2,3,1,0,Belvédère de l'Éventail|Menétrux-en-Joux
+46.6274,4.4769,v,595,13,6,1,0,|Mont-Saint-Vincent
+46.6433,3.838,v,463,3.9,3,0,0,|Mont
+46.6465,-1.066,v,63,8.9,0,0,0,|Chantonnay
+46.6554,2.6891,p,231,3.6,6,1,0,|Saint-Bonnet-Tronçais
+46.6651,0.3942,v,102,96,4,1,0,La Baillargelle|Saint-Georges-lès-Baillargeaux
+46.6712,-0.8231,v,173,7.8,6,0,0,|Mouilleron-Saint-Germain
+46.6712,1.0056,v,120,2.4,5,1,0,|Pouligny-Saint-Pierre
+46.6715,6.0421,v,1104,8.8,3,1,0,Belvédère du Bulay|Foncine-le-Haut
+46.6816,3.7041,v,247,3.3,3,1,0,|Vitry-sur-Loire
+46.6893,-2.2844,k,8,3.8,0,0,0,Pointe des Corbeaux|
+46.7005,5.7343,v,658,8.3,5,0,0,|Hauteroche
+46.7301,1.2336,v,100,2.5,1,1,0,Petit Observatoire de l'Étang Bénisme|Rosnay
+46.7338,0.6187,v,109,9.6,7,1,0,|Monthoiron
+46.7469,-0.3863,v,163,4.6,7,0,0,Belvédère de Laubreçais|Clessé
+46.7483,-2.0222,p,0,17,7,0,0,Plage des Mouettes|
+46.7556,6.2552,v,929,13,1,1,0,Belvédère des Deux Lacs|Brey-et-Maison-du-Bois
+46.7632,4.1812,v,519,6.4,2,0,0,|Dettey
+46.764,2.4316,v,177,14,2,0,0,|Bruère-Allichamps
+46.7642,-56.2386,k,10,5.4,2,0,0,Pointe de Savoyard|
+46.7683,-0.1913,v,114,5.1,4,1,0,|Saint-Loup-Lamairé
+46.7694,0.4221,v,109,15,4,1,0,|Colombiers
+46.7771,0.1774,v,137,10,7,0,0,|Mirebeau
+46.7825,3.8566,v,314,3.0,3,1,0,|Savigny-Poil-Fol
+46.7897,4.3926,v,449,77,2,1,0,|Montcenis
+46.8029,3.5458,v,220,6.1,6,0,0,|Devay
+46.8199,6.0343,v,885,8.5,1,0,0,Belvédère de la Frête Arbey|Esserval-Tartre
+46.8262,5.5865,v,319,6.9,4,0,0,|Toulouse-le-Château
+46.8283,5.8601,v,674,8.7,3,0,0,Belvédère de la Madone|Valempoulières
+46.8315,-0.8823,v,274,8.4,3,1,0,|Sèvremont
+46.8389,-2.0999,v,2,17,3,1,0,Kulmino|Notre-Dame-de-Monts
+46.8512,4.2754,v,606,9.5,2,1,0,|Mesvres
+46.8759,3.66,v,235,2.9,6,1,0,|Cercy-la-Tour
+46.8768,6.1774,v,869,18,4,0,0,|Dompierre-les-Tilleuls
+46.8834,2.568,v,165,18,0,0,0,|Dun-sur-Auron
+46.8861,-0.2486,v,97,5.8,0,1,0,Belvédère du Pâtis|Saint-Varent
+46.8885,3.8814,v,542,2.7,3,0,0,Vue Panoramique de Mont|Sémelay
+46.9025,4.6122,v,541,9.4,2,0,0,|Saint-Sernin-du-Plain
+46.9147,6.43,v,1305,25,6,0,0,Point de Vue du Grand Taureau|Pontarlier
+46.9292,-1.9084,v,2,11,3,0,0,|Châteauneuf
+46.9436,-2.1889,p,3,8.4,7,1,0,Plage du Midi|
+46.9571,4.0285,v,678,3.2,2,0,0,|Glux-en-Glenne
+46.9643,3.0835,v,234,30,1,1,0,Point de Vue du Bec d'Allier|Marzy
+46.9764,5.8329,v,449,9.2,2,0,0,|Pagnoz
+46.9801,6.0298,v,800,8.4,2,0,0,|Montmahoux
+46.9948,4.6978,v,538,12,1,0,0,|Saint-Romain
+47.0254,-2.2922,p,0,14,2,0,0,Plage de la Linière|
+47.0326,-1.8891,v,36,12,1,0,0,|Villeneuve-en-Retz
+47.0362,6.4128,v,1128,11,4,0,0,Crêt Monniot|Arc-sous-Cicon
+47.0396,-1.1921,v,46,16,6,1,0,|Boussay
+47.0554,-1.7261,v,22,22,0,0,0,|Saint-Lumine-de-Coutais
+47.0692,3.9338,v,590,2.4,2,0,0,Panorama du Calvaire|Château-Chinon (Ville)
+47.07,-56.291,v,1,0.1,3,0,0,|Miquelon-Langlade
+47.073,6.6042,v,1104,45,4,1,0,|Les Fins
+47.0758,-2.0355,p,0,26,7,1,0,Plage des Carrés|
+47.0862,-0.1888,v,65,6.5,4,0,0,Belvédère du Puy de Monts|Saint-Martin-de-Sanzay
+47.0865,6.1915,v,450,18,6,1,0,Belvédère de la Thuyère|Montgesoye
+47.1153,4.7353,v,562,9.2,3,0,0,|Aubaine
+47.1189,5.8872,v,451,14,0,0,0,Le Signal|Abbans-Dessus
+47.1242,-1.4183,v,46,55,7,1,0,Le Porte-Vue de Pont Caffino|Château-Thébaud
+47.1306,-2.2446,v,3,19,0,1,0,|Préfailles
+47.1501,5.5214,v,289,22,4,0,0,Site de la Charme|Archelange
+47.1516,3.7674,v,420,2.4,7,0,0,|Montreuillon
+47.1537,-0.7343,v,207,10,0,0,0,|Chemillé-en-Anjou
+47.1576,0.3562,v,83,6.9,6,0,0,|Cravant-les-Côteaux
+47.1734,4.8863,v,465,17,0,0,0,|Curtil-Vergy
+47.1747,6.4847,v,728,11,3,1,0,Belvédère des Genevois|Loray
+47.1848,3.9446,v,560,2.4,3,0,0,|Ouroux-en-Morvan
+47.2018,6.703,v,971,14,3,0,0,Point de Vue le Réservoir|Bonnétage
+47.2087,-1.7307,v,3,132,1,1,0,Sémaphore de la Liberté|Couëron
+47.218,3.4285,v,403,2.7,4,0,0,|Montenoison
+47.2197,4.6395,v,467,6.6,1,1,0,|Châteauneuf
+47.2242,0.0256,v,62,9.7,2,1,0,|Turquant
+47.2411,6.9126,v,997,16,2,0,0,Point de Vue le Seud|Charmauvillers
+47.2432,-2.3174,v,0,129,2,1,0,|Pornichet
+47.2509,6.3631,v,532,9.3,4,1,0,|Chaux-lès-Passavant
+47.2534,0.8661,v,70,13,7,0,0,|Cormery
+47.2627,5.9379,v,309,85,1,1,0,|Pouilley-les-Vignes
+47.265,6.5495,v,848,9.0,0,1,0,Belvédère du Peu|Laviron
+47.2756,-2.4924,p,5,50,2,1,0,Le Petit Casse-Caillou|
+47.2842,-1.2547,v,70,19,5,1,0,|Orée d'Anjou
+47.2848,6.0836,v,306,55,5,1,0,|Thise
+47.2925,4.9315,v,578,53,1,1,0,|Corcelles-les-Monts
+47.2964,2.9406,v,225,4.0,7,0,0,|Pouilly-sur-Loire
+47.2979,3.8078,v,459,3.2,5,0,0,|Lormes
+47.2981,-1.9721,v,2,24,2,0,0,L'Observatoire|Lavau-sur-Loire
+47.3008,-1.8209,v,42,41,2,1,0,|Cordemais
+47.3013,6.7318,v,809,14,0,0,0,|Valoreille
+47.3023,-3.2317,v,17,2.0,0,1,0,|Bangor
+47.3028,6.2325,v,477,13,5,1,0,|Laissey
+47.3063,0.349,v,85,8.4,1,0,0,|Coteaux-sur-Loire
+47.3065,5.4078,v,225,11,5,1,0,|Pontailler-sur-Saône
+47.3074,-3.0645,p,9,2.5,2,1,0,Plage de Port Andro|Locmaria
+47.3105,-0.1575,v,51,6.2,2,1,0,|Gennes-Val-de-Loire
+47.3141,4.0075,v,540,2.7,7,1,0,Station de Lecture du Paysage de la Pérouse|Quarré-les-Tombes
+47.3203,-1.038,v,40,9.4,5,0,0,|Mauges-sur-Loire
+47.3269,1.3044,v,77,5.9,0,0,0,Tasciaca|
+47.3334,-0.6683,v,90,10,0,0,0,Panorama du Moulin Guérin|Val-du-Layon
+47.3355,-2.8741,p,0,3.3,2,0,0,Plage de Port la Croix|
+47.3502,4.8001,v,562,10,2,1,0,|Baulme-la-Roche
+47.3602,-2.1864,v,3,45,3,1,0,|Saint-Malo-de-Guersac
+47.3698,-2.5525,p,4,14,2,1,0,Plage de la Mine|
+47.3721,3.2723,v,347,3.0,7,0,0,|Menou
+47.3723,4.5803,v,497,4.2,2,0,0,|Saffres
+47.3863,4.3359,v,469,3.3,2,0,0,|Vic-sous-Thil
+47.3887,-0.8595,v,19,7.1,1,1,0,|Mauges-sur-Loire
+47.4001,2.9148,p,140,11,2,1,0,Madagascar|Cosne-Cours-sur-Loire
+47.4203,-0.3913,v,21,17,6,1,0,|Loire-Authion
+47.4248,6.3376,v,389,8.6,1,0,0,|Huanne-Montmartin
+47.4257,6.0884,v,302,9.0,4,0,0,|Rioz
+47.4284,6.7337,v,510,48,0,0,0,|Écot
+47.4314,2.77,v,355,5.2,7,1,0,|Assigny
+47.4316,0.9492,v,97,42,2,1,0,|Nazelles-Négron
+47.4357,4.9607,v,440,17,3,1,0,|Messigny-et-Vantoux
+47.4387,3.4558,v,227,8.1,1,0,0,|Breugnon
+47.4611,6.9123,v,505,103,5,1,0,Belvédère de Vandoncourt|Vandoncourt
+47.4614,4.6629,v,454,4.1,2,0,0,La Roche Fendue|Salmaise
+47.462,6.5122,v,417,12,1,0,0,|Soye
+47.4655,3.7504,v,299,4.1,1,1,0,|Vézelay
+47.468,0.2125,v,76,4.3,2,0,0,|Rillé
+47.4793,3.1584,v,341,3.3,7,0,0,|Bouhy
+47.4809,3.9163,v,270,50,5,0,0,|Avallon
+47.4922,-2.8344,v,0,11,0,1,0,|Saint-Gildas-de-Rhuys
+47.5107,-2.55,v,0,6.7,3,1,0,|Damgan
+47.5116,7.4136,v,498,42,1,1,0,|Bettlach
+47.5151,2.9018,v,151,14,5,0,0,|Neuvy-sur-Loire
+47.5184,-2.3056,v,5,11,4,1,0,|La Roche-Bernard
+47.5226,-3.1293,p,9,17,3,1,0,Plage de Keraude|Saint-Pierre-Quiberon
+47.5261,5.6994,p,194,5.9,5,1,0,Plage d'Autet|Autet
+47.5308,7.2265,v,416,34,0,0,0,|Bisel
+47.5319,2.0389,p,116,14,0,1,0,|Nouan-le-Fuzelier
+47.5379,5.0154,v,459,8.6,3,0,0,|Saulx-le-Duc
+47.5407,6.1527,v,410,16,7,0,0,|Vellefaux
+47.5428,1.5179,v,81,8.6,6,0,0,|Tour-en-Sologne
+47.5563,-2.9517,v,0,12,1,1,0,|Locmariaquer
+47.5642,-2.7258,p,4,17,7,1,0,Plage de Saint-Armel|
+47.5668,3.773,v,235,4.4,7,0,0,|Saint-Moré
+47.5686,4.2958,c,427,6.2,0,0,0,Col de la Croix de l'Ormeau|
+47.5719,-0.5029,v,27,20,4,1,0,|Briollay
+47.5741,5.8723,v,253,5.8,1,0,0,|Soing-Cubry-Charentenay
+47.5808,4.0985,v,264,3.4,5,0,0,|Marmeaux
+47.5829,7.0981,v,386,31,0,0,0,|Saint-Ulrich
+47.5957,2.3871,v,163,8.5,3,0,0,|Cerdon
+47.5981,-2.2086,v,34,7.3,1,0,0,|Béganne
+47.6019,6.8934,v,370,114,6,0,0,|Meroux-Moval
+47.6117,1.3833,v,71,55,6,1,0,|Vineuil
+47.6121,6.4,v,417,12,1,0,0,|Arpenans
+47.617,-3.179,v,12,10,2,1,0,|Erdeven
+47.6283,-3.4372,p,0,12,0,1,0,Plage de Locmaria|
+47.6323,7.5337,v,240,127,4,0,0,Belvédère du Grand Marais|Saint-Louis
+47.6333,0.3917,v,102,4.7,3,0,0,|Saint-Aubin-le-Dépeint
+47.6444,1.5273,v,100,13,0,1,0,Aire de Vision de la Faune la Pièce du Chêne|Chambord
+47.6624,5.2851,v,344,4.8,4,0,0,|Le Montsaugeonnais
+47.6661,-2.9802,v,22,66,6,1,0,|Auray
+47.6668,-1.9337,v,21,6.6,5,0,0,|Avessac
+47.6796,-0.827,v,32,21,6,0,0,|Segré-en-Anjou Bleu
+47.6799,-1.6679,v,61,7.5,3,0,0,La Chère|Derval
+47.6837,4.0325,v,294,3.6,6,0,0,|Jouancy
+47.6847,6.8124,v,390,59,3,1,0,|Sermamagny
+47.6886,7.0843,v,369,35,1,0,0,|Sternenberg
+47.6915,-2.3517,p,49,5.0,5,1,0,Plage du Moulin Neuf|Malansac
+47.6955,-2.7369,v,76,88,3,1,0,|Saint-Avé
+47.7174,-3.1489,v,0,12,6,0,0,|Locoal-Mendon
+47.7189,5.5488,v,353,4.6,6,0,0,|Belmont
+47.7222,-0.6693,v,73,7.5,7,0,0,|La Jaille-Yvon
+47.7227,6.3744,v,410,14,2,0,0,Le Haut des Vignes|Dambenoît-lès-Colombe
+47.756,-0.9227,v,46,7.7,3,0,0,|Segré-en-Anjou Bleu
+47.7567,0.5847,v,124,4.6,3,0,0,Panorama mon Idée|Lhomme
+47.7642,-1.8171,v,36,5.1,0,0,0,|Guipry-Messac
+47.7653,-3.5571,p,0,16,2,1,0,Plage de Bellangenet|
+47.7654,-3.3035,v,29,130,6,0,0,|Lanester
+47.7658,-1.9806,v,59,4.9,4,0,0,|Saint-Just
+47.7692,3.7467,v,307,11,6,0,0,|Courgis
+47.7701,5.2994,v,427,9.4,0,0,0,|Verseilles-le-Haut
+47.7771,0.7934,v,125,4.6,4,1,0,|Troo
+47.7794,6.6693,v,722,12,3,0,0,La Montagne de Ternuay|Fresse
+47.788,-3.7028,p,0,6.1,2,1,0,Plage de Trenez|
+47.7906,-4.2643,p,1,9.6,1,1,0,Plage de Léhan|
+47.7921,-3.8501,v,3,6.6,7,1,0,|Trégunc
+47.8013,6.8493,c,1059,16,2,1,0,La Gentiane|
+47.805,2.2856,v,112,16,7,0,0,|Guilly
+47.8059,3.5956,v,142,137,5,0,0,|Auxerre
+47.8063,7.0425,c,776,45,2,1,0,Col du Hundsruck|
+47.8085,1.0471,v,127,13,3,0,0,|Vendôme
+47.8352,-1.302,v,78,5.7,4,1,0,|Martigné-Ferchaud
+47.8355,6.0946,v,294,6.9,2,1,0,|Saint-Rémy-en-Comté
+47.8391,-2.7158,v,129,5.8,4,1,0,|Saint-Jean-Brévelay
+47.8391,6.5323,v,496,11,5,1,0,|Sainte-Marie-en-Chanois
+47.8446,1.7273,v,97,45,1,0,0,|Meung-sur-Loire
+47.8499,-4.0254,p,0,13,1,1,0,Plage de Cleut Rouz|
+47.8595,-0.2878,v,46,22,4,1,0,|Juigné-sur-Sarthe
+47.868,2.1224,v,101,34,6,1,0,|Jargeau
+47.8779,-4.3383,v,24,7.3,1,0,0,|Tréguennec
+47.8838,-1.667,v,87,9.8,3,1,0,|Pancé
+47.8865,6.2692,v,260,24,2,0,0,|Saint-Loup-sur-Semouse
+47.9022,6.9167,v,1180,17,2,1,0,|Bussang
+47.9031,4.5295,v,280,7.2,3,1,0,|Vix
+47.9047,7.1033,c,1340,32,3,1,0,Col du Grand Ballon|
+47.9153,-2.956,v,152,6.0,5,0,0,|Guénin
+47.9153,4.3474,v,245,3.7,6,1,0,|Vertault
+47.9158,6.6883,v,621,13,2,0,0,|Rupt-sur-Moselle
+47.9364,6.4796,v,584,14,7,1,0,Feuillée Nouvelle|Le Val-d'Ajol
+47.9387,5.352,v,427,8.8,4,0,0,|Rolampont
+47.9413,5.5046,v,451,6.6,0,0,0,Le Point Triple|Val-de-Meuse
+47.9493,-2.4195,p,39,19,2,1,0,Plage du Lac au Duc|Taupont
+47.9648,-4.4296,p,0,4.3,0,1,0,Plage de Kerrest|
+47.9658,7.2856,v,298,71,3,0,0,|Rouffach
+47.984,5.9762,v,343,5.1,0,0,0,|Regnévelle
+47.9868,3.3836,v,182,42,2,1,0,|Joigny
+47.9924,1.1363,v,213,8.0,1,0,0,|Fontaine-Raoul
+47.9962,5.7379,v,439,6.5,3,1,0,Les Sapins|Serqueux
+47.9994,-4.2182,v,163,17,2,0,0,|Plonéis
+48.0268,-4.0587,v,113,65,4,1,0,|Quimper
+48.0291,-4.6327,p,0,2.9,2,1,0,Plage du Loch|
+48.0342,-4.8508,p,0,1.1,0,0,0,Nochimon|
+48.0376,7.0164,v,1350,15,3,1,0,Table d'Orientation du Sommet du Hohneck|Stosswihr
+48.0388,6.7828,v,908,15,1,1,0,|Sapois
+48.0397,6.283,v,402,8.7,0,0,0,|Les Voivres
+48.0476,3.9416,v,119,7.2,0,0,0,|Davrey
+48.0539,7.1993,v,389,32,1,1,0,Panorama du Linsenberg|Wihr-au-Val
+48.0632,5.5668,v,398,4.9,4,0,0,Motte Féodale du Château de Choiseul|Choiseul
+48.0689,4.41,v,261,8.4,7,0,0,|Celles-sur-Ource
+48.0693,0.711,v,164,7.9,7,0,0,|Vibraye
+48.0698,-2.012,v,79,5.7,1,0,0,|Iffendic
+48.0821,-3.8031,v,236,3.8,5,0,0,|Leuhan
+48.0873,3.7056,v,238,8.6,6,0,0,|Chailley
+48.0927,4.5806,v,348,4.4,6,0,0,Plateau de Blu|Fontette
+48.0937,6.6379,v,772,25,5,1,0,Belvédère de la Tête des Cuveaux|Éloyes
+48.1157,-0.3282,v,123,6.9,6,0,0,|Voutré
+48.126,-4.285,v,0,16,4,1,0,|Plonévez-Porzay
+48.1324,5.0389,v,364,11,2,0,0,|Euffigneix
+48.1363,7.0886,c,1147,16,2,1,0,Col du Calvaire|
+48.1373,6.0914,v,409,7.8,0,0,0,|Dombasle-devant-Darney
+48.1478,6.8642,c,685,17,3,0,0,Col des Arrentès|
+48.1651,-3.656,c,285,3.2,3,0,0,Col de Toullaeron|
+48.1681,0.6337,v,80,55,1,0,0,|La Ferté-Bernard
+48.1695,-4.5536,v,88,5.2,0,1,0,|Crozon
+48.1719,1.9043,v,129,22,0,0,0,|Poinville
+48.1758,0.2332,v,90,8.5,4,1,0,|Ballon-Saint Mars
+48.1786,5.619,v,494,5.6,0,1,0,|Graffigny-Chemin
+48.1849,-3.8167,v,110,3.3,4,1,0,|Châteauneuf-du-Faou
+48.1877,-0.1294,v,234,9.2,3,1,0,|Sillé-le-Guillaume
+48.1934,7.2133,v,865,21,3,1,0,Le Belvédère|Fréland
+48.1935,-3.0225,v,172,3.6,3,0,0,|Saint-Aignan
+48.2056,4.618,v,249,8.3,1,0,0,|Meurville
+48.2098,6.7296,v,573,17,3,1,0,Mirador de l'Avison|Bruyères
+48.2142,5.1526,v,356,6.3,4,0,0,|Bologne
+48.2198,-4.2351,v,320,5.5,7,1,0,|Dinéault
+48.2242,0.8254,v,254,8.9,5,0,0,|Les Étilleux
+48.2294,6.0158,v,429,12,5,0,0,|La Neuveville-sous-Montfort
+48.2357,-0.403,v,276,5.0,3,1,0,|Hambers
+48.2373,7.0665,v,467,20,6,0,0,|Ban-de-Laveline
+48.243,6.2994,v,457,17,2,1,0,|Circourt
+48.2475,2.7058,v,104,104,0,0,0,Point d'Observation les Gros Monts|Nemours
+48.2684,4.7847,v,302,8.1,5,0,0,|Colombé-la-Fosse
+48.2777,3.2962,v,160,21,4,0,0,|La Chapelle-sur-Oreuse
+48.2786,-4.6222,v,49,10,0,1,0,|Camaret-sur-Mer
+48.282,0.0198,v,73,6.8,0,1,0,|Fresnay-sur-Sarthe
+48.2861,0.2933,v,115,9.2,3,0,0,Géopole-Mont de la Garde|Courgains
+48.2867,-4.1247,v,148,4.8,6,0,0,|Pont-de-Buis-lès-Quimerch
+48.2937,-2.9323,v,304,3.4,0,0,0,|Saint-Martin-des-Prés
+48.2939,3.9228,v,218,30,2,0,0,|Macey
+48.2954,7.3132,v,858,27,2,0,0,|Neubois
+48.2976,4.3699,v,142,7.6,6,1,0,|Piney
+48.3148,-4.3364,v,0,13,7,1,0,|Logonna-Daoulas
+48.3223,6.1465,v,288,12,0,0,0,|Mazirot
+48.3297,6.7814,c,478,16,2,0,0,Col du Haut du Bois|
+48.3365,-0.127,v,237,5.5,1,0,0,|Saint-Paul-le-Gaultier
+48.3419,7.0864,v,643,15,5,0,0,|La Grande-Fosse
+48.3461,2.7604,v,120,71,7,0,0,Point d'Observation la Table du Roi|Montigny-sur-Loing
+48.3469,-1.6316,v,80,5.4,4,1,0,|Dingé
+48.3473,-4.7699,v,9,4.0,1,1,0,|Le Conquet
+48.3502,-3.9457,v,361,3.8,6,1,0,|Saint-Rivoal
+48.3618,5.6442,v,426,23,2,1,0,|Mont-lès-Neufchâteau
+48.3622,6.2848,v,385,56,2,1,0,|Charmes
+48.3632,0.5508,v,211,7.0,1,0,0,|Saint-Martin-du-Vieux-Bellême
+48.3652,7.4277,v,282,37,0,1,0,|Itterswiller
+48.3761,3.0317,v,50,50,6,1,0,|Marolles-sur-Seine
+48.3876,5.8667,v,460,8.7,0,0,0,|Aouze
+48.3944,7.2692,v,1096,18,1,1,0,|Bellefosse
+48.4006,-4.9598,v,9,1.4,2,0,0,|Île-Molène
+48.4029,7.7266,v,153,70,7,0,0,Belvédère Touristique avec Vue sur la Passe à Poissons|Gerstheim
+48.4084,6.0704,v,531,9.9,0,1,0,|Vaudémont
+48.4104,6.9061,v,545,25,6,0,0,|Raon-l'Étape
+48.4251,-4.3059,p,9,29,5,1,0,Grève de la Gare|
+48.4384,5.2308,v,355,6.8,6,1,0,|Poissons
+48.4508,-0.1443,v,423,5.8,2,0,0,Belvédère du mont des Avaloirs|
+48.4516,-5.094,p,0,0.8,2,0,0,Plage de Korz|
+48.4527,0.6319,v,151,7.4,7,0,0,|Corbon
+48.459,6.659,v,320,14,2,1,0,|Fontenoy-la-Joûte
+48.4686,2.7757,v,92,75,6,1,0,|Fontaine-le-Port
+48.4703,7.403,v,446,48,1,1,0,|Bœrsch
+48.4727,6.3585,v,276,17,7,0,0,|Froville
+48.4818,-4.0318,v,148,22,6,0,0,|Lampaul-Guimiliau
+48.4837,-3.6818,v,291,2.9,6,0,0,|Plougonven
+48.4905,-2.2955,v,23,4.4,1,1,0,|Plorec-sur-Arguenon
+48.4958,-1.6417,v,102,3.9,6,0,0,|La Boussac
+48.497,2.1863,v,136,85,0,1,0,|Étréchy
+48.5012,2.472,v,120,91,7,1,0,|Champcueil
+48.5038,0.3398,v,153,6.5,1,0,0,|Saint-Léger-sur-Sarthe
+48.5058,-4.7733,v,20,3.0,2,1,0,|Porspoder
+48.5093,6.8074,v,311,12,3,0,0,|Montigny
+48.5125,7.1642,v,970,17,1,1,0,|Grandfontaine
+48.5222,3.2197,v,133,30,2,0,0,|Savins
+48.5252,-1.9694,p,2,13,7,1,0,Plage de la Ville Ger|
+48.5274,-0.3389,v,194,6.6,6,1,0,Point de Vue des Gorges de Villiers|Saint-Ouen-le-Brisoult
+48.5329,-1.2909,v,163,4.6,3,0,0,Table d'Orientation de Montjoie-Saint-Martin|Montjoie-Saint-Martin
+48.5438,5.708,v,341,7.8,1,0,0,|Champougny
+48.5499,-0.191,v,352,4.7,2,0,0,|Lignières-Orgères
+48.5572,-2.5989,v,23,5.9,5,1,0,|Lamballe-Armor
+48.5705,4.7048,v,140,6.9,1,1,0,Observatoire Ornithologique de Chantecoq|Giffaumont-Champaubert
+48.5764,-3.3079,v,295,3.3,2,0,0,|Pédernec
+48.5854,-1.5063,v,28,4.7,4,0,0,|Pontorson
+48.5941,-0.6531,v,186,4.8,0,1,0,|Domfront en Poiraie
+48.6056,6.9292,v,327,12,0,1,0,|Tanconville
+48.6067,-1.7107,p,5,4.8,6,1,0,Plage de Cherrueix|Cherrueix
+48.6092,-2.1943,v,8,9.1,1,1,0,|Saint-Jacut-de-la-Mer
+48.6098,6.4349,v,321,55,2,0,0,|Vitrimont
+48.6112,1.6779,v,158,66,4,1,0,|Épernon
+48.6123,-2.8482,v,81,9.1,3,0,0,|Binic-Étables-sur-Mer
+48.6253,-4.5662,v,0,3.3,3,1,0,|Plouguerneau
+48.6266,0.3907,v,204,5.5,1,0,0,|Tellières-le-Plessis
+48.6346,-2.049,v,25,131,5,0,0,|Dinard
+48.6372,-2.4731,v,59,2.7,5,1,0,|Erquy
+48.6432,-0.933,v,306,7.3,4,1,0,|Mortain-Bocage
+48.6493,7.2453,v,612,18,2,1,0,|Dabo
+48.6592,5.9731,v,321,51,6,1,0,|Villey-le-Sec
+48.6593,7.5033,v,312,53,2,0,0,|Wintzenheim-Kochersberg
+48.6688,-1.2229,v,171,5.7,6,0,0,|Le Mesnil-Ozenne
+48.6749,-4.328,p,2,2.6,4,1,0,Plage du Bihou|
+48.6833,-2.3181,k,68,3.3,2,1,0,Cap Fréhel|
+48.6843,7.9158,v,130,73,5,1,0,|Gambsheim
+48.688,-4.1664,p,5,2.2,4,1,0,Plage de Poulfoën|Plouescat
+48.6904,6.5808,v,233,15,5,1,0,|Bures
+48.6918,-3.6437,p,6,3.8,1,1,0,Plage de la Roche Tombée|
+48.7063,-3.8412,v,6,3.1,3,1,0,|Plougasnou
+48.7069,1.9853,v,127,137,0,1,0,|Dampierre-en-Yvelines
+48.7093,-1.8434,v,26,8.5,5,1,0,|Cancale
+48.7209,5.2294,v,283,20,7,1,0,Belvédère de Tannois|Tannois
+48.7241,7.6224,v,241,63,3,1,0,|Wingersheim les Quatre Bans
+48.7298,-1.5287,v,7,7.1,7,1,0,|Saint-Jean-le-Thomas
+48.7305,3.9283,p,103,9.5,6,0,0,|Connantre
+48.7311,1.7976,p,182,66,1,1,0,|Les Bréviaires
+48.7358,-0.862,v,360,7.2,7,0,0,|Chaulieu
+48.7377,-2.9363,v,71,2.5,3,1,0,|Plouézec
+48.7428,-4.0339,p,6,2.1,3,0,0,Porz Reter|
+48.7466,5.7593,v,344,14,2,0,0,|Boucq
+48.7466,6.2766,v,267,67,4,0,0,Belvédère Jean Simonin|Laître-sous-Amance
+48.7491,7.0386,v,325,74,3,1,0,|Sarrebourg
+48.7634,-1.0284,v,336,5.0,1,1,0,|Saint-Michel-de-Montjoie
+48.7934,-0.6353,v,251,12,2,1,0,|Cerisy-Belle-Étoile
+48.7981,6.7479,v,209,21,7,1,0,|Lindre-Basse
+48.8269,-3.3447,p,0,3.0,4,1,0,Plage du Royo|
+48.8294,-3.5176,v,27,4.0,3,1,0,|Trégastel
+48.8334,0.9091,v,168,12,1,1,0,|Breteuil
+48.8339,-1.6112,v,38,40,1,1,0,|Granville
+48.8355,7.6385,v,256,66,0,0,0,Table d'Orientation du Geiersberg|Niedermodern
+48.8372,0.1422,v,236,5.6,1,1,0,|Coudehard
+48.8397,6.2248,v,376,32,4,0,0,|Jeandelaincourt
+48.8477,7.3402,v,399,20,3,1,0,|Neuwiller-lès-Saverne
+48.8484,6.0696,v,248,77,7,1,0,|Dieulouard
+48.855,3.8784,v,229,10,0,0,0,|Vert-Toulon
+48.855,6.9359,p,232,15,0,1,0,|Mittersheim
+48.8657,-3.1141,v,34,1.6,3,1,0,|Pleubian
+48.8665,-0.3511,v,207,6.2,1,0,0,|Le Détroit
+48.8724,-1.8242,v,11,3.1,4,0,0,|Granville
+48.883,3.4889,v,200,14,5,0,0,Table d'Orientation de la Bataille Napoléonienne de 1814|Dhuys et Morin-en-Brie
+48.8851,1.4575,v,116,56,1,1,0,|Ivry-la-Bataille
+48.8893,5.7127,v,369,10,1,0,0,|Montsec
+48.9002,7.146,v,333,25,7,1,0,|Berg
+48.9057,-1.3486,v,61,4.1,5,1,0,|Gavray-sur-Sienne
+48.9206,6.3469,v,376,20,7,0,0,|Juville
+48.9212,7.4872,v,383,22,4,1,0,|Lichtenberg
+48.9284,-1.1614,v,274,4.1,0,0,0,|Percy-en-Normandie
+48.9297,-0.4702,v,209,6.6,0,1,0,|Saint-Omer
+48.9305,6.8179,v,292,20,0,1,0,|Montdidier
+48.9368,4.011,v,246,32,0,0,0,|Le Mesnil-sur-Oger
+48.9417,2.7991,v,40,131,5,1,0,Observatoire Ornithologique des Olivettes|Trilbardou
+48.9688,0.0718,v,186,7.0,6,0,0,Site Naturel du Billot|Saint-Pierre-en-Auge
+48.9696,8.1662,p,112,51,1,1,0,Plage des Mouettes|Lauterbourg
+48.978,7.8268,v,477,25,4,1,0,|Soultz-sous-Forêts
+48.9806,5.9914,v,338,38,0,0,0,|Prény
+48.9869,3.5677,v,158,12,5,0,0,|Montigny-lès-Condé
+48.999,2.9856,v,46,58,5,0,0,Observatoire du Bois Maury|Congis-sur-Thérouanne
+49.0013,1.0922,v,125,64,2,0,0,|Arnières-sur-Iton
+49.0029,-1.5772,v,6,4.7,1,1,0,|Agon-Coutainville
+49.011,-1.0745,v,126,8.5,7,0,0,Table d'Orientation de Troisgots|Condé-sur-Vire
+49.0171,7.5263,v,300,19,6,1,0,|Éguelshardt
+49.0197,3.8935,v,194,45,1,0,0,|Vinay
+49.0217,5.812,v,208,14,1,1,0,|Lachaussée
+49.0321,5.0691,v,274,5.5,1,1,0,|Beaulieu-en-Argonne
+49.0335,6.7057,v,247,58,0,1,0,|Lelling
+49.0396,-0.8086,v,197,5.6,1,0,0,|Les Loges
+49.0441,7.7079,c,405,17,4,1,0,Col de Goetzenberg|
+49.0461,6.878,v,245,56,7,0,0,|Puttelange-aux-Lacs
+49.0464,3.2304,v,212,19,5,0,0,Signal d'Issonge|Marigny-en-Orxois
+49.0551,5.2616,v,331,7.9,0,0,0,|Osches
+49.0655,5.6206,v,333,10,1,1,0,Point X|Combres-sous-les-Côtes
+49.0726,-0.3754,v,42,28,0,0,0,|Laize-Clinchamps
+49.0867,1.6441,v,134,50,2,1,0,|La Roche-Guyon
+49.0928,0.5954,v,145,40,3,1,0,|Bernay
+49.0975,4.1399,v,252,23,7,0,0,|Bouzy
+49.1024,3.7842,v,228,18,2,0,0,|Châtillon-sur-Marne
+49.1263,6.0752,v,296,124,1,1,0,|Châtel-Saint-Germain
+49.1294,7.3143,v,363,22,6,0,0,|Ormersviller
+49.1311,4.8414,v,176,6.5,5,0,0,Côte à Vigne|La Neuville-au-Pont
+49.1349,6.9874,v,343,110,2,0,0,|Rouhling
+49.1352,2.1504,v,78,108,3,0,0,|Labbeville
+49.142,-0.9886,v,161,13,5,0,0,|Saint-Georges-d'Elle
+49.1426,-1.5884,v,4,4.9,3,1,0,|Geffosses
+49.1492,1.9891,v,148,62,3,1,0,|Marines
+49.1515,5.8686,v,202,82,0,1,0,|Jarny
+49.1518,6.6406,v,291,98,1,0,0,|Porcelette
+49.1807,5.0061,v,264,5.6,1,0,0,|Lachalade
+49.1951,0.7228,v,86,18,1,1,0,|Brionne
+49.2003,5.47,v,342,18,5,1,0,|Damloup
+49.2039,3.9301,v,224,66,1,0,0,|Ville-Dommange
+49.205,-0.0312,v,119,17,0,0,0,|Beuvron-en-Auge
+49.2089,1.2296,v,121,74,7,1,0,Panorama de la Seine|Vironvay
+49.2164,4.1282,v,114,98,5,1,0,|Puisieulx
+49.2483,4.4991,v,196,8.4,5,0,0,|Sainte-Marie-à-Py
+49.2544,1.3763,v,111,38,2,0,0,|Le Thuit
+49.2554,5.3254,v,184,10,3,0,0,|Regnéville-sur-Meuse
+49.2593,6.598,v,376,41,3,1,0,|Tromborn
+49.2603,-0.1895,v,11,46,6,1,0,|Gonneville-en-Auge
+49.2725,5.1419,v,343,6.3,2,1,0,Monument américain de Montfaucon|
+49.2793,0.1096,v,71,26,7,1,0,|Beaumont-en-Auge
+49.2808,-0.3681,v,53,58,3,0,0,|Cresserons
+49.2826,5.8958,v,249,56,2,1,0,|Val de Briey
+49.2856,-1.4917,v,111,4.7,6,1,0,Belvédère du Bauptois|Montsenelle
+49.2984,4.9502,v,201,5.8,7,0,0,|Cornay
+49.3071,3.8903,v,209,34,2,0,0,|Trigny
+49.3163,1.2439,v,84,88,4,1,0,Panorama des Deux Amants|Romilly-sur-Andelle
+49.3306,-1.0394,v,20,5.7,5,0,0,|Saint-Germain-du-Pert
+49.3405,-0.6211,v,0,12,4,1,0,|Arromanches-les-Bains
+49.3483,6.3691,v,348,35,5,0,0,|Veckring
+49.3543,-1.3371,v,2,7.0,2,0,0,|Liesville-sur-Douve
+49.3775,-1.6096,v,114,4.9,2,0,0,Moulin du Mont de Besneville|
+49.3843,6.5132,v,284,24,2,0,0,|Grindorff-Bizing
+49.3865,5.1837,v,228,8.6,3,1,0,|Dun-sur-Meuse
+49.3998,1.4633,v,147,18,5,1,0,|Lyons-la-Forêt
+49.4005,-1.8098,v,56,4.9,2,0,0,|Les Moitiers-d'Allonne
+49.4158,-1.1747,p,3,4.0,4,1,0,Utah Beach|
+49.4201,0.2256,v,99,136,0,1,0,Mont Joli|Équemauville
+49.4242,4.0391,p,58,14,3,1,0,La Grévière|Pignicourt
+49.4271,1.7346,v,177,18,3,1,0,|Saint-Pierre-es-Champs
+49.4339,0.7949,v,109,40,2,1,0,|Arelaune-en-Seine
+49.444,0.4249,v,13,37,6,1,0,|Saint-Samson-de-la-Roque
+49.4446,3.7795,v,178,14,7,1,0,|Craonne
+49.4492,6.3553,v,301,40,5,0,0,|Contz-les-Bains
+49.4493,3.5487,v,180,17,5,0,0,Point de Vue Chemin des Dames-la Royère|Pargny-et-Filain
+49.4558,2.8565,v,104,122,4,1,0,|Janville
+49.4577,5.4526,v,277,13,1,0,0,|Marville
+49.4688,4.6677,v,142,8.4,0,0,0,Panorama de Voncq|Voncq
+49.4845,0.928,v,52,63,2,0,0,|Hénouville
+49.5021,1.5883,v,226,13,3,0,0,|Beauvoir-en-Lyons
+49.5136,0.6662,v,132,32,5,0,0,|Rives-en-Seine
+49.5149,-1.3193,v,33,6.9,0,0,0,Point de Vue de la Vallée de la Sinope|Quinéville
+49.5451,2.9433,v,137,69,4,0,0,|Chiry-Ourscamp
+49.5497,4.9322,v,321,9.5,7,0,0,|Stonne
+49.5617,-1.8337,v,77,12,5,1,0,|Siouville-Hague
+49.5707,5.2731,v,343,10,2,0,0,Point de Vue de l'Hermitage|Margut
+49.5714,2.257,v,167,28,4,0,0,|Sainte-Eusoye
+49.5856,4.3377,v,169,11,3,0,0,Mont du Moulin|Sery
+49.6508,2.5653,v,85,41,3,1,0,|Montdidier
+49.6647,4.927,v,334,52,7,1,0,|Noyers-Pont-Maugis
+49.6648,-1.6978,v,38,100,1,1,0,|Cherbourg-en-Cotentin
+49.6671,5.312,v,300,11,2,0,0,|Williers
+49.6898,-1.4763,v,4,11,5,1,0,|Fermanville
+49.6952,-1.2672,k,0,3.1,5,0,0,Pointe de Barfleur|
+49.7119,1.2278,v,133,11,4,0,0,|Bellencombre
+49.717,-1.9472,v,0,3.1,2,1,0,|La Hague
+49.7442,4.364,v,291,11,7,0,0,Point de Vue de Marlemont|Marlemont
+49.7517,3.3828,v,71,30,7,0,0,|Brissy-Hamégicourt
+49.7664,1.3926,v,152,12,3,1,0,|Mesnières-en-Bray
+49.7668,0.3709,v,105,46,3,1,0,|Fécamp
+49.7838,4.7614,v,189,103,5,0,0,Rutz de Val|Aiglemont
+49.8288,4.6248,v,258,26,3,0,0,|Montcornet
+49.8311,0.614,v,70,16,0,0,0,|Malleville-les-Grès
+49.8548,2.3848,v,28,128,3,0,0,|Boves
+49.8763,0.7945,v,15,11,5,1,0,Belvédère du Point d'Interrogation|Veules-les-Roses
+49.8907,4.7829,v,400,20,4,0,0,|Monthermé
+49.9162,0.9981,v,76,26,2,0,0,|Varengeville-sur-Mer
+49.9163,2.661,v,80,22,0,0,0,Belvédère du Camp de César|Chipilly
+49.9231,4.5201,v,384,14,7,1,0,|Rocroi
+49.9545,2.894,v,45,37,3,0,0,|Cléry-sur-Somme
+49.9856,2.0564,v,52,21,0,0,0,|Hangest-sur-Somme
+49.9978,4.6927,v,223,30,3,0,0,Point de Vue de Risque-Tout|Haybes
+50.0335,1.312,p,0,40,1,1,0,Plage de Criel-sur-Mer|
+50.0381,2.7221,v,150,27,0,0,0,|Pozières
+50.0712,1.8873,v,96,33,7,0,0,|Eaucourt-sur-Somme
+50.1108,1.4519,p,0,29,4,1,0,Plage d'Onival|
+50.1204,4.8646,v,191,50,5,1,0,|Fromelennes
+50.1525,3.3663,v,99,86,3,0,0,|Boussières-en-Cambrésis
+50.168,1.7548,v,49,15,3,0,0,|Sailly-Flibeaucourt
+50.3007,2.9136,v,63,132,0,1,0,|Rœux
+50.3137,2.6925,v,89,116,2,1,0,|Étrun
+50.3669,1.6532,v,3,22,7,0,0,|Conchil-le-Temple
+50.4666,1.5808,v,14,34,0,1,0,|Merlimont
+50.5002,3.4479,v,7,119,3,1,0,|Mortagne-du-Nord
+50.5265,1.9207,v,128,12,1,0,0,|Quilen
+50.5576,2.3565,v,95,42,2,1,0,|Ligny-lès-Aire
+50.5869,2.5895,v,22,99,3,1,0,|Mont-Bernanchon
+50.5951,1.5782,v,0,22,0,1,0,Dunes du Mont Saint-Frieux|Dannes
+50.7062,2.0498,v,176,20,1,0,0,|Seninghem
+50.7486,1.5983,v,50,105,3,0,0,|Wimereux
+50.7502,1.8524,v,192,18,2,0,0,Panorama du Mont Dauphin|Colembert
+50.8014,2.4832,v,160,36,3,1,0,|Cassel
+50.8253,2.2341,v,76,38,3,1,0,|Watten
+50.8702,1.5876,v,38,16,1,1,0,Belvédère de la Baie|Audinghen
+50.8704,1.9721,v,0,41,7,0,0,|Ardres
+50.9477,1.7578,v,0,72,2,0,0,Belvédère de la Digue|Sangatte
+50.9609,2.4124,v,4,110,7,1,0,|Bierne
+50.998,2.05,v,3,57,1,1,0,|Oye-Plage
+51.0696,2.5057,v,6,105,5,0,0,|Bray-Dunes
+-54.65,-67.78,v,149,0.3,5,2,0,Lago Escondido|
+-22.1509,166.799,v,158,1.7,5,2,0,Lac de Yaté|
+-22.04,166.4675,v,1085,5.6,4,2,0,Mont Dzumac|
+-17.4945,-149.496,k,0,37,4,2,0,Pointe Vénus|
+14.563,-17.1137,p,7,17,3,2,0,Popenguine|
+27.9619,-15.5717,v,1924,91,0,2,0,Pico de las Nieves|
+28.2576,-16.6106,v,2376,26,0,2,0,Mirador del Tabonal Negro|
+28.2658,-16.5886,v,2300,27,0,2,0,Mirador de las Minas de San José|
+28.3451,-16.4818,v,2013,77,7,2,0,Mirador de La Crucita|
+28.4589,-17.8508,p,4,3.9,7,2,0,Playa de Echentive|
+28.6635,-17.9424,v,511,27,3,2,0,Mirador del Time|
+28.7542,-17.8847,v,2407,3.8,2,2,0,Roque de los Muchachos|
+31.2052,-7.8623,v,2659,3.6,7,2,0,Oukaïmeden|
+35.3127,139.7866,k,1,105,1,2,0,Cape Futtsu|
+35.3142,-2.9448,v,10,134,4,2,0,Pinares de Rostrogordo|
+35.7774,139.0114,v,524,35,2,2,0,Lake Okutama|
+36.1833,-6.0333,k,5,16,7,2,0,Cabo de Trafalgar|
+36.2241,-6.0657,p,0,20,7,2,0,Playa de El Palmar|
+36.4432,-5.2738,v,399,28,3,2,0,Casares|
+36.612,-5.074,c,1063,18,3,2,0,Puerto del Madroño|
+36.7219,-2.193,k,6,8.1,6,2,0,Cabo de Gata|
+36.7309,-2.1455,p,2,8.8,6,2,0,Ensenada de Mónsul|
+36.7558,-5.395,c,1104,8.8,2,2,0,Puerto del Boyar|
+36.8318,-5.9561,v,389,20,6,2,0,Gibalbín|
+36.8498,-4.2465,v,693,24,4,2,0,Comares|
+36.8744,-5.8086,v,208,20,3,2,0,Espera|
+36.9516,-5.0262,v,785,9.2,4,2,0,Cañete la Real|
+37.0523,-5.6264,h,127,16,7,2,0,Castillo de las Aguzaderas|
+37.0902,-6.7298,p,8,13,6,2,0,Playa de Torre del Loro|
+37.1102,-6.7706,p,4,22,6,2,0,Playa del Parador de Mazagón|
+37.1365,-3.4735,c,1494,40,6,2,0,El Purche|
+37.2236,-2.5461,v,2152,4.5,1,2,0,Calar Alto|
+37.4381,-3.4375,h,1084,6.3,4,2,0,Castillo de Píñar|
+37.5356,-1.1069,k,0,29,0,2,0,Cabo Tiñoso|
+37.5926,-3.6223,h,1342,8.0,7,2,0,Castillo de Arenas|
+37.6,-0.7333,p,0,51,7,2,0,Playa de Calblanque|
+37.6925,-6.3118,v,331,9.0,3,2,0,El Castillo de las Guardas|
+37.7545,-4.3775,v,553,7.6,5,2,0,Torreparedones|
+37.8074,-5.0237,h,190,25,1,2,0,Castillo de Almodóvar del Río|
+37.8654,-3.9387,h,402,12,2,2,0,Castillo del Berrueco|
+37.8839,-1.1366,c,360,106,0,2,0,Puerto de la Cadena|
+37.9583,-5.6206,v,658,4.6,4,2,0,Cerro del Hierro|
+38.0854,-4.8619,h,618,7.5,3,2,0,Castillo de El Vacar|
+38.4905,-0.2803,p,11,60,1,2,0,Playa del Xarco|
+38.6047,-0.4861,c,1018,34,4,2,0,Port de la Carrasqueta|
+38.6663,-3.8452,h,899,6.1,6,2,0,Castillo de Calatrava la Nueva|
+38.6812,-0.7843,h,654,31,5,2,0,Castell de l'Almisrà|
+38.698,-0.0954,v,652,34,4,2,0,Tàrbena|
+38.7295,-2.0022,h,1063,4.3,0,2,0,Peñas de San Pedro|
+38.7382,-7.2398,h,200,9.6,0,2,0,Castelo de Juromenha|
+38.8427,-4.0712,h,719,7.7,0,2,0,Castillo de Caracuel|
+38.8736,1.2439,v,380,15,1,2,0,Torre des Savinar|
+38.8903,1.2243,p,27,16,0,2,0,Cala d'Hort|
+38.9189,-1.7285,h,930,29,6,2,0,Castillo de Chinchilla|
+39.0022,-6.9158,v,185,13,4,2,0,Ermita de Bótoa|
+39.0743,-3.8325,v,601,11,4,2,0,Calatrava la Vieja|
+39.0789,-7.0317,h,266,9.4,4,2,0,Castelo de Ouguela|
+39.1124,1.5177,p,17,6.6,4,2,0,Portinatx|
+39.3431,-0.3092,p,1,77,7,2,0,Playa de la Devesa|
+39.363,2.7887,k,73,12,7,2,0,Cap Blanc|
+39.637,-6.2141,h,376,3.6,4,2,0,Castillo de Monroy|
+39.7488,-3.8518,h,807,18,7,2,0,Castillo de Almonacid|
+39.753,-4.4238,h,585,7.5,0,2,0,Castillo de Montalbán|
+39.8278,2.8179,c,722,8.3,4,2,0,Coll dels Reis|
+39.8475,-6.0297,v,313,3.4,7,2,0,Villarreal de San Carlos (Monfragüe)|
+39.9256,-1.1336,v,941,3.1,2,2,0,Aras de los Olmos|
+39.9967,4.2677,k,4,6.7,6,2,0,Cap de Favàritx|
+40.0176,-2.3969,v,1039,3.4,6,2,0,Abia de la Obispalía|
+40.0888,4.0923,k,36,4.2,3,2,0,Cap de Cavalleria|
+40.1363,-3.4242,v,753,42,7,2,0,Chinchón|
+40.146,-0.3521,c,1066,9.0,2,2,0,Port del Remolcador|
+40.2388,-2.0713,v,1058,6.0,5,2,0,Ventano del Diablo|
+40.2733,-0.985,c,1219,4.5,6,2,0,Puerto de Escandón|
+40.3379,-0.1665,v,1082,6.7,3,2,0,Culla|
+40.4976,-4.7361,c,1514,7.0,2,2,0,Puerto de Navalmoral|
+40.5263,-4.6539,c,1414,9.0,2,2,0,Puerto de la Paramera|
+40.554,-1.098,v,1193,2.2,3,2,0,Alfambra|
+40.8233,-3.9622,c,1830,28,3,2,0,Puerto de Cotos|
+40.8284,-3.8322,c,1788,28,3,2,0,Puerto de la Morcuera|
+40.8689,-3.7638,c,1516,23,3,2,0,Puerto de Canencia|
+40.9182,-2.9346,h,936,9.4,1,2,0,Castillo de Jadraque|
+40.9489,-3.0896,v,899,7.0,4,2,0,Cogolludo|
+40.9865,-3.8139,c,1775,12,3,2,0,Puerto de Navafría|
+41.157,-5.6706,h,822,7.5,3,2,0,Castillo del Buen Amor|
+41.1581,-4.0053,v,955,7.2,3,2,0,Turégano|
+41.2541,1.904,p,6,106,1,2,0,Platja de Garraf|
+41.2583,0.935,v,724,19,2,2,0,Siurana|
+41.2877,-5.8704,v,865,3.4,3,2,0,Peñausende|
+41.3045,1.0025,v,993,18,3,2,0,Ermita de l'Abellera|
+41.4656,-1.0817,v,418,24,0,2,0,Ermita de Nuestra Señora de la Sagrada|
+41.5399,-6.2225,v,657,6.4,5,2,0,Miradouro de São João das Arribas|
+41.6814,-2.2022,v,1019,3.4,0,2,0,Almenar de Soria|
+41.7234,-5.797,v,677,3.3,3,2,0,Castrotorafe|
+41.7261,-5.2012,v,831,4.3,2,2,0,Urueña|
+41.7299,2.0577,h,796,50,3,2,0,Castell de Granera|
+41.8683,-2.601,v,1034,4.6,2,2,0,Hinojosa de la Sierra|
+41.9031,-4.9034,v,805,6.2,3,2,0,Montealegre de Campos|
+41.953,-2.3297,c,1453,3.6,4,2,0,Puerto de Oncala|
+41.9591,-4.7723,v,825,8.4,3,2,0,Torremormojón|
+41.9998,0.7628,v,622,6.6,4,2,0,Àger|
+42.0251,0.7377,v,831,5.0,2,2,0,Parc Astronòmic Montsec|
+42.0256,-1.0554,h,576,6.2,3,2,0,Castillo de Sora|
+42.0551,-2.5402,c,1730,3.4,0,2,0,Puerto de Piqueras|
+42.0676,2.6877,h,907,29,1,2,0,Castell de Rocacorba|
+42.0841,2.9876,v,43,24,5,2,0,Colomers|
+42.1123,-8.8993,k,0,72,1,2,0,Cabo Silleiro|
+42.123,-7.7438,v,658,15,7,2,0,Sandiás|
+42.1238,-3.4566,h,1130,3.7,7,2,0,Castillo de Lara de los Infantes|
+42.2528,-8.87,k,29,70,1,2,0,Cabo Home|
+42.2705,-7.659,v,628,13,6,2,0,Maceda|
+42.2856,3.2957,p,5,14,5,2,0,Platja des Caials|
+42.3192,3.3219,k,9,9.5,5,2,0,Cap de Creus|
+42.325,-0.6916,h,987,3.2,4,2,0,Castillo de Marcuello|
+42.3256,-0.6119,h,1052,3.3,3,2,0,Castillo de Loarre|
+42.3376,-8.8291,k,54,111,2,2,0,Cabo Udra|
+42.3539,-4.3667,v,811,4.0,0,2,0,Las Cabañas de Castilla|
+42.3758,-7.4156,v,791,5.6,5,2,0,Castro Caldelas|
+42.433,-3.5015,c,981,9.0,5,2,0,Puerto de la Brújula|
+42.4629,-3.4848,h,1044,7.0,5,2,0,Castillo de Monasterio de Rodilla|
+42.5858,-2.6588,c,754,18,2,2,0,Puerto de Herrera|
+42.7067,-5.155,v,900,3.9,5,2,0,Villapadierna|
+42.7644,-7.2811,c,867,4.4,5,2,0,Alto do Riocabo|
+42.8046,-2.137,v,924,11,7,2,0,Balcón de Pilatos|
+42.9039,-5.8047,c,1536,5.6,3,2,0,Puerto de Aralla|
+42.9167,-9.1168,v,250,15,3,2,0,Mirador de Ézaro|
+42.9416,-1.4705,c,802,13,4,2,0,Puerto de Erro|
+42.9563,-3.021,c,843,20,0,2,0,Puerto de Orduña|
+43.0323,-7.3265,v,605,5.7,5,2,0,Castroverde|
+43.0333,-1.6333,c,869,9.3,4,2,0,Puerto de Belate|
+43.048,-3.8792,c,1003,6.0,7,2,0,Puerto del Escudo|
+43.0658,-2.7137,c,611,27,7,2,0,Puerto de Barazar|
+43.118,-8.243,h,382,19,7,2,0,Castelo de Mesía|
+43.1411,-6.195,c,1337,4.2,1,2,0,Puerto de San Lorenzo|
+43.1433,-5.9056,c,1176,11,0,2,0,Alto de la Cobertoria|
+43.1516,-3.442,c,922,9.4,1,2,0,Puerto de Los Tornos|
+43.171,-3.6546,c,1334,8.7,7,2,0,Portillo de Lunada|
+43.2365,-1.4942,c,578,9.5,6,2,0,Puerto de Otxondo|
+43.2606,-1.6192,c,433,17,6,2,0,Lizarrieta|
+43.2925,-8.6947,p,4,23,1,2,0,Praia de Baldaio|
+43.3003,-3.6515,c,663,20,7,2,0,Puerto de Alisas|
+43.4541,-2.7526,k,86,28,3,2,0,Cabo Matxitxako|
+43.4658,-8.3353,k,67,75,1,2,0,Cabo Prioriño|
+43.5325,-5.3824,p,0,16,4,2,0,Playa de Rodiles|
+43.6505,-5.8499,k,91,34,4,2,0,Cabo de Peñas|
+45.6848,-73.1839,v,11,52,5,2,0,Belvédère Debartzch|
+46.5527,6.2504,c,1445,16,2,2,0,Col du Marchairuz|
+50.8336,3.775,c,50,124,1,2,0,Berendries|
+51.0725,0.0431,v,195,31,7,2,0,Ashdown Forest|
+51.1858,0.1424,v,57,46,7,2,0,Chiddingstone|
+63.9268,-21.9702,v,136,8.1,0,2,0,Kleifarvatn|
+64.1643,-22.0221,k,0,75,2,2,0,Grótta|
+64.2581,-21.125,v,129,2.0,5,2,0,Þingvellir|
+69.6347,18.0128,v,7,5.5,0,2,0,Sommarøy|
+69.6943,18.6206,v,6,9.0,2,2,0,Ersfjordbotn|
+69.7666,18.4956,v,0,2.5,2,2,0,Grøtfjord|
