@@ -16,6 +16,8 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in three days, from 23 to 25 December 2026. Most recent first:
 
+- **Pluto and Charon at last**: the map made from New Horizons' pictures, which the USGS places in the public domain, laid on a globe. And the real Pioneer 11: the probe before it left, its launch, then Jupiter and Saturn as it photographed them.
+- **All the stories reread together**: contradictions corrected (the distance of Deneb and Polaris, the shape of Altair, Saturn's moons...), and no page rests on a single source any more, except the Sun and the Apollo-Soyuz meeting.
 - **Distant probes**: Voyager 1 and 2, Pioneer 10 and 11 and New Horizons at their true place in the sky, plus the car launched in 2018. Their distance ticks up live, with the day and time a hello would reach them, a view from above to scale and a model to turn round. “Distant probes” button in the “More” panel.
 - **Pictures and short films of the probes**: the golden record and its fitting, the volcano on Io, the Pale Blue Dot, Jupiter's clouds in motion, a flight over Miranda, the launch of New Horizons, the car in front of the Earth. All free to use, credited, silent and kept on this site.
 - **44 star stories revised**: they rested on Wikipedia alone. They were checked against Jim Kaler's star portraits (University of Illinois), scientific papers and pages from NASA or ESO, then corrected and expanded. The probe pages gain the volcanoes of Io, the Pale Blue Dot, the geysers of Triton and the car's dashboard.
@@ -152,7 +154,8 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | The Moon and planets in 3D | Visible face, lighting, tilt and rings worked out for the time displayed. Surfaces from the LRO, MESSENGER, Magellan, Viking, Cassini, Voyager and Galileo maps. Jupiter's clouds date from December 2000 |
 | Saturn in 3D | Brightness of the rings and bands measured on Cassini photos, opacity of the rings approximate. No small clouds: no free, real map exists |
 | Venus, Uranus and Neptune in 3D | Realistic colour, invented cloud pattern |
-| Named stars in 3D | Measured temperatures, sizes, flattening and orbits, taken from the English Wikipedia articles, which cite the studies. Invented surfaces. The sizes of Deneb, Hadar and Alpheratz are worked out from their brightness |
+| Named stars in 3D | Measured temperatures, sizes, flattening and orbits, taken from the English Wikipedia articles, which cite the studies. Invented surfaces. For Deneb and Polaris, the distance comes from studies of 2026 and 2024. The sizes of Deneb, Hadar and Alpheratz are worked out from their brightness |
+| Pluto and Charon pictures | USGS maps made from New Horizons' pictures, in black and white. The globe is computed for this page; what the probe did not see stays black |
 | Eclipses of Algol | Worked out from sizes and temperatures: magnitude 3.3 at the deepest, against 3.4 observed |
 | Orbit of S2 | Worked out from the GRAVITY collaboration's measurements |
 | Sounds | Computed from measurements, often raised by several octaves, and the page says by how many. The noise of the explosions is invented: space is silent |
@@ -214,6 +217,6 @@ Commits signed `github-actions[bot]` come from the robot that refreshes the data
 - Clouds: computed from [NOAA's Global Forecast System](https://registry.opendata.aws/noaa-gfs-bdp-pds/), data free to use. NOAA does not endorse this project
 - Auroras: Kp index forecast by [NOAA's Space Weather Prediction Center](https://www.swpc.noaa.gov/), public domain; magnetic field from the [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field) model, computed with [ppigrf](https://github.com/IAGA-VMOD/ppigrf), MIT licence
 - Comet: orbital elements from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), brightness formula from the [British Astronomical Association](https://britastro.org/)
-- Distant probes: positions from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA); Voyager and Pioneer models: [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources); photos and films: NASA, JPL-Caltech, Ames and Kennedy Space Center; photo of the car: SpaceX, CC0. New Horizons' pictures of Pluto are reserved for non-commercial use: the page shows none and gives a link
+- Distant probes: positions from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA); Voyager and Pioneer models: [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources); photos and films: NASA, JPL-Caltech, Ames, Kennedy and Marshall centers; photo of the car: SpaceX, CC0. Pluto and Charon: NASA/Johns Hopkins APL/SwRI/LPI, [USGS maps](https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m), public domain. The pictures on the Johns Hopkins University site, reserved for non-commercial use, are not used
 - Satellites: orbits from [CelesTrak](https://celestrak.org/) (T.S. Kelso), calculation by [satellite.js](https://github.com/shashwatak/satellite-js), MIT licence
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

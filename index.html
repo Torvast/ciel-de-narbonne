@@ -179,38 +179,38 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script src="astronomy.browser.min.js?v=44"></script>
-<script src="textes.js?v=44"></script>
-<script src="lieux.js?v=44"></script>
-<script src="merveilles.js?v=44"></script>
-<script src="recits.js?v=44"></script>
-<script src="films.js?v=44"></script>
-<script src="vue3d.js?v=44"></script>
-<script src="modeles.js?v=44"></script>
-<script src="astres.js?v=44"></script>
-<script src="sons.js?v=44"></script>
-<script src="eclipses.js?v=44"></script>
-<script src="guide.js?v=44"></script>
-<script src="figures.js?v=44"></script>
-<script src="orbites.min.js?v=44"></script>
-<script src="satellites.js?v=44"></script>
-<script src="essaims.js?v=44"></script>
-<script src="lancements.js?v=44"></script>
-<script src="nuages.js?v=44"></script>
-<script src="communes.js?v=44"></script>
-<script src="aurores.js?v=44"></script>
-<script src="cometes.js?v=44"></script>
-<script src="voyageurs.js?v=44"></script>
-<script src="espace.js?v=44"></script>
-<script src="stations.js?v=44"></script>
-<script src="sources.js?v=44"></script>
-<script src="agenda.js?v=44"></script>
-<script src="neige.js?v=44"></script>
-<script src="carnet.js?v=44"></script>
-<script src="tcrb.js?v=44"></script>
+<script src="astronomy.browser.min.js?v=45"></script>
+<script src="textes.js?v=45"></script>
+<script src="lieux.js?v=45"></script>
+<script src="merveilles.js?v=45"></script>
+<script src="recits.js?v=45"></script>
+<script src="films.js?v=45"></script>
+<script src="vue3d.js?v=45"></script>
+<script src="modeles.js?v=45"></script>
+<script src="astres.js?v=45"></script>
+<script src="sons.js?v=45"></script>
+<script src="eclipses.js?v=45"></script>
+<script src="guide.js?v=45"></script>
+<script src="figures.js?v=45"></script>
+<script src="orbites.min.js?v=45"></script>
+<script src="satellites.js?v=45"></script>
+<script src="essaims.js?v=45"></script>
+<script src="lancements.js?v=45"></script>
+<script src="nuages.js?v=45"></script>
+<script src="communes.js?v=45"></script>
+<script src="aurores.js?v=45"></script>
+<script src="cometes.js?v=45"></script>
+<script src="voyageurs.js?v=45"></script>
+<script src="espace.js?v=45"></script>
+<script src="stations.js?v=45"></script>
+<script src="sources.js?v=45"></script>
+<script src="agenda.js?v=45"></script>
+<script src="neige.js?v=45"></script>
+<script src="carnet.js?v=45"></script>
+<script src="tcrb.js?v=45"></script>
 <script type="module">
 {
-const VER='?v=44';
+const VER='?v=45';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -242,7 +242,7 @@ const reprend=()=>{const t=gard('ciel-lieu')||'';if(t[0]==='[')try{const[code,no
 const titre=p=>p.id==='ici'?X.titreIci:X.titre(p);
 const setPlace=p=>{place=p;TZ=p.tz;obs=new A.Observer(p.la,p.lo,0);$('title').textContent=document.title=titre(p)};setPlace(PL[0]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=44').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
+const [stars,cons]=await Promise.all(['etoiles.json','constellations.json'].map(u=>fetch(u+'?v=45').then(r=>r.json()))).catch(e=>{$('clock').textContent=X.chargement;throw e});
 const eq=(ra,de)=>{const c=Math.cos(de*R);return[c*Math.cos(ra*R),c*Math.sin(ra*R),Math.sin(de*R)]};
 const S=stars.map(s=>({v:eq(s[0],s[1]),m:s[2],c:s[3]<.05?'#cfdfff':s[3]<.5?'#f2f5ff':s[3]<1?'#fff1d2':'#ffd0a0',n:s[4]}));
 const K=cons.map(c=>({n:c[0],v:eq(...c[1]),r:c[2],l:c[3].map(l=>l.map(p=>eq(...p)))}));
@@ -1112,7 +1112,7 @@ $('lueur').onchange=e=>{lueur=+e.target.value;gard('ciel-lueur',lueur);draw();co
 // --- chercher n'importe quel astre, même couché
 const FIXES=()=>[...S.filter(x=>x.n).map(x=>[x.n,X.sorteEtoile]),...MV.map(m=>[m.id,X.unType[m.type]]),...[...new Set(K.map(k=>k.n))].map(k=>[k,X.sorteConst])];
 // noms courants, dans les trois langues
-const SURNOMS={'Voyager 1':'Sonde,Disque doré,Golden record,Disco dorado','Voyager 2':'Sonde,Disque doré,Golden record,Disco dorado','Pioneer 10':'Sonde','Pioneer 11':'Sonde','New Horizons':'Sonde,Pluton,Pluto,Plutón',Roadster:'Tesla,Starman,Voiture,Coche,Falcon Heavy',navette:'Space Shuttle,Columbia,Challenger,Discovery,Atlantis,Endeavour,Navettes,Transbordador',falcon:'Falcon 9,SpaceX,Atterrissage,Landing,Aterrizaje',saliout:'Salyut,Soyouz 11,Soyuz 11',spoutnik:'Sputnik',apollosoyouz:'Soyouz,Soyuz',sat25544:'ISS,Station spatiale,Space station,Estación espacial',sat48274:'CSS,Station chinoise,Chinese station,Estación china',sat20580:'Hubble',Sun:'Éclipse,Eclipse',Venus:'Lucero del alba,Lucero,Étoile du Berger,Étoile du matin,Étoile du soir,Evening star,Morning star','Étoile polaire':'Étoile du Nord,North star,Pole star,Estrella del norte',Alnilam:'Ceinture d’Orion,Baudrier,Trois Rois,Orion’s belt,Three kings,Cinturón de Orión,Las Tres Marías,Reyes Magos',M45:'Seven sisters,Sept sœurs,Siete hermanas,Las siete cabritas','Sgr A*':'Centre de la Voie lactée,Centre of the Milky Way,Galactic centre,Centro de la Vía Láctea','Grande Ourse':'Grande Casserole,Grand Chariot,Big dipper,Plough,Great bear,Carro Mayor,El Carro,El Cazo','Petite Ourse':'Petite Casserole,Little dipper,Little bear,Carro Menor','Croix du Sud':'Southern cross',Cygne:'Croix du Nord,Northern cross,Swan,Cruz del Norte',Sagittaire:'Théière,Teapot,Archer,Tetera',Aigle:'Eagle',Taureau:'Bull','Gémeaux':'Twins','Bélier':'Ram',Cancer:'Crab',Lion:'Lion',Vierge:'Virgin',Balance:'Scales',Verseau:'Water bearer',Poissons:'Fishes',Baleine:'Whale',Orion:'Hunter',Bouvier:'Herdsman',Dauphin:'Dolphin',Dragon:'Dragon'};
+const SURNOMS={'Voyager 1':'Sonde,Disque doré,Golden record,Disco dorado','Voyager 2':'Sonde,Disque doré,Golden record,Disco dorado','Pioneer 10':'Sonde','Pioneer 11':'Sonde','New Horizons':'Sonde,Pluton,Pluto,Plutón,Charon,Caronte',Roadster:'Tesla,Starman,Voiture,Coche,Falcon Heavy',navette:'Space Shuttle,Columbia,Challenger,Discovery,Atlantis,Endeavour,Navettes,Transbordador',falcon:'Falcon 9,SpaceX,Atterrissage,Landing,Aterrizaje',saliout:'Salyut,Soyouz 11,Soyuz 11',spoutnik:'Sputnik',apollosoyouz:'Soyouz,Soyuz',sat25544:'ISS,Station spatiale,Space station,Estación espacial',sat48274:'CSS,Station chinoise,Chinese station,Estación china',sat20580:'Hubble',Sun:'Éclipse,Eclipse',Venus:'Lucero del alba,Lucero,Étoile du Berger,Étoile du matin,Étoile du soir,Evening star,Morning star','Étoile polaire':'Étoile du Nord,North star,Pole star,Estrella del norte',Alnilam:'Ceinture d’Orion,Baudrier,Trois Rois,Orion’s belt,Three kings,Cinturón de Orión,Las Tres Marías,Reyes Magos',M45:'Seven sisters,Sept sœurs,Siete hermanas,Las siete cabritas','Sgr A*':'Centre de la Voie lactée,Centre of the Milky Way,Galactic centre,Centro de la Vía Láctea','Grande Ourse':'Grande Casserole,Grand Chariot,Big dipper,Plough,Great bear,Carro Mayor,El Carro,El Cazo','Petite Ourse':'Petite Casserole,Little dipper,Little bear,Carro Menor','Croix du Sud':'Southern cross',Cygne:'Croix du Nord,Northern cross,Swan,Cruz del Norte',Sagittaire:'Théière,Teapot,Archer,Tetera',Aigle:'Eagle',Taureau:'Bull','Gémeaux':'Twins','Bélier':'Ram',Cancer:'Crab',Lion:'Lion',Vierge:'Virgin',Balance:'Scales',Verseau:'Water bearer',Poissons:'Fishes',Baleine:'Whale',Orion:'Hunter',Bouvier:'Herdsman',Dauphin:'Dolphin',Dragon:'Dragon'};
 const vecteur=(id,d)=>{if(cometes.est(id))return cometes.ou(A,id,d||now).v;if(voyageurs.est(id))return voyageurs.ou(A,id,d||now).v;const c=parId.get(id)||S.find(x=>x.n===id)||K.find(x=>x.n===id);if(c)return c.v;const v=A.GeoVector(id,A.MakeTime(d||now),true),n=Math.hypot(v.x,v.y,v.z);return[v.x/n,v.y/n,v.z/n]};
 const plat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'-]/g,' ');
 let index=null,indexL='';

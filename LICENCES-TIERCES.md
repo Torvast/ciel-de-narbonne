@@ -108,8 +108,10 @@ en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs
 - **ISRO** : images de l'agence spatiale indienne, reproductibles gratuitement avec mention de la source
   ([règles d'usage](https://www.isro.gov.in/Copyright_Policy.html)).
 
-Aucune personne reconnaissable ne figure sur les photos de stations, de fusées et de sondes. Les images de Pluton et d'Arrokoth prises par New Horizons ne sont pas utilisées : l'université
-Johns Hopkins, qui mène la mission, les réserve à un usage [non commercial](https://pluto.jhuapl.edu/Galleries/Usage-Policy.php). La fiche montre donc le départ, filmé et photographié par la NASA. La photo de la voiture de 2018 fait partie de celles que SpaceX a versées dans le domaine public (CC0). Ses photos de presse actuelles (licence non commerciale
+Aucune personne reconnaissable ne figure sur les photos de stations, de fusées et de sondes. Pluton et Charon viennent des cartes
+globales faites avec les images de New Horizons et distribuées par l'USGS, qui classe la [carte de Pluton](https://www.usgs.gov/media/images/pluto-global-mosaic-new-horizons-july-2017) dans le domaine public et demande
+seulement de citer les auteurs. L'université Johns Hopkins, qui mène la mission, réserve les images de son propre site à un usage
+[non commercial](https://pluto.jhuapl.edu/Galleries/Usage-Policy.php) : aucune n'est utilisée, et Arrokoth n'est donc pas montré. La photo de la voiture de 2018 fait partie de celles que SpaceX a versées dans le domaine public (CC0). Ses photos de presse actuelles (licence non commerciale
 depuis 2019), de l'ESA (licence propre) et de l'agence spatiale chinoise ne sont pas utilisées.
 
 Ni la NASA, ni l'ESA, ni la CSA, ni l'ISRO, ni l'ESO, ni le NOIRLab, ni le Metropolitan Museum, ni la collaboration Event Horizon Telescope n'ont participé au projet,
@@ -192,6 +194,13 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `pioneer-jupiter.webp` | NASA Ames | NASA | <https://images.nasa.gov/details/ARC-1973-AC73-9341> |
 | `pioneer-plaque.webp` | NASA Ames | NASA | <https://images.nasa.gov/details/ARC-1972-AC72-1338> |
 | `pioneer-prete.webp` | NASA Ames | NASA | <https://images.nasa.gov/details/ARC-1972-AC72-2135> |
+| `pioneer11-coiffe.webp` | NASA/KSC | NASA | <https://images.nasa.gov/details/KSC-73P-0116> |
+| `pioneer11-depart.webp` | NASA/MSFC | NASA | <https://images.nasa.gov/details/9139575> |
+| `jupiter-pioneer11.webp` | NASA Ames | NASA | <https://science.nasa.gov/resource/pioneer-11s-jupiter/> |
+| `saturne-pioneer11.webp` | NASA Ames | NASA | <https://science.nasa.gov/resource/pioneer-11-at-saturn/> |
+| `pluton-newhorizons.webp` | NASA/Johns Hopkins APL/SwRI/LPI, carte de l’USGS, posée ici sur un globe | Domaine public (USGS) | <https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m> |
+| `pluton-montagnes.webp` | NASA/Johns Hopkins APL/SwRI/LPI, carte de l’USGS, recadrée ici | Domaine public (USGS) | <https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m> |
+| `charon-newhorizons.webp` | NASA/Johns Hopkins APL/SwRI/LPI, carte de l’USGS, posée ici sur un globe | Domaine public (USGS) | <https://astrogeology.usgs.gov/search/map/charon_new_horizons_lorri_mvic_global_mosaic_300m> |
 | `newhorizons-depart.webp` | NASA/KSC | NASA | <https://images.nasa.gov/details/KSC-06pd0100> |
 | `film-newhorizons-depart.mp4`, `.webm` et `.webp` | NASA/KSC | NASA | <https://images.nasa.gov/details/ksc_011906_nh_launch> |
 | `voiture-terre.webp` | SpaceX | CC0 | <https://commons.wikimedia.org/wiki/File:Elon_Musk%27s_Tesla_Roadster_(40143096241).jpg> |

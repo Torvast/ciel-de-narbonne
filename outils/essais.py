@@ -177,7 +177,7 @@ with sync_playwright() as p:
             licences = (ICI / 'LICENCES-TIERCES.md').read_text('utf-8')
             for nom, _, _, credit, page, cle, x in M:
                 ligne = next((k for k in licences.split('\n') if k.startswith(f'| `{nom}.')), '')
-                verifie('média de sonde présent, crédité, sous licence libre', (ICI / f'images/{nom}.{x}').exists() and credit in ligne and page in ligne and cle in ('nasa', 'nasaFilm', 'cc0'), f'{nom}.{x} {ligne}')
+                verifie('média de sonde présent, crédité, sous licence libre', (ICI / f'images/{nom}.{x}').exists() and credit in ligne and page in ligne and cle in ('nasa', 'nasaFilm', 'cc0', 'usgs'), f'{nom}.{x} {ligne}')
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' sondes')
         c.close()
     for s, mot in (('?lang=fr&voir=Voyager%202#narbonne-2026-12-25-0100', 'La Réunion'), ('?lang=fr&voir=Roadster#narbonne-2040-01-10-2200', 'La voiture'), ('?lang=fr&voir=Pioneer%2010#narbonne-1950-01-10-2200', 'milliards de kilomètres')):
