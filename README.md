@@ -14,8 +14,10 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 ## Les nouveautés
 
-Tout a été fait en deux jours, les 23 et 24 décembre 2026. Du plus récent au plus ancien :
+Tout a été fait en trois jours, du 23 au 25 décembre 2026. Du plus récent au plus ancien :
 
+- **Les sondes lointaines** : Voyager 1 et 2, Pioneer 10 et 11 et New Horizons à leur vraie place dans le ciel, plus la voiture lancée en 2018. Leur distance défile en direct, avec le jour et l'heure où un bonjour les atteindrait, une vue de haut à l'échelle et un modèle à faire tourner. Bouton « Sondes lointaines » du panneau « Plus ».
+- **Un calendrier mieux sourcé** : 25 dates de « Ce jour-là dans l'espace » ne reposaient que sur Wikipédia. Elles ont été comparées à des pages de la NASA, de l'ESA, des agences japonaise, indienne et chinoise, du CNRS ou à des articles scientifiques, puis corrigées et étoffées.
 - **Les constellations au fil des siècles** : pour chacune des 88, une photo réelle de son coin de ciel, ce qu'y voyaient les Babyloniens, les Arabes ou les navigateurs, et ses étoiles à écouter une à une. Pour la plupart, la gravure de 1690 se pose sur la photo ; pour 44, une page d'un manuscrit iranien du XVe siècle.
 - **Jupiter, Mars et Saturne au plus beau** : la nuit où chacune passe au plus près de la Terre, dans « Événements » et dans le panneau « Plus », avec un rendez-vous pour ton agenda. Jupiter le 11 février 2027, Mars le 19.
 - **Le carnet « Je l'ai vu »** : touche un astre, note-le, et retrouve la liste dans « Mon carnet », panneau « Plus ». Il reste sur ton appareil.
@@ -84,12 +86,13 @@ Et dans le panneau « Plus » :
 - Arrêter la neige des fêtes, ou la rallumer. C'est un décor : elle n'annonce pas la météo, et s'efface en mode rouge.
 - Passer en mode rouge, qui ménage la vision nocturne quand on observe dehors.
 - Découvrir la vie des étoiles : 23 symboles à toucher, pour les pouponnières d'étoiles, les étoiles mortes, les explosions, les naines rouges et les trous noirs, à leur vraie position.
+- Retrouver dans le ciel les cinq sondes qui quittent le Système solaire et la voiture de l'espace, voir leur distance défiler et lire leur histoire. Voyager 2 ne se lève jamais en métropole : la page t'emmène à La Réunion.
 - Lire « Ce jour-là dans l'espace » : ce qui s'est passé à la date choisie, avec un lien vers la fiche de l'astre ou de l'engin.
 - Voir en photo les stations, dix fusées et quelques satellites, avec les prochains départs de chaque fusée.
 - Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
 - Ouvrir de la même façon la fiche du Soleil, de la Lune, des sept autres planètes et des 45 étoiles nommées.
 - Voir la Lune et les planètes telles qu'un télescope les montrerait à l'heure affichée : vraie face, vraie phase, anneaux de Saturne et lunes de Jupiter à leur place.
-- Faire tourner 92 vues en trois dimensions : planètes et lunes d'après les cartes des sondes, nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite, éclipses d'Algol, étoiles aplaties par leur vitesse.
+- Faire tourner 108 vues en trois dimensions : stations, vaisseaux et sondes, planètes et lunes d'après les cartes des sondes, nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite, éclipses d'Algol, étoiles aplaties par leur vitesse.
 - Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une étoile, les quatre lunes de Jupiter à l'octave, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
@@ -111,7 +114,7 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi. Les sondes lointaines n'y changent rien : leur position est calculée sur ton appareil, et la NASA n'est jamais contactée.
 
 Le carnet « Je l'ai vu » est écrit dans ton navigateur et n'en sort que si tu enregistres une copie. Avec « Ma position », il note l'astre et la nuit, mais pas l'endroit.
 
@@ -132,7 +135,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Tous les satellites des grands réseaux | Positions approchées : orbite supposée ronde, relevée une fois par jour (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
 | Constellations | Tracés usuels, limites officielles de l'Union astronomique internationale pour savoir ce qu'elles contiennent. Les récits résument les versions les plus connues des mythes. Les notes suivent la place des étoiles sur la carte et leur éclat : c'est une traduction, pas un son du ciel |
 | Décollages | Calendrier de [Launch Library 2](https://thespacedevs.com/llapi), gardé dans `lancements.json` et rafraîchi quatre fois par jour. Les dates glissent souvent |
-| Stations et vaisseaux en 3D | Station internationale, Hubble, navette, Mir, Skylab et Apollo-Soyouz : modèles de la NASA, allégés et recolorés. Tiangong, Saliout 1, Spoutnik 1 et l'étage de Falcon 9 : maquettes simplifiées, construites pour cette page |
+| Stations et vaisseaux en 3D | Station internationale, Hubble, navette, Mir, Skylab et Apollo-Soyouz : modèles de la NASA, allégés et recolorés. Même chose pour Voyager et Pioneer. Tiangong, Saliout 1, Spoutnik 1, New Horizons, la voiture de 2018 et l'étage de Falcon 9 : maquettes simplifiées, construites pour cette page |
 | Photos du Soleil | Observations brutes du satellite SDO, mises en couleurs pour cette page : cette lumière ultraviolette est invisible à l'œil |
 | Pointage au téléphone | Dépend de la boussole de l'appareil, souvent fausse de quelques degrés, surtout près du métal. Elle donne le nord magnétique |
 | Le Soleil en 3D | Couleur tirée de la température mesurée, taches et bouillons inventés |
@@ -146,6 +149,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Couples d'étoiles en 3D | Forme de l'étoile (lobe de Roche) et chute du gaz calculées à partir des masses publiées. Disque simplifié |
 | Trous noirs en 3D | Trajets de lumière calculés selon la relativité générale, sans rotation du trou noir. Le fond est le ciel de la page. Couleur du disque inventée |
 | Comète Encke | Position calculée d'après les éléments orbitaux du [JPL](https://ssd.jpl.nasa.gov/horizons/), à 1,1 seconde d'arc près sur quinze dates contrôlées entre décembre 2026 et mars 2027. L'éclat suit la formule de la [British Astronomical Association](https://britastro.org/) : c'est une prévision, à une ou deux magnitudes près. Sa queue est dessinée du bon côté, à l'opposé du Soleil, mais bien plus visible que la vraie |
+| Sondes lointaines et voiture de l'espace | Position et vitesse du 1er janvier 2027 d'après [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), prolongées par le calcul. Écart avec Horizons sur 22 dates : moins de 0,01° pour les sondes de 2020 à 2050, moins de 0,1° pour la voiture de 2021 à 2033. Avant 2020, après 2060, et après 2034 pour la voiture, la page ne les montre pas. Le symbole est inventé : aucune n'est visible, même au télescope |
 | Rapprochements | Calculés vus de ton lieu, pendant la nuit et astres levés. Lune à moins de 5°, planètes entre elles à moins de 2° |
 | Meilleure nuit de la semaine | Une note du projet : surtout les nuages, puis la Lune et ce qu'il y a à voir. Au-delà de trois jours, une prévision de nuages est fragile |
 | Aurores | Indice Kp prévu par la [NOAA](https://www.swpc.noaa.gov/products/planetary-k-index) (`aurores.json`, quatre fois par jour), comparé à la latitude magnétique de chaque lieu (modèle IGRF). Les seuils sont prudents et propres au projet. Le voile dessiné est inventé, sauf sa direction et sa hauteur |
@@ -210,6 +214,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `tcrb.js` et `tcrb.json` : T Coronae Borealis a-t-elle explosé ? Le même robot le demande à la NASA (`outils/surveiller-tcrb.py`) : rayons gamma du satellite Fermi, et circulaires des astronomes. Une source sur deux, la page dit « peut-être » ; les deux, elle l'annonce. Un ticket prévient alors le propriétaire. L'éclat affiché suit l'explosion de 1946
 - `carnet.js` : le carnet « Je l'ai vu », gardé dans le navigateur
 - `cometes.js` : l'orbite et l'éclat prévu de la comète Encke
+- `voyageurs.js` : les sondes lointaines et la voiture de l'espace, leur position et leurs récits. `outils/verifier-voyageurs.cjs` compare le calcul aux positions publiées par la NASA
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Toutes les deux heures, il vérifie l'âge et la forme de ces données, que le site les sert bien et que chaque robot démarre encore seul. Il relance ce qui a pris du retard
 - `outils/alerte.py` : l'alerte commune aux robots. Une panne, un retard qui dure ou un robot muet ouvre un ticket au nom du propriétaire, que GitHub prévient ; le ticket se referme seul. Pour essayer l'alerte : onglet Actions, « Gardien des données », « Run workflow », case « Envoyer une alerte d'essai »
@@ -253,7 +258,7 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Calculs : [Astronomy Engine](https://github.com/cosinekitty/astronomy) de Don Cross, licence MIT, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos des constellations : Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, licence CC BY 4.0, avec les gravures de Johannes Hevelius (1690). Manuscrit d'al-Sufi : The Metropolitan Museum of Art, New York, CC0
 - Origine des constellations : textes écrits pour la page, comparés à [Star Tales](http://www.ianridpath.com/startales/contents.html) d'Ian Ridpath
-- Récits des étoiles, des nébuleuses, des planètes et des stations : textes écrits pour la page, relus le 24 décembre 2026 et comparés à des pages de la NASA, de l'ESA, de l'ESO, à des articles et à Wikipédia. Chaque fiche relue donne ses liens, rangés dans `sources.js`
+- Récits des étoiles, des nébuleuses, des planètes et des stations : textes écrits pour la page, relus les 24 et 25 décembre 2026 et comparés à des pages de la NASA, de l'ESA, de l'ESO, à des articles et à Wikipédia. Chaque fiche relue donne ses liens, rangés dans `sources.js`
 - Étoiles et constellations : données adaptées de [d3-celestial](https://github.com/ofrohn/d3-celestial) d'Olaf Frohn, licence BSD 3 clauses, reproduite dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md)
 - Photos : NASA, ESA, CSA, ESO et la collaboration Event Horizon Telescope. Le crédit exact est affiché sous chaque image, et la liste complète est dans [LICENCES-TIERCES.md](LICENCES-TIERCES.md). Aucun de ces organismes n'a participé au projet ni ne le cautionne
 - Décollages : [Launch Library 2](https://thespacedevs.com/llapi), de The Space Devs
@@ -264,5 +269,6 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Nuages : calculés d'après le [Global Forecast System de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), données d'utilisation libre. La NOAA ne cautionne pas ce projet
 - Aurores : indice Kp prévu par le [centre de météo de l'espace de la NOAA](https://www.swpc.noaa.gov/), domaine public ; champ magnétique d'après le modèle [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field), calculé avec [ppigrf](https://github.com/IAGA-VMOD/ppigrf), licence MIT
 - Comète : éléments orbitaux de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), formule d'éclat de la [British Astronomical Association](https://britastro.org/)
+- Sondes lointaines : positions de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA) ; modèles de Voyager et de Pioneer : [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources)
 - Satellites : orbites de [CelesTrak](https://celestrak.org/) (T.S. Kelso), calcul par [satellite.js](https://github.com/shashwatak/satellite-js), licence MIT
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)

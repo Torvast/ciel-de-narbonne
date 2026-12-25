@@ -14,8 +14,10 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 ## Novedades
 
-Todo se hizo en dos días, el 23 y el 24 de diciembre de 2026. De lo más reciente a lo más antiguo:
+Todo se hizo en tres días, del 23 al 25 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Las sondas lejanas**: Voyager 1 y 2, Pioneer 10 y 11 y New Horizons en su verdadero lugar en el cielo, más el coche lanzado en 2018. Su distancia avanza en directo, con el día y la hora en que les llegaría un saludo, una vista desde arriba a escala y un modelo que se puede girar. Botón «Sondas lejanas» del panel «Más». Posiciones: JPL Horizons (NASA). Modelos de Voyager y Pioneer: NASA 3D Resources.
+- **Un calendario con mejores fuentes**: 25 fechas de «Tal día como hoy en el espacio» solo se apoyaban en Wikipedia. Se han comparado con páginas de la NASA, la ESA, las agencias japonesa, india y china, el CNRS o artículos científicos, y se han corregido y ampliado.
 - **Las constelaciones a lo largo de los siglos**: para cada una de las 88, una foto real de su rincón de cielo, lo que veían allí los babilonios, los árabes o los navegantes, y sus estrellas para escucharlas una a una. En la mayoría, el grabado de 1690 se posa sobre la foto; en 44, una página de un manuscrito iraní del siglo XV. Fotos: Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, CC BY 4.0. Manuscrito: The Metropolitan Museum of Art, CC0.
 - **Júpiter, Marte y Saturno en su mejor momento**: la noche en que cada uno pasa más cerca de la Tierra, en «Eventos» y en el panel «Más», con una cita para tu calendario. Júpiter el 11 de febrero de 2027, Marte el 19.
 - **El cuaderno «Lo he visto»**: toca un astro, anótalo y encuentra la lista en «Mi cuaderno», en el panel «Más». Se queda en tu dispositivo: no se envía nada, y con «Mi ubicación» no se anota el lugar. Puedes guardar una copia y recuperarla en otro dispositivo.
@@ -59,6 +61,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Encender los satélites: unos 150 de los más brillantes, en su sitio al segundo, con sus próximos pasos visibles desde tu lugar.
 - Ver pasar los trenes de satélites en los días siguientes a un lanzamiento. Como opción, mostrar de golpe los miles de satélites de cinco redes de internet (Starlink, Amazon Leo, OneWeb, Qianfan y Guowang), en el cielo y en un mapa del mundo.
 - Leer la historia de la Estación Espacial Internacional, de Tiangong y de Hubble, darles la vuelta en 3D y saber qué naves están acopladas.
+- Encontrar en el cielo las cinco sondas que abandonan el Sistema Solar y el coche del espacio, ver avanzar su distancia y leer su historia.
 - Leer «Tal día como hoy en el espacio»: lo que ocurrió en la fecha elegida, con un enlace a la ficha del astro o de la nave.
 - Ver en fotos las estaciones, diez cohetes y algunos satélites, con los próximos despegues de cada cohete.
 - Abrir los eventos con el botón del cohete: próximos despegues de todo el mundo, paseos espaciales y pasos de las estaciones, con el enlace al directo oficial cuando existe.
@@ -66,7 +69,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Buscar una ciudad o un astro por su nombre, también los nombres corrientes («el Carro», «lucero del alba», «las Tres Marías»).
 - Apuntar al cielo con el móvil, elegir la luz de las ciudades, resaltar el zodiaco o pasar al modo rojo, que cuida la visión nocturna.
 - Localizar eclipses, lunas llenas, estrellas fugaces y planetas juntos, y seguir un eclipse de Sol visto desde el lugar elegido.
-- Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 92 vistas en tres dimensiones y sonidos calculados.
+- Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 108 vistas en tres dimensiones y sonidos calculados.
 - Añadir una cita a tu calendario (un paso de la estación, un eclipse, un despegue), con un enlace que vuelve a abrir la página en el momento justo, o suscribirte a todos los despegues: `https://torvast.github.io/ciel-de-narbonne/decollages.ics`.
 - Compartir el cielo que ves: historia (1080 × 1920), publicación (1080 × 1350), cuadrado (1080 × 1080) u horizontal (1600 × 900), con el lugar, la fecha, la hora y la noche en una frase. En el móvil, la imagen va a la aplicación que elijas.
 
@@ -81,7 +84,7 @@ Después de una primera visita, también funciona sin conexión. Se puede instal
 
 ## Privacidad
 
-Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. Tampoco las nubes ni las auroras: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas. «¿Un error, una idea?» prepara un mensaje con el cielo mostrado, la versión, el navegador y el tamaño de la pantalla: lo relees, y nada se envía sin ti.
+Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. Tampoco las nubes ni las auroras: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas. «¿Un error, una idea?» prepara un mensaje con el cielo mostrado, la versión, el navegador y el tamaño de la pantalla: lo relees, y nada se envía sin ti. Las sondas lejanas no cambian nada: su posición se calcula en tu dispositivo, y nunca se contacta con la NASA.
 
 Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que elijas una aplicación, no se carga ningún módulo de redes sociales y tu ubicación exacta no aparece: en el enlace solo va la ciudad más cercana.
 
@@ -93,6 +96,7 @@ Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que 
 | Eclipses, salidas, puestas y fases | Calculados para el lugar elegido, sin tener en cuenta el relieve ni las nubes |
 | Nubes | Nubosidad total del modelo [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), celdas de unos 28 km, un valor cada tres horas durante dos días y medio y luego cada seis hasta una semana (`nuages.json`, cuatro veces al día). Es una tendencia. Una previsión de más de un día y medio ya no se muestra |
 | Cometa Encke | Posición calculada con los elementos orbitales del [JPL](https://ssd.jpl.nasa.gov/horizons/). El brillo sigue la fórmula de la [British Astronomical Association](https://britastro.org/): es una previsión, con una o dos magnitudes de margen |
+| Sondas lejanas y coche del espacio | Posición y velocidad del 1 de enero de 2027 según [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), prolongadas por cálculo. Diferencia con Horizons: menos de 0,01° para las sondas de 2020 a 2050, menos de 0,1° para el coche de 2021 a 2033. El símbolo es inventado: ninguna se ve, ni con telescopio |
 | Mejor noche de la semana | Una nota propia del proyecto: sobre todo las nubes, luego la Luna y lo que hay que ver. Más allá de tres días, una previsión de nubes es frágil |
 | Auroras | Índice Kp previsto por la [NOAA](https://www.swpc.noaa.gov/products/planetary-k-index), comparado con la latitud magnética de cada lugar (modelo IGRF). El velo dibujado es inventado, salvo su dirección y su altura |
 | Satélites brillantes | Calculados con las órbitas de [CelesTrak](https://celestrak.org/), actualizadas cuatro veces al día. El brillo no se predice |

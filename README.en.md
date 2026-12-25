@@ -14,8 +14,10 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 ## What's new
 
-Everything was made in two days, on 23 and 24 December 2026. Most recent first:
+Everything was made in three days, from 23 to 25 December 2026. Most recent first:
 
+- **Distant probes**: Voyager 1 and 2, Pioneer 10 and 11 and New Horizons at their true place in the sky, plus the car launched in 2018. Their distance ticks up live, with the day and time a hello would reach them, a view from above to scale and a model to turn round. “Distant probes” button in the “More” panel.
+- **A better-sourced calendar**: 25 dates of “This day in space” rested on Wikipedia alone. They were checked against pages from NASA, ESA, the Japanese, Indian and Chinese agencies, the CNRS or scientific papers, then corrected and expanded.
 - **The constellations through the centuries**: for each of the 88, a real photo of its corner of the sky, what the Babylonians, the Arabs or the sailors saw there, and its stars to listen to one by one. For most of them the 1690 engraving settles over the photo; for 44, there is a page from a 15th-century Iranian manuscript.
 - **Jupiter, Mars and Saturn at their best**: the night each one comes closest to the Earth, in “Events” and in the “More” panel, with an entry for your calendar. Jupiter on 11 February 2027, Mars on the 19th.
 - **The “I saw it” notebook**: touch something in the sky, note it, and find the list under “My notebook” in the “More” panel. It stays on your device: nothing is sent, and with “My location” the place is not written down. You can save a copy and load it on another device.
@@ -82,12 +84,13 @@ And in the "More" panel:
 - Highlight the zodiac, with the path of the Sun and the real dates when it crosses each constellation.
 - Switch to red mode, which spares your night vision outdoors.
 - Explore the lives of stars: 23 symbols to touch, for stellar nurseries, dead stars, explosions, red dwarfs and black holes, at their true position.
+- Find in the sky the five probes that are leaving the Solar System, and the car in space, watch their distance tick up and read their story. Voyager 2 never rises in mainland France: the page takes you to Réunion.
 - Read “This day in space”: what happened on the chosen date, with a link to the page of the star, planet or spacecraft.
 - See photos of the stations, ten rockets and a few satellites, with each rocket's next launches.
 - Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
 - Open the same kind of page for the Sun, the Moon, the seven other planets and the 45 named stars.
 - See the Moon and planets as a telescope would show them at the time displayed: real face, real phase, Saturn's rings and Jupiter's moons in place.
-- Turn 92 three-dimensional views: planets and moons from spacecraft maps, nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit, the eclipses of Algol, stars flattened by their spin.
+- Turn 108 three-dimensional views: stations, spacecraft and probes, planets and moons from spacecraft maps, nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit, the eclipses of Algol, stars flattened by their spin.
 - Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a star, Jupiter's four moons an octave apart, a photo swept from left to right.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
@@ -107,7 +110,7 @@ The night of 24 December holds one detail that is not scientific at all.
 
 ## Privacy
 
-No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" passes on the city or village you chose; with "My location", only the nearest city in the list. The page loads nothing from any other site. That includes the cloud and aurora forecasts: a robot prepares them in advance for every city, and NOAA knows nothing of your visits. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it. "A mistake, an idea?" prepares a message with the sky on display, the version, the browser and the screen size: you read it, and nothing is sent without you.
+No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" passes on the city or village you chose; with "My location", only the nearest city in the list. The page loads nothing from any other site. That includes the cloud and aurora forecasts: a robot prepares them in advance for every city, and NOAA knows nothing of your visits. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it. "A mistake, an idea?" prepares a message with the sky on display, the version, the browser and the screen size: you read it, and nothing is sent without you. The distant probes change none of this: their position is worked out on your device, and NASA is never contacted.
 
 Pictures to share are made on your device. Nothing leaves before you choose an app, no social network module is loaded, and your exact location is not in them: only the nearest city goes into the link.
 
@@ -126,7 +129,7 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | Every satellite of the large networks | Approximate positions: the orbit is taken as round and read once a day (`essaims.bin`). Most are off by about ten kilometres on the first day, and by more later or while changing orbit |
 | Constellations | Usual figures, with the official boundaries of the International Astronomical Union to decide what they contain. The stories sum up the best-known versions of the myths |
 | Launches | Calendar from [Launch Library 2](https://thespacedevs.com/llapi), kept in `lancements.json` and refreshed four times a day. Dates often slip |
-| Stations and spacecraft in 3D | International station, Hubble, shuttle, Mir, Skylab and Apollo-Soyuz: NASA models, lightened and recoloured. Tiangong, Salyut 1, Sputnik 1 and the Falcon 9 stage: simplified models built for this page |
+| Stations and spacecraft in 3D | International station, Hubble, shuttle, Mir, Skylab and Apollo-Soyuz: NASA models, lightened and recoloured. The same goes for Voyager and Pioneer. Tiangong, Salyut 1, Sputnik 1, New Horizons, the 2018 car and the Falcon 9 stage: simplified models built for this page |
 | Photos of the Sun | Raw observations from the SDO satellite, coloured for this page: this ultraviolet light is invisible to the eye |
 | Phone pointing | Depends on the device's compass, often a few degrees off, especially near metal. It gives magnetic north |
 | The Sun in 3D | Colour from the measured temperature; spots and bubbling invented |
@@ -140,6 +143,7 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | Pairs of stars in 3D | Shape of the star (Roche lobe) and fall of the gas worked out from published masses. Simplified disc |
 | Black holes in 3D | Light paths worked out with general relativity, for a black hole that does not spin. The background is the page's own sky. Disc colour invented |
 | Comet Encke | Position calculated from [JPL](https://ssd.jpl.nasa.gov/horizons/) orbital elements, within 1.1 arcseconds on fifteen dates checked between December 2026 and March 2027. Brightness follows the [British Astronomical Association](https://britastro.org/) formula: it is a forecast, give or take one or two magnitudes. Its tail points the right way, opposite the Sun, but is drawn far brighter than the real one |
+| Distant probes and the car in space | Position and velocity on 1 January 2027 from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), carried forward by calculation. Difference from Horizons on 22 dates: under 0.01° for the probes from 2020 to 2050, under 0.1° for the car from 2021 to 2033. Before 2020, after 2060, and after 2034 for the car, the page does not show them. The symbol is invented: none can be seen, even through a telescope |
 | Close encounters | Calculated as seen from your place, at night, with both objects up. The Moon within 5°, planets within 2° of each other |
 | Best night of the week | The project's own score: mostly clouds, then the Moon and what there is to see. Beyond three days, a cloud forecast is fragile |
 | Auroras | Kp index forecast by [NOAA](https://www.swpc.noaa.gov/products/planetary-k-index) (`aurores.json`, four times a day), compared with each place's magnetic latitude (IGRF model). The thresholds are cautious and the project's own. The veil drawn is invented, except for its direction and height |
@@ -208,5 +212,6 @@ Commits signed `github-actions[bot]` come from the robot that refreshes the data
 - Clouds: computed from [NOAA's Global Forecast System](https://registry.opendata.aws/noaa-gfs-bdp-pds/), data free to use. NOAA does not endorse this project
 - Auroras: Kp index forecast by [NOAA's Space Weather Prediction Center](https://www.swpc.noaa.gov/), public domain; magnetic field from the [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field) model, computed with [ppigrf](https://github.com/IAGA-VMOD/ppigrf), MIT licence
 - Comet: orbital elements from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), brightness formula from the [British Astronomical Association](https://britastro.org/)
+- Distant probes: positions from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA); Voyager and Pioneer models: [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources)
 - Satellites: orbits from [CelesTrak](https://celestrak.org/) (T.S. Kelso), calculation by [satellite.js](https://github.com/shashwatak/satellite-js), MIT licence
 - Fonts: Alegreya and Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), OFL 1.1 licence

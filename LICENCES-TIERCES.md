@@ -193,6 +193,8 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `mir.bin` | NASA, modèle « Mir », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 | `skylab.bin` | NASA, modèle « Skylab », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 | `apollosoyouz.bin` | NASA, modèle « Apollo Soyuz », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `voyager.bin` | NASA, modèle « Voyager Probe (A) », allégé et recoloré ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `pioneer.bin` | NASA, modèle « Pioneer 10 », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 
 ## Données
 
@@ -202,4 +204,5 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 - `aurores.json` : indice Kp prévu par le [centre de météo de l'espace de la NOAA](https://www.swpc.noaa.gov/), domaine public. La NOAA n'est ni partenaire ni garante de ce projet.
 - `aurores.js` : latitudes magnétiques calculées par `outils/latitudes-magnetiques.py` d'après le modèle international [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field), avec [ppigrf](https://github.com/IAGA-VMOD/ppigrf) (MIT), qui n'est pas inclus ici.
 - `cometes.js` : éléments orbitaux de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA) et formule d'éclat publiée par la British Astronomical Association. Seuls des faits et des nombres sont repris.
+- `voyageurs.js` : positions et vitesses de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA). Seuls des faits et des nombres sont repris. Les maquettes de New Horizons (`newhorizons.bin`) et de la voiture de 2018 (`voiture.bin`) ont été construites pour cette page et suivent sa licence MIT ; aucune marque n'y figure.
 - `terres.json` : côtes de [Natural Earth](https://www.naturalearthdata.com/), domaine public, d'après le paquet [world-atlas](https://github.com/topojson/world-atlas) (ISC), arrondies au demi-degré.

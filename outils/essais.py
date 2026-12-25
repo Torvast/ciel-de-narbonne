@@ -150,6 +150,31 @@ with sync_playwright() as p:
     verifie('lien direct vers la comète', 'Encke' in q.inner_text('body'))
     c.close()
 
+    # les sondes lointaines : positions du JPL, compteurs en direct, fiche, ciel, et rien hors des dates calculées
+    JPL = [('Voyager 1', '2020-01-01', (-29.05539129728806, -142.4398490629171, 30.86710589247494)), ('Voyager 2', '2035-01-01', (47.38119836312744, -69.01847560228629, -149.1267508497771)), ('Pioneer 10', '2050-01-01', (30.24192450217353, 175.7656004572576, 87.46022908059771)), ('Pioneer 11', '2035-01-01', (36.28351266033157, -131.4630883541244, -21.63813603463892)), ('New Horizons', '2030-01-01', (24.65402678765467, -66.89555479154917, -26.14039449916141)), ('Roadster', '2025-01-01', (1.467439215, -1.84954823, -.7994506082))]
+    noel = datetime.datetime(2026, 12, 25, 1, tzinfo=datetime.timezone.utc)
+    for l, titre, parle, bonjour in (('fr', 'Sondes lointaines', 'Elle parle encore', 'disait bonjour'), ('en', 'Distant probes', 'It is still talking', 'said hello'), ('es', 'Sondas lejanas', 'Sigue hablando', 'saludáramos')):
+        c, q = ouvre('?lang=' + l + '&voir=sondes', avant=lambda q: q.clock.install(time=noel))
+        q.wait_for_selector('#corps .compteur')
+        if l == 'fr':
+            for id, jour, p in JPL:
+                e = q.evaluate("([id,j,p])=>{const o=voyageurs.ou(Astronomy,id,new Date(j+'T00:00:00Z')),D=Math.hypot(...p);return[Math.abs(o.d/D-1),Math.hypot(...o.v.map((x,i)=>x-p[i]/D))]}", [id, jour, p])
+                verifie('position d’après le JPL', e[0] < 1e-4 and e[1] < 2e-4, f'{id} {e}')
+        verifie('panneau des sondes', q.inner_text('#ht') == titre and q.locator('#corps .compteur').count() == 6 and q.inner_text('#corps').count(parle) == 3 and q.locator('#corps svg circle').count() == 8, l)
+        lu = lambda: int(re.sub(r'\D', '', q.locator('#corps .compteur').first.inner_text()))
+        a = lu(); q.clock.run_for(5000); b = lu()
+        verifie('compteur en direct', 25.9e9 < a < 26e9 and 20 < b - a < 100, f'{l} {a} {b}')
+        q.locator('#corps .acts button').nth(1).click()
+        verifie('fiche de Voyager 1', bonjour in q.inner_text('#corps') and q.locator('#corps .sources').count() == 1 and q.locator('#corps .tourne').count() == 1, l)
+        verifie('panneau dans l’écran', q.evaluate("document.getElementById('hist').scrollWidth<=document.getElementById('hist').clientWidth+1"), l)
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' sondes')
+        c.close()
+    for s, mot in (('?lang=fr&voir=Voyager%202#narbonne-2026-12-25-0100', 'La Réunion'), ('?lang=fr&voir=Roadster#narbonne-2040-01-10-2200', 'La voiture'), ('?lang=fr&voir=Pioneer%2010#narbonne-1950-01-10-2200', 'milliards de kilomètres')):
+        c, q = ouvre(s, avant=lambda q: q.clock.install(time=noel))
+        q.wait_for_timeout(1500)
+        verifie('la sonde se montre', mot in q.inner_text('#card') and 'lumière' in q.inner_text('#card'), s + ' ' + q.inner_text('#card')[:160])
+        c.close()
+
     # la neige des fêtes : elle tombe en saison, se fige derrière un menu, et s'efface quand on le demande
     TOMBE = 'neige.enCours()'
     BLANC = "(()=>{const c=document.getElementById('flocons'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])return true;return false})()"

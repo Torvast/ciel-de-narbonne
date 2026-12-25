@@ -26,6 +26,8 @@ def mir(m):
         p=m.vertices[m.faces[g].ravel()];e=np.sort(np.linalg.svd(p-p.mean(0),compute_uv=False)/np.sqrt(len(p)))
         if e[0]<e[1]*.12 and e[2]>8:c[g]=(56,62,120)
     print('mir',len(G),'pièces');return c
+def uni(m): # une seule couleur par pièce
+    c=getattr(m.visual.material,'baseColorFactor',None);return np.tile([205,180,120.] if c is None else np.array(c[:3],float),(len(m.faces),1))
 if __name__=='__main__':
     fait('navette','Space Shuttle (D).glb',teinte,37.2,38,[[1,0,0],[0,1,0],[0,0,1]])
     fait('mir','Mir.glb',mir,31,35,[[0,1,0],[1,0,0],[0,0,-1]])
@@ -55,3 +57,44 @@ if __name__=='__main__':
     for i in range(9):
         a=i*np.pi/4;p=(0,0) if i==8 else(1.25*np.cos(a),1.25*np.sin(a));cyl(.5,1.1,(96,98,104),(p[0],-18.5,p[1]),'y',16,r2=.25)
     sort('falcon',41)
+    # sondes lointaines : Voyager, trop détaillée, perd la moitié de ses facettes ; Pioneer telle quelle
+    s=trimesh.load('Voyager Probe (A).glb');V=[];F=[];C=[];o=0
+    for n in s.graph.nodes_geometry:
+        M,g=s.graph[n];m=s.geometry[g].copy();m.apply_transform(M);c=uni(m)[0];m.merge_vertices(merge_tex=True,merge_norm=True);v,fa=np.asarray(m.vertices),np.asarray(m.faces)
+        if len(fa)>400:v,fa=fs.simplify(v.astype(np.float32),fa.astype(np.int32),target_reduction=.45)
+        V.append(v);F.append(fa+o);C.append(np.tile(c,(len(fa),1)));o+=len(v)
+    ecrit('voyager',*smooth(np.vstack(V),np.vstack(F),np.vstack(C),35),17)
+    fait('pioneer','Pioneer 10.glb',teinte,8.2,35,[[1,0,0],[0,1,0],[0,0,1]])
+    # New Horizons : caisse triangulaire de 0,7 x 2,1 x 2,7 m, antenne de 2,1 m, générateur à un coin (dimensions : dossier de presse NASA, 2015)
+    OR=(196,152,72);tri=trimesh.convex.convex_hull(np.array([(x,y,z) for x,z in((-1.05,1.35),(-1.05,-1.35),(-.55,1.35),(-.55,-1.35),(1.05,.35),(1.05,-.35)) for y in(-.35,.35)]));X(tri,OR)
+    def lathe(pts,c,t=(0,0,0),n=48):m=trimesh.creation.revolve(np.array(pts,float),sections=n);m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2,[1,0,0]));m.apply_translation(t);X(m,c)
+    r=np.linspace(0,1.05,14);z=.36*(r/1.05)**2;lathe([*zip(r,z),*zip(r[::-1],z[::-1]-.03),(0,0)],(232,232,228),(-.1,.62,0))
+    lathe([(0,0),(.32,0),(.22,.3),(0,.3)],(150,152,158),(-.1,.34,0));cyl(.15,.05,(222,222,220),(-.1,1.25,0),'y',24)
+    for k in range(3):
+        a=k*2.0944;q=np.array([np.cos(a),0,np.sin(a)]);m=trimesh.creation.cylinder(radius=.012,segment=[(-.1+q[0]*.62,.74,q[2]*.62),(-.1+q[0]*.1,1.24,q[2]*.1)],sections=8);X(m,(170,172,176))
+    cyl(.14,.42,(120,122,128),(1.2,0,0),'x',20);cyl(.21,1.1,FO,(1.95,0,0),'x',24)
+    for k in range(8):
+        a=k*np.pi/4;b=trimesh.creation.box((1.0,.2,.012));b.apply_translation((0,.29,0));b.apply_transform(trimesh.transformations.rotation_matrix(a,[1,0,0]));b.apply_translation((1.95,0,0));X(b,(70,73,80))
+    cyl(.13,.5,(60,62,68),(-1.25,.05,.55),'x',20);cyl(.1,.35,(205,205,205),(-1.2,-.05,-.3),'x',20);cyl(.16,.3,(48,50,56),(-.5,-.05,1.48),'z',20)
+    sort('newhorizons',3.3,30)
+    # la voiture de 2018 : 3,9 m de long, décapotable, un mannequin en combinaison au volant (forme très simplifiée, sans marque)
+    RO=(178,22,30);NR=(24,25,29);BC=(236,238,240);x=np.linspace(-1.96,1.96,49);top=np.interp(x,[-1.96,-1.7,-1.1,-.7,.55,.95,1.6,1.96],[.62,.80,.84,.80,.78,.74,.60,.40]);la=.92*(1-np.abs(x/2.02)**7)**.45*np.interp(x,[-2,-1.2,0,1.2,2],[.97,1,.95,.99,.88]);k=32;a=np.linspace(0,2*np.pi,k,endpoint=False);P=[]
+    for i in range(49):
+        c,z=np.cos(a),np.sin(a);y0,y1=.17,top[i];P.append(np.c_[np.full(k,x[i]),(y0+y1)/2+(y1-y0)/2*np.sign(z)*np.abs(z)**.55,la[i]*np.sign(c)*np.abs(c)**.4])
+    v=np.vstack(P+[[[x[0],.4,0]],[[x[-1],.3,0]]]);f=[]
+    for i in range(48):
+        for j in range(k):n=(j+1)%k;f+=[[i*k+j,(i+1)*k+j,(i+1)*k+n],[i*k+j,(i+1)*k+n,i*k+n]]
+    for j in range(k):n=(j+1)%k;f+=[[49*k,j,n],[49*k+1,48*k+n,48*k+j]]
+    X(trimesh.Trimesh(v,f),RO)
+    def bul(r,c,t):m=trimesh.creation.icosphere(subdivisions=3,radius=1);m.apply_scale(r);m.apply_translation(t);X(m,c)
+    def barre(p,q,r,c):X(trimesh.creation.cylinder(radius=r,segment=[p,q],sections=12),c)
+    bul((.62,.1,.68),NR,(-.12,.76,0))
+    for z in(-.36,.36):bul((.13,.36,.24),(58,58,62),(-.52,.86,z));bul((.16,.13,.13),NR,(-.6,1.1,z))
+    for e in(-1,1):barre((.72,.74,.7*e),(.3,1.12,.56*e),.022,NR);barre((1.55,.62,.62*e),(1.72,.56,.6*e),.07,(236,232,215));barre((.42,.86,.86*e),(.42,.92,1.0*e),.05,RO)
+    barre((.3,1.12,-.56),(.3,1.12,.56),.022,NR)
+    for px in(-1.2,1.18):
+        for e in(-1,1):cyl(.32,.24,NR,(px,.31,.82*e),'z',32);cyl(.21,.26,(150,152,156),(px,.31,.82*e),'z',24);cyl(.06,.28,NR,(px,.31,.82*e),'z',12)
+    m=trimesh.creation.torus(.16,.018,24,8);m.apply_transform(trimesh.transformations.rotation_matrix(1.2,[0,1,0]));m.apply_translation((.2,.9,.36));X(m,NR)
+    bul((.17,.27,.21),BC,(-.32,.92,.36));bul((.15,.165,.15),BC,(-.28,1.27,.36));bul((.1,.105,.115),(22,24,34),(-.205,1.275,.36))
+    for q in([(-.3,1.02,.2),(-.08,.86,.16)],[(-.08,.86,.16),(.17,.95,.27)],[(-.3,1.03,.53),(-.22,.93,.86)],[(-.22,.93,.86),(.14,.88,.88)]):barre(*q,.06,BC);bul((.062,)*3,BC,q[1])
+    sort('voiture',3.9,34)
