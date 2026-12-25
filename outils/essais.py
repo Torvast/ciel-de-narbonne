@@ -184,9 +184,22 @@ with sync_playwright() as p:
         titre = {'fr': 'Pluton et Charon de près', 'en': 'Pluto and Charon up close', 'es': 'Plutón y Caronte de cerca'}[l]
         verifie('Pluton et Charon à faire tourner', titre in q.inner_text('#corps') and q.locator('#corps .sources').count() == 1, l)
         lune = q.get_by_role('button', name='Caronte' if l == 'es' else 'Charon', exact=True)
-        if lune.count():  # sans 3D, les boutons de la vue n'y sont pas
+        q.evaluate("[...document.querySelectorAll('#corps .vue.tourne')].at(-2).scrollIntoView()")  # sans 3D, la vue et ses boutons se retirent en arrivant à l'écran
+        q.wait_for_timeout(1500)
+        if lune.count():
             lune.click()
             verifie('passage de Pluton à Charon', lune.get_attribute('aria-pressed') == 'true', l)
+        couple = {'fr': ('un couple', 'Plus près de Pluton'), 'en': ('a couple', 'Closer to Pluto'), 'es': ('una pareja', 'Más cerca de Plutón')}[l]
+        q.locator('#corps h3', has_text=couple[0]).evaluate('e=>e.scrollIntoView()')
+        q.wait_for_timeout(1500)
+        pres = q.get_by_role('button', name=couple[1], exact=True)
+        if pres.count():
+            verifie('le couple a ses trois noms', q.locator('#corps .etiq:visible').count() == 3, l)
+            pres.click()
+            verifie('plus près de Pluton', pres.get_attribute('aria-pressed') == 'true', l)
+        m = q.evaluate("RECITS['New Horizons']&&MODELES['New Horizons'].vues.at(-1)")
+        bary = m['a'] * m['m2'] / (m['m1'] + m['m2']) - m['r1']  # hauteur du point commun au-dessus du sol de Pluton
+        verifie('le point commun est dans le vide', 900 < bary < 1000, str(bary))
         for carte in ('pluton', 'charon'):
             dim = q.evaluate("n=>new Promise(f=>{const i=new Image;i.onload=()=>f([i.width,i.height]);i.onerror=()=>f([0,0]);i.src='images/carte-'+n+'.webp'})", carte)
             verifie('carte à enrouler sur le globe', dim[0] == 2 * dim[1] and dim[0] in (1024, 2048) and f'| `carte-{carte}.webp` |' in (ICI / 'LICENCES-TIERCES.md').read_text('utf-8'), f'{carte} {dim}')
@@ -227,6 +240,48 @@ with sync_playwright() as p:
     c, q = ouvre('#narbonne-2026-08-12-2300')
     clic(q, '#more')
     verifie('pas de neige en août', not q.evaluate(TOMBE) and not q.evaluate(BLANC) and not q.locator('#nei').is_visible())
+    c.close()
+
+    # la date du jour : à toute heure, page rouverte ou laissée ouverte
+    def heure(j, h, m=0):
+        return datetime.datetime(2026, 12, j, h, m, tzinfo=datetime.timezone(datetime.timedelta(hours=1)))  # heure de Paris, en hiver
+    def visite(q):
+        clic(q, '#guide')
+        q.wait_for_selector('#hist .etapes2')
+        r = q.inner_text('#ht'), [int(x[:2]) for x in q.locator('.etapes2 button>span:first-child').all_inner_texts()]
+        q.keyboard.press('Escape')
+        return r
+    for j, h, m, nuit, tour in ((25, 0, 30, '2026-12-24', '24 au 25'), (25, 7, 30, '2026-12-24', '25 au 26'), (25, 9, 0, '2026-12-25', '25 au 26'), (25, 13, 0, '2026-12-25', '25 au 26'), (25, 23, 30, '2026-12-25', '25 au 26')):
+        c, q = ouvre('?lang=fr', avant=lambda q: q.clock.install(time=heure(j, h, m)))
+        verifie('nuit du jour', q.input_value('#date') == nuit and f' {j} décembre' in q.inner_text('#clock'), f'{j} {h}:{m} ' + q.input_value('#date') + ' ' + q.inner_text('#clock'))
+        titre, L = visite(q)
+        verifie('la visite est celle du jour', tour in titre and len(L) >= 3, f'{j} {h}:{m} {titre} {L}')
+        if h == 0:
+            verifie('la visite part de l’heure qu’il est', all(x < 8 for x in L), str(L))
+        c.close()
+    for l, tour in (('fr', 'nuit du 25 au 26 décembre'), ('en', '25 to 26 December'), ('es', '25 al 26 de diciembre')):
+        # ouverte le soir du 24, retrouvée le 25 à 9 h 22 : elle suit ; sur une date choisie, elle n'y touche pas
+        c, q = ouvre('?lang=' + l, avant=lambda q: q.clock.install(time=heure(24, 22)))
+        verifie('veille au soir', q.input_value('#date') == '2026-12-24', l)
+        clic(q, '#guide')
+        q.wait_for_selector('#hist .etapes2')
+        clic(q, '#corps .acts button')
+        q.evaluate("()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}")
+        q.clock.set_system_time(heure(25, 9, 22))
+        q.evaluate("()=>{Object.defineProperty(document,'hidden',{value:false,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}")
+        q.clock.run_for(3000)
+        verifie('au retour, la page passe au jour', q.input_value('#date') == '2026-12-25' and '25' in q.inner_text('#clock'), l + ' ' + q.inner_text('#clock'))
+        verifie('au retour, la visite aussi', tour in visite(q)[0], l)
+        clic(q, '#prev')
+        q.clock.set_system_time(heure(26, 9, 22))
+        q.clock.run_for(45000)
+        verifie('une date choisie reste', q.input_value('#date') == '2026-12-24', l + ' ' + q.input_value('#date'))
+        verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' date')
+        c.close()
+    c, q = ouvre('', avant=lambda q: q.clock.install(time=heure(25, 7, 50)))  # laissée à l'écran toute la nuit, sans y toucher
+    q.clock.set_system_time(heure(25, 8, 40))
+    q.clock.run_for(45000)
+    verifie('page laissée ouverte', q.input_value('#date') == '2026-12-25', q.input_value('#date'))
     c.close()
 
     # planètes au plus beau, T Coronae Borealis au calme et annoncée, et le carnet

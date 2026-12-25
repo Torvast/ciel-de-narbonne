@@ -16,6 +16,8 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en tres días, del 23 al 25 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Plutón y Caronte, una pareja**: los dos mundos a su tamaño y a su distancia reales, girando alrededor de su punto común, en el vacío que los separa. Su posición se calcula a partir de las masas, según la [ficha de la NASA](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html).
+- **Siempre la noche correcta**: una página que se deja abierta pasa sola al día siguiente, la visita guiada empieza a la hora que es y cada noche lleva sus dos fechas («noche del 25 al 26»).
 - **Plutón y Caronte, para girar con el dedo**: los mismos mapas en dos globos en tres dimensiones, desde el corazón de Plutón hasta la cara que la sonda solo vio de lejos. La parte que quedó en la noche se deja lisa y oscura, sin relieve inventado.
 - **Plutón y Caronte, por fin**: el mapa hecho con las imágenes de New Horizons, que el USGS clasifica como dominio público, puesto sobre un globo. Y la Pioneer 11 de verdad: la sonda antes de partir, su despegue, y Júpiter y Saturno tal como los fotografió. Mapas: NASA/Johns Hopkins APL/SwRI/LPI, [USGS](https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m).
 - **Todos los relatos releídos juntos**: contradicciones corregidas (la distancia de Deneb y de la estrella polar, la forma de Altair, las lunas de Saturno...), y ninguna ficha se apoya ya en una sola fuente. Las distancias de las estrellas con nombre también se han comparado con un catálogo basado en Hipparcos.
@@ -74,7 +76,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Buscar una ciudad o un astro por su nombre, también los nombres corrientes («el Carro», «lucero del alba», «las Tres Marías»).
 - Apuntar al cielo con el móvil, elegir la luz de las ciudades, resaltar el zodiaco o pasar al modo rojo, que cuida la visión nocturna.
 - Localizar eclipses, lunas llenas, estrellas fugaces y planetas juntos, y seguir un eclipse de Sol visto desde el lugar elegido.
-- Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 109 vistas en tres dimensiones y sonidos calculados.
+- Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 110 vistas en tres dimensiones y sonidos calculados.
 - Añadir una cita a tu calendario (un paso de la estación, un eclipse, un despegue), con un enlace que vuelve a abrir la página en el momento justo, o suscribirte a todos los despegues: `https://torvast.github.io/ciel-de-narbonne/decollages.ics`.
 - Compartir el cielo que ves: historia (1080 × 1920), publicación (1080 × 1350), cuadrado (1080 × 1080) u horizontal (1600 × 900), con el lugar, la fecha, la hora y la noche en una frase. En el móvil, la imagen va a la aplicación que elijas.
 

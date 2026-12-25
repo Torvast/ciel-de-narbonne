@@ -16,6 +16,8 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 Everything was made in three days, from 23 to 25 December 2026. Most recent first:
 
+- **Pluto and Charon, a couple**: the two worlds at their true size and true distance, going round their shared point, in the empty space between them. Its position is computed from their masses.
+- **Always the right night**: a page left open moves on to the next day by itself, the guided tour starts from the current time, and each night carries both its dates (“night of 25 to 26”).
 - **Pluto and Charon to turn with a finger**: the same maps on two three-dimensional globes, from the heart of Pluto to the side the probe only saw from afar. The part that stayed in the night is left plain and dark, with no invented terrain.
 - **Pluto and Charon at last**: the map made from New Horizons' pictures, which the USGS places in the public domain, laid on a globe. And the real Pioneer 11: the probe before it left, its launch, then Jupiter and Saturn as it photographed them.
 - **All the stories reread together**: contradictions corrected (the distance of Deneb and Polaris, the shape of Altair, Saturn's moons...), and no page rests on a single source any more. The distances of the named stars were also compared with a catalogue drawn from Hipparcos.
@@ -95,7 +97,7 @@ And in the "More" panel:
 - Open the story of each one, with real photos from NASA and European telescopes (ESO) where they exist, and a four-step animation of what happens there.
 - Open the same kind of page for the Sun, the Moon, the seven other planets and the 45 named stars.
 - See the Moon and planets as a telescope would show them at the time displayed: real face, real phase, Saturn's rings and Jupiter's moons in place.
-- Turn 109 three-dimensional views: stations, spacecraft and probes, planets and moons from spacecraft maps, nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit, the eclipses of Algol, stars flattened by their spin.
+- Turn 110 three-dimensional views: stations, spacecraft and probes, planets and moons from spacecraft maps, nebulae rebuilt from their photo, stars at their true temperature, computed pairs of stars and black holes, the star S2 on its real orbit, the eclipses of Algol, stars flattened by their spin.
 - Listen to these objects: the real beat of the Crab pulsar, the brightness curve of the explosions, the note of a star, Jupiter's four moons an octave apart, a photo swept from left to right.
 - Relive six stellar explosions, on their date: T Coronae Borealis in 1866 and 1946, the novae of 1901, 1918 and 1975, and the supernova of 1987, seen from Réunion. And a seventh, imaginary one: Betelgeuse.
 - Watch shooting stars go by, at the pace of the chosen night.
@@ -156,7 +158,7 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | Saturn in 3D | Brightness of the rings and bands measured on Cassini photos, opacity of the rings approximate. No small clouds: no free, real map exists |
 | Venus, Uranus and Neptune in 3D | Realistic colour, invented cloud pattern |
 | Named stars in 3D | Measured temperatures, sizes, flattening and orbits, taken from the English Wikipedia articles, which cite the studies. Invented surfaces. For Deneb and Polaris, the distance comes from studies of 2026 and 2024. The sizes of Deneb, Hadar and Alpheratz are worked out from their brightness |
-| Pluto and Charon, pictures and 3D | USGS maps made from New Horizons' pictures, in black and white. The globe is computed for this page. The side seen from afar is blurred; what the probe did not see stays black in the pictures, plain and dark in 3D. Both globes are drawn at the same size, although Charon is half as wide |
+| Pluto and Charon, pictures and 3D | USGS maps made from New Horizons' pictures, in black and white. The globe is computed for this page. The side seen from afar is blurred; what the probe did not see stays black in the pictures, plain and dark in 3D. Both globes are drawn at the same size, although Charon is half as wide. The view of the couple is to scale: sizes, masses and distance from the [NASA fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html), orbit taken as circular, light chosen |
 | Eclipses of Algol | Worked out from sizes and temperatures: magnitude 3.3 at the deepest, against 3.4 observed |
 | Orbit of S2 | Worked out from the GRAVITY collaboration's measurements |
 | Sounds | Computed from measurements, often raised by several octaves, and the page says by how many. The noise of the explosions is invented: space is silent |
