@@ -86,10 +86,13 @@ sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), arrondies
 ## Photos
 
 Les images du dossier `images/` ne sont pas sous la licence MIT du projet. Elles ont été réduites et converties
-en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs photos de stations et de fusées. Les deux images du Soleil ont été développées à partir de mesures brutes. Rien d'autre n'a été modifié.
+en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs photos de stations, de fusées et de sondes. Les deux images du Soleil ont été développées à partir de mesures brutes. Rien d'autre n'a été modifié.
 
 - **NASA** : images diffusées par la NASA, en général libres de droits aux États-Unis et utilisables à des fins
   d'information, avec mention de la source ([règles d'usage](https://www.nasa.gov/nasa-brand-center/images-and-media/)).
+  Celles du JPL peuvent servir à tout usage sans autorisation, avec mention de la source ([règles du JPL](https://www.jpl.nasa.gov/jpl-image-use-policy/)).
+- **Films des sondes** (`film-*.mp4`, `film-*.webm` et leur image d'attente `.webp`) : extraits de films de la NASA et du JPL, raccourcis, recadrés, réduits.
+  Le son est retiré : une musique ou une voix peut appartenir à quelqu'un d'autre. Le contenu du disque doré (musiques, photos) n'est pas repris non plus.
 - **CC BY 4.0** : images diffusées par l'ESO sous
   [licence Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
   ([règles d'usage](https://www.eso.org/public/outreach/copyright/)), et trois photos d'autres auteurs, nommés dans le tableau.
@@ -105,7 +108,8 @@ en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs
 - **ISRO** : images de l'agence spatiale indienne, reproductibles gratuitement avec mention de la source
   ([règles d'usage](https://www.isro.gov.in/Copyright_Policy.html)).
 
-Aucune personne reconnaissable ne figure sur les photos de stations et de fusées. Les photos de presse de SpaceX (licence non commerciale
+Aucune personne reconnaissable ne figure sur les photos de stations, de fusées et de sondes. Les images de Pluton et d'Arrokoth prises par New Horizons ne sont pas utilisées : l'université
+Johns Hopkins, qui mène la mission, les réserve à un usage [non commercial](https://pluto.jhuapl.edu/Galleries/Usage-Policy.php). La fiche montre donc le départ, filmé et photographié par la NASA. La photo de la voiture de 2018 fait partie de celles que SpaceX a versées dans le domaine public (CC0). Ses photos de presse actuelles (licence non commerciale
 depuis 2019), de l'ESA (licence propre) et de l'agence spatiale chinoise ne sont pas utilisées.
 
 Ni la NASA, ni l'ESA, ni la CSA, ni l'ISRO, ni l'ESO, ni le NOIRLab, ni le Metropolitan Museum, ni la collaboration Event Horizon Telescope n'ont participé au projet,
@@ -176,6 +180,21 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `oao-2.webp` | NASA | NASA | <https://commons.wikimedia.org/wiki/File:Orbiting_Astronomical_Observatory_2.jpg> |
 | `terra-neige.webp` | NASA/Jeff Schmaltz, MODIS Rapid Response Team | NASA | <https://earthobservatory.nasa.gov/images/42237/snow-across-great-britain> |
 | `encke.webp` | NASA/JPL-Caltech/M. Kelley (Univ. of Minnesota) | NASA | <https://images.nasa.gov/details/PIA07222> |
+| `voyager-disque.webp` | NASA/JPL-Caltech | NASA | <https://images.nasa.gov/details/PIA14113> |
+| `voyager-io.webp` | NASA/JPL | NASA | <https://images.nasa.gov/details/PIA01971> |
+| `voyager-point-bleu.webp` | NASA/JPL-Caltech | NASA | <https://images.nasa.gov/details/PIA23645> |
+| `film-voyager-depart.mp4`, `.webm` et `.webp` | NASA/JPL-Caltech | NASA | <https://commons.wikimedia.org/wiki/File:JPL-19770905-VOYAGEf-0001-AVC2002151_Voyager_1_Launches.webm> |
+| `film-voyager-disque.mp4`, `.webm` et `.webp` | NASA/JPL-Caltech | NASA | <https://commons.wikimedia.org/wiki/File:JPL-19770905-VOYAGEf-0001-AVC2002151_Voyager_1_Launches.webm> |
+| `film-voyager-jupiter.mp4`, `.webm` et `.webp` | NASA/JPL-Caltech | NASA | <https://commons.wikimedia.org/wiki/File:JPL-19790305-VOYAGEf-0001-AVC2002151_Voyager_1_Flies_by_Jupiter.webm> |
+| `voyager-triton.webp` | NASA/JPL/USGS | NASA | <https://images.nasa.gov/details/PIA00317> |
+| `film-voyager-miranda.mp4`, `.webm` et `.webp` | NASA/JPL-Caltech | NASA | <https://commons.wikimedia.org/wiki/File:JPL-19860124-VOYAGEf-0001-AVC2002151_First_Spacecraft_at_Uranus.webm> |
+| `film-voyager-neptune.mp4`, `.webm` et `.webp` | NASA/JPL-Caltech | NASA | <https://commons.wikimedia.org/wiki/File:JPL-19890825-VOYAGEf-0001-AVC2002151_First_Spacecraft_at_Neptune.webm> |
+| `pioneer-jupiter.webp` | NASA Ames | NASA | <https://images.nasa.gov/details/ARC-1973-AC73-9341> |
+| `pioneer-plaque.webp` | NASA Ames | NASA | <https://images.nasa.gov/details/ARC-1972-AC72-1338> |
+| `pioneer-prete.webp` | NASA Ames | NASA | <https://images.nasa.gov/details/ARC-1972-AC72-2135> |
+| `newhorizons-depart.webp` | NASA/KSC | NASA | <https://images.nasa.gov/details/KSC-06pd0100> |
+| `film-newhorizons-depart.mp4`, `.webm` et `.webp` | NASA/KSC | NASA | <https://images.nasa.gov/details/ksc_011906_nh_launch> |
+| `voiture-terre.webp` | SpaceX | CC0 | <https://commons.wikimedia.org/wiki/File:Elon_Musk%27s_Tesla_Roadster_(40143096241).jpg> |
 | `lever-de-terre.webp` | NASA/Bill Anders | NASA | <https://images.nasa.gov/details/as08-14-2383> |
 | `carte-lune.webp` | NASA/GSFC Scientific Visualization Studio, sonde LRO | NASA | <https://svs.gsfc.nasa.gov/4720> |
 | `carte-mercure.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | NASA | <https://images.nasa.gov/details/PIA16298> |

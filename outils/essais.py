@@ -167,6 +167,17 @@ with sync_playwright() as p:
         q.locator('#corps .acts button').nth(1).click()
         verifie('fiche de Voyager 1', bonjour in q.inner_text('#corps') and q.locator('#corps .sources').count() == 1 and q.locator('#corps .tourne').count() == 1, l)
         verifie('panneau dans l’écran', q.evaluate("document.getElementById('hist').scrollWidth<=document.getElementById('hist').clientWidth+1"), l)
+        q.wait_for_function("[...document.querySelectorAll('#corps figure img')].every(i=>i.complete&&i.naturalWidth)", timeout=20000)
+        verifie('films prêts, rien de chargé d’avance', q.evaluate("[...document.querySelectorAll('#corps video')].map(v=>v.readyState+v.preload+v.muted+v.playsInline).join()") == ','.join(['0nonetruetrue'] * 3), l)
+        if l == 'fr':
+            q.evaluate("document.querySelector('#corps video').play()")
+            q.wait_for_function("document.querySelector('#corps video').videoWidth===640", timeout=20000)
+            verifie('le film joue', q.evaluate("!document.querySelector('#corps video').paused"))
+            M = q.evaluate("voyageurs.LISTE.flatMap(id=>[...RECITS[id].photos.map(p=>[p[0],p[1],p[2],p[3],p[4],p[5],'webp']),...(RECITS[id].films||[]).flatMap(p=>['webp','webm','mp4'].map(x=>[p[0],p[1],p[2],p[3],p[4],p[5],x]))])")
+            licences = (ICI / 'LICENCES-TIERCES.md').read_text('utf-8')
+            for nom, _, _, credit, page, cle, x in M:
+                ligne = next((k for k in licences.split('\n') if k.startswith(f'| `{nom}.')), '')
+                verifie('média de sonde présent, crédité, sous licence libre', (ICI / f'images/{nom}.{x}').exists() and credit in ligne and page in ligne and cle in ('nasa', 'nasaFilm', 'cc0'), f'{nom}.{x} {ligne}')
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' sondes')
         c.close()
     for s, mot in (('?lang=fr&voir=Voyager%202#narbonne-2026-12-25-0100', 'La Réunion'), ('?lang=fr&voir=Roadster#narbonne-2040-01-10-2200', 'La voiture'), ('?lang=fr&voir=Pioneer%2010#narbonne-1950-01-10-2200', 'milliards de kilomètres')):

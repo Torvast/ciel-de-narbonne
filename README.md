@@ -17,6 +17,7 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 Tout a été fait en trois jours, du 23 au 25 décembre 2026. Du plus récent au plus ancien :
 
 - **Les sondes lointaines** : Voyager 1 et 2, Pioneer 10 et 11 et New Horizons à leur vraie place dans le ciel, plus la voiture lancée en 2018. Leur distance défile en direct, avec le jour et l'heure où un bonjour les atteindrait, une vue de haut à l'échelle et un modèle à faire tourner. Bouton « Sondes lointaines » du panneau « Plus ».
+- **Images et petits films des sondes** : le disque doré et sa pose, le volcan de Io, le point bleu pâle, les nuages de Jupiter en mouvement, un vol au-dessus de Miranda, le départ de New Horizons, la voiture devant la Terre. Tous libres, crédités, muets, gardés sur ce site.
 - **44 récits d'étoiles revus** : ils ne reposaient que sur Wikipédia. Ils ont été comparés aux portraits d'étoiles de Jim Kaler (université de l'Illinois), à des articles scientifiques et à des pages de la NASA ou de l'ESO, puis corrigés et étoffés. Les fiches des sondes gagnent les volcans de Io, le point bleu pâle, les geysers de Triton et le tableau de bord de la voiture.
 - **Un calendrier mieux sourcé** : 25 dates de « Ce jour-là dans l'espace » ne reposaient que sur Wikipédia. Elles ont été comparées à des pages de la NASA, de l'ESA, des agences japonaise, indienne et chinoise, du CNRS ou à des articles scientifiques, puis corrigées et étoffées.
 - **Les constellations au fil des siècles** : pour chacune des 88, une photo réelle de son coin de ciel, ce qu'y voyaient les Babyloniens, les Arabes ou les navigateurs, et ses étoiles à écouter une à une. Pour la plupart, la gravure de 1690 se pose sur la photo ; pour 44, une page d'un manuscrit iranien du XVe siècle.
@@ -115,7 +116,7 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi. Les sondes lointaines n'y changent rien : leur position est calculée sur ton appareil, et la NASA n'est jamais contactée.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site : les photos et les petits films des sondes sont gardés avec elle, et un film ne se charge que si tu le lances. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi. Les sondes lointaines n'y changent rien : leur position est calculée sur ton appareil, et la NASA n'est jamais contactée.
 
 Le carnet « Je l'ai vu » est écrit dans ton navigateur et n'en sort que si tu enregistres une copie. Avec « Ma position », il note l'astre et la nuit, mais pas l'endroit.
 
@@ -143,7 +144,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Nuits d'étoiles filantes | Calculées d'après la longitude du Soleil, valeurs du [calendrier 2027 de l'IMO](https://imo.net/files/meteor-shower/cal2027.pdf) |
 | Vies d'étoiles | Position exacte, symbole inventé : la plupart sont invisibles à l'œil nu, et la page le dit. Distances approximatives |
 | Explosions passées | Dates et éclat maximal réels, déclin simplifié |
-| Photos | Réelles, sauf trois vues d'artiste, signalées sous l'image. Les couleurs traduisent souvent une lumière que l'œil ne voit pas |
+| Photos | Réelles, sauf trois vues d'artiste et un montage, signalés sous l'image. Les couleurs traduisent souvent une lumière que l'œil ne voit pas |
 | Animations | Simplifiées : ni les tailles ni les durées ne sont à l'échelle |
 | Nébuleuses en 3D | Couleurs et contours de la vraie photo. La profondeur suit une forme publiée quand elle existe (Lyre, Hélice, Crabe, Persée), sinon une forme supposée. Orion, l'Aigle et la Carène : relief seulement estimé, donc rotation limitée |
 | Étoiles en 3D | Couleur tirée de la température mesurée, un peu renforcée ; durée du tour mesurée pour les naines rouges. Taches et bulles inventées |
@@ -227,7 +228,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `epoques.js` : leur passé, trois langues ensemble, et la liste de leurs images ; lu seulement à l'ouverture d'une fiche de constellation
 - `guide.js` : les astres de la visite guidée et leurs conseils
 - `eclipses.js` : les éclipses de Soleil vues d'un lieu, et la fiche du Soleil
-- `images/` : les photos, réduites, et les cartes des planètes (`carte-*.webp`)
+- `images/` : les photos, réduites, les petits films des sondes (`film-*`) et les cartes des planètes (`carte-*.webp`)
 - `etoiles.json` : une étoile par ligne, `[ascension droite, déclinaison, magnitude, indice de couleur, nom]`, en degrés J2000
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19
@@ -270,6 +271,6 @@ Les enregistrements signés `github-actions[bot]` sont ceux du robot qui rafraî
 - Nuages : calculés d'après le [Global Forecast System de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), données d'utilisation libre. La NOAA ne cautionne pas ce projet
 - Aurores : indice Kp prévu par le [centre de météo de l'espace de la NOAA](https://www.swpc.noaa.gov/), domaine public ; champ magnétique d'après le modèle [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field), calculé avec [ppigrf](https://github.com/IAGA-VMOD/ppigrf), licence MIT
 - Comète : éléments orbitaux de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), formule d'éclat de la [British Astronomical Association](https://britastro.org/)
-- Sondes lointaines : positions de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA) ; modèles de Voyager et de Pioneer : [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources)
+- Sondes lointaines : positions de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA) ; modèles de Voyager et de Pioneer : [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources) ; photos et films : NASA, JPL-Caltech, Ames et centre Kennedy ; photo de la voiture : SpaceX, CC0. Les images de Pluton prises par New Horizons sont réservées à un usage non commercial : la page n'en montre pas, elle donne un lien
 - Satellites : orbites de [CelesTrak](https://celestrak.org/) (T.S. Kelso), calcul par [satellite.js](https://github.com/shashwatak/satellite-js), licence MIT
 - Polices : Alegreya et Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), licence OFL 1.1, reproduite dans [polices/](polices/)

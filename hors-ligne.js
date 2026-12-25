@@ -9,6 +9,8 @@ self.addEventListener('install', e => e.waitUntil(caches.open(COPIE).then(c => c
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('fetch', e => {
+  // les films vont droit au réseau : le navigateur les demande par morceaux, et la copie locale ne garde que des fichiers entiers
+  if (e.request.destination === 'video' || e.request.headers.has('range')) return;
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith((async () => {
     const copie = await caches.open(COPIE);

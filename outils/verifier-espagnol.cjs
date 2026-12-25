@@ -13,9 +13,9 @@ const fouille = o => { // objets { fr, en }, { tfr, ten } et paires [français, 
   if (Array.isArray(o) && o.length === 2 && o.every(x => Array.isArray(x) && x.every(t => typeof t === 'string')) && !paire(o[0])) return o[1].forEach((t, i) => note(o[0][i], t));
   if (typeof o.fr === 'string') note(o.fr, o.en); if (typeof o.tfr === 'string') note(o.tfr, o.ten);
   if (Array.isArray(o.fr) && Array.isArray(o.en)) o.en.forEach((t, i) => note(o.fr[i], t));
-  for (const p of o.photos || []) if (Array.isArray(p)) note(p[6], p[7]);
+  for (const p of [...o.photos || [], ...o.films || []]) if (Array.isArray(p)) note(p[6], p[7]);
   if (Array.isArray(o.source) && o.source[2]) note(o.source[0], o.source[2]);
-  for (const k in o) if (!['photos', 'fr', 'en', 'source', 'video'].includes(k)) fouille(o[k]);
+  for (const k in o) if (!['photos', 'films', 'fr', 'en', 'source', 'video'].includes(k)) fouille(o[k]);
 };
 for (const o of [MERVEILLES, RECITS, MODELES, HISTOIRE]) fouille(o);
 for (const id in PHOTOS) for (const p of PHOTOS[id]) note(p[6], p[7]);

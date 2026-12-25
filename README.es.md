@@ -17,6 +17,7 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 Todo se hizo en tres días, del 23 al 25 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
 - **Las sondas lejanas**: Voyager 1 y 2, Pioneer 10 y 11 y New Horizons en su verdadero lugar en el cielo, más el coche lanzado en 2018. Su distancia avanza en directo, con el día y la hora en que les llegaría un saludo, una vista desde arriba a escala y un modelo que se puede girar. Botón «Sondas lejanas» del panel «Más». Posiciones: JPL Horizons (NASA). Modelos de Voyager y Pioneer: NASA 3D Resources.
+- **Imágenes y pequeñas películas de las sondas**: el disco dorado y su montaje, el volcán de Ío, el punto azul pálido, las nubes de Júpiter en movimiento, un vuelo sobre Miranda, la partida de New Horizons, el coche delante de la Tierra. Todas libres, con su autor, mudas y guardadas en este sitio. Las imágenes de Plutón de New Horizons, reservadas a un uso no comercial, no se incluyen: la página da un enlace.
 - **44 relatos de estrellas revisados**: solo se apoyaban en Wikipedia. Se han comparado con los retratos de estrellas de Jim Kaler (Universidad de Illinois), con artículos científicos y con páginas de la NASA o de la ESO, y se han corregido y ampliado. Las fichas de las sondas ganan los volcanes de Ío, el punto azul pálido, los géiseres de Tritón y el salpicadero del coche.
 - **Un calendario con mejores fuentes**: 25 fechas de «Tal día como hoy en el espacio» solo se apoyaban en Wikipedia. Se han comparado con páginas de la NASA, la ESA, las agencias japonesa, india y china, el CNRS o artículos científicos, y se han corregido y ampliado.
 - **Las constelaciones a lo largo de los siglos**: para cada una de las 88, una foto real de su rincón de cielo, lo que veían allí los babilonios, los árabes o los navegantes, y sus estrellas para escucharlas una a una. En la mayoría, el grabado de 1690 se posa sobre la foto; en 44, una página de un manuscrito iraní del siglo XV. Fotos: Eckhard Slawik, NOIRLab/NSF/AURA, M. Zamani, CC BY 4.0. Manuscrito: The Metropolitan Museum of Art, CC0.
@@ -85,7 +86,7 @@ Después de una primera visita, también funciona sin conexión. Se puede instal
 
 ## Privacidad
 
-Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio. Tampoco las nubes ni las auroras: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas. «¿Un error, una idea?» prepara un mensaje con el cielo mostrado, la versión, el navegador y el tamaño de la pantalla: lo relees, y nada se envía sin ti. Las sondas lejanas no cambian nada: su posición se calcula en tu dispositivo, y nunca se contacta con la NASA.
+Ninguna cuenta, ningún rastreador. Si das tu ubicación, se redondea a una décima de grado y se queda en tu navegador. La página no carga nada de otro sitio: las fotos y las pequeñas películas de las sondas se guardan con ella, y una película solo se carga si la pones en marcha. Tampoco las nubes ni las auroras: un robot las prepara de antemano para todas las ciudades. El archivo de calendario se crea en tu navegador; el botón «Google Calendar» pasa el evento a Google, con el nombre de la ciudad, solo cuando lo tocas. «¿Un error, una idea?» prepara un mensaje con el cielo mostrado, la versión, el navegador y el tamaño de la pantalla: lo relees, y nada se envía sin ti. Las sondas lejanas no cambian nada: su posición se calcula en tu dispositivo, y nunca se contacta con la NASA.
 
 Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que elijas una aplicación, no se carga ningún módulo de redes sociales y tu ubicación exacta no aparece: en el enlace solo va la ciudad más cercana.
 
@@ -104,7 +105,7 @@ Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que 
 | Trenes de satélites | Órbitas consultadas dos veces al día. Los satélites van subiendo: pasados cuatro días, la página deja de mostrarlos |
 | Todos los satélites de las grandes redes | Posiciones aproximadas, consultadas una vez al día |
 | Despegues | Calendario de [Launch Library 2](https://thespacedevs.com/llapi). Las fechas cambian a menudo |
-| Fotos | Reales, salvo tres ilustraciones, señaladas bajo la imagen |
+| Fotos | Reales, salvo tres ilustraciones y un montaje, señalados bajo la imagen |
 | Vistas en 3D y sonidos | Calculados a partir de mediciones publicadas; las superficies de las estrellas son inventadas. Cada ficha dice qué es real |
 | Paisaje | Inventado, salvo las montañas con nombre de Granada, Chamonix, Pau, Grenoble, Perpiñán y Reunión |
 | Tiempo meteorológico | No se tiene en cuenta |
