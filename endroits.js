@@ -12,6 +12,11 @@ const ile = (la, lo) => ILES.findIndex(b => la >= b[0] && la <= b[1] && lo >= b[
 const km = (a, b, c, d) => 12742 * Math.asin(Math.sqrt(Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2));
 const cap = (a, b, c, d) => (Math.atan2(Math.sin((d - b) * rad) * Math.cos(c * rad), Math.cos(a * rad) * Math.sin(c * rad) - Math.sin(a * rad) * Math.cos(c * rad) * Math.cos((d - b) * rad)) / rad + 360) % 360;
 let attente = null;
+// des observatoires d'amateurs qui reçoivent du public : seulement ceux dont l'adresse et les séances sont confirmées par deux sources (mairie, association, Association française d'astronomie)
+const CLUBS = [
+  // vérifié le 25 décembre 2026 : ville de Narbonne, AFA, et carte de l'IGN pour la position
+  { la: 43.148, lo: 2.9709, nom: 'Observatoire Jacques Cazenove', lieu: 'Narbonne, domaine de Montplaisir', qui: "Association narbonnaise d'astronomie populaire", page: 'https://www.narbonne.fr/association-narbonnaise-astronomie-populaire-anap-jacques-cazenove-observatoire-narbonne' }
+];
 const API = window.endroits = {
   liste: null,
   charge: (v = '') => attente ||= fetch('endroits.txt' + v, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(r.status); return r.text() }).then(t => {
@@ -24,6 +29,8 @@ const API = window.endroits = {
   }).catch(e => { attente = null; throw e }),
   // 0 très sombre, 1 sombre, 2 assez sombre, 3 encore éclairé. Repères : le pic du Midi vaut 4, le mont Aigoual 6, le centre de Narbonne 185, Paris 612
   niveau: e => e.lum < 8 ? 0 : e.lum < 25 ? 1 : e.lum < 70 ? 2 : 3,
+  // les observatoires d'amateurs à moins de 25 km
+  clubs: p => CLUBS.map(c => ({ ...c, km: km(p.la, p.lo, c.la, c.lo) })).filter(c => c.km < 25),
   // trois endroits au plus, et jusqu'à deux conseillés par quelqu'un du coin à moins de 15 km : le meilleur tout près, un bon compromis, le plus sombre à une heure de route environ ; du plus proche au plus loin
   pres(p) {
     const ici = ile(p.la, p.lo), O = [];
