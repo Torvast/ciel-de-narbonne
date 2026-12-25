@@ -73,6 +73,7 @@ ROBOTS = {  # fichier : nom, heures sans réussite avant de le relancer, heures 
     'gardien.yml': ('Gardien des données', 8, 26),
     'essais.yml': ("Banc d'essai", 9 * 24, 9 * 24),
     'communes.yml': ('Villes et communes', 9 * 24, 9 * 24),
+    'lisezmoi.yml': ('README et crédits', 9 * 24, 9 * 24),
 }
 
 

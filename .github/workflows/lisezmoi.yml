@@ -1,0 +1,37 @@
+# Les README et les crédits suivent-ils la page ? Contrôle à chaque modification, et une fois par semaine car les robots changent aussi les données.
+name: README et crédits
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1' # le lundi, heure UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Recompter et comparer
+        run: node outils/verifier-lisezmoi.cjs
+  prevenir: # un écart : un ticket et un courriel ; tout va bien : le ticket se referme
+    needs: comparer
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write # pour le ticket
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prévenir en cas d'écart
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.comparer.result }}
+        run: python3 outils/alerte.py lisezmoi.yml

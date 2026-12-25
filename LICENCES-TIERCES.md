@@ -85,7 +85,7 @@ sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), arrondies
 
 ## Photos
 
-Les images du dossier `images/` ne sont pas sous la licence MIT du projet. Elles ont été réduites et converties
+Les images du dossier `images/` ne sont pas sous la licence MIT du projet, sauf les quelques lignes marquées MIT, faites pour cette page. Elles ont été réduites et converties
 en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs photos de stations, de fusées et de sondes. Les deux images du Soleil ont été développées à partir de mesures brutes. Rien d'autre n'a été modifié.
 
 - **NASA** : images diffusées par la NASA, en général libres de droits aux États-Unis et utilisables à des fins
@@ -225,6 +225,13 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `apollosoyouz.bin` | NASA, modèle « Apollo Soyuz », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 | `voyager.bin` | NASA, modèle « Voyager Probe (A) », allégé et recoloré ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 | `pioneer.bin` | NASA, modèle « Pioneer 10 », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
+| `tiangong.bin` | Maquette simplifiée construite pour cette page (station Tiangong) | MIT | `outils/generer-modeles.py` |
+| `spoutnik.bin` | Maquette simplifiée construite pour cette page (Spoutnik 1) | MIT | `outils/generer-modeles-histoire.py` |
+| `saliout.bin` | Maquette simplifiée construite pour cette page (Saliout 1) | MIT | `outils/generer-modeles-histoire.py` |
+| `falcon.bin` | Maquette simplifiée construite pour cette page (étage de Falcon 9) | MIT | `outils/generer-modeles-histoire.py` |
+| `newhorizons.bin` | Maquette simplifiée construite pour cette page (New Horizons) | MIT | `outils/generer-modeles-histoire.py` |
+| `voiture.bin` | Maquette simplifiée construite pour cette page (voiture de 2018, sans marque) | MIT | `outils/generer-modeles-histoire.py` |
+| `partage.webp` | Captures de la page elle-même, Lune : NASA, sonde LRO | MIT, et NASA pour la Lune | la page |
 
 ## Données
 
