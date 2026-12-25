@@ -204,7 +204,7 @@ window.TEXTES = {
 
     // Soleil et éclipses
     sorteSoleil: 'Notre étoile', soleilPhoto: 'La vue plus bas est calculée. Des liens vers les vraies images du jour se trouvent en bas de cette fiche.',
-    soleilRayon: 'Rayon : 109 fois celui de la Terre. Elle y entrerait 1,3 million de fois.', soleilChaud: 'Environ 5 500 °C en surface, et près de 16 millions de degrés au centre.', soleilTour: 'Il tourne sur lui-même en 25 jours environ, plus lentement près des pôles.',
+    soleilRayon: 'Rayon : 109 fois celui de la Terre. Elle y entrerait 1,3 million de fois.', soleilChaud: 'Environ 5 500 °C en surface, et plus de 15 millions de degrés au centre.', soleilTour: 'Il tourne sur lui-même en 25 jours environ, plus lentement près des pôles.',
     soleilLoin: (mk, mn) => `À l’heure affichée, il est à ${mk} millions de km : sa lumière met ${mn} minutes à venir.`,
     eclSoleil: { totale: 'Éclipse totale de Soleil', annulaire: 'Éclipse annulaire de Soleil', partielle: 'Éclipse partielle de Soleil' }, eclPart: (p, h) => `${p} % du Soleil caché à ${h}`, auCoucher: '(au coucher du Soleil)', auLever: '(dès le lever du Soleil)',
     ici: 'chez toi', eclIci: l => 'Éclipses de Soleil : ' + l, eclAucune: 'Aucune éclipse de Soleil visible d’ici dans les 25 ans qui viennent.', eclLire: 'Lire l’éclipse', eclCurseur: 'Moment de l’éclipse',
@@ -401,7 +401,7 @@ window.TEXTES = {
     viseAide: 'Lift the phone to the sky: the view follows it. Out of line? Slide a finger to correct it. The arrow leads to the chosen object. ', viseJour: h => `It is daytime: this is the night sky at ${h}. `, viseSansNord: 'Your browser does not give north: aim at something you recognise, then slide a finger to line up the view. ',
 
     sorteSoleil: 'Our star', soleilPhoto: 'The view below is calculated. Links to today’s real images are at the bottom of this sheet.',
-    soleilRayon: 'Radius: 109 times that of the Earth, which would fit inside 1.3 million times.', soleilChaud: 'About 5,500 °C at the surface, and nearly 16 million degrees at the centre.', soleilTour: 'It turns once in about 25 days, more slowly near the poles.',
+    soleilRayon: 'Radius: 109 times that of the Earth, which would fit inside 1.3 million times.', soleilChaud: 'About 5,500 °C at the surface, and more than 15 million degrees at the centre.', soleilTour: 'It turns once in about 25 days, more slowly near the poles.',
     soleilLoin: (mk, mn) => `At the time shown it is ${mk} million km away: its light takes ${mn} minutes to arrive.`,
     eclSoleil: { totale: 'Total solar eclipse', annulaire: 'Annular solar eclipse', partielle: 'Partial solar eclipse' }, eclPart: (p, h) => `${p}% of the Sun hidden at ${h}`, auCoucher: '(at sunset)', auLever: '(from sunrise)',
     ici: 'where you are', eclIci: l => 'Solar eclipses: ' + l, eclAucune: 'No solar eclipse visible from here in the next 25 years.', eclLire: 'Play the eclipse', eclCurseur: 'Moment of the eclipse',

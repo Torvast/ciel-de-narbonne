@@ -178,6 +178,18 @@ with sync_playwright() as p:
             for nom, _, _, credit, page, cle, x in M:
                 ligne = next((k for k in licences.split('\n') if k.startswith(f'| `{nom}.')), '')
                 verifie('média de sonde présent, crédité, sous licence libre', (ICI / f'images/{nom}.{x}').exists() and credit in ligne and page in ligne and cle in ('nasa', 'nasaFilm', 'cc0', 'usgs'), f'{nom}.{x} {ligne}')
+        q.goto(q.url.split('?')[0] + '?lang=' + l + '&voir=sondes')
+        q.wait_for_selector('#corps .compteur')
+        q.locator('#corps .acts button').nth(9).click()
+        titre = {'fr': 'Pluton et Charon de près', 'en': 'Pluto and Charon up close', 'es': 'Plutón y Caronte de cerca'}[l]
+        verifie('Pluton et Charon à faire tourner', titre in q.inner_text('#corps') and q.locator('#corps .sources').count() == 1, l)
+        lune = q.get_by_role('button', name='Caronte' if l == 'es' else 'Charon', exact=True)
+        if lune.count():  # sans 3D, les boutons de la vue n'y sont pas
+            lune.click()
+            verifie('passage de Pluton à Charon', lune.get_attribute('aria-pressed') == 'true', l)
+        for carte in ('pluton', 'charon'):
+            dim = q.evaluate("n=>new Promise(f=>{const i=new Image;i.onload=()=>f([i.width,i.height]);i.onerror=()=>f([0,0]);i.src='images/carte-'+n+'.webp'})", carte)
+            verifie('carte à enrouler sur le globe', dim[0] == 2 * dim[1] and dim[0] in (1024, 2048) and f'| `carte-{carte}.webp` |' in (ICI / 'LICENCES-TIERCES.md').read_text('utf-8'), f'{carte} {dim}')
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' sondes')
         c.close()
     for s, mot in (('?lang=fr&voir=Voyager%202#narbonne-2026-12-25-0100', 'La Réunion'), ('?lang=fr&voir=Roadster#narbonne-2040-01-10-2200', 'La voiture'), ('?lang=fr&voir=Pioneer%2010#narbonne-1950-01-10-2200', 'milliards de kilomètres')):

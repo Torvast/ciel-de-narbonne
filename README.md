@@ -16,8 +16,9 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en trois jours, du 23 au 25 décembre 2026. Du plus récent au plus ancien :
 
+- **Pluton et Charon à faire tourner au doigt** : les mêmes cartes sur deux globes en trois dimensions, du cœur de Pluton jusqu'à la face que la sonde n'a vue que de loin. La partie restée dans la nuit est laissée unie et sombre, sans relief inventé.
 - **Pluton et Charon, enfin** : la carte tirée des images de New Horizons, classée dans le domaine public par l'USGS, posée sur un globe. Et Pioneer 11 en vrai : la sonde avant son départ, son lancement, puis Jupiter et Saturne telles qu'elle les a photographiées.
-- **Tous les récits relus ensemble** : contradictions corrigées (la distance de Deneb et de l'étoile polaire, la forme d'Altaïr, les lunes de Saturne...), et plus aucune fiche appuyée sur une seule source, sauf le Soleil et la rencontre Apollo-Soyouz.
+- **Tous les récits relus ensemble** : contradictions corrigées (la distance de Deneb et de l'étoile polaire, la forme d'Altaïr, les lunes de Saturne...), et plus aucune fiche appuyée sur une seule source. Les distances des étoiles nommées ont aussi été comparées à un catalogue tiré d'Hipparcos.
 - **Les sondes lointaines** : Voyager 1 et 2, Pioneer 10 et 11 et New Horizons à leur vraie place dans le ciel, plus la voiture lancée en 2018. Leur distance défile en direct, avec le jour et l'heure où un bonjour les atteindrait, une vue de haut à l'échelle et un modèle à faire tourner. Bouton « Sondes lointaines » du panneau « Plus ».
 - **Images et petits films des sondes** : le disque doré et sa pose, le volcan de Io, le point bleu pâle, les nuages de Jupiter en mouvement, un vol au-dessus de Miranda, le départ de New Horizons, la voiture devant la Terre. Tous libres, crédités, muets, gardés sur ce site.
 - **44 récits d'étoiles revus** : ils ne reposaient que sur Wikipédia. Ils ont été comparés aux portraits d'étoiles de Jim Kaler (université de l'Illinois), à des articles scientifiques et à des pages de la NASA ou de l'ESO, puis corrigés et étoffés. Les fiches des sondes gagnent les volcans de Io, le point bleu pâle, les geysers de Triton et le tableau de bord de la voiture.
@@ -96,7 +97,7 @@ Et dans le panneau « Plus » :
 - Ouvrir le récit de chacun d'eux, avec de vraies photos de la NASA et des télescopes européens (ESO) quand il en existe, et une animation en quatre étapes de ce qui s'y passe.
 - Ouvrir de la même façon la fiche du Soleil, de la Lune, des sept autres planètes et des 45 étoiles nommées.
 - Voir la Lune et les planètes telles qu'un télescope les montrerait à l'heure affichée : vraie face, vraie phase, anneaux de Saturne et lunes de Jupiter à leur place.
-- Faire tourner 108 vues en trois dimensions : stations, vaisseaux et sondes, planètes et lunes d'après les cartes des sondes, nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite, éclipses d'Algol, étoiles aplaties par leur vitesse.
+- Faire tourner 109 vues en trois dimensions : stations, vaisseaux et sondes, planètes et lunes d'après les cartes des sondes, nébuleuses reconstruites à partir de leur photo, étoiles à leur vraie température, couples d'étoiles et trous noirs calculés, étoile S2 sur sa vraie orbite, éclipses d'Algol, étoiles aplaties par leur vitesse.
 - Écouter ces astres : la cadence réelle du pulsar du Crabe, la courbe d'éclat des explosions, la note d'une étoile, les quatre lunes de Jupiter à l'octave, une photo balayée de gauche à droite.
 - Revoir six explosions d'étoiles, à leur date : T Coronae Borealis en 1866 et 1946, les novas de 1901, 1918 et 1975, et la supernova de 1987, vue de La Réunion. Et une septième, imaginaire : Bételgeuse.
 - Voir passer des étoiles filantes, au rythme de la nuit choisie.
@@ -161,7 +162,7 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Saturne en 3D | Éclat des anneaux et bandes mesurés sur des photos de Cassini, opacité des anneaux approchée. Pas de petits nuages : aucune carte libre et réelle n'existe |
 | Vénus, Uranus et Neptune en 3D | Couleur réaliste, dessin des nuages inventé |
 | Étoiles nommées en 3D | Températures, tailles, aplatissement et orbites mesurés, repris des fiches de Wikipédia en anglais, qui citent les études. Surfaces inventées. Pour Deneb et l'étoile polaire, la distance vient d'études de 2026 et de 2024. La taille de Deneb, de Hadar et d'Alphératz est déduite de leur éclat |
-| Pluton et Charon en photo | Cartes de l'USGS, faites avec les images de New Horizons, en noir et blanc. Le globe est calculé pour cette page ; ce que la sonde n'a pas vu reste noir |
+| Pluton et Charon, en photo et en 3D | Cartes de l'USGS, faites avec les images de New Horizons, en noir et blanc. Le globe est calculé pour cette page. La face vue de loin est floue ; ce que la sonde n'a pas vu reste noir sur les photos, uni et sombre en 3D. Les deux globes ont la même taille à l'écran, alors que Charon est moitié moins large |
 | Éclipses d'Algol | Calculées à partir des tailles et des températures : magnitude 3,3 au plus creux, contre 3,4 observée |
 | Orbite de S2 | Calculée avec les mesures de la collaboration GRAVITY |
 | Sons | Calculés à partir de mesures, souvent montés de plusieurs octaves, et la page dit de combien. Le bruit des explosions est inventé : l'espace est silencieux |

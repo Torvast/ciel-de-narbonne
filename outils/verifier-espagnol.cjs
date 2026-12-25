@@ -27,7 +27,7 @@ for (const g of GUIDE.lune) note(g[1], g[2]); for (const p in GUIDE.planetes) no
 for (const n in FIGURES.textes) FIGURES.textes[n].en.forEach((t, i) => note(FIGURES.textes[n].fr[i], t));
 for (const n in EPOQUES.E) { if (EPOQUES.E[n].length !== 4 || EPOQUES.E[n].some(x => !x)) throw Error('epoques.js, texte manquant : ' + n); for (const i of EPOQUES.images(n)) for (const p of i.gravure ? [i.photo, i.gravure] : [i]) note(p[6], p[7]) } // les récits y sont déjà dans les trois langues
 for (const id in MODELES) for (const v of MODELES[id].video || []) note(v[0], v[1]);
-for (const id in MODELES) for (const v of MODELES[id].vues || []) if (v.credit) note(v.credit[0], v.credit[1]);
+for (const id in MODELES) for (const v of MODELES[id].vues || []) { if (v.credit) note(v.credit[0], v.credit[1]); for (const c of v.choix || []) note(c[0], c[1]) }
 // tableaux privés de deux fichiers, lus dans leur source
 const lire = (f, n) => { const s = fs.readFileSync(D + f, 'utf8'), i = s.indexOf(`const ${n} = `), j = s.indexOf(/^const \w+ = \[/.test(s.slice(i)) ? '];\n' : '};\n', i); return eval('(' + s.slice(s.indexOf('=', i) + 1, j + 1) + ')') };
 for (const b of lire('lancements.js', 'BASES')) note(b[1], b[2]);

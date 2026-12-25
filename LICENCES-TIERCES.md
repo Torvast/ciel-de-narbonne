@@ -215,6 +215,8 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `carte-europe.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
 | `carte-ganymede.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
 | `carte-callisto.webp` | Caltech/JPL/USGS, sondes Voyager, teinte ajoutée | NASA | <https://maps.jpl.nasa.gov/tmaps/jupiter.html> |
+| `carte-pluton.webp` | NASA/Johns Hopkins APL/SwRI/LPI, carte de l’USGS, réduite ici, zone jamais vue remplie d’un gris uni | Domaine public (USGS) | <https://astrogeology.usgs.gov/search/map/pluton_new_horizons_lorri_mvic_global_mosaic_300m> |
+| `carte-charon.webp` | NASA/Johns Hopkins APL/SwRI/LPI, carte de l’USGS, réduite ici, zone jamais vue remplie d’un gris uni | Domaine public (USGS) | <https://astrogeology.usgs.gov/search/map/charon_new_horizons_lorri_mvic_global_mosaic_300m> |
 | `iss.bin` | NASA, modèle « International Space Station (ISS) (B) », allégé et recoloré ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 | `hubble.bin` | NASA, modèle « Hubble Space Telescope (A) », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |
 | `navette.bin` | NASA, modèle « Space Shuttle (D) », couleurs simplifiées ici | NASA | <https://github.com/nasa/NASA-3D-Resources> |

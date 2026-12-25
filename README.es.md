@@ -16,8 +16,9 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en tres días, del 23 al 25 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Plutón y Caronte, para girar con el dedo**: los mismos mapas en dos globos en tres dimensiones, desde el corazón de Plutón hasta la cara que la sonda solo vio de lejos. La parte que quedó en la noche se deja lisa y oscura, sin relieve inventado.
 - **Plutón y Caronte, por fin**: el mapa hecho con las imágenes de New Horizons, que el USGS clasifica como dominio público, puesto sobre un globo. Y la Pioneer 11 de verdad: la sonda antes de partir, su despegue, y Júpiter y Saturno tal como los fotografió. Mapas: NASA/Johns Hopkins APL/SwRI/LPI, [USGS](https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m).
-- **Todos los relatos releídos juntos**: contradicciones corregidas (la distancia de Deneb y de la estrella polar, la forma de Altair, las lunas de Saturno...), y ninguna ficha se apoya ya en una sola fuente, salvo el Sol y el encuentro Apolo-Soyuz.
+- **Todos los relatos releídos juntos**: contradicciones corregidas (la distancia de Deneb y de la estrella polar, la forma de Altair, las lunas de Saturno...), y ninguna ficha se apoya ya en una sola fuente. Las distancias de las estrellas con nombre también se han comparado con un catálogo basado en Hipparcos.
 - **Las sondas lejanas**: Voyager 1 y 2, Pioneer 10 y 11 y New Horizons en su verdadero lugar en el cielo, más el coche lanzado en 2018. Su distancia avanza en directo, con el día y la hora en que les llegaría un saludo, una vista desde arriba a escala y un modelo que se puede girar. Botón «Sondas lejanas» del panel «Más». Posiciones: JPL Horizons (NASA). Modelos de Voyager y Pioneer: NASA 3D Resources.
 - **Imágenes y pequeñas películas de las sondas**: el disco dorado y su montaje, el volcán de Ío, el punto azul pálido, las nubes de Júpiter en movimiento, un vuelo sobre Miranda, la partida de New Horizons, el coche delante de la Tierra. Todas libres, con su autor, mudas y guardadas en este sitio. Las imágenes del sitio de la Universidad Johns Hopkins, reservadas a un uso no comercial, no se usan.
 - **44 relatos de estrellas revisados**: solo se apoyaban en Wikipedia. Se han comparado con los retratos de estrellas de Jim Kaler (Universidad de Illinois), con artículos científicos y con páginas de la NASA o de la ESO, y se han corregido y ampliado. Las fichas de las sondas ganan los volcanes de Ío, el punto azul pálido, los géiseres de Tritón y el salpicadero del coche.
@@ -73,7 +74,7 @@ Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/co
 - Buscar una ciudad o un astro por su nombre, también los nombres corrientes («el Carro», «lucero del alba», «las Tres Marías»).
 - Apuntar al cielo con el móvil, elegir la luz de las ciudades, resaltar el zodiaco o pasar al modo rojo, que cuida la visión nocturna.
 - Localizar eclipses, lunas llenas, estrellas fugaces y planetas juntos, y seguir un eclipse de Sol visto desde el lugar elegido.
-- Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 108 vistas en tres dimensiones y sonidos calculados.
+- Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 109 vistas en tres dimensiones y sonidos calculados.
 - Añadir una cita a tu calendario (un paso de la estación, un eclipse, un despegue), con un enlace que vuelve a abrir la página en el momento justo, o suscribirte a todos los despegues: `https://torvast.github.io/ciel-de-narbonne/decollages.ics`.
 - Compartir el cielo que ves: historia (1080 × 1920), publicación (1080 × 1350), cuadrado (1080 × 1080) u horizontal (1600 × 900), con el lugar, la fecha, la hora y la noche en una frase. En el móvil, la imagen va a la aplicación que elijas.
 
