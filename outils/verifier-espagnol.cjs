@@ -4,7 +4,7 @@
    SPDX-License-Identifier: MIT */
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..') + '/';
 global.window = global; global.dit = (fr, en) => en;
-for (const f of ['textes', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'epoques', 'espace', 'stations', 'lancements', 'cometes', 'voyageurs']) require(D + f + '.js');
+for (const f of ['textes', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'epoques', 'espace', 'stations', 'lancements', 'cometes', 'voyageurs', 'grandes-aurores']) require(D + f + '.js');
 const L = new Map(), vus = new Set(), note = (fr, en) => { if (typeof en === 'string' && /\p{L}/u.test(en) && !L.has(en)) L.set(en, fr) };
 const paire = a => Array.isArray(a) && a.length === 2 && a.every(x => typeof x === 'string') && !/^https?:/.test(a[1]) && !/^#/.test(a[0]);
 const fouille = o => { // objets { fr, en }, { tfr, ten } et paires [français, anglais]
@@ -17,7 +17,7 @@ const fouille = o => { // objets { fr, en }, { tfr, ten } et paires [français, 
   if (Array.isArray(o.source) && o.source[2]) note(o.source[0], o.source[2]);
   for (const k in o) if (!['photos', 'films', 'fr', 'en', 'source', 'video'].includes(k)) fouille(o[k]);
 };
-for (const o of [MERVEILLES, RECITS, MODELES, HISTOIRE]) fouille(o);
+for (const o of [MERVEILLES, RECITS, MODELES, HISTOIRE, LUEURS]) fouille(o);
 for (const id in PHOTOS) for (const p of PHOTOS[id]) note(p[6], p[7]);
 for (const f of FUSEES) { for (const i of [2, 4, 5, 6, 7]) note(...f[i]); note(f[3][6], f[3][7]) }
 for (const j of JOURS) { note(...j[2]); note(...j[3]); if (j[5]) note(j[5][6], j[5][7]) }

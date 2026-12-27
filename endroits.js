@@ -30,7 +30,7 @@ const API = window.endroits = {
   // 0 très sombre, 1 sombre, 2 assez sombre, 3 encore éclairé. Repères : le pic du Midi vaut 4, le mont Aigoual 6, le centre de Narbonne 185, Paris 612
   niveau: e => e.lum < 8 ? 0 : e.lum < 25 ? 1 : e.lum < 70 ? 2 : 3,
   // les observatoires d'amateurs à moins de 25 km
-  clubs: p => CLUBS.map(c => ({ ...c, km: km(p.la, p.lo, c.la, c.lo) })).filter(c => c.km < 25),
+  clubs: p => CLUBS.map(c => ({ ...c, km: km(p.la, p.lo, c.la, c.lo), cap: cap(p.la, p.lo, c.la, c.lo) })).filter(c => c.km < 25),
   // trois endroits au plus, et jusqu'à deux conseillés par quelqu'un du coin à moins de 15 km : le meilleur tout près, un bon compromis, le plus sombre à une heure de route environ ; du plus proche au plus loin
   pres(p) {
     const ici = ile(p.la, p.lo), O = [];

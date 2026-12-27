@@ -16,6 +16,8 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en cinq jours, du 23 au 27 décembre 2026. Du plus récent au plus ancien :
 
+- **Les aurores, d'hier à demain** : une page qui réunit la prévision de la nuit, les périodes les plus favorables, sans date promise, et onze grandes aurores du passé, de Gassendi en 1621 à janvier 2026. Trois ont été notées depuis Narbonne en 1780. Avec des photos et deux petits films de la NASA, l'explication des couleurs, et les aurores de Jupiter, de Saturne et de Mars. Bouton « Les aurores » du panneau « Plus ». Leurs légendes sont racontées par Le puits de Mímir.
+- **Des listes qui se replient** : dans « Plus » et dans « Événements », le prochain rendez-vous reste en vue et le reste est rangé par rubriques, qu'un petit « + » déplie. Dans « Où observer », les associations viennent en premier, puis les endroits, repliés sous leur nom et leur distance.
 - **Un ciel qui se lit aussi à l'oreille et au clavier** : pour un lecteur d'écran, la page dit en mots vers où tu regardes, puis où sont la Lune, les planètes et les étoiles les plus brillantes. Une petite croix marque le centre, et Entrée choisit l'astre qui s'y trouve. Sur un téléphone modeste, le ciel se dessine moins finement pendant le mouvement, puis redevient net : il saccade beaucoup moins.
 - **Une page qui se protège elle-même** : le navigateur a l'ordre écrit de refuser tout appel à un autre site, et tout script ou style étranger à la page. Et le mode hors ligne est plus solide : téléphone plein, réseau très lent ou page tout juste mise à jour, il ne mélange plus rien et n'oublie plus l'espagnol. Un essai coupe vraiment le réseau à chaque modification.
 - **Le ciel contrôlé par le calcul** : plus de 3 000 positions, heures, éclipses et passages comparés à la NASA, au JPL et à un second calcul indépendant, à chaque modification. Ce contrôle a déjà servi : un satellite dont l'orbite est trop vieille n'est plus montré, et la page prévient qu'une station peut avancer ou reculer de dix minutes en une semaine si elle allume ses moteurs.
@@ -64,6 +66,7 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 - Savoir en une phrase si la soirée vaut le coup d'œil : la Lune, les passages de stations, les planètes, les pluies d'étoiles filantes. Les nuages prévus sont annoncés, avec la prochaine éclaircie ; le bouton « Nuages » les donne heure par heure. Il compare aussi les sept prochaines soirées, et si ce soir est bouché, la phrase dit quelle nuit attendre.
 - Chercher la comète Encke, visible aux jumelles en janvier 2027 si elle tient ses promesses : le bouton « Événements » mène à la meilleure soirée depuis ton lieu.
 - Savoir quand la Lune ou deux planètes se frôlent, et si une aurore est possible cette nuit, là où tu es ou ailleurs.
+- Lire l'histoire des grandes aurores, savoir pourquoi elles sont rouges vues d'ici, et quand la chance est la meilleure : « Les aurores », dans le panneau « Plus ».
 - Suivre la visite guidée « À voir cette nuit » : jusqu'à huit astres choisis selon le lieu, la saison, la Lune et la lumière des villes, avec l'heure, la direction et un conseil pour chacun.
 - Faire défiler la nuit avec le curseur, du coucher au lever du Soleil.
 - Passer « Dans le puits » : [Le puits de Mímir](https://github.com/Torvast/puits-de-mimir) montre le même ciel, au même instant, reflété dans l'eau.
@@ -256,6 +259,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `carnet.js` : le carnet « Je l'ai vu », gardé dans le navigateur
 - `endroits.js` et `endroits.txt` : « Où observer », le choix et la liste des endroits, lue seulement à l'ouverture. `outils/choisir-endroits.py` l'a préparée ; `outils/endroits-ailleurs.txt` est la liste relue pour l'Espagne et le reste du monde, `outils/endroits-locaux.txt` celle des coins conseillés sur place
 - `cometes.js` : l'orbite et l'éclat prévu de la comète Encke
+- `grandes-aurores.js` : la page « Les aurores » : les grandes aurores du passé, les périodes favorables, les couleurs et les autres planètes. Les légendes sont dans Le puits de Mímir
 - `voyageurs.js` : les sondes lointaines et la voiture de l'espace, leur position et leurs récits. `outils/verifier-voyageurs.cjs` compare le calcul aux positions publiées par la NASA
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
 - `.github/workflows/publier.yml` et `outils/publier.py` : la mise en ligne. Le site sert la dernière version dont les essais ont réussi, avec les relevés les plus frais des robots : une version en cours d'essai n'est pas en ligne, et les orbites ou les nuages ne l'attendent pas
