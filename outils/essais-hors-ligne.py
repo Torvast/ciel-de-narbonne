@@ -207,7 +207,8 @@ with sync_playwright() as p:
     lents.clear()
     verifie('l’espagnol gardé suit la mise à jour', attends(q, GARDE % ('espagnol.js', 'FICHIER NEUF')))
     verifie('nouvelle copie complète', attends(q, DANS % ('version-gardee', '99999')))
-    verifie('ce qui a changé est téléchargé, le reste vient de la copie d’avant', 'epoques.js' in vus and not {'icone-192.png', 'manifest.webmanifest'} & set(vus) and q.evaluate(GARDE % ('epoques.js', 'ÉPOQUES NEUVES')), ' '.join(sorted(set(vus))))
+    # icone-192.png : la seule que la page ne demande jamais elle-même, dans aucun des trois moteurs (Firefox demande l'icône d'Apple, WebKit le manifeste)
+    verifie('ce qui a changé est téléchargé, le reste vient de la copie d’avant', 'epoques.js' in vus and 'icone-192.png' not in vus and q.evaluate(GARDE % ('epoques.js', 'ÉPOQUES NEUVES')), ' '.join(sorted(set(vus))))
 
     # le service change en même temps que la page : l'ancien et le nouveau font la même copie, et la vérification du second échoue.
     # La page est demandée trois fois sans faute : par l'onglet, par le nouveau service, puis par le premier qui a fini
