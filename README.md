@@ -16,7 +16,8 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 Tout a été fait en cinq jours, du 23 au 27 décembre 2026. Du plus récent au plus ancien :
 
-- **Une page qui se protège elle-même** : le navigateur a l'ordre écrit de refuser tout appel à un autre site et tout script étranger à la page. Et le mode hors ligne est plus solide : téléphone plein, réseau très lent ou page tout juste mise à jour, il ne mélange plus rien et n'oublie plus l'espagnol. Un essai coupe vraiment le réseau à chaque modification.
+- **Un ciel qui se lit aussi à l'oreille et au clavier** : pour un lecteur d'écran, la page dit en mots vers où tu regardes, puis où sont la Lune, les planètes et les étoiles les plus brillantes. Une petite croix marque le centre, et Entrée choisit l'astre qui s'y trouve. Sur un téléphone modeste, le ciel se dessine moins finement pendant le mouvement, puis redevient net : il saccade beaucoup moins.
+- **Une page qui se protège elle-même** : le navigateur a l'ordre écrit de refuser tout appel à un autre site, et tout script ou style étranger à la page. Et le mode hors ligne est plus solide : téléphone plein, réseau très lent ou page tout juste mise à jour, il ne mélange plus rien et n'oublie plus l'espagnol. Un essai coupe vraiment le réseau à chaque modification.
 - **Le ciel contrôlé par le calcul** : plus de 3 000 positions, heures, éclipses et passages comparés à la NASA, au JPL et à un second calcul indépendant, à chaque modification. Ce contrôle a déjà servi : un satellite dont l'orbite est trop vieille n'est plus montré, et la page prévient qu'une station peut avancer ou reculer de dix minutes en une semaine si elle allume ses moteurs.
 - **Où observer** : pour chaque lieu du site, trois à cinq endroits plus sombres et bien dégagés, à moins de 60 km, avec la distance, la direction, le parking, le côté des lumières et les fermetures d'été des massifs. Autour de Narbonne, des coins conseillés par quelqu'un d'ici et l'observatoire de l'association d'astronomie ; ailleurs en France, un lien vers l'annuaire des clubs. Une idée de Torvast. Bouton « Où observer » du panneau « Plus ».
 - **Pluton et Charon, un couple** : les deux mondes à leur vraie taille et à leur vraie distance, tournant autour de leur point commun, dans le vide entre eux. Sa place est calculée d'après leurs masses.
@@ -115,13 +116,22 @@ Et dans le panneau « Plus » :
 
 La page existe en français, en anglais et en espagnol. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
 
-Au clavier, les flèches tournent la vue ; `+` et `-` zooment.
+Au clavier, les flèches tournent la vue, `+` et `-` zooment, et Entrée choisit l'astre au centre. Un lecteur d'écran reçoit une description du ciel en mots ; elle suit les règles du web, mais personne ne l'a encore essayée avec un vrai lecteur d'écran.
 
 Il faut un navigateur de 2022 ou plus récent : Safari 15.4, Firefox 98, Chrome 87 ou leurs équivalents.
 
-Après une première visite, la page fonctionne aussi sans réseau. Les photos y restent visibles une fois ouvertes. On peut l'installer depuis le menu du navigateur (« Ajouter à l'écran d'accueil »).
 
 La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
+
+## Sans réseau
+
+Après une première visite, la page s'ouvre aussi sans réseau. On peut l'installer depuis le menu du navigateur (« Ajouter à l'écran d'accueil »).
+
+- **Ce qui est gardé** : la page entière, ses trois langues et ses calculs, soit environ 2 Mo. Les photos, la liste des communes et celle des endroits où observer le sont une fois vues. Les petits films ne le sont pas.
+- **Avec du réseau**, tu as toujours la dernière version. Elle se copie à côté de l'ancienne, fichier par fichier, chacun vérifié, et ne la remplace qu'une fois entière. Une mise à jour coupée, un téléphone plein ou deux onglets ouverts ne cassent rien.
+- **Les relevés des robots** (orbites, nuages, aurores, décollages) sont ceux de ta dernière visite avec du réseau. Trop vieux, ils ne sont plus montrés.
+- **Sur iPhone, iPad et Mac**, Safari peut effacer ce qu'un site a gardé, carnet compris, après sept jours d'utilisation sans y revenir ([explication de WebKit](https://webkit.org/tracking-prevention/), en anglais). Une page installée sur l'écran d'accueil y échappe, mais elle a son propre carnet : emportes-y une copie.
+- **Pour tout effacer** : les réglages du navigateur, données du site `torvast.github.io`. Le carnet part avec, et ce que garde Le puits de Mímir, à la même adresse, aussi.
 
 ## Vie privée
 
@@ -264,8 +274,8 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `constellations.json` : nom, position, rang et tracé de chaque constellation
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19
 - `polices/` : Alegreya et Alegreya Sans
-- `hors-ligne.js` et `manifest.webmanifest` : fonctionnement sans réseau et installation
-- `outils/politique.cjs` : la politique de sécurité et le numéro de version écrits dans `index.html`, calculés d'après le contenu des fichiers. À relancer avec `--ecrire` après chaque retouche de la page ou d'un de ses scripts ; les essais le rappellent en cas d'oubli
+- `hors-ligne.js` et `manifest.webmanifest` : fonctionnement sans réseau et installation. `empreintes.json` : l'empreinte de chaque fichier gardé, pour refuser un fichier périmé et ne pas retélécharger ce qui n'a pas changé
+- `outils/politique.cjs` : la politique de sécurité et le numéro de version écrits dans `index.html`, et `empreintes.json`, calculés d'après le contenu des fichiers. À relancer avec `--ecrire` après chaque retouche de la page ou d'un de ses scripts ; les essais le rappellent en cas d'oubli
 - `outils/essais-hors-ligne.py` : l'essai du mode hors ligne, serveur coupé, dans les trois navigateurs
 - `outils/generer-donnees.cjs` : régénère les deux fichiers de données
 

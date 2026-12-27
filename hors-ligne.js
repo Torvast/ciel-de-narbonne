@@ -13,7 +13,9 @@ const FIGE = /\.js$|\/(etoiles|constellations|terres)\.json$/;
 
 // le numéro de version écrit dans la page, celui de la dernière copie complète, et celui d'avant
 const numero = t => /\?v=(\w+)/.exec(t)?.[1] || '';
-const note = async quoi => (await (await caches.match(quoi, { cacheName: VUES }))?.text()) || '';
+// une mémoire abîmée ou refusée vaut une copie absente : la page passe alors par le réseau
+const cherche = (cle, nom) => caches.match(cle, { cacheName: nom }).catch(() => undefined);
+const note = async quoi => (await (await cherche(quoi, VUES))?.text()) || '';
 // les mêmes adresses que la page : ce qu'elle vient de télécharger n'est pas redemandé au serveur
 const adresse = (f, v) => v && /\.(js|json|csv|bin)$/.test(f) ? `${f}?v=${v}` : f;
 
@@ -22,7 +24,21 @@ const adresse = (f, v) => v && /\.(js|json|csv|bin)$/.test(f) ? `${f}?v=${v}` : 
 let file = Promise.resolve();
 const seul = faire => navigator.locks ? navigator.locks.request('ciel-copie', faire) : file = file.catch(() => {}).then(faire);
 
-const entiere = async v => !!await caches.match(VERSION, { cacheName: nomDe(v) });
+const entiere = async v => !!await cherche(VERSION, nomDe(v));
+
+// l'empreinte d'un fichier, comparée à celle qu'outils/politique.cjs écrit dans empreintes.json : un ancien fichier servi sous un nouveau numéro
+// n'entre jamais dans la copie, et un fichier qui n'a pas changé vient de la copie d'avant, sans être téléchargé de nouveau
+const sceau = async rep => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await rep.clone().arrayBuffer()))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+async function fichier(f, v, attendu, ancienne) {
+  const deja = attendu && ancienne && await cherche(f, ancienne);
+  if (deja && await sceau(deja) === attendu) return deja;
+  for (const cache of ['default', 'reload']) { // le second passage ignore ce que le navigateur aurait gardé d'un serveur en retard
+    const rep = await fetch(adresse(f, v), { cache });
+    if (!rep.ok) throw new Error(`${f} : ${rep.status}`);
+    if (!attendu || await sceau(rep) === attendu) return rep;
+  }
+  throw new Error(`${f} : pas encore la version ${v}`);
+}
 
 // garde tous les fichiers de cette version ; s'il en manque un seul, la copie d'avant reste la bonne et la prochaine visite recommence.
 // La marque VERSION, rangée dans la copie, dit qu'elle est entière : on n'y touche plus, et on ne la supprime pas. À appeler dans « seul »
@@ -31,11 +47,8 @@ async function complete(v, page) {
   if (!await entiere(v)) try {
     const c = await caches.open(nom);
     await c.put('./', page);
-    for (let i = 1; i < FICHIERS.length; i += 6) await Promise.all(FICHIERS.slice(i, i + 6).map(async f => {
-      const rep = await fetch(adresse(f, v));
-      if (!rep.ok) throw new Error(`${f} : ${rep.status}`);
-      await c.put(f, rep);
-    }));
+    const sceaux = await (await fetch('empreintes.json', { cache: 'no-cache' })).json(), derniere = await note(VERSION), ancienne = derniere && nomDe(derniere);
+    for (let i = 1; i < FICHIERS.length; i += 6) await Promise.all(FICHIERS.slice(i, i + 6).map(async f => c.put(f, await fichier(f, v, sceaux[f], ancienne))));
     // une mise en ligne pendant la copie : des fichiers plus récents que la page ont pu s'y glisser
     const fin = await fetch('./', { cache: 'no-cache' });
     if (!fin.ok || numero(await fin.text()) !== v) throw new Error('le site a changé pendant la copie');
@@ -84,7 +97,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   const ici = url.origin + url.pathname, cle = ici === BASE + 'index.html' ? BASE : ici, n = url.searchParams.get('v');
-  const dans = nom => caches.match(cle, { cacheName: nom });
+  const dans = nom => cherche(cle, nom);
   // la copie de la version demandée ; à défaut, un relevé des robots peut venir de la dernière complète, un script jamais
   const copie = async () => {
     if (!ENSEMBLE.has(cle)) return dans(VUES);

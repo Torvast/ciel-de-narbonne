@@ -83,6 +83,58 @@ with sync_playwright() as p:
         const d=document.createElement('div');d.innerHTML='<img src="absent.png" onerror="window.intrus=2">';document.body.append(d);return new Promise(r=>setTimeout(()=>r(!window.intrus),1500))}'''))
     c.close()
 
+    # même chose pour les styles : ceux de la page passent, un style glissé dans un texte est refusé. Page à part : le refus s'écrit dans la console, que « ouvre » surveille
+    c = nav.new_context(service_workers='block')
+    q = c.new_page()
+    q.goto(ADRESSE)
+    attends(q, 'window.pret===true', timeout=60000)
+    verifie('un style glissé dans la page est refusé', q.evaluate('''()=>{const d=document.createElement('div');d.innerHTML='<i style="position:fixed">a</i><style>#card{opacity:.123}</style>';document.body.append(d);
+        const r=getComputedStyle(d.firstChild).position==='static'&&getComputedStyle(document.querySelector('#card')).opacity==='1';d.remove();return r}'''))
+    c.close()
+
+    # le ciel décrit en mots, et parcouru au clavier : la description suit la vue, Entrée choisit l'astre du centre, une croix le montre
+    for l, mots in (('fr', ('Tu regardes', 'Dans le ciel : ', 'Au centre : ', 'Sirius')), ('en', ('The view points', 'In the sky: ', 'At the centre: ', 'Sirius')), ('es', ('Estás mirando', 'En el cielo: ', 'En el centro: ', 'Sirio'))):
+        c, q = ouvre(f'?lang={l}#narbonne-2027-02-14-2200')
+        t = q.inner_text('#vue')
+        verifie('le ciel est décrit', t.startswith(mots[0]) and mots[1] in t and mots[3] in t and t.count(';') >= 4, l + ' ' + t[:200])
+        verifie('la description est liée au ciel', q.evaluate("document.getElementById('sky').getAttribute('aria-describedby')==='vue'&&document.getElementById('vue').getBoundingClientRect().width<=1"), l)
+        q.evaluate("n=>{const c=document.getElementById('cherche');c.value=n;c.oninput();document.querySelector('#trouve button').click()}", mots[3])
+        q.wait_for_timeout(1500)
+        q.focus('#sky')
+        q.keyboard.press('ArrowUp')
+        q.keyboard.press('+')
+        q.wait_for_timeout(1200)
+        q.keyboard.press('ArrowDown')
+        q.wait_for_timeout(1200)
+        verifie('l’astre du centre est annoncé', mots[2] + mots[3] in q.inner_text('#dit'), l + ' ' + q.inner_text('#dit'))
+        q.keyboard.press('Enter')
+        q.wait_for_timeout(500)
+        verifie('Entrée choisit l’astre du centre', q.inner_text('#card').startswith(mots[3] + '.'), l + ' ' + q.inner_text('#card')[:80])
+        CROIX = "(()=>{const c=document.getElementById('sky'),d=c.width/c.clientWidth,p=c.getContext('2d').getImageData(Math.round((c.clientWidth/2-10)*d),Math.round(c.clientHeight/2*d)-1,1,3).data;return[0,4,8].some(i=>p[i]>150&&p[i+1]>150)})()"
+        for _ in range(12):
+            q.keyboard.press('ArrowUp')
+        q.wait_for_timeout(500)
+        verifie('la croix du clavier', q.evaluate(CROIX), l)
+        q.focus('#play')
+        q.wait_for_timeout(500)
+        verifie('la croix s’efface', not q.evaluate(CROIX), l)
+        c.close()
+
+    # la finesse du ciel sur un écran à deux pixels par point : réduite si les images traînent pendant un mouvement, entière au repos, et jamais réduite sans raison
+    c = nav.new_context(viewport={'width': 360, 'height': 740}, device_scale_factor=2, service_workers='block', timezone_id='Europe/Paris')
+    q = c.new_page()
+    q.goto(ADRESSE + '#narbonne-2027-02-14-2200')
+    attends(q, 'window.pret===true&&performance.now()>6500', timeout=60000)
+    FINESSE = "(()=>{const c=document.getElementById('sky'),o=document.getElementById('orb');return c.width===o.width?c.width/c.clientWidth:-1})()"
+    verifie('ciel net au départ', q.evaluate(FINESSE) == 2, str(q.evaluate(FINESSE)))
+    q.evaluate("()=>{const f=()=>{const t=performance.now();while(performance.now()-t<90);window.freine=requestAnimationFrame(f)};f();document.getElementById('play').click()}")
+    q.wait_for_timeout(5000)
+    verifie('ciel allégé quand les images traînent', q.evaluate(FINESSE) == 1, str(q.evaluate(FINESSE)))
+    q.evaluate("()=>{cancelAnimationFrame(window.freine);document.getElementById('play').click()}")
+    q.wait_for_timeout(1500)
+    verifie('ciel de nouveau net au repos', q.evaluate(FINESSE) == 2, str(q.evaluate(FINESSE)))
+    c.close()
+
     # 1. les trois langues : accueil, menu, événements, agenda
     for l in ('fr', 'en', 'es'):
         c, q = ouvre('?lang=' + l)

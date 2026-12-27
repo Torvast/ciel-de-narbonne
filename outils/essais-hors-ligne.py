@@ -1,7 +1,7 @@
-"""Essai du mode hors ligne (hors-ligne.js) dans un vrai navigateur : première copie, mémoire pleine, réseau lent, mise à jour coupée en route, mise à jour entière, deux mises à jour en même temps, puis serveur coupé.
+"""Essai du mode hors ligne (hors-ligne.js) dans un vrai navigateur : première copie, mémoire pleine, réseau lent, mise à jour coupée en route, fichier périmé, mise à jour entière, deux mises à jour en même temps, puis serveur coupé.
 Usage : python3 outils/essais-hors-ligne.py [chromium|firefox|webkit]
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: MIT"""
-import http.server, os, pathlib, re, shutil, sys, tempfile, threading, time
+import hashlib, http.server, json, os, pathlib, re, shutil, sys, tempfile, threading, time
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -14,7 +14,7 @@ IMAGE1, IMAGE2 = [f'images/{x.name}' for x in sorted((SITE / 'images').glob('*.w
 VOISIN.mkdir()
 (VOISIN / 'index.html').write_text('<!DOCTYPE html><title>puits</title><img src="eau.svg"><p>voisin</p>', encoding='utf-8')
 (VOISIN / 'eau.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding='utf-8')
-lents, defauts, bons = {}, [], 0
+lents, vus, defauts, bons = {}, [], [], 0
 reste = None  # nombre de demandes encore servies avant que le réseau tombe ; None : il tient
 pages = None  # nombre de demandes de la page encore servies ; les suivantes traînent, puis échouent
 
@@ -33,6 +33,7 @@ class Serveur(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         global reste, pages
         chemin = self.path.split('?')[0].removeprefix('/ciel-de-narbonne/')
+        vus.append(chemin)
         time.sleep(lents.get(chemin, 0))
         with verrou:
             if pages is not None and not chemin:
@@ -79,7 +80,16 @@ def attends(q, expression, secondes=40):  # rend vrai dès que l'expression l'es
     return False
 
 
-ajoute = lambda f, t: (SITE / f).write_text((SITE / f).read_text(encoding='utf-8') + t, encoding='utf-8')
+def scelle():  # ce que fait outils/politique.cjs après une retouche
+    f = SITE / 'empreintes.json'
+    f.write_text(json.dumps({k: hashlib.sha256((SITE / k).read_bytes()).hexdigest()[:16] for k in json.loads(f.read_text(encoding='utf-8'))}), encoding='utf-8')
+
+
+def ajoute(f, t):
+    (SITE / f).write_text((SITE / f).read_text(encoding='utf-8') + t, encoding='utf-8')
+    scelle()
+
+
 LIS = "async u=>{try{const r=await fetch(u);return r.ok&&(await r.arrayBuffer()).byteLength>0}catch{return false}}"
 DANS = "async()=>{const r=await(await caches.open('ciel-1')).match('%s');return !!r&&(await r.text()).includes('%s')}"
 # la page et son script sont de la même version
@@ -170,6 +180,7 @@ with sync_playwright() as p:
     q.on('pageerror', lambda e: verifie('erreur de la page', False, str(e)[:300]))
     for f, t in avant.items():
         (SITE / f).write_text(t, encoding='utf-8')
+    scelle()
     (SITE / 'nouveau.js').unlink()
 
     # la page change de version : pas de mélange avec les anciens fichiers, ni maintenant, ni hors ligne
@@ -178,13 +189,26 @@ with sync_playwright() as p:
     for f in ('espagnol.js', 'agenda.js'):
         ajoute(f, '\n// FICHIER NEUF\n')
     lents.clear()
+    # d'abord un serveur en retard d'un fichier : son empreinte ne va pas, la copie attend
+    neuf = (SITE / 'epoques.js').read_text(encoding='utf-8') + '\n// ÉPOQUES NEUVES\n'
+    ajoute('epoques.js', '\n// ÉPOQUES NEUVES\n')
+    (SITE / 'epoques.js').write_text(neuf.replace('ÉPOQUES NEUVES', 'ÉPOQUES PÉRIMÉES'), encoding='utf-8')
+    q.goto(ADRESSE + '?essai=retard')
+    verifie('serveur en retard : la page s’ouvre', attends(q, 'window.pret===true', 60))
+    verifie('serveur en retard : le fichier est vérifié', attends(q, "async()=>!(await caches.keys()).includes('ciel-v-99999')") and 'epoques.js' in vus)
+    q.wait_for_timeout(3000)
+    verifie('serveur en retard : la copie d’avant reste la bonne', q.evaluate(DANS % ('version-gardee', v)))
+    (SITE / 'epoques.js').write_text(neuf, encoding='utf-8')
     lents['agenda.js'] = LENT
+    vus.clear()
     q.reload()
     verifie('après la mise à jour, la page s’ouvre', attends(q, 'window.pret===true', 60))
     verifie('réseau lent : jamais un fichier de l’ancienne version', q.evaluate("async()=>(await(await fetch('agenda.js?v=99999')).text()).includes('FICHIER NEUF')"))
     lents.clear()
     verifie('l’espagnol gardé suit la mise à jour', attends(q, GARDE % ('espagnol.js', 'FICHIER NEUF')))
     verifie('nouvelle copie complète', attends(q, DANS % ('version-gardee', '99999')))
+    # icone-192.png : la seule que la page ne demande jamais elle-même, dans aucun des trois moteurs (Firefox demande l'icône d'Apple, WebKit le manifeste)
+    verifie('ce qui a changé est téléchargé, le reste vient de la copie d’avant', 'epoques.js' in vus and 'icone-192.png' not in vus and q.evaluate(GARDE % ('epoques.js', 'ÉPOQUES NEUVES')), ' '.join(sorted(set(vus))))
 
     # le service change en même temps que la page : l'ancien et le nouveau font la même copie, et la vérification du second échoue.
     # La page est demandée trois fois sans faute : par l'onglet, par le nouveau service, puis par le premier qui a fini
@@ -196,6 +220,22 @@ with sync_playwright() as p:
     q.wait_for_timeout(4000)
     verifie('deux mises à jour en même temps : la copie complète reste', q.evaluate(GARDE % ('espagnol.js', 'FICHIER NEUF')))
     lents.clear()
+
+    pages = None
+    # une mémoire abîmée après coup : toute lecture de la copie échoue, et la page s'ouvre quand même par le réseau
+    sain = (SITE / 'hors-ligne.js').read_text(encoding='utf-8')
+    (SITE / 'hors-ligne.js').write_text(sain + "\nself.addEventListener('message',()=>{caches.open=caches.match=()=>Promise.reject(new Error('mémoire abîmée'))})\n", encoding='utf-8')
+    c2 = nav.new_context()
+    o = c2.new_page()
+    o.goto(ADRESSE)
+    verifie('mémoire abîmée : le service est en place', attends(o, '!!navigator.serviceWorker.controller', 60))
+    o.evaluate("navigator.serviceWorker.controller.postMessage('casse')")
+    o.wait_for_timeout(300)
+    verifie('mémoire abîmée : un fichier passe par le réseau', o.evaluate(LIS, 'agenda.js?v=88888') and o.evaluate(LIS, IMAGE1))
+    o.goto(ADRESSE + '?essai=casse')
+    verifie('mémoire abîmée : la page s’ouvre', attends(o, 'window.pret===true', 30))
+    c2.close()
+    (SITE / 'hors-ligne.js').write_text(sain, encoding='utf-8')
 
     serveur.shutdown()
     serveur.server_close()
