@@ -39,7 +39,7 @@ Everything was made in five days, from 23 to 27 December 2026. Most recent first
 - **Jupiter, Mars and Saturn at their best**: the night each one comes closest to the Earth, in “Events” and in the “More” panel, with an entry for your calendar. Jupiter on 11 February 2027, Mars on the 19th.
 - **The “I saw it” notebook**: touch something in the sky, note it, and find the list under “My notebook” in the “More” panel. It stays on your device: nothing is sent, and with “My location” the place is not written down. You can save a copy and load it on another device.
 - **The T Coronae Borealis alert**: four times a day a robot asks NASA whether the star has exploded. On that day the page announces it and lights it up in the sky.
-- **Holiday snow**: a few flakes in front of the sky and some white on the skyline, for the nights from 1 December to 6 January. A button in the “More” panel turns it off. It is only decoration, not a weather forecast.
+- **Holiday snow**: a thin layer resting on the edges of the interface, which gains a few pixels in about ten minutes, and some white on the skyline, for the nights from 1 December to 6 January. No more flakes in front of the sky: they could be mistaken for stars or satellites. A button in the “More” panel turns it off. It is only decoration, not a weather forecast. An idea of Torvast's.
 - **Every town and village in France**, as in Mímir's well: type its name in the search box. The clouds follow, even far from the cities.
 - **A mistake, an idea?**: a link at the bottom of the menu to write to us, by email or on GitHub.
 - **The sky ahead**: comet Encke in January 2027, close encounters of the Moon and planets, and the countdown to the eclipse of 2 August 2027, under "Events".

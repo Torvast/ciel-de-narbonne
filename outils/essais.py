@@ -387,35 +387,50 @@ with sync_playwright() as p:
         verifie('la sonde se montre', mot in q.inner_text('#card') and 'lumière' in q.inner_text('#card'), s + ' ' + q.inner_text('#card')[:160])
         c.close()
 
-    # la neige des fêtes : elle tombe en saison, se fige derrière un menu, et s'efface quand on le demande
-    TOMBE = 'neige.enCours()'
-    BLANC = "(()=>{const c=document.getElementById('flocons'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])return true;return false})()"
+    # la neige des fêtes : posée sur les rebords, jamais dans le ciel ; elle s'épaissit un peu, et s'efface quand on le demande
+    POSEE = 'neige.posee()'
+    # blanc : des pixels peints ; ailleurs : des pixels peints loin de tout rebord (en pixels de la page)
+    BLANC = """(()=>{const c=document.getElementById('poudre'),D=c.width/c.clientWidth,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,B=['fus','well'].map(i=>document.getElementById(i)).filter(b=>b.offsetWidth);let blanc=0,ailleurs=0;
+      for(let i=3;i<d.length;i+=4)if(d[i]){blanc++;const p=(i-3)/4,x=p%c.width/D,y=Math.floor(p/c.width)/D;if(y<c.clientHeight-10&&!B.some(b=>x>=b.offsetLeft-1&&x<=b.offsetLeft+b.offsetWidth+1&&y>b.offsetTop-8&&y<b.offsetTop+16))ailleurs++}return{blanc,ailleurs}})()"""
     for l, mot in (('fr', 'Neige'), ('en', 'Snow'), ('es', 'Nieve')):
-        c, q = ouvre('?lang=' + l + '#narbonne-2026-12-24-2200')
-        verifie('la neige tombe', q.evaluate(TOMBE) and q.evaluate(BLANC), l)
-        clic(q, '#more')
+        c, q = ouvre('?lang=' + l + '#narbonne-2026-12-24-2200', avant=lambda q: q.clock.install(time=datetime.datetime(2026, 12, 24, 21, tzinfo=datetime.timezone.utc)))
+        q.clock.run_for(500)
         q.wait_for_timeout(300)
-        verifie('neige figée derrière le menu', not q.evaluate(TOMBE) and q.evaluate(BLANC), l)
+        p1, b1 = q.evaluate(POSEE), q.evaluate(BLANC)
+        verifie('neige sur les rebords', .3 < p1 < .6 and b1['blanc'] > 300, f'{l} {p1} {b1}')
+        verifie('pas de neige dans le ciel', b1['ailleurs'] == 0, f'{l} {b1}')
+        q.clock.run_for(90000)
+        q.wait_for_timeout(300)
+        p2, b2 = q.evaluate(POSEE), q.evaluate(BLANC)
+        verifie('la neige s\'épaissit, sans déborder', p1 + .05 < p2 <= 1 and b2['blanc'] > b1['blanc'] and b2['ailleurs'] == 0, f'{l} {p2} {b2}')
+        verifie('la neige ne gêne pas les boutons', q.evaluate("['fus','well'].every(i=>{const b=document.getElementById(i),r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+3))})"), l)
+        clic(q, '#more')
         verifie('bouton de la neige', q.locator('#nei').is_visible() and mot in q.inner_text('#nei'), l)
         q.locator('#nei').click()
         q.keyboard.press('Escape')
+        q.clock.run_for(300)
         q.wait_for_timeout(300)
-        verifie('neige arrêtée', not q.evaluate(TOMBE) and not q.evaluate(BLANC), l)
+        verifie('neige arrêtée', q.evaluate(POSEE) == 0 and q.evaluate(BLANC)['blanc'] == 0, l)
         q.reload()
-        attends(q, 'window.pret===true', timeout=60000)
-        q.wait_for_timeout(500)
-        verifie('neige toujours arrêtée à la visite suivante', not q.evaluate(TOMBE), l)
+        for _ in range(40):
+            q.clock.run_for(300)
+            if q.evaluate('window.pret===true'):
+                break
+            q.wait_for_timeout(300)
+        verifie('neige toujours arrêtée à la visite suivante', q.evaluate(POSEE) == 0, l)
         clic(q, '#nei')
+        q.clock.run_for(300)
         q.wait_for_timeout(300)
-        verifie('neige rallumée', q.evaluate(TOMBE), l)
+        verifie('neige rallumée', q.evaluate(POSEE) > 0 and q.evaluate(BLANC)['blanc'] > 300, l)
         clic(q, '#red')
+        q.clock.run_for(300)
         q.wait_for_timeout(300)
-        verifie('pas de neige en mode rouge', not q.evaluate(TOMBE) and not q.evaluate(BLANC), l)
+        verifie('pas de neige en mode rouge', q.evaluate(POSEE) == 0 and q.evaluate(BLANC)['blanc'] == 0, l)
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' neige')
         c.close()
     c, q = ouvre('#narbonne-2026-08-12-2300')
     clic(q, '#more')
-    verifie('pas de neige en août', not q.evaluate(TOMBE) and not q.evaluate(BLANC) and not q.locator('#nei').is_visible())
+    verifie('pas de neige en août', q.evaluate(POSEE) == 0 and q.evaluate(BLANC)['blanc'] == 0 and not q.locator('#nei').is_visible())
     c.close()
 
     # la date du jour : à toute heure, page rouverte ou laissée ouverte
