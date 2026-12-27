@@ -39,7 +39,7 @@ Tout a été fait en cinq jours, du 23 au 27 décembre 2026. Du plus récent au 
 - **Jupiter, Mars et Saturne au plus beau** : la nuit où chacune passe au plus près de la Terre, dans « Événements » et dans le panneau « Plus », avec un rendez-vous pour ton agenda. Jupiter le 11 février 2027, Mars le 19.
 - **Le carnet « Je l'ai vu »** : touche un astre, note-le, et retrouve la liste dans « Mon carnet », panneau « Plus ». Il reste sur ton appareil.
 - **L'alerte T Coronae Borealis** : un robot demande quatre fois par jour à la NASA si l'étoile a explosé. Ce jour-là, la page l'annonce et l'allume dans le ciel.
-- **La neige des fêtes** : quelques flocons devant le ciel et du blanc sur l'horizon, pour les nuits du 1er décembre au 6 janvier. Un bouton du panneau « Plus » l'arrête.
+- **La neige des fêtes** : une fine couche posée sur les rebords de l'interface, qui gagne quelques pixels en une dizaine de minutes, et du blanc sur l'horizon, pour les nuits du 1er décembre au 6 janvier. Plus aucun flocon devant le ciel : on les prenait pour des étoiles ou des satellites. Un bouton du panneau « Plus » l'arrête. Une idée de Torvast.
 - **Toutes les communes de France**, comme dans Le puits de Mímir : écris le nom de ton village dans la recherche. Les nuages suivent, même loin des villes.
 - **Une erreur, une idée ?** : un lien en bas du menu pour nous écrire, par mail ou sur GitHub.
 - **Le ciel à venir** : la comète Encke de janvier 2027, les rapprochements de la Lune et des planètes, et le compte à rebours de l'éclipse du 2 août 2027, dans « Événements ».
@@ -253,7 +253,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `vue3d.js` : le moteur des vues en trois dimensions (WebGL, sans bibliothèque)
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos
 - `astres.js` : la Lune, les planètes et les étoiles nommées : mesures, récits, et calcul de la face tournée vers nous
-- `neige.js` : la neige des fêtes, dessinée devant le ciel
+- `neige.js` : la neige des fêtes, posée sur les rebords de l'interface
 - `sons.js` : les sons, calculés en direct, sans fichier audio
 - `satellites.js`, `orbites.min.js` et `satellites.csv` : les satellites, le calcul de leurs orbites et leurs données. Un robot GitHub (`.github/workflows/satellites.yml`) télécharge les nouvelles orbites et le calendrier des décollages quatre fois par jour, les contrôle (`outils/rafraichir-satellites.py`, `outils/rafraichir-lancements.py`) et les enregistre. Pour l'arrêter : onglet Actions, « Orbites des satellites », puis « Disable workflow »
 - `essaims.js`, `trains.csv` et `essaims.bin` : les trains de satellites et l'ensemble des grands réseaux, tenus à jour par le même robot (`outils/rafraichir-trains.py`)
