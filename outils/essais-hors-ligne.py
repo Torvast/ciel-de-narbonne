@@ -1,4 +1,4 @@
-"""Essai du mode hors ligne (hors-ligne.js) dans un vrai navigateur : première copie, mémoire pleine, réseau lent, mise à jour, puis serveur coupé.
+"""Essai du mode hors ligne (hors-ligne.js) dans un vrai navigateur : première copie, mémoire pleine, réseau lent, mise à jour coupée en route, mise à jour entière, puis serveur coupé.
 Usage : python3 outils/essais-hors-ligne.py [chromium|firefox|webkit]
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: MIT"""
 import http.server, os, pathlib, re, shutil, sys, tempfile, threading, time
@@ -15,6 +15,7 @@ VOISIN.mkdir()
 (VOISIN / 'index.html').write_text('<!DOCTYPE html><title>puits</title><img src="eau.svg"><p>voisin</p>', encoding='utf-8')
 (VOISIN / 'eau.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding='utf-8')
 lents, defauts, bons = {}, [], 0
+reste = None  # nombre de demandes encore servies avant que le réseau tombe ; None : il tient
 
 
 class Serveur(http.server.SimpleHTTPRequestHandler):
@@ -29,13 +30,21 @@ class Serveur(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
+        global reste
         time.sleep(lents.get(self.path.split('?')[0].removeprefix('/ciel-de-narbonne/'), 0))
+        with verrou:
+            if reste is not None:
+                reste -= 1
+            coupe = reste is not None and reste < 0
+        if coupe:
+            return self.connection.close()
         try:
             super().do_GET()
         except (BrokenPipeError, ConnectionResetError):
             pass
 
 
+verrou = threading.Lock()
 serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Serveur)
 serveur.daemon_threads = True
 threading.Thread(target=serveur.serve_forever, daemon=True).start()
@@ -66,6 +75,10 @@ def attends(q, expression, secondes=40):  # rend vrai dès que l'expression l'es
 ajoute = lambda f, t: (SITE / f).write_text((SITE / f).read_text(encoding='utf-8') + t, encoding='utf-8')
 LIS = "async u=>{try{const r=await fetch(u);return r.ok&&(await r.arrayBuffer()).byteLength>0}catch{return false}}"
 DANS = "async()=>{const r=await(await caches.open('ciel-1')).match('%s');return !!r&&(await r.text()).includes('%s')}"
+# la page et son script sont de la même version
+UNIE = "async()=>{const u=[...document.scripts].find(s=>s.src.includes('agenda.js')).src;return u.includes('77777')===(await(await fetch(u)).text()).includes('VERSION COUPÉE')}"
+# dans la copie de la dernière version complète
+GARDE = "async()=>{const v=await(await(await caches.open('ciel-1')).match('version-gardee')).text(),r=await(await caches.open('ciel-v-'+v)).match('%s');return !!r&&(await r.text()).includes('%s')}"
 
 with sync_playwright() as p:
     nav = getattr(p, MOTEUR).launch()
@@ -104,9 +117,56 @@ with sync_playwright() as p:
     verifie('réseau lent : un fichier jamais vu finit par arriver', q.evaluate(LIS, IMAGE2))
     verifie('réseau lent : il est gardé', attends(q, f"async()=>!!await(await caches.open('ciel-1')).match('{IMAGE2}')", 10))
 
+    # la page change de version et un script nouveau lui devient indispensable, mais le réseau tombe en route : l'ancienne copie reste entière
+    avant = {f: (SITE / f).read_text(encoding='utf-8') for f in ('index.html', 'agenda.js')}
+    politique = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')  # les empreintes des scripts ne valent plus pour cette page modifiée
+    page = politique.sub('', avant['index.html']).replace('?v=' + v, '?v=77777').replace('<script defer src="textes.js', '<script defer src="nouveau.js?v=77777"></script><script defer src="textes.js')
+    (SITE / 'index.html').write_text(page.replace('<script type="module">', '<script type="module">\nNOUVEAU;', 1), encoding='utf-8')
+    (SITE / 'nouveau.js').write_text('const NOUVEAU = 1;\n', encoding='utf-8')
+    ajoute('agenda.js', '\n// VERSION COUPÉE\n')
+    # la page traîne, ses scripts non : l'ancienne page garde ses anciens scripts
+    lents[''] = LENT
+    q.goto(ADRESSE + '?essai=lent')
+    verifie('page lente : ses scripts sont de la même version', q.evaluate(UNIE))
+    reste = 0
+    lents.clear()
+    q.close()
+    if MOTEUR == 'chromium':  # le téléphone est plein pendant la mise à jour
+        q = c.new_page()
+        s = c.new_cdp_session(q)
+        s.send('Storage.overrideQuotaForOrigin', {'origin': ADRESSE.split('/ciel')[0], 'quotaSize': 1000})
+        reste = None
+        q.goto(ADRESSE + '?essai=plein')
+        verifie('mémoire pleine : la nouvelle page s’affiche', attends(q, 'window.pret===true', 20) and q.evaluate("[...document.scripts].some(s=>s.src.includes('77777'))"))
+        q.wait_for_timeout(1500)
+        reste = 0
+        s.send('Storage.overrideQuotaForOrigin', {'origin': ADRESSE.split('/ciel')[0]})
+        q.goto(ADRESSE + '?hors-ligne=plein')
+        verifie('mémoire pleine : l’ancienne copie s’ouvre encore hors ligne', attends(q, 'window.pret===true', 20) and q.evaluate(UNIE))
+        q.close()
+    for n in (1, 12, 30):
+        q = c.new_page()
+        reste = n
+        try:
+            q.goto(ADRESSE + f'?essai={n}', wait_until='commit')
+        except Exception:  # réseau tombé avant la page
+            pass
+        q.wait_for_timeout(2500)
+        reste = 0
+        q.close()  # l'onglet se ferme aussi
+        q = c.new_page()
+        q.goto(ADRESSE + f'?hors-ligne={n}')
+        verifie(f'mise à jour coupée après {n} demandes : la page s’ouvre hors ligne', attends(q, 'window.pret===true', 20))
+        verifie(f'mise à jour coupée après {n} demandes : aucun mélange', q.evaluate(UNIE))
+    verifie('les photos vues sont toujours là', q.evaluate(LIS, IMAGE2))
+    reste = None
+    q.on('pageerror', lambda e: verifie('erreur de la page', False, str(e)[:300]))
+    for f, t in avant.items():
+        (SITE / f).write_text(t, encoding='utf-8')
+    (SITE / 'nouveau.js').unlink()
+
     # la page change de version : pas de mélange avec les anciens fichiers, ni maintenant, ni hors ligne
     (SITE / 'index.html').write_text((SITE / 'index.html').read_text(encoding='utf-8').replace('?v=' + v, '?v=99999'), encoding='utf-8')
-    politique = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')  # les empreintes des scripts ne valent plus pour cette page modifiée
     (SITE / 'index.html').write_text(politique.sub('', (SITE / 'index.html').read_text(encoding='utf-8')), encoding='utf-8')
     for f in ('espagnol.js', 'agenda.js'):
         ajoute(f, '\n// FICHIER NEUF\n')
@@ -116,7 +176,7 @@ with sync_playwright() as p:
     verifie('après la mise à jour, la page s’ouvre', attends(q, 'window.pret===true', 60))
     verifie('réseau lent : jamais un fichier de l’ancienne version', q.evaluate("async()=>(await(await fetch('agenda.js?v=99999')).text()).includes('FICHIER NEUF')"))
     lents.clear()
-    verifie('l’espagnol gardé suit la mise à jour', attends(q, DANS % ('espagnol.js', 'FICHIER NEUF')))
+    verifie('l’espagnol gardé suit la mise à jour', attends(q, GARDE % ('espagnol.js', 'FICHIER NEUF')))
     verifie('nouvelle copie complète', attends(q, DANS % ('version-gardee', '99999')))
 
     serveur.shutdown()
@@ -124,6 +184,8 @@ with sync_playwright() as p:
     q.goto(ADRESSE + '?lang=es')
     verifie('hors ligne, la page s’ouvre', attends(q, 'window.pret===true', 60))
     verifie('hors ligne, en espagnol', q.evaluate('document.documentElement.lang') == 'es')
+    copies = q.evaluate("async()=>(await caches.keys()).filter(n=>n.startsWith('ciel-')).sort().join(' ')")
+    verifie('restent les photos, la version complète et celle d’avant', set(copies.split()) == {'ciel-1', f'ciel-v-{v}', 'ciel-v-99999'}, copies)
     verifie('hors ligne, une image déjà vue', q.evaluate(LIS, IMAGE2))
     nav.close()
 
