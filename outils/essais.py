@@ -50,10 +50,14 @@ with sync_playwright() as p:
     nav = getattr(p, MOTEUR).launch(**options)
     print(MOTEUR, nav.version, 'graine', GRAINE, flush=True)
 
+    # Firefox 155 : toucher deux fois un film qui charge, avec ses boutons à lui, laisse ce message dans la console. Défaut du navigateur, absent de Firefox 162
+    # (reproduit le 27/12/2026). La page ne lance jamais un film elle-même, ce qui est vérifié ici : le message ne peut pas venir d'elle
+    verifie('la page ne lance aucun film', not any(re.search(r'\.play\s*\??\.?\(', f.read_text('utf-8')) for f in [ICI / 'index.html', *ICI.glob('*.js')]))
+    FILM_COUPE = lambda m: MOTEUR == 'firefox' and 'The fetching process for the media resource was aborted' in m
     def ouvre(suite='', largeur=390, hauteur=800, avant=None):
         c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True)
         q = c.new_page()
-        q.on('pageerror', lambda e: verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
+        q.on('pageerror', lambda e: None if FILM_COUPE(str(e)) else verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
         q.on('console', lambda m: verifie('politique de sécurité', False, m.text[:300]) if re.search('Content.Security.Policy', m.text) else None)
         q.on('request', lambda r: verifie('adresse extérieure', False, r.url) if not r.url.startswith((ADRESSE, 'data:', 'blob:')) else None)
         q.on('response', lambda r: verifie('fichier absent', False, r.url) if r.status >= 400 else None)
