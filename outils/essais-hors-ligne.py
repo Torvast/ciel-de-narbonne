@@ -1,4 +1,4 @@
-"""Essai du mode hors ligne (hors-ligne.js) dans un vrai navigateur : première copie, mémoire pleine, réseau lent, mise à jour coupée en route, mise à jour entière, puis serveur coupé.
+"""Essai du mode hors ligne (hors-ligne.js) dans un vrai navigateur : première copie, mémoire pleine, réseau lent, mise à jour coupée en route, mise à jour entière, deux mises à jour en même temps, puis serveur coupé.
 Usage : python3 outils/essais-hors-ligne.py [chromium|firefox|webkit]
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: MIT"""
 import http.server, os, pathlib, re, shutil, sys, tempfile, threading, time
@@ -16,6 +16,7 @@ VOISIN.mkdir()
 (VOISIN / 'eau.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding='utf-8')
 lents, defauts, bons = {}, [], 0
 reste = None  # nombre de demandes encore servies avant que le réseau tombe ; None : il tient
+pages = None  # nombre de demandes de la page encore servies ; les suivantes traînent, puis échouent
 
 
 class Serveur(http.server.SimpleHTTPRequestHandler):
@@ -30,13 +31,19 @@ class Serveur(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
-        global reste
-        time.sleep(lents.get(self.path.split('?')[0].removeprefix('/ciel-de-narbonne/'), 0))
+        global reste, pages
+        chemin = self.path.split('?')[0].removeprefix('/ciel-de-narbonne/')
+        time.sleep(lents.get(chemin, 0))
         with verrou:
+            if pages is not None and not chemin:
+                pages -= 1
+            rate = pages is not None and not chemin and pages < 0
             if reste is not None:
                 reste -= 1
             coupe = reste is not None and reste < 0
-        if coupe:
+        if rate:
+            time.sleep(1.5)
+        if coupe or rate:
             return self.connection.close()
         try:
             super().do_GET()
@@ -179,13 +186,24 @@ with sync_playwright() as p:
     verifie('l’espagnol gardé suit la mise à jour', attends(q, GARDE % ('espagnol.js', 'FICHIER NEUF')))
     verifie('nouvelle copie complète', attends(q, DANS % ('version-gardee', '99999')))
 
+    # le service change en même temps que la page : l'ancien et le nouveau font la même copie, et la vérification du second échoue.
+    # La page est demandée trois fois sans faute : par l'onglet, par le nouveau service, puis par le premier qui a fini
+    (SITE / 'index.html').write_text((SITE / 'index.html').read_text(encoding='utf-8').replace('?v=99999', '?v=88888'), encoding='utf-8')
+    ajoute('hors-ligne.js', '\n// encore une version\n')
+    lents['espagnol.js'], pages = 8, 3  # assez long pour que les deux copies se croisent
+    q.goto(ADRESSE + '?essai=double')
+    verifie('deux mises à jour en même temps : la copie est notée complète', attends(q, DANS % ('version-gardee', '88888')))
+    q.wait_for_timeout(4000)
+    verifie('deux mises à jour en même temps : la copie complète reste', q.evaluate(GARDE % ('espagnol.js', 'FICHIER NEUF')))
+    lents.clear()
+
     serveur.shutdown()
     serveur.server_close()
     q.goto(ADRESSE + '?lang=es')
     verifie('hors ligne, la page s’ouvre', attends(q, 'window.pret===true', 60))
     verifie('hors ligne, en espagnol', q.evaluate('document.documentElement.lang') == 'es')
     copies = q.evaluate("async()=>(await caches.keys()).filter(n=>n.startsWith('ciel-')).sort().join(' ')")
-    verifie('restent les photos, la version complète et celle d’avant', set(copies.split()) == {'ciel-1', f'ciel-v-{v}', 'ciel-v-99999'}, copies)
+    verifie('restent les photos, la version complète et celle d’avant', set(copies.split()) == {'ciel-1', 'ciel-v-99999', 'ciel-v-88888'}, copies)
     verifie('hors ligne, une image déjà vue', q.evaluate(LIS, IMAGE2))
     nav.close()
 

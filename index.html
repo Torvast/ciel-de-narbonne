@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-e+SLRQnjy9qnRSIiDTXXzsrMgMScfp3jY7/FVa92drM=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-O4iY2ic5jtgKX0DK36SJHBQ/rMaf06Bx9nKuuQoIS2g='; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ghEdgwIwD6QWIcCnefAvjIPSGmZiclL5hEwW8HE4RKA=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-mPPvAwjggSKWIRIZK9YtukekFJqoRf9K36N3x5TMA74='; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Le ciel de Narbonne</title>
 <meta name="description" content="Planétarium interactif du ciel nocturne, calculé pour la nuit et la ville choisies, de Narbonne à La Réunion. On fait défiler la nuit, on tourne la vue au doigt, on touche un astre pour l'identifier et on repère les éclipses, pleines lunes et étoiles filantes à venir.">
 <meta property="og:title" content="Le ciel de Narbonne">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07121f">
 <link rel="alternate" hreflang="fr" href="https://torvast.github.io/ciel-de-narbonne/?lang=fr"><link rel="alternate" hreflang="en" href="https://torvast.github.io/ciel-de-narbonne/?lang=en"><link rel="alternate" hreflang="es" href="https://torvast.github.io/ciel-de-narbonne/?lang=es"><link rel="alternate" hreflang="x-default" href="https://torvast.github.io/ciel-de-narbonne/">
-<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=caccb178').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
+<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=0ca1d2fd').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -182,39 +182,39 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script defer src="astronomy.browser.min.js?v=caccb178"></script>
-<script defer src="textes.js?v=caccb178"></script>
-<script defer src="lieux.js?v=caccb178"></script>
-<script defer src="merveilles.js?v=caccb178"></script>
-<script defer src="recits.js?v=caccb178"></script>
-<script defer src="films.js?v=caccb178"></script>
-<script defer src="vue3d.js?v=caccb178"></script>
-<script defer src="modeles.js?v=caccb178"></script>
-<script defer src="astres.js?v=caccb178"></script>
-<script defer src="sons.js?v=caccb178"></script>
-<script defer src="eclipses.js?v=caccb178"></script>
-<script defer src="guide.js?v=caccb178"></script>
-<script defer src="figures.js?v=caccb178"></script>
-<script defer src="orbites.min.js?v=caccb178"></script>
-<script defer src="satellites.js?v=caccb178"></script>
-<script defer src="essaims.js?v=caccb178"></script>
-<script defer src="lancements.js?v=caccb178"></script>
-<script defer src="nuages.js?v=caccb178"></script>
-<script defer src="communes.js?v=caccb178"></script>
-<script defer src="endroits.js?v=caccb178"></script>
-<script defer src="aurores.js?v=caccb178"></script>
-<script defer src="cometes.js?v=caccb178"></script>
-<script defer src="voyageurs.js?v=caccb178"></script>
-<script defer src="espace.js?v=caccb178"></script>
-<script defer src="stations.js?v=caccb178"></script>
-<script defer src="sources.js?v=caccb178"></script>
-<script defer src="agenda.js?v=caccb178"></script>
-<script defer src="neige.js?v=caccb178"></script>
-<script defer src="carnet.js?v=caccb178"></script>
-<script defer src="tcrb.js?v=caccb178"></script>
+<script defer src="astronomy.browser.min.js?v=0ca1d2fd"></script>
+<script defer src="textes.js?v=0ca1d2fd"></script>
+<script defer src="lieux.js?v=0ca1d2fd"></script>
+<script defer src="merveilles.js?v=0ca1d2fd"></script>
+<script defer src="recits.js?v=0ca1d2fd"></script>
+<script defer src="films.js?v=0ca1d2fd"></script>
+<script defer src="vue3d.js?v=0ca1d2fd"></script>
+<script defer src="modeles.js?v=0ca1d2fd"></script>
+<script defer src="astres.js?v=0ca1d2fd"></script>
+<script defer src="sons.js?v=0ca1d2fd"></script>
+<script defer src="eclipses.js?v=0ca1d2fd"></script>
+<script defer src="guide.js?v=0ca1d2fd"></script>
+<script defer src="figures.js?v=0ca1d2fd"></script>
+<script defer src="orbites.min.js?v=0ca1d2fd"></script>
+<script defer src="satellites.js?v=0ca1d2fd"></script>
+<script defer src="essaims.js?v=0ca1d2fd"></script>
+<script defer src="lancements.js?v=0ca1d2fd"></script>
+<script defer src="nuages.js?v=0ca1d2fd"></script>
+<script defer src="communes.js?v=0ca1d2fd"></script>
+<script defer src="endroits.js?v=0ca1d2fd"></script>
+<script defer src="aurores.js?v=0ca1d2fd"></script>
+<script defer src="cometes.js?v=0ca1d2fd"></script>
+<script defer src="voyageurs.js?v=0ca1d2fd"></script>
+<script defer src="espace.js?v=0ca1d2fd"></script>
+<script defer src="stations.js?v=0ca1d2fd"></script>
+<script defer src="sources.js?v=0ca1d2fd"></script>
+<script defer src="agenda.js?v=0ca1d2fd"></script>
+<script defer src="neige.js?v=0ca1d2fd"></script>
+<script defer src="carnet.js?v=0ca1d2fd"></script>
+<script defer src="tcrb.js?v=0ca1d2fd"></script>
 <script type="module">
 {
-const VER='?v=caccb178';
+const VER='?v=0ca1d2fd';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
