@@ -284,13 +284,25 @@ with sync_playwright() as p:
     verifie('page laissée ouverte', q.input_value('#date') == '2026-12-25', q.input_value('#date'))
     c.close()
 
+    # une orbite trop vieille : ce satellite-là n'a plus de position, les autres gardent la leur
+    c, q = ouvre('?lang=fr')
+    q.wait_for_function('window.satellites?.date', timeout=30000)
+    cherche = '''([id,nom,jours])=>{const s=satellites.parId.get(id),c=document.getElementById('cherche');s.epoque=new Date(Date.now()-jours*864e5);document.getElementById('hist').close();
+      c.value=nom;c.oninput();document.querySelector('#trouve button').click()}'''
+    for i, nom, jours, montre in (('sat20580', 'Hubble', 1, True), ('sat20580', 'Hubble', 60, False), ('sat25544', 'Station spatiale', 1, True)):
+        q.evaluate(cherche, [i, nom, jours])
+        # sous l'horizon, la recherche ouvre la fiche ; sinon, elle mène à la carte, dont le bouton l'ouvre
+        q.wait_for_function('''()=>{const h=document.querySelector('#hist[open] .direct');if(h)return h.textContent;
+          [...document.querySelectorAll('#card button')].find(b=>/Fiche|3D et/.test(b.textContent))?.click()}''', timeout=15000)
+        r = q.inner_text('#hist .direct')
+        verifie('orbite trop vieille non montrée', ('inconnue' not in r and 'km' in r) if montre else 'inconnue' in r, f'{nom}, {jours} j : {r}')
+    c.close()
+
     # satellites allumés d'office, lien direct vers le passage d'une station, écran gardé allumé
     c, q = ouvre('?lang=fr')
     allumes = lambda q: q.get_attribute('#sat', 'aria-pressed') == 'true'
     pixels = "()=>{const c=document.getElementById('orb');return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)}"
     verifie('satellites allumés d’office', allumes(q))
-    # une orbite trop vieille : ce satellite-là disparaît, les autres restent
-    verifie('orbite trop vieille non montrée', q.evaluate("()=>{const s=satellites.parId.get('sat20580'),e=s.epoque,d=new Date(satellites.date),a=!!posSat('sat20580',d);s.epoque=new Date(+e-60*864e5);const b=posSat('sat20580',d),c=!!posSat('sat25544',d);s.epoque=e;return a&&b===null&&c}"))
     clic(q, '#sat')
     verifie('satellites éteints', not allumes(q))
     q.reload()
