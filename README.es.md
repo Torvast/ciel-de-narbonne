@@ -14,8 +14,9 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 ## Novedades
 
-Todo se hizo en tres días, del 23 al 25 de diciembre de 2026. De lo más reciente a lo más antiguo:
+Todo se hizo en cinco días, del 23 al 27 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
+- **Un cielo comprobado con cálculos**: más de 3000 posiciones, horas, eclipses y pasos comparados con la NASA, el JPL y un segundo cálculo independiente, en cada cambio (`outils/verifier-science.cjs`). Ya ha servido: un satélite cuya órbita es demasiado antigua deja de mostrarse, y la página avisa de que una estación puede adelantarse o retrasarse diez minutos en una semana si enciende sus motores.
 - **Dónde observar**: para cada lugar del sitio, de tres a cinco rincones más oscuros y despejados a menos de 60 km, con la distancia, la dirección, el aparcamiento, el lado de las luces y los cierres de los montes en verano. Alrededor de Narbona, rincones recomendados por alguien de allí y el observatorio de la asociación de astronomía; en el resto de Francia, un enlace al directorio de clubes. Una idea de Torvast. Botón «Dónde observar» del panel «Más».
 - **Plutón y Caronte, una pareja**: los dos mundos a su tamaño y a su distancia reales, girando alrededor de su punto común, en el vacío que los separa. Su posición se calcula a partir de las masas, según la [ficha de la NASA](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html).
 - **Siempre la noche correcta**: una página que se deja abierta pasa sola al día siguiente, la visita guiada empieza a la hora que es y cada noche lleva sus dos fechas («noche del 25 al 26»).
@@ -144,6 +145,8 @@ El proyecto tiene [licencia MIT](LICENSE): puedes reutilizarlo y hacer con él e
 - **[Claude](https://github.com/claude)**, la IA de Anthropic: la idea inicial, el dibujo, los cálculos, los textos en los tres idiomas, el código, los robots, las pruebas y las ideas del cielo que viene: cometa, acercamientos, mejor noche, auroras y cuenta atrás.
 
 Los cambios firmados por `github-actions[bot]` son del robot que actualiza los datos.
+
+Comprobación científica: [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), [catálogos de eclipses de la NASA](https://eclipse.gsfc.nasa.gov/) de Fred Espenak y Jean Meeus, [Skyfield](https://rhodesmill.org/skyfield/) y [sgp4](https://pypi.org/project/sgp4/).
 
 Fuentes: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (cálculos), [d3-celestial](https://github.com/ofrohn/d3-celestial) (estrellas y constelaciones), [NOAA GFS](https://registry.opendata.aws/noaa-gfs-bdp-pds/) (nubes, datos de uso libre; la NOAA no respalda este proyecto), [NOAA SWPC](https://www.swpc.noaa.gov/) (auroras, dominio público), [IGRF](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field) (campo magnético), [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (cometa), [CelesTrak](https://celestrak.org/) y [satellite.js](https://github.com/shashwatak/satellite-js) (satélites), [Launch Library 2](https://thespacedevs.com/llapi) (despegues), [GeoNames](https://www.geonames.org/) (ciudades), [Insee](https://www.insee.fr/fr/statistiques/1893255) e [IGN](https://www.data.gouv.fr/dataservices/api-decoupage-administratif-api-geo) (municipios de Francia, Licence Ouverte 2.0), [Wikidata](https://www.wikidata.org/) (municipios de ultramar, CC0), [IGN, RGE ALTI](https://geoservices.ign.fr/rgealti) (altitudes alrededor de Narbona, Licence Ouverte 2.0), [Natural Earth](https://www.naturalearthdata.com/) (costas), y fotos de la NASA, la ESA, la CSA, el ESO y el Event Horizon Telescope. Ninguno de estos organismos ha participado en el proyecto ni lo avala.
 

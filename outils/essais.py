@@ -289,6 +289,8 @@ with sync_playwright() as p:
     allumes = lambda q: q.get_attribute('#sat', 'aria-pressed') == 'true'
     pixels = "()=>{const c=document.getElementById('orb');return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)}"
     verifie('satellites allumés d’office', allumes(q))
+    # une orbite trop vieille : ce satellite-là disparaît, les autres restent
+    verifie('orbite trop vieille non montrée', q.evaluate("()=>{const s=satellites.parId.get('sat20580'),e=s.epoque,d=new Date(satellites.date),a=!!posSat('sat20580',d);s.epoque=new Date(+e-60*864e5);const b=posSat('sat20580',d),c=!!posSat('sat25544',d);s.epoque=e;return a&&b===null&&c}"))
     clic(q, '#sat')
     verifie('satellites éteints', not allumes(q))
     q.reload()

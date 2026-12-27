@@ -22,6 +22,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: L'espagnol est-il complet ?
         run: node outils/verifier-espagnol.cjs && node outils/verifier-voyageurs.cjs
+  science: # les calculs contre la NASA, le JPL et un second calcul ; les références sont figées, seul PyEphem est téléchargé
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Le ciel calculé est-il le vrai ?
+        run: |
+          set -o pipefail
+          node outils/verifier-science.cjs | tee rapport.txt || mal=1
+          { echo '```'; cat rapport.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit ${mal:-0}
+      - name: Les planètes en trois dimensions sont-elles bien tournées ?
+        run: |
+          python3 -m venv /tmp/science && /tmp/science/bin/pip install --quiet ephem==4.2.1
+          /tmp/science/bin/python outils/verifier-planetes.py
   navigateurs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -49,7 +64,7 @@ jobs:
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
   prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
-    needs: [traductions, navigateurs]
+    needs: [traductions, science, navigateurs]
     if: ${{ !cancelled() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
@@ -61,5 +76,5 @@ jobs:
       - name: Prévenir en cas de panne
         env:
           GH_TOKEN: ${{ github.token }}
-          RESULTAT: ${{ needs.traductions.result }} ${{ needs.navigateurs.result }}
+          RESULTAT: ${{ needs.traductions.result }} ${{ needs.science.result }} ${{ needs.navigateurs.result }}
         run: python3 outils/alerte.py essais.yml

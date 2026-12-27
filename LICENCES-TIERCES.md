@@ -45,6 +45,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+`outils/references.json` contient des valeurs numériques, pas de code : positions de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) (NASA/JPL),
+instants des [catalogues d'éclipses de la NASA](https://eclipse.gsfc.nasa.gov/) (« Eclipse Predictions by Fred Espenak and Jean Meeus (NASA's GSFC) »),
+orbites publiques de [CelesTrak](https://celestrak.org/), cas de vérification de SGP4 publiés avec l'article AIAA 2006-6753 (D. Vallado et autres),
+et résultats calculés avec Skyfield et sgp4 pour Python (licence MIT, B. Rhodes). Ces deux bibliothèques ne sont pas dans le dépôt.
+
 `orbites.min.js` contient trois fonctions de satellite.js 7.2.0, assemblées et réduites avec esbuild
 (https://github.com/shashwatak/satellite-js).
 
