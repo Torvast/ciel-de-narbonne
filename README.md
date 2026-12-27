@@ -77,7 +77,7 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 - Tourner la vue au doigt ou à la souris, zoomer en pinçant ou à la molette.
 - Toucher une étoile nommée, une planète ou la Lune pour l'identifier.
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
-- Suivre les satellites, allumés d'office, ou les éteindre : la page s'en souvient. Environ 150 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
+- Suivre les satellites, allumés d'office, ou les éteindre : la page s'en souvient. Environ 150 des plus brillants, avec leur fiche : à leur place à la seconde près quand l'orbite vient d'être relevée, et retirés du ciel avant que l'erreur probable n'atteigne une minute. Une station qui vient d'allumer ses moteurs peut s'écarter davantage. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
 - Voir passer les trains de satellites dans les jours qui suivent un lancement, avec leurs horaires. En option, montrer d'un coup les milliers de satellites de cinq réseaux internet (Starlink, Amazon Leo, OneWeb, Qianfan et Guowang), dans le ciel et sur un planisphère.
 - Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D, voir quels vaisseaux y sont amarrés et quelle région elle survole.
 - Ouvrir les événements depuis le bouton à la fusée : prochains décollages du monde entier sur un planisphère, triés par agence ou par pays, sorties dans l'espace, passages des stations, avec le lien vers le direct officiel quand il existe.

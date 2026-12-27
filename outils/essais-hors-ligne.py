@@ -237,6 +237,60 @@ with sync_playwright() as p:
     c2.close()
     (SITE / 'hors-ligne.js').write_text(sain, encoding='utf-8')
 
+    # le navigateur entier est fermé pendant une mise à jour, puis rouvert sans réseau : la copie d'avant sert, et la mise à jour reprend au retour du réseau
+    def passe(de, a):
+        (SITE / 'index.html').write_text((SITE / 'index.html').read_text(encoding='utf-8').replace('?v=' + de, '?v=' + a), encoding='utf-8')
+    profil = tempfile.mkdtemp()
+    c3 = getattr(p, MOTEUR).launch_persistent_context(profil)
+    o = c3.new_page()
+    o.goto(ADRESSE)
+    verifie('navigateur fermé : première copie', attends(o, DANS % ('version-gardee', '88888'), 60))
+    passe('88888', '66666')
+    ajoute('epoques.js', '\n// ÉPOQUES DE 66666\n')
+    lents['epoques.js'] = 8
+    vus.clear()
+    o.goto(ADRESSE + '?essai=ferme')
+    fin = time.monotonic() + 30
+    while 'epoques.js' not in vus and time.monotonic() < fin:
+        o.wait_for_timeout(100)
+    verifie('navigateur fermé : la mise à jour est en cours', 'epoques.js' in vus)
+    c3.close()
+    reste = 0
+    lents.clear()
+    c3 = getattr(p, MOTEUR).launch_persistent_context(profil)
+    o = c3.new_page()
+    o.goto(ADRESSE + '?hors-ligne=ferme')
+    verifie('navigateur rouvert hors ligne : la page d’avant s’ouvre', attends(o, 'window.pret===true', 30) and o.evaluate("[...document.scripts].some(s=>s.src.includes('v=88888'))"))
+    verifie('navigateur rouvert hors ligne : la copie d’avant est toujours la bonne', o.evaluate(DANS % ('version-gardee', '88888')))
+    reste = None
+    o.goto(ADRESSE + '?essai=reprise')
+    verifie('retour du réseau : la mise à jour reprend', attends(o, DANS % ('version-gardee', '66666'), 60) and o.evaluate(GARDE % ('epoques.js', 'ÉPOQUES DE 66666')))
+
+    # deux onglets : l'un passe à une nouvelle version, l'autre garde la sienne, et les deux marchent sans réseau
+    o.goto(ADRESSE + '?onglet=1')
+    attends(o, 'window.pret===true')
+    passe('66666', '55555')
+    ajoute('epoques.js', '\n// ÉPOQUES DE 55555\n')
+    o2 = c3.new_page()
+    o2.goto(ADRESSE + '?onglet=2')
+    verifie('deux onglets : le second reçoit la nouvelle version', attends(o2, DANS % ('version-gardee', '55555'), 60))
+    reste = 0
+    LIT = "async([v,t])=>{try{const x=await(await fetch('epoques.js?v='+v)).text();return x.includes('ÉPOQUES DE 66666')&&x.includes('ÉPOQUES DE 55555')===t}catch{return false}}"
+    verifie('deux onglets, sans réseau : l’ancien garde ses fichiers', o.evaluate(LIT, ['66666', False]))
+    verifie('deux onglets, sans réseau : le nouveau a les siens', o2.evaluate(LIT, ['55555', True]))
+    o.goto(ADRESSE + '?onglet=1&encore')
+    verifie('deux onglets, sans réseau : l’ancien se recharge dans la nouvelle version', attends(o, 'window.pret===true', 30) and o.evaluate("[...document.scripts].some(s=>s.src.includes('v=55555'))"))
+
+    # les films ne sont pas gardés : sans réseau, la fiche s'ouvre et le dit
+    o.goto(ADRESSE + '?voir=aurore-1780')
+    attends(o, 'window.pret===true')
+    o.locator('#card .tour button').nth(1).click()
+    o.wait_for_selector('#corps video')
+    o.evaluate("()=>{document.querySelector('#corps video').play().catch(()=>{})}")  # sans attendre : la promesse peut ne jamais finir
+    verifie('film sans réseau : la fiche le dit', attends(o, "[...document.querySelectorAll('#corps .vue .aide')].some(x=>x.offsetParent&&x.textContent.length>20)", 15))
+    c3.close()
+    reste = None
+
     serveur.shutdown()
     serveur.server_close()
     q.goto(ADRESSE + '?lang=es')

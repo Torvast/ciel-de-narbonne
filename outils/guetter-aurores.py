@@ -57,14 +57,15 @@ def nuits(kp, pas, maintenant):
 
 def nuages(j, a, b):
     """Couverture nuageuse moyenne prévue à Narbonne entre deux instants, ou None."""
-    if not j:
+    try:
+        t, V = date(j['debut']), []
+        for i, v in enumerate(j['villes']['narbonne']):
+            dure = j['pas'] if i < j['nombre'] else j['pas2']
+            if t < b and t + h(dure) > a and v is not None:
+                V.append(v)
+            t += h(dure)
+    except (KeyError, TypeError, ValueError):  # fichier absent ou incomplet : l'alerte part quand même, sans les nuages
         return None
-    t, V = date(j['debut']), []
-    for i, v in enumerate(j['villes']['narbonne']):
-        dure = j['pas'] if i < j['nombre'] else j['pas2']
-        if t < b and t + h(dure) > a and v is not None:
-            V.append(v)
-        t += h(dure)
     return sum(V) / len(V) if V else None
 
 
@@ -76,7 +77,10 @@ def regarde(aurores, ciel, maintenant):
         return None
     # la tempête la plus forte parmi celles qui touchent ces nuits
     utiles = [(t, k) for t, k in kp if k >= SEUIL and nuits([(t, k)], pas, maintenant)]
-    vus, prevus = [x for x in utiles if x[0] <= maintenant], [x for x in utiles if x[0] > maintenant]
+    # mesurée : seulement si la NOAA la donne pour observée. Une tranche en cours, ou passée depuis un vieux relevé, n'est encore qu'une prévision
+    observe = aurores.get('observe')
+    vus = [x for x in utiles if observe and x[0] <= date(observe)]
+    prevus = [x for x in utiles if x not in vus]
     P = []
     if vus:
         t, k = max(vus, key=lambda x: x[1])
@@ -122,17 +126,19 @@ def previens(guet):
 
 def essai():
     """Tempêtes passées, d'après les fiches de la NOAA du moment, et cas où il ne faut rien dire."""
-    def fiche(debut, colonnes):
+    def fiche(debut, colonnes, observe=''):
         t = date(debut + 'T00:00Z')
-        return {'pas': 3, 'kp': [(f'{t + h(24 * j + 3 * i):%Y-%m-%dT%H:%MZ}', v) for j, c in enumerate(colonnes) for i, v in enumerate(c)]}
+        return {'pas': 3, 'observe': observe, 'kp': [(f'{t + h(24 * j + 3 * i):%Y-%m-%dT%H:%MZ}', v) for j, c in enumerate(colonnes) for i, v in enumerate(c)]}
     mai = fiche('2024-05-10', [[3, 3, 2.7, 2.3, 2.7, 3.7, 4.3, 5.3], [5.3, 7, 8.3, 6.7, 5.7, 5, 4.7, 4.3], [4.7, 5.7, 4.7, 4, 3.7, 2.7, 2.7, 3.7]])
     juin = fiche('2025-06-01', [[4, 4, 4, 3.7, 7.7, 7.7, 7.3, 7.3], [7, 7.7, 6.7, 6.3, 6, 6, 5.7, 5.3], [5.3, 5.7, 5, 4.7, 4.7, 4.3, 4.7, 4.3]])
     janvier = fiche('2026-01-19', [[3.3, 1.7, .7, 1, 3.3, 3.3, 3, 4.3], [5, 5.7, 8, 5.7, 6.7, 6, 5.3, 5], [4.3, 4.7, 4, 3, 2.3, 2.7, 2, 3]])
     G3 = fiche('2026-03-20', [[7.3] * 8] * 3)
     midi = fiche('2026-06-21', [[2, 2, 2, 8.3, 2, 2, 2, 2], [2] * 8])
     ciel = {'debut': '2024-05-10T12:00Z', 'pas': 3, 'nombre': 20, 'pas2': 6, 'villes': {'narbonne': [20] * 38}}
+    juin_soir, juin_midi = dict(juin, observe='2025-06-01T15:00Z'), dict(juin, observe='2025-06-01T09:00Z')
     C = [('10 mai 2024, le matin, annoncée', mai, '2024-05-10T12:30Z', 'annoncée'), ('1er juin 2025, annoncée', juin, '2025-06-01T00:30Z', 'annoncée'),
-         ('1er juin 2025, le soir, mesurée', juin, '2025-06-01T18:30Z', 'mesurée'), ('19 janvier 2026, annoncée', janvier, '2026-01-19T12:30Z', 'annoncée'),
+         ('1er juin 2025, le soir, mesurée', juin_soir, '2025-06-01T18:30Z', 'mesurée'),
+         ('tranche en cours, seulement estimée', juin_midi, '2025-06-01T13:00Z', 'annoncée'), ('vieux relevé : rien n’est dit mesuré', juin, '2025-06-01T18:30Z', 'annoncée'), ('19 janvier 2026, annoncée', janvier, '2026-01-19T12:30Z', 'annoncée'),
          ('niveau G3 seulement', G3, '2026-03-20T12:00Z', None), ('tempête de midi en juin, loin de la nuit', midi, '2026-06-21T05:00Z', None),
          ('tempête passée depuis longtemps', mai, '2024-05-12T12:00Z', None)]
     mal = 0
@@ -144,6 +150,11 @@ def essai():
         vu = r and ('mesurée' if r['mesure'] else 'annoncée')
         mal += vu != attendu
         print('ok ' if vu == attendu else 'NON', nom, ':', vu or 'rien')
+    for nom, c in (('absents', None), ('incomplets', {'villes': {}}), ('sans Narbonne', dict(ciel, villes={'narbonne': None}))):
+        r = regarde(mai, c, date('2024-05-10T12:30Z'))
+        vu = bool(r) and 'nuages prévus' not in r['texte']
+        mal += not vu
+        print('ok ' if vu else 'NON', f'nuages {nom} : l’alerte part quand même')
     # la hauteur du Soleil : midi vrai du solstice d'été, 90 - 43,18 + 23,44 ; et la nuit la plus longue
     haut = max(soleil(date('2026-06-21T10:00Z') + datetime.timedelta(minutes=5 * i)) for i in range(48))
     bas = max(soleil(date('2026-12-21T10:00Z') + datetime.timedelta(minutes=5 * i)) for i in range(48))
@@ -151,7 +162,7 @@ def essai():
         mal += abs(v - w) > .1
         print('ok ' if abs(v - w) <= .1 else 'NON', nom, f': {v:.2f}° pour {w}°')
     if '--montre' in sys.argv:
-        for a, t in ((mai, '2024-05-10T12:30Z'), (juin, '2025-06-01T18:30Z')):
+        for a, t in ((mai, '2024-05-10T12:30Z'), (juin_soir, '2025-06-01T18:30Z')):
             print('\n' + regarde(a, ciel if a is mai else None, date(t))['texte'])
     return mal
 

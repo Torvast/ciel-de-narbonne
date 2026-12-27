@@ -28,13 +28,15 @@ def principal(fichier=None):
         q = urllib.request.Request(URL, headers={'User-Agent': 'ciel-de-narbonne (https://github.com/Torvast/ciel-de-narbonne)'})
         with urllib.request.urlopen(q, timeout=60) as r:
             brut = r.read(1_000_000)
-    L = []
+    L, observe = [], ''
     for x in json.loads(brut):
         t, kp = datetime.datetime.fromisoformat(x['time_tag']), float(x['kp'])
         if not 0 <= kp <= 9 or x['observed'] not in ('observed', 'estimated', 'predicted'):
             raise ValueError(f'valeur inattendue : {x}')
         if t > maintenant - datetime.timedelta(hours=9):  # les heures passées ne servent plus
             L.append((t, round(kp, 1)))
+            if x['observed'] == 'observed':
+                observe = f'{t:%Y-%m-%dT%H:%MZ}'  # la dernière tranche mesurée ; la suivante, en cours, n'est encore qu'une estimation
     if L != sorted(L) or len({t for t, _ in L}) != len(L) or any(t.hour % 3 or t.minute for t, _ in L):
         raise ValueError('dates en désordre')
     if len(L) < 12 or L[-1][0] < maintenant + datetime.timedelta(hours=36) or L[-1][0] > maintenant + datetime.timedelta(days=5):
@@ -42,10 +44,10 @@ def principal(fichier=None):
     neuf = [[f'{t:%Y-%m-%dT%H:%MZ}', kp] for t, kp in L]
     vieux = json.loads(FICHIER.read_text('utf-8')) if FICHIER.exists() else {'releve': '2000-01-01T00:00Z', 'kp': []}
     age = maintenant - datetime.datetime.strptime(vieux['releve'], '%Y-%m-%dT%H:%MZ')
-    if vieux['kp'] == neuf and age < datetime.timedelta(hours=10):
+    if vieux['kp'] == neuf and vieux.get('observe', '') == observe and age < datetime.timedelta(hours=10):
         note('Aurores : rien de changé.')
         return 'rien'
-    FICHIER.write_text('{"source":"NOAA SWPC","releve":"%s","pas":3,"kp":%s}\n' % (f'{maintenant:%Y-%m-%dT%H:%MZ}', json.dumps(neuf, separators=(',', ':'))), 'utf-8')
+    FICHIER.write_text('{"source":"NOAA SWPC","releve":"%s","observe":"%s","pas":3,"kp":%s}\n' % (f'{maintenant:%Y-%m-%dT%H:%MZ}', observe, json.dumps(neuf, separators=(',', ':'))), 'utf-8')
     note(f'Aurores : indice Kp jusqu’au {L[-1][0]:%d/%m à %H h} UTC, au plus fort {max(k for _, k in L):.1f}.')
     return 'nouveau'
 
