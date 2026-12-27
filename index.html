@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/dQFuacdNCgUKABGmxhFWHfP+o1JzIZ+OMEGHBzVIk4=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-fMjwEzlNhIM8ByImdGAO9IwPz5qbgVIc0tZisyJeS0Q='; style-src 'self' 'sha256-iTF6L6s/wnDrTf26bfKxL+DB+dcbeS0hydTxCUY75Lk=' 'sha256-4Vv6qvZvFgHf3PNv4eZzB4XicZG8CLPNMt7GKetLTJw=' 'sha256-6veVR8tpLRAgP17MIozUA9eQD0QDJ9ZJr6NXjvOyGfY=' 'sha256-weTKB7VSpupgJAxpmhntHalqn0JrxRgb0cpl0YXmp3M='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XA09NarmWWgiEet/fqnGB+/oKh29hyop4/AKzgGrFqk=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-4yKZuOX7oLZ7eW64QCIB6PFxk3xmtGf/rIB3B8bJ6wM='; style-src 'self' 'sha256-iTF6L6s/wnDrTf26bfKxL+DB+dcbeS0hydTxCUY75Lk=' 'sha256-4Vv6qvZvFgHf3PNv4eZzB4XicZG8CLPNMt7GKetLTJw=' 'sha256-6veVR8tpLRAgP17MIozUA9eQD0QDJ9ZJr6NXjvOyGfY=' 'sha256-R2SNGGDNpHIARMNvAoeOu939f4lDDAwrk3Pam13oF1I='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Le ciel de Narbonne</title>
 <meta name="description" content="Planétarium interactif du ciel nocturne, calculé pour la nuit et la ville choisies, de Narbonne à La Réunion. On fait défiler la nuit, on tourne la vue au doigt, on touche un astre pour l'identifier et on repère les éclipses, pleines lunes et étoiles filantes à venir.">
 <meta property="og:title" content="Le ciel de Narbonne">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07121f">
 <link rel="alternate" hreflang="fr" href="https://torvast.github.io/ciel-de-narbonne/?lang=fr"><link rel="alternate" hreflang="en" href="https://torvast.github.io/ciel-de-narbonne/?lang=en"><link rel="alternate" hreflang="es" href="https://torvast.github.io/ciel-de-narbonne/?lang=es"><link rel="alternate" hreflang="x-default" href="https://torvast.github.io/ciel-de-narbonne/">
-<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=e310d13a').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
+<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=067dc055').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -129,7 +129,7 @@ select,input[type=date],input[type=search]{display:block;width:100%;height:46px;
 #hist figcaption small{display:block;margin-top:3px;font-size:14px;overflow-wrap:anywhere}#hist a{color:var(--moon)}
 #hist .vue video{display:block;width:100%;height:auto}#hist .vue canvas{position:static;display:block;height:auto;aspect-ratio:16/9;touch-action:auto;cursor:auto}
 #etapes{margin:8px 0 0;padding:0;list-style:none}#etapes button{display:block;width:100%;padding:8px 12px;text-align:start;line-height:1.3;border-radius:10px;color:var(--soft)}
-#etapes [aria-current]{background:#1e3853;color:var(--ink)}.etapes2{margin:12px 0 0;padding:0;list-style:none}.etapes2 button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;width:100%;padding:10px;text-align:start;border-radius:10px;line-height:1.35}.etapes2 li+li{border-top:1px solid #28425f}.etapes2 b{color:var(--moon)}.etapes2 small{display:block;font-size:15px;color:var(--soft)}#hist .aide{margin:10px 0 0;font-size:15px;color:var(--soft)}
+#etapes [aria-current]{background:#1e3853;color:var(--ink)}.etapes2{margin:12px 0 0;padding:0;list-style:none}.etapes2 button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;width:100%;padding:10px;text-align:start;border-radius:10px;line-height:1.35}.etapes2 li+li{border-top:1px solid #28425f}.etapes2 b{color:var(--moon)}.etapes2 small{display:block;font-size:15px;color:var(--soft)}#hist .guet{padding:12px 14px;border-radius:12px;background:#1e3853}#hist .aide{margin:10px 0 0;font-size:15px;color:var(--soft)}
 #hist h3{margin:20px 0 0;font-size:19px;font-weight:700}#hist .tourne canvas{touch-action:pan-y;cursor:grab}#hist .tourne canvas:active{cursor:grabbing}#hist .tourne canvas:focus-visible{outline:2px solid var(--moon);outline-offset:-2px}
 .sources{margin:14px 0 0;border-top:1px solid #28425f;padding-top:10px}.sources summary{cursor:pointer;color:var(--moon);padding:8px 0;min-height:28px}.mesures{margin:8px 0 0;padding-left:1.1em}.mesures li{margin:0 0 .45em}.etiq.haut{transform:translate(-50%,-27px)!important}.etiq{position:absolute;transform:translate(-50%,8px);font-size:13px;color:var(--soft);pointer-events:none;white-space:nowrap}
 #hist .direct{margin:8px 0 0;min-height:1.4em;font-variant-numeric:tabular-nums}#hist .vue canvas.courbe{width:100%;aspect-ratio:680/220}#hist .acts+p{margin-top:12px}.voix{margin-top:12px}.acts .voix{margin:0}.voix[hidden]{display:none}#hist p.lu{color:var(--moon);box-shadow:-12px 0 0 -9px var(--moon)}.fondu{display:flex;align-items:center;gap:12px;margin-top:8px;color:var(--soft);font-size:15px}.fondu input{flex:1;min-width:0}#hist .vue img.dessus{position:absolute;inset:0;height:100%}#hist .origine{margin-top:8px;color:var(--soft)}.balai{display:none;position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #fff}
@@ -186,41 +186,41 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script defer src="astronomy.browser.min.js?v=e310d13a"></script>
-<script defer src="textes.js?v=e310d13a"></script>
-<script defer src="lieux.js?v=e310d13a"></script>
-<script defer src="merveilles.js?v=e310d13a"></script>
-<script defer src="recits.js?v=e310d13a"></script>
-<script defer src="films.js?v=e310d13a"></script>
-<script defer src="vue3d.js?v=e310d13a"></script>
-<script defer src="modeles.js?v=e310d13a"></script>
-<script defer src="astres.js?v=e310d13a"></script>
-<script defer src="sons.js?v=e310d13a"></script>
-<script defer src="eclipses.js?v=e310d13a"></script>
-<script defer src="guide.js?v=e310d13a"></script>
-<script defer src="figures.js?v=e310d13a"></script>
-<script defer src="orbites.min.js?v=e310d13a"></script>
-<script defer src="satellites.js?v=e310d13a"></script>
-<script defer src="essaims.js?v=e310d13a"></script>
-<script defer src="lancements.js?v=e310d13a"></script>
-<script defer src="nuages.js?v=e310d13a"></script>
-<script defer src="communes.js?v=e310d13a"></script>
-<script defer src="clubs.js?v=e310d13a"></script>
-<script defer src="endroits.js?v=e310d13a"></script>
-<script defer src="aurores.js?v=e310d13a"></script>
-<script defer src="grandes-aurores.js?v=e310d13a"></script>
-<script defer src="cometes.js?v=e310d13a"></script>
-<script defer src="voyageurs.js?v=e310d13a"></script>
-<script defer src="espace.js?v=e310d13a"></script>
-<script defer src="stations.js?v=e310d13a"></script>
-<script defer src="sources.js?v=e310d13a"></script>
-<script defer src="agenda.js?v=e310d13a"></script>
-<script defer src="neige.js?v=e310d13a"></script>
-<script defer src="carnet.js?v=e310d13a"></script>
-<script defer src="tcrb.js?v=e310d13a"></script>
+<script defer src="astronomy.browser.min.js?v=067dc055"></script>
+<script defer src="textes.js?v=067dc055"></script>
+<script defer src="lieux.js?v=067dc055"></script>
+<script defer src="merveilles.js?v=067dc055"></script>
+<script defer src="recits.js?v=067dc055"></script>
+<script defer src="films.js?v=067dc055"></script>
+<script defer src="vue3d.js?v=067dc055"></script>
+<script defer src="modeles.js?v=067dc055"></script>
+<script defer src="astres.js?v=067dc055"></script>
+<script defer src="sons.js?v=067dc055"></script>
+<script defer src="eclipses.js?v=067dc055"></script>
+<script defer src="guide.js?v=067dc055"></script>
+<script defer src="figures.js?v=067dc055"></script>
+<script defer src="orbites.min.js?v=067dc055"></script>
+<script defer src="satellites.js?v=067dc055"></script>
+<script defer src="essaims.js?v=067dc055"></script>
+<script defer src="lancements.js?v=067dc055"></script>
+<script defer src="nuages.js?v=067dc055"></script>
+<script defer src="communes.js?v=067dc055"></script>
+<script defer src="clubs.js?v=067dc055"></script>
+<script defer src="endroits.js?v=067dc055"></script>
+<script defer src="aurores.js?v=067dc055"></script>
+<script defer src="grandes-aurores.js?v=067dc055"></script>
+<script defer src="cometes.js?v=067dc055"></script>
+<script defer src="voyageurs.js?v=067dc055"></script>
+<script defer src="espace.js?v=067dc055"></script>
+<script defer src="stations.js?v=067dc055"></script>
+<script defer src="sources.js?v=067dc055"></script>
+<script defer src="agenda.js?v=067dc055"></script>
+<script defer src="neige.js?v=067dc055"></script>
+<script defer src="carnet.js?v=067dc055"></script>
+<script defer src="tcrb.js?v=067dc055"></script>
 <script type="module">
 {
-const VER='?v=e310d13a';
+const VER='?v=067dc055';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -907,13 +907,15 @@ const conterLueur=q=>{const nom=D2(q.nom);ouvre(nom,el('p',{className:'sorte',te
 function conterAurores(){
   const v=lieuAurore(),aide=t=>el('p',{className:'aide',textContent:typo(t)}),bon=aurores.bon(),W7=auroresAilleurs(),s=v?aurores.seuil(v.id):10,H=[],jl=d=>f(d,{day:'numeric',month:'long',year:'numeric'});
   const T=bon&&v&&soir.T||[];if(bon)for(const[t,k]of aurores.donnees.kp){const q=T.filter(e=>e.x>=t&&e.x<t+108e5&&e.s<-10);if(q.length)H.push([Math.max(t,+q[0].x),k,aurores.niveau(v.id,t)])}
+  // très forte tempête (niveau G4 de la NOAA) sous le seuil du lieu : le dire quand même, comme le ticket d'outils/guetter-aurores.py
+  const G=bon&&s<=9&&H.every(h=>!h[2])&&Math.max(0,...aurores.donnees.kp.filter(([t,k])=>k>=7.6&&t+108e5>Date.now()).map(q=>q[1]));
   // les deux prochains équinoxes : les tempêtes y sont un peu plus fréquentes, sans date promise
   const E=[0,1].flatMap(i=>{const q=A.Seasons(new Date().getFullYear()+i);return[q.mar_equinox,q.sep_equinox]}).map(t=>t.date).filter(d=>d>Date.now()-2592e6);
   // les images ne sont demandées qu'au premier dépliage
   const conte=(q,...k)=>{const nom=D2(q.nom),vues=el('div'),d=rub('aur'+q.id,nom,D2(q.sous),...parle(nom,liste2(q)),...k,vues,...blocSources('aurore-'+q.id));d.addEventListener('toggle',()=>d.open&&!vues.firstChild&&vues.append(...(q.films||[]).map(cine),...(q.photos||[]).map(cliche)));return d};
   ouvre(X.auroresTitre,el('h2',{textContent:X.auroreTitre,style:'margin-top:6px'}),...(bon?[aide(titre(place)+', '+(n=>n[0].toLowerCase()+n.slice(1))($('night').textContent.replace(/\.$/,''))+'.'),
     ...(H.length?[el('ol',{className:'nuages aur'},...H.map(([x,k,n])=>{const j=el('i');j.style.width=k/9*100+'%';const b=el('span',{},j);b.setAttribute('aria-hidden','true');return el('li',{className:n>1?'clair':''},el('b',{textContent:hm(new Date(x))}),b,el('small',{textContent:typo(X.auroreKp(dec(k,1))+' : '.replace(' :',lang==='fr'?' :':':')+X.auroreDit[n])}))}))]:[aide(X.auroreHors)])]:[aide(X.auroreSans)]),
-    el('p',{textContent:typo(s>9?X.auroreJamais:X.auroreSeuil(s))}),...(W7.length?[el('p',{textContent:typo(X.auroreAilleurs(W7.map(m=>nomCourt(m.p)).join(', ')))}),...versAurores(W7)]:[]),
+    el('p',{textContent:typo(s>9?X.auroreJamais:X.auroreSeuil(s))}),...(G?[el('p',{className:'guet',textContent:typo(X.auroreGuet(dec(G,1),place.la>0))})]:[]),...(W7.length?[el('p',{textContent:typo(X.auroreAilleurs(W7.map(m=>nomCourt(m.p)).join(', ')))}),...versAurores(W7)]:[]),
     ...(bon?[aide(X.auroreAide(f(aurores.donnees.releve,{day:'numeric',month:'long'})+', '+hm(aurores.donnees.releve)))]:[]),el('p',{className:'aide'},el('a',{href:'https://www.swpc.noaa.gov/products/planetary-k-index',target:'_blank',rel:'noopener',textContent:X.auroreLien})),
     conte(LUEURS.plus,el('p',{textContent:typo(X.auroreEqui(jl(E[0]),jl(E[1])))})),
     el('h2',{textContent:X.aurorePasse}),...LUEURS.histoires.map(q=>conte(q,el('div',{className:'acts'},el('button',{className:'fort',textContent:X.lueurVoir,onclick:()=>montreLueur(q)})))),

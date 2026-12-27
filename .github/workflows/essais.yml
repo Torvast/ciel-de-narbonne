@@ -26,6 +26,8 @@ jobs:
         run: node outils/politique.cjs
       - name: Ne met-on en ligne que des versions éprouvées ?
         run: python3 outils/publier.py --essai
+      - name: L'alerte des aurores aurait-elle prévenu pour les tempêtes passées ?
+        run: python3 outils/guetter-aurores.py --essai
   science: # les calculs contre la NASA, le JPL et un second calcul ; les références sont figées, seul PyEphem est téléchargé
     runs-on: ubuntu-latest
     timeout-minutes: 5

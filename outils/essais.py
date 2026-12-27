@@ -250,6 +250,16 @@ with sync_playwright() as p:
             q.keyboard.press('Escape')
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' ciel à venir')
         c.close()
+    # une très forte tempête sous le seuil de Narbonne : la page le dit, sans promettre ; pas pour une tempête moyenne, ni sous les tropiques
+    for l, lieu, kp, dit in (('fr', 'narbonne', 8.3, 'une tempête peut dépasser'), ('en', 'narbonne', 8, 'a storm can exceed'), ('es', 'narbonne', 7.7, 'puede superar'), ('fr', 'narbonne', 7.3, ''), ('fr', 'dakar', 8.3, '')):
+        def orage(q):
+            q.clock.install(time=t)
+            q.route('**/aurores.json*', lambda r: r.fulfill(body=fauxA(kp, 0), content_type='application/json'))
+        c, q = ouvre('?voir=aurores&lang=' + l + '#' + lieu + '-2027-01-14-2200', 320, 640, avant=orage)
+        q.wait_for_selector('#corps .rub', timeout=20000)
+        g = q.locator('#corps .guet').all_text_contents()
+        verifie('aurores : la tempête à guetter', (len(g) == 1 and dit in g[0]) if dit else not g, f'{l} {lieu} {kp} {g}')
+        c.close()
     # la page des aurores : hier, aujourd'hui, demain ; elle s'ouvre aussi sans prévision, et n'annonce aucune date
     for l, panne in (('fr', False), ('en', True), ('es', False)):
         c, q = ouvre('?voir=aurores&lang=' + l, 320, 640, avant=lambda q: q.route('**/aurores.json*', lambda r: r.abort()) if panne else None)
