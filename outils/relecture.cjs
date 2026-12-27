@@ -15,7 +15,7 @@ const ASSEZ = 3, RECUL = 80; // un texte est sûr après trois confirmations ét
 const PERISSABLE = /^recit:(sat25544|sat48274|sat20580|Encke|Voyager [12]|New Horizons|Bételgeuse|Jupiter|Saturn|Mercury|T CrB)$|^merveille:(T CrB|Encke)$|^fusee:/;
 
 global.window = global; global.dit = fr => fr;
-for (const f of ['textes', 'espagnol', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'epoques', 'espace', 'stations', 'lancements', 'cometes', 'voyageurs', 'grandes-aurores', 'films', 'sources']) require(D + f + '.js');
+for (const f of ['textes', 'espagnol', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'epoques', 'espace', 'stations', 'lancements', 'cometes', 'voyageurs', 'grandes-aurores', 'clubs', 'films', 'sources']) require(D + f + '.js');
 const TEXTES_ = new Map(), 
   chiffres = v => Array.isArray(v) && v.length > 12 && v.flat().every(x => typeof x === 'number'), // tracés et courbes : rien à relire
   plat = o => JSON.stringify(o, (k, v) => typeof v === 'function' ? v.toString() : ArrayBuffer.isView(v) || chiffres(v) ? undefined : v);
@@ -32,7 +32,8 @@ for (const j of JOURS) met(`jour:${j[0]}-${j[1]}`, { j, sources: SOURCES.JOURS[`
 for (const k in ETAPES) met('etapes:' + k, { e: ETAPES[k] });
 for (const k in GUIDE) met('guide:' + k, { g: GUIDE[k] });
 met('histoire:stations', { h: HISTOIRE });
-for (const q of [...LUEURS.histoires, LUEURS.plus, LUEURS.couleurs, LUEURS.ailleurs]) met('aurore:' + q.id, { q, sources: lus('aurore-' + q.id) });
+for (const q of [...LUEURS.histoires, LUEURS.plus, LUEURS.couleurs, ...LUEURS.planetes]) met('aurore:' + q.id, { q, sources: lus('aurore-' + q.id) });
+for (const c of CLUBS) met('club:' + c.nom, { c });
 for (const n in FIGURES.textes) met('figure:' + n, { t: FIGURES.textes[n] });
 for (const n in EPOQUES.E) met('epoque:' + n, { t: EPOQUES.E[n] });
 for (const n in EPOQUES.ORIGINES) met('origine:' + n, { t: EPOQUES.ORIGINES[n] });

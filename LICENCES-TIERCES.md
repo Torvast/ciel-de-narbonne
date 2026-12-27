@@ -100,7 +100,8 @@ en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs
   Le son est retiré : une musique ou une voix peut appartenir à quelqu'un d'autre. Le contenu du disque doré (musiques, photos) n'est pas repris non plus.
 - **CC BY 4.0** : images diffusées par l'ESO sous
   [licence Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
-  ([règles d'usage](https://www.eso.org/public/outreach/copyright/)), et trois photos d'autres auteurs, nommés dans le tableau.
+  ([règles d'usage](https://www.eso.org/public/outreach/copyright/)), trois photos d'autres auteurs, nommés dans le tableau,
+  et `aurore-uranus.webp`, de l'ESA/Hubble ([règles d'usage](https://esahubble.org/copyright/)).
 - **CC BY-SA** : `spoutnik.webp` ([version 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr)) et `starship.webp`
   ([version 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)). Les versions réduites publiées ici restent sous ces mêmes licences.
 - **Constellations, photos et gravures** (`ciel-*.webp`, `hevelius-*.webp`) : diffusées par le NOIRLab sous
@@ -211,12 +212,20 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `voiture-terre.webp` | SpaceX | CC0 | <https://commons.wikimedia.org/wiki/File:Elon_Musk%27s_Tesla_Roadster_(40143096241).jpg> |
 | `aurore-europe.webp` | NASA/Chris Williams | NASA | <https://images.nasa.gov/details/iss074e0150285> |
 | `aurore-floride.webp` | NASA/Ben Smegelsky | NASA | <https://images.nasa.gov/details/KSC-20251111-PH-JBS01_0013> |
+| `aurore-manicouagan.webp` | NASA/Don Pettit | NASA | <https://images.nasa.gov/details/iss006e18372> |
+| `aurore-corbeau.webp` | NASA/Ed Lu | NASA | <https://images.nasa.gov/details/iss007e06077> |
 | `aurore-couleurs.webp` | NASA | NASA | <https://images.nasa.gov/details/iss072e451060> |
 | `aurore-idaho.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
 | `aurore-utah.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
 | `aurore-jupiter.webp` | NASA, ESA | NASA | <https://science.nasa.gov/missions/hubble/hubble-captures-vivid-auroras-in-jupiters-atmosphere/> |
 | `aurore-saturne.webp` | NASA/JPL-Caltech/SSI | NASA | <https://images.nasa.gov/details/PIA17668> |
 | `aurore-mars.webp` | NASA/University of Colorado/LASP | NASA | <https://science.nasa.gov/photojournal/maven-detects-auroras-during-solar-storm-in-2024/> |
+| `film-aurore-mars.mp4`, `.webm` et `.webp` | NASA/University of Colorado/LASP | NASA | <https://science.nasa.gov/photojournal/maven-detects-auroras-during-solar-storm-in-2024/> |
+| `aurore-perseverance.webp` | NASA/JPL-Caltech/ASU/MSSS/SSI | NASA | <https://science.nasa.gov/solar-system/planets/mars/nasa-observes-first-visible-light-auroras-at-mars/> |
+| `film-aurore-jupiter.mp4`, `.webm` et `.webp` | NASA/JPL-Caltech/SwRI | NASA | <https://science.nasa.gov/photojournal/jupiters-southern-lights/> |
+| `film-aurore-saturne.mp4`, `.webm` et `.webp` | NASA/JPL-Caltech/Space Science Institute | NASA | <https://science.nasa.gov/photojournal/southern-auroras-over-saturn/> |
+| `aurore-uranus.webp` | ESA/Hubble & NASA, L. Lamy / Observatoire de Paris | CC BY 4.0 | <https://images.nasa.gov/details/GSFC_20171208_Archive_e000100> |
+| `aurore-neptune.webp` | NASA, ESA, CSA, STScI, Heidi Hammel (AURA), Henrik Melin (Northumbria University), Leigh Fletcher (University of Leicester), Stefanie Milam (NASA-GSFC) | NASA | <https://science.nasa.gov/missions/webb/nasas-webb-captures-neptunes-auroras-for-first-time/> |
 | `aurore-church.webp` | Frederic Edwin Church, 1865, Smithsonian American Art Museum, don d’Eleanor Blodgett | CC0 | <https://americanart.si.edu/artwork/aurora-borealis-4806> |
 | `film-aurore-lac.mp4`, `.webm` et `.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
 | `film-aurore-rideaux.mp4`, `.webm` et `.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
