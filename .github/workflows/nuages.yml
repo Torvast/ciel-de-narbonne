@@ -1,6 +1,7 @@
 # Quatre fois par jour, deux prévisions de la NOAA (utilisation libre) : nuages.json, la couverture nuageuse de chaque lieu de la page sur une semaine
 # (et nuages-france.json, une grille d'un demi-degré pour les villages),
 # et aurores.json, l'activité magnétique sur trois jours, qui dit jusqu'où descendent les aurores.
+# Si une très forte tempête magnétique est annoncée ou mesurée, un ticket dit quand guetter une aurore à Narbonne (outils/guetter-aurores.py).
 # Il demande aussi à la NASA si l'étoile T Coronae Borealis a explosé (tcrb.json), et ouvre un ticket le jour où cela arrive.
 # Un robot à part : s'il tombe en panne, la phrase du soir dit simplement « Par ciel dégagé », sans aurores, et le reste de la page n'en sait rien.
 # Pour l'arrêter : onglet Actions, « Nuages et aurores », menu …, Disable workflow.
@@ -12,7 +13,7 @@ on:
   workflow_dispatch: # bouton « Run workflow »
   push:
     branches: [main]
-    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'outils/rafraichir-aurores.py', 'outils/surveiller-tcrb.py', 'lieux.js', 'communes.txt']
+    paths: ['.github/workflows/nuages.yml', 'outils/rafraichir-nuages.py', 'outils/rafraichir-aurores.py', 'outils/guetter-aurores.py', 'outils/surveiller-tcrb.py', 'lieux.js', 'communes.txt']
 
 permissions:
   contents: read
@@ -25,6 +26,7 @@ jobs:
     timeout-minutes: 8
     outputs:
       tcrb: ${{ steps.tcrb.outputs.alerte }}
+      guet: ${{ steps.guet.outputs.guet }}
       enregistre: ${{ steps.enregistrer.outputs.fait }}
     permissions:
       contents: write # pour enregistrer le nouveau fichier
@@ -37,6 +39,10 @@ jobs:
         id: aurores
         if: ${{ !cancelled() }}
         run: python3 outils/rafraichir-aurores.py
+      - name: Une aurore est-elle à guetter à Narbonne ?
+        id: guet
+        if: ${{ !cancelled() }}
+        run: python3 outils/guetter-aurores.py
       - name: T Coronae Borealis a-t-elle explosé ?
         id: tcrb
         if: ${{ !cancelled() }}
@@ -77,8 +83,14 @@ jobs:
       actions: write # pour relancer un autre robot qui ne démarre plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Annoncer une aurore à guetter, ou fermer le ticket
+        if: ${{ needs.prevoir.outputs.guet != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GUET: ${{ needs.prevoir.outputs.guet }}
+        run: python3 outils/guetter-aurores.py --ticket
       - name: Annoncer l'explosion de T Coronae Borealis
-        if: ${{ needs.prevoir.outputs.tcrb != '' }}
+        if: ${{ !cancelled() && needs.prevoir.outputs.tcrb != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           ETAT_TCRB: ${{ needs.prevoir.outputs.tcrb }}
