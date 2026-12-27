@@ -6,16 +6,20 @@ from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
 MOTEUR = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
-SITE = pathlib.Path(tempfile.mkdtemp()) / 'site'  # une copie : l'essai modifie des fichiers
+SITE = pathlib.Path(tempfile.mkdtemp()) / 'ciel-de-narbonne'  # une copie : l'essai modifie des fichiers
+VOISIN = SITE.parent / 'puits-de-mimir'  # sur GitHub Pages, Le puits de Mímir vit à la même adresse
 LENT = 6.5  # secondes, plus que la patience de hors-ligne.js
 shutil.copytree(ICI, SITE, ignore=shutil.ignore_patterns('.git', 'outils', '*.webm', '*.mp4', '__pycache__'))
 IMAGE1, IMAGE2 = [f'images/{x.name}' for x in sorted((SITE / 'images').glob('*.webp')) if x.name != 'carte-lune.webp'][:2]
+VOISIN.mkdir()
+(VOISIN / 'index.html').write_text('<!DOCTYPE html><title>puits</title><img src="eau.svg"><p>voisin</p>', encoding='utf-8')
+(VOISIN / 'eau.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding='utf-8')
 lents, defauts, bons = {}, [], 0
 
 
 class Serveur(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a):
-        super().__init__(*a, directory=str(SITE))
+        super().__init__(*a, directory=str(SITE.parent))
 
     def log_message(self, *a):
         pass
@@ -25,7 +29,7 @@ class Serveur(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
-        time.sleep(lents.get(self.path.split('?')[0].lstrip('/'), 0))
+        time.sleep(lents.get(self.path.split('?')[0].removeprefix('/ciel-de-narbonne/'), 0))
         try:
             super().do_GET()
         except (BrokenPipeError, ConnectionResetError):
@@ -35,7 +39,7 @@ class Serveur(http.server.SimpleHTTPRequestHandler):
 serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Serveur)
 serveur.daemon_threads = True
 threading.Thread(target=serveur.serve_forever, daemon=True).start()
-ADRESSE = f'http://localhost:{serveur.server_address[1]}/'  # la page n'installe la copie que sur GitHub Pages et sur localhost
+ADRESSE = f'http://localhost:{serveur.server_address[1]}/ciel-de-narbonne/'  # la page n'installe la copie que sur GitHub Pages et sur localhost
 
 
 def verifie(nom, vrai, detail=''):
@@ -70,7 +74,7 @@ with sync_playwright() as p:
     q.on('pageerror', lambda e: verifie('erreur de la page', False, str(e)[:300]))
     q.goto(ADRESSE)
     verifie('la page s’ouvre', attends(q, 'window.pret===true', 60))
-    v = re.search(r'\?v=(\d+)', (SITE / 'index.html').read_text(encoding='utf-8'))[1]
+    v = re.search(r'\?v=(\w+)', (SITE / 'index.html').read_text(encoding='utf-8'))[1]
     verifie('copie complète de la version ' + v, attends(q, DANS % ('version-gardee', v)))
     verifie('la copie sert la page', attends(q, '!!navigator.serviceWorker.controller'))
 
@@ -81,11 +85,20 @@ with sync_playwright() as p:
     verifie('ancienne copie enlevée', attends(q, "async()=>!(await caches.keys()).includes('ciel-0')"))
     verifie('copie du puits gardée', q.evaluate("async()=>(await caches.keys()).includes('puits-0')"))
 
+    # le voisin, ouvert dans un onglet : rien de lui n'entre dans la copie du ciel
+    o = c.new_page()
+    o.goto(ADRESSE.replace('ciel-de-narbonne', 'puits-de-mimir'))
+    o.wait_for_timeout(1500)
+    verifie('le voisin s’ouvre sans passer par le ciel', o.inner_text('p') == 'voisin' and not o.evaluate('!!navigator.serviceWorker.controller'))
+    intrus = q.evaluate("async()=>{const L=[];for(const n of await caches.keys())if(n.startsWith('ciel-'))for(const r of await(await caches.open(n)).keys())if(!new URL(r.url).pathname.startsWith('/ciel-de-narbonne/'))L.push(r.url);return L}")
+    verifie('rien du voisin dans la copie', not intrus, str(intrus))
+    o.close()
+
     if MOTEUR == 'chromium':  # le seul où l'on peut simuler une mémoire pleine
         s = c.new_cdp_session(q)
-        s.send('Storage.overrideQuotaForOrigin', {'origin': ADRESSE.rstrip('/'), 'quotaSize': 1000})
+        s.send('Storage.overrideQuotaForOrigin', {'origin': ADRESSE.split('/ciel')[0], 'quotaSize': 1000})
         verifie('mémoire pleine : ce que le réseau donne s’affiche', q.evaluate(LIS, IMAGE1))
-        s.send('Storage.overrideQuotaForOrigin', {'origin': ADRESSE.rstrip('/')})
+        s.send('Storage.overrideQuotaForOrigin', {'origin': ADRESSE.split('/ciel')[0]})
 
     lents[IMAGE2] = LENT
     verifie('réseau lent : un fichier jamais vu finit par arriver', q.evaluate(LIS, IMAGE2))

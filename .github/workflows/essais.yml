@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: L'espagnol est-il complet ?
         run: node outils/verifier-espagnol.cjs && node outils/verifier-voyageurs.cjs
-      - name: La politique de sécurité correspond-elle à la page ?
+      - name: La version et la politique de sécurité correspondent-elles à la page ?
         run: node outils/politique.cjs
   science: # les calculs contre la NASA, le JPL et un second calcul ; les références sont figées, seul PyEphem est téléchargé
     runs-on: ubuntu-latest

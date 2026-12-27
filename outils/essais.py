@@ -142,12 +142,13 @@ with sync_playwright() as p:
     iso = lambda d: f'{d:%Y-%m-%dT%H:%MZ}'
     semaine = [100] * 12 + [0] * 8 + [80] * 18  # couvert ce soir, dégagé le lendemain
     fauxN = json.dumps({'passe': iso(t - datetime.timedelta(hours=4)), 'debut': iso(t), 'pas': 3, 'nombre': 20, 'pas2': 6, 'villes': {v: semaine for v in base['villes']}})
-    fauxA = lambda kp: json.dumps({'source': 'NOAA SWPC', 'releve': iso(t), 'pas': 3, 'kp': [[iso(t + datetime.timedelta(hours=3 * k - 1)), kp] for k in range(24)]})
-    for l, lieu, kp, possible, demain in (('fr', 'narbonne', 4, False, 'Mieux vaut'), ('en', 'tromso', 4, True, 'Better wait'), ('es', 'paris', 8.7, True, 'Mejor esperar')):
+    fauxA = lambda kp, age: json.dumps({'source': 'NOAA SWPC', 'releve': iso(t - datetime.timedelta(hours=age)), 'pas': 3, 'kp': [[iso(t + datetime.timedelta(hours=3 * k - 1)), kp] for k in range(24)]})
+    for l, lieu, kp, age, possible, demain in (('fr', 'narbonne', 4, 0, False, 'Mieux vaut'), ('en', 'tromso', 4, 0, True, 'Better wait'), ('es', 'paris', 8.7, 35, True, 'Mejor esperar'),
+                                                ('fr', 'tromso', 8, 37, False, 'Mieux vaut')):  # la dernière : forte, mais prévue il y a plus d'un jour et demi
         def prepare(q):
             q.clock.install(time=t)
             q.route('**/nuages.json*', lambda r: r.fulfill(body=fauxN, content_type='application/json'))
-            q.route('**/aurores.json*', lambda r: r.fulfill(body=fauxA(kp), content_type='application/json'))
+            q.route('**/aurores.json*', lambda r: r.fulfill(body=fauxA(kp, age), content_type='application/json'))
         c, q = ouvre('?lang=' + l, avant=prepare)
         if lieu != 'narbonne':  # la ville déjà choisie
             q.evaluate("v=>{const s=document.querySelector('#place');s.value=v;s.dispatchEvent(new Event('change'))}", lieu)
