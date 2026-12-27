@@ -67,7 +67,7 @@ Every step is in the [history](https://github.com/Torvast/ciel-de-narbonne/commi
 - Know when the Moon or two planets come close together, and whether an aurora is possible tonight, where you are or elsewhere.
 - Follow the guided tour, "What to see tonight": up to eight objects chosen for the place, the season, the Moon and the city lights, each with a time, a direction and a tip.
 - Jump to the moments of the night: planets rising and setting, Moon at its highest, exact full moon.
-- Turn on the satellites: about 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
+- Follow the satellites, on from the start, or turn them off: the page remembers. About 150 of the brightest, in place to the second, each with its own page. For each one, the page lists the next passes visible from here, and replays them speeded up.
 - Watch satellite trains go by in the days after a launch, with their times. As an option, show at once the thousands of satellites of five internet networks (Starlink, Amazon Leo, OneWeb, Qianfan and Guowang), in the sky and on a world map.
 - Tap the International Space Station, Tiangong or Hubble to read its story, turn it round in 3D, see which spacecraft are docked and which region it is passing over.
 - Open the events from the rocket button: upcoming launches from all over the world on a map, sorted by agency or country, spacewalks and station passes, with a link to the official live stream when there is one.
@@ -85,7 +85,7 @@ And in the "More" panel:
 
 - Change sky: 161 places, including 71 in mainland France, 8 in French overseas territories and 66 in Spain, your location, or any of the 34,963 communes of France through the search box ("Saint-Denis 11" narrows it to a département). Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, Réunion and Granada have their own landscape.
 - Look for a city, or any object by name, everyday names included ("Big Dipper", "evening star"). If it has set, the page jumps to its next good night; if it is never visible from there, it takes you somewhere it is.
-- Point your phone at the sky: the view follows the device, and an arrow leads to the chosen object. Slide a finger to correct the compass.
+- Point your phone at the sky: the view follows the device, and an arrow leads to the chosen object. Slide a finger to correct the compass. The screen stays on while you use the page, and for up to ten minutes after your last touch.
 - Choose the city lights, from dark countryside to big city, and see how many stars are left.
 - Spot what not to miss: solar and lunar eclipses, full and new moons, shooting stars, planets side by side.
 - Follow a coming solar eclipse as seen from the chosen place, from start to finish, with advice for your eyes.
@@ -107,7 +107,7 @@ And in the "More" panel:
 
   ![The same sky as a story, a post, a landscape and a square](images/partage.webp)
 
-- Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752).
+- Copy a link to a precise moment, such as [the total eclipse of 31 December 2028](https://torvast.github.io/ciel-de-narbonne/?lang=en#narbonne-2028-12-31-1752). If a space station is passing at that time, the link shows it; opened during the pass, it follows it live.
 
 The page exists in French, English and Spanish. It follows the browser's language, and the "More" panel lets you change it.
 
@@ -119,7 +119,7 @@ The night of 24 December holds one detail that is not scientific at all.
 
 ## Privacy
 
-No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. "In the well" passes on the city or village you chose; with "My location", only the nearest city in the list. The page loads nothing from any other site: the photos and the probes' short films are kept with it, and a film loads only if you play it. That includes the cloud and aurora forecasts: a robot prepares them in advance for every city, and NOAA knows nothing of your visits. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it. "A mistake, an idea?" prepares a message with the sky on display, the version, the browser and the screen size: you read it, and nothing is sent without you. The distant probes change none of this: their position is worked out on your device, and NASA is never contacted.
+No account, no tracker. Your location, if you give it, is rounded to a tenth of a degree and stays in your browser: it is neither sent, nor saved, nor included in copied links. The phone's orientation, if you point it at the sky, stays in the page too. Keeping the screen on sends nothing: the page asks the browser, which may refuse, for instance in battery saver mode. "In the well" passes on the city or village you chose; with "My location", only the nearest city in the list. The page loads nothing from any other site: the photos and the probes' short films are kept with it, and a film loads only if you play it. That includes the cloud and aurora forecasts: a robot prepares them in advance for every city, and NOAA knows nothing of your visits. The calendar file is made in your browser; the "Google Calendar" button hands the event to Google, with the name of the city, only when you press it. "A mistake, an idea?" prepares a message with the sky on display, the version, the browser and the screen size: you read it, and nothing is sent without you. The distant probes change none of this: their position is worked out on your device, and NASA is never contacted.
 
 “Where to observe” picks its spots on your device, from a list delivered with the page. Your location is sent to nobody. If you touch “See on the map”, the OpenStreetMap site opens with the position of the spot, not yours; like any site, it then sees your visit. The same goes for “Official forest access map”, which opens the prefectures' site, and for the links to astronomy clubs. “Open in my maps app” gives that same position to the app on your phone.
 

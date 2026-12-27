@@ -196,7 +196,7 @@ window.TEXTES.es = {
     lueurs: ['Campo, cielo oscuro', 'Pueblo', 'Afueras', 'Gran ciudad'], tropClair: 'El cielo está demasiado claro a esta hora para contar las estrellas. El ajuste se guarda.',
     combien: (n, max, ville) => `Unas ${n} estrellas visibles a esta hora${ville || n !== max ? `, frente a ${max} bajo un cielo oscuro sin Luna` : ''}.`,
     viseCherche: 'Mueve un poco el móvil…', viseNon: 'Tu móvil o tu navegador no da acceso a sus sensores de orientación.',
-    viseAide: 'Levanta el móvil hacia el cielo: la vista lo sigue. ¿Desajustada? Desliza el dedo para corregirla. La flecha lleva al astro elegido. ', viseJour: h => `Es de día: este es el cielo de la noche, a las ${h}. `, viseSansNord: 'Tu navegador no indica el norte: apunta a un astro que reconozcas y desliza el dedo para ajustar la vista. ',
+    viseEcran: 'La pantalla sigue encendida. ', viseAide: 'Levanta el móvil hacia el cielo: la vista lo sigue. ¿Desajustada? Desliza el dedo para corregirla. La flecha lleva al astro elegido. ', viseJour: h => `Es de día: este es el cielo de la noche, a las ${h}. `, viseSansNord: 'Tu navegador no indica el norte: apunta a un astro que reconozcas y desliza el dedo para ajustar la vista. ',
 
     sorteSoleil: 'Nuestra estrella', soleilPhoto: 'La vista de más abajo está calculada. Al final de esta ficha hay enlaces a las imágenes reales del día.',
     soleilRayon: 'Radio: 109 veces el de la Tierra. Cabría en él 1,3 millones de veces.', soleilChaud: 'Unos 5500 °C en la superficie, y más de 15 millones de grados en el centro.', soleilTour: 'Gira sobre sí mismo en unos 25 días, más despacio cerca de los polos.',

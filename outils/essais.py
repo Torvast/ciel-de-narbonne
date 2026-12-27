@@ -284,6 +284,71 @@ with sync_playwright() as p:
     verifie('page laissée ouverte', q.input_value('#date') == '2026-12-25', q.input_value('#date'))
     c.close()
 
+    # satellites allumés d'office, lien direct vers le passage d'une station, écran gardé allumé
+    c, q = ouvre('?lang=fr')
+    allumes = lambda q: q.get_attribute('#sat', 'aria-pressed') == 'true'
+    pixels = "()=>{const c=document.getElementById('orb');return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)}"
+    verifie('satellites allumés d’office', allumes(q))
+    clic(q, '#sat')
+    verifie('satellites éteints', not allumes(q))
+    q.reload()
+    q.wait_for_function('window.pret===true', timeout=60000)
+    q.wait_for_timeout(1500)
+    verifie('satellites encore éteints au retour', not allumes(q) and not q.evaluate(pixels))
+    clic(q, '#sat')
+    q.wait_for_timeout(500)
+    q.reload()
+    q.wait_for_function('window.pret===true', timeout=60000)
+    q.wait_for_timeout(1500)
+    verifie('satellites rallumés au retour', allumes(q))
+    P = q.evaluate(  # le prochain passage d'une station d'au moins deux minutes, là où il y en a un
+        """async()=>{await satellites.charge();const d=+satellites.date;for(const[v,la,lo]of[['narbonne',43.1843,3.0031],['madrid',40.417,-3.704],['la-reunion',-20.88,55.45],['nice',43.696,7.266]])for(const id of['sat48274','sat25544']){
+      const p=satellites.passages(Astronomy,satellites.parId.get(id),la,lo,new Date(d+36e5),new Date(d+8*864e5),9).find(p=>p.fin-p.de>12e4);if(p){const z=new Date(Math.ceil(+p.de/6e4)*6e4);return{v,id,de:+p.de,fin:+p.fin,z:+z}}}return null}""")
+    c.close()
+    verifie('un passage de station à essayer', bool(P))
+    if P:
+        from zoneinfo import ZoneInfo
+        zone = ZoneInfo({'la-reunion': 'Indian/Reunion', 'madrid': 'Europe/Madrid'}.get(P['v'], 'Europe/Paris'))
+        z = datetime.datetime.fromtimestamp(P['z'] / 1000, zone)
+        soir = (z - datetime.timedelta(hours=12)).date().isoformat()
+        nom = 'Station Tiangong' if P['id'] == 'sat48274' else 'Station spatiale internationale'
+        lien = f"?lang=fr#{P['v']}-{soir}-{z:%H%M}"
+        for quand, ms in (('deux minutes avant', P['de'] - 12e4), ('trois heures après', P['fin'] + 108e5), ('la veille', P['de'] - 864e5)):
+            c, q = ouvre(lien, avant=lambda q: q.clock.install(time=ms / 1000))
+            q.wait_for_timeout(1500)
+            verifie('le lien montre la station', q.inner_text('#card b').startswith(nom) and q.evaluate(pixels), f"{quand} {lien} {q.inner_text('#card')[:160]}")
+            verifie('en direct seulement au bon moment', ('C’est pour maintenant' in q.inner_text('#card')) == (quand == 'deux minutes avant'), f"{quand} {q.inner_text('#card')[:160]}")
+            c.close()
+    phares = "window.phares=[];Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async()=>{const s=new EventTarget();s.allume=true;s.release=async()=>{s.allume=false;s.dispatchEvent(new Event('release'))};phares.push(s);return s}}})"
+    c, q = ouvre('?lang=fr', avant=lambda q: (q.clock.install(time=datetime.datetime(2026, 12, 25, 21, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=1)))), q.add_init_script(phares)))
+    allume = lambda: q.evaluate('phares.filter(p=>p.allume).length')
+    verifie('écran : rien avant le premier geste', allume() == 0)
+    q.mouse.click(200, 300)
+    q.mouse.click(210, 320)
+    q.wait_for_timeout(300)
+    verifie('écran gardé allumé, une seule demande', allume() == 1 and q.evaluate('phares.length') == 1)
+    q.clock.fast_forward(9 * 60000)
+    verifie('écran encore allumé après neuf minutes', allume() == 1)
+    q.clock.fast_forward(2 * 60000)
+    verifie('écran rendu au téléphone après dix minutes', allume() == 0)
+    penche = "a=>{for(const n of['deviceorientationabsolute','deviceorientation'])dispatchEvent(Object.assign(new Event(n),{alpha:a,beta:120,gamma:5,absolute:true}))}"
+    clic(q, '#pointe')
+    for a in range(0, 90, 5):
+        q.evaluate(penche, a)
+        q.wait_for_timeout(20)
+    verifie('écran allumé en pointant le ciel', allume() == 1)
+    for a in range(90, 180, 5):
+        q.clock.fast_forward(60000)
+        for _ in range(20):
+            q.evaluate(penche, a)
+    verifie('écran allumé tant que le téléphone bouge', allume() == 1)
+    q.clock.fast_forward(11 * 60000)
+    verifie('téléphone posé : écran rendu', allume() == 0)
+    c.close()
+    c, q = ouvre('?lang=fr', avant=lambda q: q.add_init_script("Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async()=>{throw new DOMException('non','NotAllowedError')}}})"))
+    q.mouse.click(200, 300)
+    q.wait_for_timeout(300)
+    c.close()
     # partager une nuit revue : la phrase du soir est toujours là (défaut trouvé par les gestes au hasard, graine 1798189541)
     c, q = ouvre('?lang=fr#tromso-1909-01-06-1030')
     q.locator('#sky').click(position={'x': 200, 'y': 300})

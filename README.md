@@ -67,7 +67,7 @@ Le détail, étape par étape, est dans l'[historique](https://github.com/Torvas
 - Tourner la vue au doigt ou à la souris, zoomer en pinçant ou à la molette.
 - Toucher une étoile nommée, une planète ou la Lune pour l'identifier.
 - Sauter aux moments de la nuit : levers et couchers des planètes, Lune au plus haut, pleine lune exacte.
-- Allumer les satellites : environ 150 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
+- Suivre les satellites, allumés d'office, ou les éteindre : la page s'en souvient. Environ 150 des plus brillants, à leur place à la seconde près, avec leur fiche. Pour chacun, la page donne les prochains passages visibles d'ici, et les rejoue en accéléré.
 - Voir passer les trains de satellites dans les jours qui suivent un lancement, avec leurs horaires. En option, montrer d'un coup les milliers de satellites de cinq réseaux internet (Starlink, Amazon Leo, OneWeb, Qianfan et Guowang), dans le ciel et sur un planisphère.
 - Toucher la station spatiale internationale, Tiangong ou Hubble pour lire son histoire, en faire le tour en 3D, voir quels vaisseaux y sont amarrés et quelle région elle survole.
 - Ouvrir les événements depuis le bouton à la fusée : prochains décollages du monde entier sur un planisphère, triés par agence ou par pays, sorties dans l'espace, passages des stations, avec le lien vers le direct officiel quand il existe.
@@ -85,7 +85,7 @@ Et dans le panneau « Plus » :
 
 - Changer de ciel : 161 lieux, dont 71 en France métropolitaine, 8 outre-mer et 66 en Espagne, ta position, ou n'importe laquelle des 34 963 communes de France par la recherche (« Saint-Denis 11 » précise le département). Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, La Réunion et Grenade ont leur propre paysage.
 - Chercher une ville, ou n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est.
-- Pointer le ciel avec le téléphone : la vue suit l'appareil, et une flèche mène à l'astre choisi. Un glissement du doigt recale la boussole.
+- Pointer le ciel avec le téléphone : la vue suit l'appareil, et une flèche mène à l'astre choisi. Un glissement du doigt recale la boussole. L'écran reste allumé pendant qu'on se sert de la page, et jusqu'à dix minutes après le dernier geste.
 - Choisir la lumière des villes, de la campagne noire à la grande ville, et voir combien d'étoiles il reste.
 - Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte, planètes au plus près de la Terre.
 - Suivre une éclipse de Soleil à venir, vue du lieu choisi, du début à la fin, avec les précautions pour les yeux.
@@ -109,7 +109,7 @@ Et dans le panneau « Plus » :
 
   ![Le même ciel en story, en publication, en paysage et en carré](images/partage.webp)
 
-- Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752).
+- Copier un lien vers un instant précis, par exemple [l'éclipse totale du 31 décembre 2028](https://torvast.github.io/ciel-de-narbonne/#narbonne-2028-12-31-1752). Si une station spatiale passe à cette heure-là, le lien la montre ; ouvert pendant le passage, il la suit en direct.
 
 La page existe en français, en anglais et en espagnol. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
 
@@ -123,7 +123,7 @@ La nuit du 24 décembre réserve un détail qui n'a rien de scientifique.
 
 ## Vie privée
 
-Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site : les photos et les petits films des sondes sont gardés avec elle, et un film ne se charge que si tu le lances. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi. Les sondes lointaines n'y changent rien : leur position est calculée sur ton appareil, et la NASA n'est jamais contactée.
+Aucun compte, aucun traceur. La position, si tu la donnes, est arrondie au dixième de degré et reste dans ton navigateur : elle n'est ni envoyée, ni enregistrée, ni incluse dans les liens copiés. L'orientation du téléphone, si tu pointes le ciel, ne quitte pas non plus la page. Garder l'écran allumé n'envoie rien : la page le demande au navigateur, qui peut refuser, par exemple en économie de batterie. « Dans le puits » emporte la ville ou la commune choisie ; avec « Ma position », seulement la ville la plus proche de la liste. La page ne charge rien depuis un autre site : les photos et les petits films des sondes sont gardés avec elle, et un film ne se charge que si tu le lances. Les prévisions de nuages et d'aurores non plus : un robot les prépare d'avance pour toutes les villes, et la NOAA ne sait rien de tes visites. Le fichier d'agenda est fabriqué dans le navigateur ; le bouton « Google Agenda » transmet le rendez-vous à Google, avec le nom de la ville, seulement quand on le touche. « Une erreur, une idée ? » prépare un message avec le ciel affiché, la version, le navigateur et la taille de l'écran : tu le relis, et rien ne part sans toi. Les sondes lointaines n'y changent rien : leur position est calculée sur ton appareil, et la NASA n'est jamais contactée.
 
 « Où observer » choisit ses endroits sur ton appareil, dans une liste livrée avec la page. Ta position n'est envoyée à personne. Si tu touches « Voir sur la carte », le site OpenStreetMap s'ouvre avec la position de l'endroit, pas la tienne ; comme tout site, il voit alors ta visite. De même pour « Carte officielle des massifs », qui ouvre le site des préfectures, et pour les liens vers les clubs d'astronomie. « Ouvrir dans mon appli de cartes » donne cette même position à l'application de ton téléphone.
 

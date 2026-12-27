@@ -211,7 +211,7 @@ window.TEXTES = {
     lueurs: ['Campagne, ciel noir', 'Village', 'Banlieue', 'Grande ville'], tropClair: 'Le ciel est trop clair à cette heure pour compter les étoiles. Le réglage est gardé.',
     combien: (n, max, ville) => `Environ ${n} étoiles visibles à cette heure${ville || n !== max ? `, contre ${max} sous un ciel noir sans Lune` : ''}.`,
     viseCherche: 'Bouge un peu le téléphone…', viseNon: 'Ton téléphone ou ton navigateur ne donne pas accès à ses capteurs d’orientation.',
-    viseAide: 'Lève le téléphone vers le ciel : la vue le suit. Décalée ? Glisse le doigt pour la recaler. La flèche mène à l’astre choisi. ', viseJour: h => `Il fait jour : voici le ciel de la nuit, à ${h}. `, viseSansNord: 'Ton navigateur ne donne pas le nord : vise un astre que tu reconnais, puis glisse le doigt pour caler la vue. ',
+    viseEcran: 'L’écran reste allumé. ', viseAide: 'Lève le téléphone vers le ciel : la vue le suit. Décalée ? Glisse le doigt pour la recaler. La flèche mène à l’astre choisi. ', viseJour: h => `Il fait jour : voici le ciel de la nuit, à ${h}. `, viseSansNord: 'Ton navigateur ne donne pas le nord : vise un astre que tu reconnais, puis glisse le doigt pour caler la vue. ',
 
     // Soleil et éclipses
     sorteSoleil: 'Notre étoile', soleilPhoto: 'La vue plus bas est calculée. Des liens vers les vraies images du jour se trouvent en bas de cette fiche.',
@@ -420,7 +420,7 @@ window.TEXTES = {
     lueurs: ['Countryside, dark sky', 'Village', 'Suburbs', 'Big city'], tropClair: 'The sky is too bright at this hour to count the stars. Your setting is kept.',
     combien: (n, max, ville) => `About ${n} stars visible at this hour${ville || n !== max ? `, against ${max} under a dark, moonless sky` : ''}.`,
     viseCherche: 'Move the phone a little…', viseNon: 'Your phone or browser does not give access to its orientation sensors.',
-    viseAide: 'Lift the phone to the sky: the view follows it. Out of line? Slide a finger to correct it. The arrow leads to the chosen object. ', viseJour: h => `It is daytime: this is the night sky at ${h}. `, viseSansNord: 'Your browser does not give north: aim at something you recognise, then slide a finger to line up the view. ',
+    viseEcran: 'The screen stays on. ', viseAide: 'Lift the phone to the sky: the view follows it. Out of line? Slide a finger to correct it. The arrow leads to the chosen object. ', viseJour: h => `It is daytime: this is the night sky at ${h}. `, viseSansNord: 'Your browser does not give north: aim at something you recognise, then slide a finger to line up the view. ',
 
     sorteSoleil: 'Our star', soleilPhoto: 'The view below is calculated. Links to today’s real images are at the bottom of this sheet.',
     soleilRayon: 'Radius: 109 times that of the Earth, which would fit inside 1.3 million times.', soleilChaud: 'About 5,500 °C at the surface, and more than 15 million degrees at the centre.', soleilTour: 'It turns once in about 25 days, more slowly near the poles.',
