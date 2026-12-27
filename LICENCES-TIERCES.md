@@ -96,7 +96,7 @@ en WebP, et celle de la nébuleuse de l'Aigle a été recadrée, comme plusieurs
 - **NASA** : images diffusées par la NASA, en général libres de droits aux États-Unis et utilisables à des fins
   d'information, avec mention de la source ([règles d'usage](https://www.nasa.gov/nasa-brand-center/images-and-media/)).
   Celles du JPL peuvent servir à tout usage sans autorisation, avec mention de la source ([règles du JPL](https://www.jpl.nasa.gov/jpl-image-use-policy/)).
-- **Films des sondes** (`film-*.mp4`, `film-*.webm` et leur image d'attente `.webp`) : extraits de films de la NASA et du JPL, raccourcis, recadrés, réduits.
+- **Films des sondes et des aurores** (`film-*.mp4`, `film-*.webm` et leur image d'attente `.webp`) : extraits de films de la NASA et du JPL, raccourcis, recadrés, réduits.
   Le son est retiré : une musique ou une voix peut appartenir à quelqu'un d'autre. Le contenu du disque doré (musiques, photos) n'est pas repris non plus.
 - **CC BY 4.0** : images diffusées par l'ESO sous
   [licence Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
@@ -209,6 +209,17 @@ et aucune ne le cautionne. Les animations sont dessinées par le programme et ne
 | `newhorizons-depart.webp` | NASA/KSC | NASA | <https://images.nasa.gov/details/KSC-06pd0100> |
 | `film-newhorizons-depart.mp4`, `.webm` et `.webp` | NASA/KSC | NASA | <https://images.nasa.gov/details/ksc_011906_nh_launch> |
 | `voiture-terre.webp` | SpaceX | CC0 | <https://commons.wikimedia.org/wiki/File:Elon_Musk%27s_Tesla_Roadster_(40143096241).jpg> |
+| `aurore-europe.webp` | NASA/Chris Williams | NASA | <https://images.nasa.gov/details/iss074e0150285> |
+| `aurore-floride.webp` | NASA/Ben Smegelsky | NASA | <https://images.nasa.gov/details/KSC-20251111-PH-JBS01_0013> |
+| `aurore-couleurs.webp` | NASA | NASA | <https://images.nasa.gov/details/iss072e451060> |
+| `aurore-idaho.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
+| `aurore-utah.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
+| `aurore-jupiter.webp` | NASA, ESA | NASA | <https://science.nasa.gov/missions/hubble/hubble-captures-vivid-auroras-in-jupiters-atmosphere/> |
+| `aurore-saturne.webp` | NASA/JPL-Caltech/SSI | NASA | <https://images.nasa.gov/details/PIA17668> |
+| `aurore-mars.webp` | NASA/University of Colorado/LASP | NASA | <https://science.nasa.gov/photojournal/maven-detects-auroras-during-solar-storm-in-2024/> |
+| `aurore-church.webp` | Frederic Edwin Church, 1865, Smithsonian American Art Museum, don d’Eleanor Blodgett | CC0 | <https://americanart.si.edu/artwork/aurora-borealis-4806> |
+| `film-aurore-lac.mp4`, `.webm` et `.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
+| `film-aurore-rideaux.mp4`, `.webm` et `.webp` | NASA/Bill Dunford | NASA | <https://science.nasa.gov/svs/what-happened-during-the-biggest-geomagnetic-storm-in-over-20-years/> |
 | `lever-de-terre.webp` | NASA/Bill Anders | NASA | <https://images.nasa.gov/details/as08-14-2383> |
 | `carte-lune.webp` | NASA/GSFC Scientific Visualization Studio, sonde LRO | NASA | <https://svs.gsfc.nasa.gov/4720> |
 | `carte-mercure.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | NASA | <https://images.nasa.gov/details/PIA16298> |
