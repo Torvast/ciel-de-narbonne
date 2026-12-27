@@ -14,8 +14,9 @@ Il est né la nuit du 23 au 24 décembre 2026, celle de la pleine lune la plus p
 
 ## Les nouveautés
 
-Tout a été fait en trois jours, du 23 au 25 décembre 2026. Du plus récent au plus ancien :
+Tout a été fait en cinq jours, du 23 au 27 décembre 2026. Du plus récent au plus ancien :
 
+- **Le ciel contrôlé par le calcul** : plus de 3 000 positions, heures, éclipses et passages comparés à la NASA, au JPL et à un second calcul indépendant, à chaque modification. Ce contrôle a déjà servi : un satellite dont l'orbite est trop vieille n'est plus montré, et la page prévient qu'une station peut avancer ou reculer de dix minutes en une semaine si elle allume ses moteurs.
 - **Où observer** : pour chaque lieu du site, trois à cinq endroits plus sombres et bien dégagés, à moins de 60 km, avec la distance, la direction, le parking, le côté des lumières et les fermetures d'été des massifs. Autour de Narbonne, des coins conseillés par quelqu'un d'ici et l'observatoire de l'association d'astronomie ; ailleurs en France, un lien vers l'annuaire des clubs. Une idée de Torvast. Bouton « Où observer » du panneau « Plus ».
 - **Pluton et Charon, un couple** : les deux mondes à leur vraie taille et à leur vraie distance, tournant autour de leur point commun, dans le vide entre eux. Sa place est calculée d'après leurs masses.
 - **La bonne nuit, toujours** : une page laissée ouverte passe d'elle-même au jour suivant, la visite guidée part de l'heure qu'il est, et chaque nuit porte ses deux dates (« nuit du 25 au 26 »).
@@ -135,13 +136,13 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 
 | Élément | Statut |
 | --- | --- |
-| Position de la Lune, des planètes et des 5 044 étoiles | Calculée |
+| Position de la Lune, des planètes et des 5 044 étoiles | Calculée. Lune et planètes : moins de 0,01° d'écart avec le JPL de 1800 à 2050. Les étoiles gardent leur place de l'an 2000 : l'écart est invisible aujourd'hui, mais les plus rapides, comme Alpha du Centaure, sont à 0,2° de leur place de 1800 |
 | Horaires de lever, de coucher et de phase | Calculés, affichés à l'heure du lieu choisi |
 | Éclipses de Lune | Calculées, couleur de l'ombre stylisée |
 | Éclipses de Soleil | Calculées pour le lieu choisi, à une minute près environ : 73,9 % à Narbonne le 2 août 2027, comme les éphémérides publiées. Relief et nuages ignorés, teinte du ciel stylisée |
 | Lumière des villes | Quatre paliers d'après l'[échelle de Bortle](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/) : étoiles visibles jusqu'à la magnitude 6, 5,7, 5 ou 4. La couleur du halo est stylisée, et le palier ne dépend pas de la ville choisie |
 | Où observer | 1 466 endroits choisis par le calcul (`endroits.txt`), dont 1 311 en France où une route ouverte aux voitures passe à moins de 250 m d'après l'IGN. Ailleurs, l'accès n'est pas contrôlé, et la page le dit. La noirceur est estimée d'après les lumières vues par la NASA en 2016 : elle classe les endroits entre eux, ce n'est pas une mesure. Dans quinze départements où des massifs ferment l'été pour risque d'incendie, la fiche le rappelle et mène à la carte officielle ; elle ne sait pas si le massif est ouvert ce jour-là. Arbres, bâtiments, barrières et fermetures de nuit ne sont pas connus. Personne n'est allé vérifier sur place. Distances à vol d'oiseau, à quelques kilomètres près pour un village |
-| Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies quatre fois par jour. Écart de 0,005° au plus avec PyEphem, à orbites égales. Une orbite vieillit : au-delà de dix jours, la page ne montre plus rien. L'éclat n'est pas prévu |
+| Satellites | Positions calculées (SGP4) d'après les orbites de [CelesTrak](https://celestrak.org/), gardées dans `satellites.csv` et rafraîchies quatre fois par jour. Écart de 0,005° au plus avec un second calcul, à orbites égales. Une orbite vieillit : en dix jours, l'erreur reste de quelques kilomètres pour la plupart. Chaque satellite est donc retiré dix jours après son relevé, plus tôt s'il est bas et que l'air le freine. Un moteur allumé ne se prévoit pas : en décembre 2026, Tiangong a pris dix minutes d'écart en neuf jours. L'éclat n'est pas prévu |
 | Nuages | Nébulosité totale du modèle [GFS de la NOAA](https://registry.opendata.aws/noaa-gfs-bdp-pds/), mailles d'environ 28 km, une valeur toutes les trois heures pendant deux jours et demi, puis toutes les six heures jusqu'à une semaine, moyenne des quatre points voisins (`nuages.json`, quatre fois par jour). Pour un village, le point le plus proche d'une grille d'un demi-degré (`nuages-france.json`), à une trentaine de kilomètres au plus. C'est une tendance. Les voiles fins comptent comme des nuages. Une prévision de plus d'un jour et demi n'est plus montrée |
 | Trains de satellites | Orbites de CelesTrak, relevées deux fois par jour (`trains.csv`). Un lancement compte comme un train tant que ses satellites se suivent sur moins d'un huitième de tour. Ils montent peu à peu : au-delà de quatre jours, la page ne montre plus rien |
 | Tous les satellites des grands réseaux | Positions approchées : orbite supposée ronde, relevée une fois par jour (`essaims.bin`). L'écart est d'une dizaine de kilomètres le premier jour pour la plupart, davantage ensuite ou pour ceux qui changent d'orbite |
@@ -186,7 +187,20 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Pins, sapins et palmiers | Inventés |
 | Météo | Ignorée |
 
-Les positions ont été recoupées avec [PyEphem](https://rhodesmill.org/pyephem/) sur 45 cas (3 lieux, 3 dates, 5 astres) : l'écart maximal est de 0,004°. Pour les vues en 3D, la longitude visible de Mercure, de Mars et de Jupiter tombe à 0,1° près sur celle du JPL (Horizons, 24 décembre 2026). `outils/verifier-planetes.py` contrôle la Lune, les anneaux de Saturne et les lunes de Jupiter.
+`outils/verifier-science.cjs` compare les calculs de la page à des références figées, à chaque modification. Pires écarts mesurés le 27 décembre 2026 :
+
+| Ce qui est comparé | À quoi | Pire écart |
+| --- | --- | --- |
+| Soleil, Lune et planètes, de 1800 à 2050, vus de cinq lieux | [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | 0,006° |
+| Sondes et comète Encke | JPL Horizons | 0,002° |
+| Instant des 452 éclipses de 2001 à 2100 | [Catalogues de la NASA](https://eclipse.gsfc.nasa.gov/) | 15 secondes |
+| Éclipses de Soleil vues d'une ville, début, maximum et fin | [Skyfield](https://rhodesmill.org/skyfield/) | 15 secondes, une minute au ras de l'horizon |
+| Levers et couchers | Skyfield | 3 secondes |
+| Quartiers de Lune | Skyfield | 50 secondes |
+| Satellites : direction dans le ciel | [sgp4](https://pypi.org/project/sgp4/) et Skyfield | 0,001° |
+| Satellites : entrée dans l'ombre de la Terre | géométrie d'une Terre aplatie | 16 secondes |
+
+Vers 2100, personne ne sait prévoir la rotation de la Terre à la minute : l'écart avec le JPL monte à 0,03° pour la Lune. Pour les vues en 3D, la longitude visible de Mercure, de Mars et de Jupiter tombe à 0,1° près sur celle du JPL (Horizons, 24 décembre 2026). `outils/verifier-planetes.py` contrôle, avec [PyEphem](https://rhodesmill.org/pyephem/), la Lune, les anneaux de Saturne et les lunes de Jupiter.
 
 ## Le lancer chez soi
 
@@ -216,6 +230,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `sources.js` : les pages auxquelles chaque récit a été comparé, et la date de la dernière relecture
 - `outils/relecture.cjs` et `outils/relecture.json` : le registre des relectures. Chaque texte y a son empreinte et ses jours de vérification. Un texte nouveau ou modifié passe en tête ; ce qui se périme est revu toutes les deux semaines ; un texte confirmé trois fois sur près de trois mois n'est plus revu que deux fois par an, puis une
 - `outils/verifier-lisezmoi.cjs` et `.github/workflows/lisezmoi.yml` : à chaque modification et une fois par semaine, un robot recompte les nombres annoncés dans les trois README et vérifie que chaque fichier y est présenté et que chaque image a son auteur et sa licence
+- `outils/verifier-science.cjs` et `outils/references.json` : le contrôle scientifique et ses références figées. `outils/fabriquer-references.py` dit d'où elles viennent et comment les refaire
 - `films.js` : les animations, dessinées en direct
 - `vue3d.js` : le moteur des vues en trois dimensions (WebGL, sans bibliothèque)
 - `modeles.js` : les mesures, les sources et les textes de ces vues, des sons et des vidéos

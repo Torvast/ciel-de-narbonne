@@ -14,8 +14,9 @@ It was born on the night of 23 to 24 December 2026, that of the year's closest f
 
 ## What's new
 
-Everything was made in three days, from 23 to 25 December 2026. Most recent first:
+Everything was made in five days, from 23 to 27 December 2026. Most recent first:
 
+- **A sky checked by calculation**: more than 3,000 positions, times, eclipses and passes compared with NASA, JPL and a second, independent calculation, at every change. It has already proved useful: a satellite whose orbit is too old is no longer shown, and the page warns that a station can end up ten minutes early or late within a week if it fires its engines.
 - **Where to observe**: for each place on the site, three to five darker, open spots within 60 km, with the distance, the direction, the car park, the side the lights are on and the summer closures of forests. Around Narbonne, spots recommended by a local and the astronomy association's observatory; elsewhere in France, a link to the directory of clubs. Torvast's idea. “Where to observe” button in the “More” panel.
 - **Pluto and Charon, a couple**: the two worlds at their true size and true distance, going round their shared point, in the empty space between them. Its position is computed from their masses.
 - **Always the right night**: a page left open moves on to the next day by itself, the guided tour starts from the current time, and each night carries both its dates (“night of 25 to 26”).
@@ -129,13 +130,13 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 
 | Item | Status |
 | --- | --- |
-| Position of the Moon, the planets and the 5,044 stars | Calculated |
+| Position of the Moon, the planets and the 5,044 stars | Calculated. Moon and planets: within 0.01° of JPL from 1800 to 2050. Stars keep their year 2000 place: the difference is invisible today, but the fastest, like Alpha Centauri, are 0.2° from where they stood in 1800 |
 | Rising, setting and phase times | Calculated, shown in the chosen place's local time, for a clear horizon: among mountains, things appear later |
 | Lunar eclipses | Calculated; the colour of the shadow is stylised |
 | Solar eclipses | Calculated for the chosen place, to within about a minute: 73.9% in Narbonne on 2 August 2027, matching published tables. Hills and clouds ignored, sky colour stylised |
 | City lights | Four steps based on the [Bortle scale](https://skyandtelescope.org/astronomy-resources/the-bortle-dark-sky-scale/): stars visible down to magnitude 6, 5.7, 5 or 4. The colour of the glow is stylised, and the step does not depend on the chosen city |
 | Where to observe | 1,466 spots chosen by calculation (`endroits.txt`), 1,311 of them in France, where a road open to cars passes within 250 m according to the IGN mapping agency. Elsewhere, access is not checked, and the page says so. Darkness is estimated from the lights seen by NASA in 2016: it ranks the spots, it is not a measurement. In fifteen French departments where forests close in summer because of the fire risk, the page says so and links to the official map; it does not know whether the forest is open that day. Trees, buildings, barriers and night closures are not known. Nobody has been there to check. Distances are as the crow flies, within a few kilometres for a village |
-| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed four times a day. Within 0.005° of PyEphem for the same orbits. An orbit ages: beyond ten days, the page shows nothing. Brightness is not predicted |
+| Satellites | Positions calculated (SGP4) from [CelesTrak](https://celestrak.org/) orbits, kept in `satellites.csv` and refreshed four times a day. Within 0.005° of a second calculation for the same orbits. An orbit ages: over ten days, the error stays within a few kilometres for most. Each satellite is therefore removed ten days after its own reading, sooner if it is low and slowed by the air. An engine burn cannot be predicted: in December 2026, Tiangong drifted by ten minutes in nine days. Brightness is not predicted |
 | Clouds | Total cloud cover from [NOAA's GFS model](https://registry.opendata.aws/noaa-gfs-bdp-pds/), cells of about 28 km, one value every three hours for two and a half days, then every six hours up to a week, average of the four nearest points (`nuages.json`, four times a day). It is a trend. Thin veils count as clouds. A forecast older than a day and a half is not shown |
 | Satellite trains | CelesTrak orbits, read twice a day (`trains.csv`). A launch counts as a train while its satellites follow one another over less than an eighth of an orbit. They climb little by little: beyond four days, the page shows nothing |
 | Every satellite of the large networks | Approximate positions: the orbit is taken as round and read once a day (`essaims.bin`). Most are off by about ten kilometres on the first day, and by more later or while changing orbit |
@@ -178,7 +179,20 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | Hills elsewhere, and all trees | Invented |
 | Weather | Ignored |
 
-Positions were cross-checked with [PyEphem](https://rhodesmill.org/pyephem/) on 45 cases (3 places, 3 dates, 5 bodies): the largest gap is 0.004°. For the 3D views, the visible longitude of Mercury, Mars and Jupiter matches JPL Horizons to within 0.1° (24 December 2026). `outils/verifier-planetes.py` checks the Moon, Saturn's rings and Jupiter's moons.
+`outils/verifier-science.cjs` compares the page's calculations with frozen references at every change. Largest gaps measured on 27 December 2026:
+
+| What is compared | With what | Largest gap |
+| --- | --- | --- |
+| Sun, Moon and planets, 1800 to 2050, seen from five places | [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | 0.006° |
+| Probes and comet Encke | JPL Horizons | 0.002° |
+| Time of the 452 eclipses from 2001 to 2100 | [NASA catalogues](https://eclipse.gsfc.nasa.gov/) | 15 seconds |
+| Solar eclipses seen from a city: start, maximum and end | [Skyfield](https://rhodesmill.org/skyfield/) | 15 seconds, one minute near the horizon |
+| Rising and setting | Skyfield | 3 seconds |
+| Moon quarters | Skyfield | 50 seconds |
+| Satellites: direction in the sky | [sgp4](https://pypi.org/project/sgp4/) and Skyfield | 0.001° |
+| Satellites: entry into the Earth's shadow | geometry of a flattened Earth | 16 seconds |
+
+Around 2100, nobody can predict the Earth's rotation to the minute: the gap with JPL reaches 0.03° for the Moon. `outils/references.json` holds the references, and `outils/fabriquer-references.py` says where they come from. For the 3D views, the visible longitude of Mercury, Mars and Jupiter matches JPL Horizons to within 0.1° (24 December 2026). `outils/verifier-planetes.py` checks the Moon, Saturn's rings and Jupiter's moons against [PyEphem](https://rhodesmill.org/pyephem/).
 
 ## Run it yourself
 

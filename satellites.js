@@ -38,8 +38,11 @@ const FICHES = [
   [/^ORBVIEW/, 'SeaStar', 'SeaStar', 'Un satellite américain de 1997, qui mesurait la couleur des océans pour suivre le plancton.', 'An American satellite from 1997 that measured ocean colour to follow plankton.']
 ];
 const FUSEES = [['SL-16', 'Zenit'], ['SL-14', 'Tsyklon'], ['SL-12', 'Proton'], ['SL-8', 'Kosmos-3M'], ['SL-6', 'Molnia'], ['SL-4', 'Soyouz', 'Soyuz'], ['SL-3', 'Vostok'], ['CZ-', 'Longue Marche', 'Long March', 'Larga Marcha'], ['H-2A', 'H-IIA'], ['ARIANE 5', 'Ariane 5'], ['ARIANE', 'Ariane 4'], ['ATLAS', 'Atlas-Centaur'], ['THOR', 'Thor-Agena'], ['DELTA', 'Delta'], ['TITAN', 'Titan'], ['GSLV', 'GSLV']];
+// combien de jours une orbite reste bonne : l'air freine les plus basses, et la moitié de cet effet au plus échappe au calcul
+// (neuf fois sur dix, d'après 516 comparaisons entre relevés de 2026). On s'arrête quand l'erreur attendue atteint une minute.
+const duree = (n, f) => Math.min(10, Math.sqrt(60 / 86400 * 2 * n / (Math.abs(f) || 1e-9)));
 const vers = (r) => { // une ligne du fichier -> un satellite décrit
-  const n = r.OBJECT_NAME, an = r.OBJECT_ID.slice(0, 4), s = { id: 'sat' + r.NORAD_CAT_ID, brut: n, an, code: r.OBJECT_ID, epoque: new Date(r.EPOCH + 'Z'), inc: +r.INCLINATION, tour: 1440 / r.MEAN_MOTION, rec: orbites.json2satrec(Object.fromEntries(Object.entries(r).map(([k, v]) => [k, /NAME|_ID|EPOCH$|TYPE/.test(k) && k !== 'NORAD_CAT_ID' ? v : +v]))) };
+  const n = r.OBJECT_NAME, an = r.OBJECT_ID.slice(0, 4), s = { id: 'sat' + r.NORAD_CAT_ID, brut: n, an, code: r.OBJECT_ID, epoque: new Date(r.EPOCH + 'Z'), inc: +r.INCLINATION, tour: 1440 / r.MEAN_MOTION, jours: duree(+r.MEAN_MOTION, +r.MEAN_MOTION_DOT), rec: orbites.json2satrec(Object.fromEntries(Object.entries(r).map(([k, v]) => [k, /NAME|_ID|EPOCH$|TYPE/.test(k) && k !== 'NORAD_CAT_ID' ? v : +v]))) };
   const f = FICHES.find(k => k[0].test(n)), joli = n.replace(/\s*\(.*/, '').replace(/^COSMOS/, 'Cosmos').replace(/^INTERCOSMOS/, 'Intercosmos'), e = /R\/B/.test(n) && FUSEES.find(k => n.includes(k[0]));
   if (e) { s.fusee = 1; s.fr = 'Étage de fusée ' + e[1]; s.en = (e[2] || e[1]) + ' rocket stage'; s.es = 'Etapa del cohete ' + (e[3] || e[2] || e[1]); s.tes = `Una etapa de cohete vacía, en órbita desde ${an}. Si da vueltas, su brillo varía.`; s.tfr = `Un étage de fusée vide, resté en orbite depuis ${an}. S’il tournoie, son éclat varie.`; s.ten = `An empty rocket stage, left in orbit since ${an}. If it tumbles, its brightness varies.` }
   else { s.fr = f?.[1] || joli; s.en = f?.[2] || joli; s.tfr = f?.[3] || `Un satellite lancé en ${an}.`; s.ten = f?.[4] || `A satellite launched in ${an}.`; if (!f) { s.es = joli; s.tes = `Un satélite lanzado en ${an}.` } else if (!f[2]) s.es = joli; s.star = f?.[5]; if (/^SPACEMOBILE/.test(n)) s.fr = s.en = s.es = 'BlueBird ' + +n.slice(-3) }
@@ -53,8 +56,8 @@ const API = window.satellites = {
     API.liste = API.lit(t); API.parId = new Map(API.liste.map(s => [s.id, s]));
     API.date = new Date(Math.max(...API.liste.map(s => +s.epoque))); return API.liste;
   }).catch(e => { attente = null; throw e }),
-  // au-delà d'une dizaine de jours, l'orbite a trop changé pour être montrée
-  bon: d => !!API.date && Math.abs(d - API.date) < 10 * 864e5,
+  // au-delà d'une dizaine de jours, l'orbite a trop changé pour être montrée. Avec un satellite, on compte à partir de son propre relevé.
+  bon: (d, s) => !!API.date && Math.abs(d - (s ? s.epoque : API.date)) < (s ? s.jours : 10) * 864e5,
   lieu: (la, lo) => { const f = la * R, l = lo * R, s = Math.sin(f), c = Math.cos(f), N = RT / Math.sqrt(1 - F * (2 - F) * s * s); return { f, l, x: N * c * Math.cos(l), y: N * c * Math.sin(l), z: N * (1 - F) ** 2 * s } },
   soleil: (A, d) => { const t = A.MakeTime(d), v = A.RotateVector(A.Rotation_EQJ_EQD(t), A.GeoVector('Sun', t, true)), n = Math.hypot(v.x, v.y, v.z); return [v.x / n, v.y / n, v.z / n] },
   ou: (s, d, o, so) => { // o : lieu(), so : soleil()
