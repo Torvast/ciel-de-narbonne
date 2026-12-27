@@ -25,9 +25,9 @@ jobs:
     timeout-minutes: 8
     outputs:
       tcrb: ${{ steps.tcrb.outputs.alerte }}
+      enregistre: ${{ steps.enregistrer.outputs.fait }}
     permissions:
       contents: write # pour enregistrer le nouveau fichier
-      pages: write # pour demander la remise en ligne du site, rien de plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Télécharger et contrôler les prévisions de nuages
@@ -44,10 +44,9 @@ jobs:
       - name: Prévisions en retard, la NOAA n'a pas répondu comme prévu
         if: ${{ !cancelled() && (steps.nuages.outputs.etat == 'rate' || steps.aurores.outputs.etat == 'rate') }}
         run: echo "La page garde les prévisions précédentes, puis n'en montre plus."
-      - name: Enregistrer les prévisions et remettre le site en ligne
+      - name: Enregistrer les prévisions
+        id: enregistrer
         if: ${{ !cancelled() && (steps.nuages.outputs.etat == 'nouveau' || steps.aurores.outputs.etat == 'nouveau' || steps.tcrb.outputs.etat == 'nouveau') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,9 +54,18 @@ jobs:
           git commit -m "Nuages et aurores du $(date -u +"%d/%m/%Y, %H h %M UTC")"
           git pull --rebase origin main
           git push origin HEAD:main
-          # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-          echo "Fichier enregistré, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
+          echo "fait=oui" >> "$GITHUB_OUTPUT"
+          echo "Fichier enregistré." >> "$GITHUB_STEP_SUMMARY"
+  publier: # le site sert le relevé sans attendre d'essais
+    needs: prevoir
+    if: ${{ !cancelled() && needs.prevoir.outputs.enregistre == 'oui' }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+      issues: write
+    uses: ./.github/workflows/publier.yml
   prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
     needs: prevoir
     if: ${{ !cancelled() }}

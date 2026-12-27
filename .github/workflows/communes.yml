@@ -20,10 +20,11 @@ jobs:
   comparer:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      enregistre: ${{ steps.enregistrer.outputs.fait }}
     permissions:
       contents: write # pour enregistrer une nouvelle liste
       issues: write # pour signaler une différence entre les villes
-      pages: write # pour demander la remise en ligne du site, rien de plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Comparer les villes, relire les communes
@@ -31,10 +32,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 outils/rafraichir-communes.py
-      - name: Enregistrer la nouvelle liste et remettre le site en ligne
+      - name: Enregistrer la nouvelle liste
+        id: enregistrer
         if: steps.communes.outputs.etat == 'nouveau'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,8 +42,18 @@ jobs:
           git commit -m "Communes du $(date -u +"%d/%m/%Y")"
           git pull --rebase origin main
           git push origin HEAD:main
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-          echo "Liste enregistrée, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
+          echo "fait=oui" >> "$GITHUB_OUTPUT"
+          echo "Liste enregistrée." >> "$GITHUB_STEP_SUMMARY"
+  publier: # le site sert le relevé sans attendre d'essais
+    needs: comparer
+    if: ${{ !cancelled() && needs.comparer.outputs.enregistre == 'oui' }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+      issues: write
+    uses: ./.github/workflows/publier.yml
   prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
     needs: comparer
     if: ${{ !cancelled() }}

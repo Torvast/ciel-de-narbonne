@@ -1,0 +1,91 @@
+# Met le site en ligne : la dernière version dont les essais ont réussi, avec les relevés les plus frais des robots (voir outils/publier.py).
+# Il part quand le banc d'essai de main réussit, quand un robot a enregistré un relevé, ou quand le gardien voit que le site est en retard.
+# Il lui faut le réglage « Source : GitHub Actions » (Settings, Pages). Avec l'ancien réglage, il demande seulement à GitHub de reconstruire le site, comme avant.
+name: Mise en ligne
+
+on:
+  workflow_run:
+    workflows: ["Banc d'essai"]
+    types: [completed]
+    branches: [main]
+  workflow_call: # à la fin d'un robot
+  workflow_dispatch: # le gardien, ou le bouton « Run workflow »
+
+permissions:
+  contents: read
+
+jobs:
+  deposer:
+    # pendant un robot, « workflow_run » n'existe pas : la condition ne vaut que pour le banc d'essai
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read # pour savoir quelles versions ont réussi leurs essais
+      pages: write
+      id-token: write # GitHub vérifie ainsi que la publication vient de ce dépôt
+    environment:
+      name: github-pages
+      url: ${{ steps.depot.outputs.page_url || steps.encore.outputs.page_url }}
+    concurrency: # une à la fois ; celle qui attend prendra ce qu'il y a de plus récent
+      group: publier
+      cancel-in-progress: false
+    steps:
+      - name: Quel réglage a le site ?
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Réglage du site : $mode"
+          # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande
+          if [ "$mode" != workflow ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent; fi
+      - if: steps.mode.outputs.mode == 'workflow'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # et non l'enregistrement qui a lancé ce travail : le robot vient d'en ajouter un
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Assembler la version éprouvée et les derniers relevés
+        if: steps.mode.outputs.mode == 'workflow'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 outils/publier.py /tmp/site
+      - if: steps.mode.outputs.mode == 'workflow'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: /tmp/site
+          name: site-${{ github.run_attempt }} # un nom par tentative : relancer ne crée pas de doublon
+      # GitHub met parfois quelques secondes à retrouver le paquet qu'il vient de recevoir : on attend, et on réessaie une fois
+      - if: steps.mode.outputs.mode == 'workflow'
+        run: sleep 10
+      - if: steps.mode.outputs.mode == 'workflow'
+        id: depot
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: site-${{ github.run_attempt }}
+      - if: steps.mode.outputs.mode == 'workflow' && steps.depot.outcome == 'failure'
+        run: sleep 60
+      - if: steps.mode.outputs.mode == 'workflow' && steps.depot.outcome == 'failure'
+        id: encore
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: site-${{ github.run_attempt }}
+  prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme. Une publication remplacée par une plus récente n'est pas une panne
+    needs: deposer
+    if: ${{ !cancelled() && (needs.deposer.result == 'success' || needs.deposer.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write # pour le ticket
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prévenir en cas de panne
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTAT: ${{ needs.deposer.result }}
+        run: python3 outils/alerte.py publier.yml
