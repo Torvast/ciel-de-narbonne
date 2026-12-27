@@ -69,8 +69,13 @@ with sync_playwright() as p:
     # la politique de sécurité : aucun autre site ne peut être appelé, aucun script glissé dans la page ne s'exécute
     c = nav.new_context(service_workers='block')
     q = c.new_page()
+    demandes = []
+    q.on('request', lambda r: demandes.append(r.url.split('?')[0][len(ADRESSE):]))
     q.goto(ADRESSE)
     attends(q, 'window.pret===true', timeout=60000)
+    q.wait_for_timeout(1500)
+    doubles = sorted({u for u in demandes if demandes.count(u) > 1})
+    verifie('chaque fichier n’est demandé qu’une fois', 'etoiles.json' in demandes and not doubles, str(doubles))
     partis = []
     q.on('requestfinished', lambda r: partis.append(r.url) if 'localhost' in r.url else None)
     verifie('un autre site est refusé', q.evaluate(f"fetch('http://localhost:{serveur.server_address[1]}/lieux.js',{{mode:'no-cors'}}).then(()=>false,()=>true)") and not partis, str(partis))
