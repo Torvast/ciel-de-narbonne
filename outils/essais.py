@@ -30,6 +30,21 @@ def verifie(nom, vrai, detail=''):
         print('DÉFAUT', nom, detail, flush=True)
 
 
+# celle de Playwright passe par « eval », que la politique de sécurité de la page interdit, comme il se doit
+def attends(q, expression, arg=None, timeout=30000):
+    fin = time.monotonic() + timeout / 1000
+    while True:
+        try:
+            if q.evaluate(expression, arg):
+                return
+        except Exception as e:  # la page change d'adresse : on attend la suivante
+            if 'context' not in str(e) and 'navigat' not in str(e):
+                raise
+        if time.monotonic() > fin:
+            raise TimeoutError(f'{expression[:120]} : toujours faux après {timeout} ms')
+        q.wait_for_timeout(50)
+
+
 with sync_playwright() as p:
     options = {'args': ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']} if MOTEUR == 'chromium' else {}
     nav = getattr(p, MOTEUR).launch(**options)
@@ -39,21 +54,34 @@ with sync_playwright() as p:
         c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True)
         q = c.new_page()
         q.on('pageerror', lambda e: verifie('erreur de la page', False, f'{suite} {e} {(e.stack or "")[:300]}'))
+        q.on('console', lambda m: verifie('politique de sécurité', False, m.text[:300]) if re.search('Content.Security.Policy', m.text) else None)
         q.on('request', lambda r: verifie('adresse extérieure', False, r.url) if not r.url.startswith((ADRESSE, 'data:', 'blob:')) else None)
         q.on('response', lambda r: verifie('fichier absent', False, r.url) if r.status >= 400 else None)
         if avant:
             avant(q)
         q.goto(ADRESSE + suite)
-        q.wait_for_function('window.pret===true', timeout=60000)
+        attends(q, 'window.pret===true', timeout=60000)
         q.wait_for_timeout(1500)
         return c, q
 
     clic = lambda q, s: q.evaluate('s=>document.querySelector(s).click()', s)
 
+    # la politique de sécurité : aucun autre site ne peut être appelé, aucun script glissé dans la page ne s'exécute
+    c = nav.new_context(service_workers='block')
+    q = c.new_page()
+    q.goto(ADRESSE)
+    attends(q, 'window.pret===true', timeout=60000)
+    partis = []
+    q.on('requestfinished', lambda r: partis.append(r.url) if 'localhost' in r.url else None)
+    verifie('un autre site est refusé', q.evaluate(f"fetch('http://localhost:{serveur.server_address[1]}/lieux.js',{{mode:'no-cors'}}).then(()=>false,()=>true)") and not partis, str(partis))
+    verifie('un script glissé dans la page ne s’exécute pas', q.evaluate('''()=>{const s=document.createElement('script');s.textContent='window.intrus=1';document.body.append(s);
+        const d=document.createElement('div');d.innerHTML='<img src="absent.png" onerror="window.intrus=2">';document.body.append(d);return new Promise(r=>setTimeout(()=>r(!window.intrus),1500))}'''))
+    c.close()
+
     # 1. les trois langues : accueil, menu, événements, agenda
     for l in ('fr', 'en', 'es'):
         c, q = ouvre('?lang=' + l)
-        q.wait_for_function("document.querySelector('#card b')?.nextSibling.data.length>40", timeout=20000)
+        attends(q, "document.querySelector('#card b')?.nextSibling.data.length>40", timeout=20000)
         verifie('la soirée en une phrase', any(q.inner_text('#card').startswith(x) for x in ('Ce soir', 'Tonight', 'Esta noche', 'Nuit du', 'Night of', 'Noche del')), l)
         verifie('langue', q.evaluate('document.documentElement.lang') == l, l)
         verifie('titre', len(q.inner_text('#title')) > 5, l)
@@ -70,7 +98,7 @@ with sync_playwright() as p:
         clic(q, '#photo')
         for forme, (large, haut) in enumerate(((1080, 1920), (1080, 1350), (1080, 1080), (1600, 900))):
             q.locator('#corps [role=group] button').nth(forme).click()
-            q.wait_for_function(f"(i=>i.naturalWidth==={large}&&i.naturalHeight==={haut})(document.querySelector('.apercu img'))", timeout=20000)
+            attends(q, f"(i=>i.naturalWidth==={large}&&i.naturalHeight==={haut})(document.querySelector('.apercu img'))", timeout=20000)
         with q.expect_download(timeout=20000) as d:
             q.locator('#corps .acts').nth(1).locator('button:visible').first.click() if MOTEUR == 'chromium' else q.locator('#corps .acts').nth(1).locator('button:visible').nth(-2).click()
         verifie('image à partager', pathlib.Path(d.value.path()).read_bytes()[:3] == b'\xff\xd8\xff', l)
@@ -140,7 +168,7 @@ with sync_playwright() as p:
         verifie('la comète se montre', 'Encke' in q.inner_text('#card'), l + ' ' + q.inner_text('#card')[:120])
         for k in range(12):  # chaque nuit à ne pas manquer s'ouvre, étoiles et comète comprises
             clic(q, '#more')
-            q.wait_for_function("document.querySelectorAll('#best .l').length>3", timeout=20000)
+            attends(q, "document.querySelectorAll('#best .l').length>3", timeout=20000)
             q.evaluate("k=>{const L=document.querySelectorAll('#best .l');L[k%L.length].click()}", k)
             q.wait_for_timeout(250)
             q.keyboard.press('Escape')
@@ -167,11 +195,11 @@ with sync_playwright() as p:
         q.locator('#corps .acts button').nth(1).click()
         verifie('fiche de Voyager 1', bonjour in q.inner_text('#corps') and q.locator('#corps .sources').count() == 1 and q.locator('#corps .tourne').count() == 1, l)
         verifie('panneau dans l’écran', q.evaluate("document.getElementById('hist').scrollWidth<=document.getElementById('hist').clientWidth+1"), l)
-        q.wait_for_function("[...document.querySelectorAll('#corps figure img')].every(i=>i.complete&&i.naturalWidth)", timeout=20000)
+        attends(q, "[...document.querySelectorAll('#corps figure img')].every(i=>i.complete&&i.naturalWidth)", timeout=20000)
         verifie('films prêts, rien de chargé d’avance', q.evaluate("[...document.querySelectorAll('#corps video')].map(v=>v.readyState+v.preload+v.muted+v.playsInline).join()") == ','.join(['0nonetruetrue'] * 3), l)
         if l == 'fr':
             q.evaluate("document.querySelector('#corps video').play()")
-            q.wait_for_function("document.querySelector('#corps video').videoWidth===640", timeout=20000)
+            attends(q, "document.querySelector('#corps video').videoWidth===640", timeout=20000)
             verifie('le film joue', q.evaluate("!document.querySelector('#corps video').paused"))
             M = q.evaluate("voyageurs.LISTE.flatMap(id=>[...RECITS[id].photos.map(p=>[p[0],p[1],p[2],p[3],p[4],p[5],'webp']),...(RECITS[id].films||[]).flatMap(p=>['webp','webm','mp4'].map(x=>[p[0],p[1],p[2],p[3],p[4],p[5],x]))])")
             licences = (ICI / 'LICENCES-TIERCES.md').read_text('utf-8')
@@ -226,7 +254,7 @@ with sync_playwright() as p:
         q.wait_for_timeout(300)
         verifie('neige arrêtée', not q.evaluate(TOMBE) and not q.evaluate(BLANC), l)
         q.reload()
-        q.wait_for_function('window.pret===true', timeout=60000)
+        attends(q, 'window.pret===true', timeout=60000)
         q.wait_for_timeout(500)
         verifie('neige toujours arrêtée à la visite suivante', not q.evaluate(TOMBE), l)
         clic(q, '#nei')
@@ -286,13 +314,13 @@ with sync_playwright() as p:
 
     # une orbite trop vieille : ce satellite-là n'a plus de position, les autres gardent la leur
     c, q = ouvre('?lang=fr')
-    q.wait_for_function('window.satellites?.date', timeout=30000)
+    attends(q, 'window.satellites?.date', timeout=30000)
     cherche = '''([id,nom,jours])=>{const s=satellites.parId.get(id),c=document.getElementById('cherche');s.epoque=new Date(Date.now()-jours*864e5);document.getElementById('hist').close();
       c.value=nom;c.oninput();document.querySelector('#trouve button').click()}'''
     for i, nom, jours, montre in (('sat20580', 'Hubble', 1, True), ('sat20580', 'Hubble', 60, False), ('sat25544', 'Station spatiale', 1, True)):
         q.evaluate(cherche, [i, nom, jours])
         # sous l'horizon, la recherche ouvre la fiche ; sinon, elle mène à la carte, dont le bouton l'ouvre
-        q.wait_for_function('''()=>{const h=document.querySelector('#hist[open] .direct');if(h)return h.textContent;
+        attends(q, '''()=>{const h=document.querySelector('#hist[open] .direct');if(h)return h.textContent;
           [...document.querySelectorAll('#card button')].find(b=>/Fiche|3D et/.test(b.textContent))?.click()}''', timeout=15000)
         r = q.inner_text('#hist .direct')
         verifie('orbite trop vieille non montrée', ('inconnue' not in r and 'km' in r) if montre else 'inconnue' in r, f'{nom}, {jours} j : {r}')
@@ -306,13 +334,13 @@ with sync_playwright() as p:
     clic(q, '#sat')
     verifie('satellites éteints', not allumes(q))
     q.reload()
-    q.wait_for_function('window.pret===true', timeout=60000)
+    attends(q, 'window.pret===true', timeout=60000)
     q.wait_for_timeout(1500)
     verifie('satellites encore éteints au retour', not allumes(q) and not q.evaluate(pixels))
     clic(q, '#sat')
     q.wait_for_timeout(500)
     q.reload()
-    q.wait_for_function('window.pret===true', timeout=60000)
+    attends(q, 'window.pret===true', timeout=60000)
     q.wait_for_timeout(1500)
     verifie('satellites rallumés au retour', allumes(q))
     P = q.evaluate(  # le prochain passage d'une station d'au moins deux minutes, là où il y en a un
@@ -388,7 +416,7 @@ with sync_playwright() as p:
         q.wait_for_timeout(1000)
         verifie('la planète se montre', q.inner_text('#card').startswith(('Jupiter', 'Júpiter')) and bool(re.search(r'\b11\b.*0?1', q.inner_text('#clock'))), l + ' ' + q.inner_text('#clock'))
         clic(q, '#more')
-        q.wait_for_function("document.querySelectorAll('#best .l').length>3", timeout=20000)
+        attends(q, "document.querySelectorAll('#best .l').length>3", timeout=20000)
         verifie('oppositions du menu', q.inner_text('#best').count(beau) >= 2, l)
         q.keyboard.press('Escape')
         # le carnet : noter, retrouver, copier, effacer, reprendre
@@ -396,7 +424,7 @@ with sync_playwright() as p:
         q.wait_for_timeout(300)
         verifie('astre noté', q.evaluate("carnet.vu('Jupiter')?.l") in ('Narbonne', 'Narbona') and q.locator('#card button[aria-pressed=true]').count() == 1 and q.evaluate("document.activeElement.ariaPressed==='true'"), l)
         q.reload()
-        q.wait_for_function('window.pret===true', timeout=60000)
+        attends(q, 'window.pret===true', timeout=60000)
         clic(q, '#more')
         q.locator('#carn').click()
         q.wait_for_timeout(500)
@@ -424,7 +452,7 @@ with sync_playwright() as p:
         for etat in ('possible', 'explosion'):
             etats.update(etat=etat, debut=iso(t - datetime.timedelta(hours=20)))
             q.reload()
-            q.wait_for_function('window.pret===true', timeout=60000)
+            attends(q, 'window.pret===true', timeout=60000)
             q.wait_for_timeout(1500)
             verifie('T CrB annoncée', q.locator('#tcrb').is_visible() and bool(re.search('Coro|Couro', q.inner_text('#card'))), f"{l} {etat} {q.inner_text('#card')[:300]}")
             q.locator('#tcrb').click()
@@ -475,7 +503,7 @@ with sync_playwright() as p:
         c, q = ouvre('?lang=' + l, avant=prepare)
         clic(q, '#more')
         q.fill('#cherche', 'nasbinals 48')
-        q.wait_for_function("document.querySelectorAll('#trouve button').length===1", timeout=20000)
+        attends(q, "document.querySelectorAll('#trouve button').length===1", timeout=20000)
         q.evaluate("document.querySelector('#trouve button').click()")
         q.wait_for_timeout(3500)
         verifie('le ciel d\'un village', q.inner_text('#title') == de and q.evaluate("document.querySelector('#place').value") == 'c48104', l + ' ' + q.inner_text('#title'))
@@ -484,7 +512,7 @@ with sync_playwright() as p:
         verifie('les nuages du village', '100' not in q.inner_text('#corps .nuages') and de in q.inner_text('#corps'), l + ' ' + q.inner_text('#corps')[:160])
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' village')
         q.goto(q.url.split('#')[0] + ('&' if '?' in q.url else '?') + 'retour=1')
-        q.wait_for_function('window.pret===true')
+        attends(q, 'window.pret===true')
         verifie('le village retrouvé', q.inner_text('#title') == de, l)
         c.close()
     for lien, titre in (('#c98728-2027-01-20-2000', 'Le ciel de Maupiti'), ('#c11262-2027-01-20-1900', 'Le ciel de Narbonne'), ('#c99999-2027-01-20-1900', 'Le ciel de Narbonne'), ('#c30-2027-01-20', 'Le ciel de Narbonne')):
@@ -508,7 +536,7 @@ with sync_playwright() as p:
             q.evaluate("n=>{const c=document.getElementById('cherche');c.value=n;c.oninput();[...document.querySelectorAll('#trouve button')].find(b=>/onstel/.test(b.textContent)).click()}", n)
             q.wait_for_timeout(600)
             q.get_by_role('button', name=histoire, exact=True).click()
-            q.wait_for_function("document.querySelectorAll('#corps figure img').length>0&&[...document.querySelectorAll('#corps figure img')].every(i=>i.complete&&i.naturalWidth>300)", timeout=20000)
+            attends(q, "document.querySelectorAll('#corps figure img').length>0&&[...document.querySelectorAll('#corps figure img')].every(i=>i.complete&&i.naturalWidth>300)", timeout=20000)
             verifie('origine de la constellation', len(q.inner_text('#corps .origine')) > 20, l + ' ' + n)
             b = q.get_by_role('button', name=ecoute, exact=True)
             verifie('étoiles à écouter', b.count() == 1, l + ' ' + n)

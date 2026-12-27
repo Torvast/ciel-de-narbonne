@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: L'espagnol est-il complet ?
         run: node outils/verifier-espagnol.cjs && node outils/verifier-voyageurs.cjs
+      - name: La politique de sécurité correspond-elle à la page ?
+        run: node outils/politique.cjs
   science: # les calculs contre la NASA, le JPL et un second calcul ; les références sont figées, seul PyEphem est téléchargé
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -63,6 +65,9 @@ jobs:
           exit 1
       - name: Essayer la page
         run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
+      - name: Couper le réseau
+        if: ${{ !cancelled() }}
+        run: /tmp/essais/bin/python outils/essais-hors-ligne.py ${{ matrix.moteur }}
   prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
     needs: [traductions, science, navigateurs]
     if: ${{ !cancelled() && github.event_name != 'pull_request' }}
