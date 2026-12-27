@@ -9,10 +9,12 @@
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..') + '/', FICHIER = __dirname + '/relecture.json';
 const auj = process.env.JOUR || new Date().toISOString().slice(0, 10), jours = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 // les délais, en jours
-const NEUF = 14, COURANT = 42, SUR = 182, ANCIEN = 365, VIF = 13;
+const NEUF = 14, COURANT = 42, SUR = 182, ANCIEN = 365, VIF = 13, SAISON = 91;
 const ASSEZ = 3, RECUL = 80; // un texte est sûr après trois confirmations étalées sur près de trois mois ; après cinq, une fois par an suffit
 // ce qui se périme : relu toutes les deux semaines, quel que soit le nombre de confirmations
 const PERISSABLE = /^recit:(sat25544|sat48274|sat20580|Encke|Voyager [12]|New Horizons|Bételgeuse|Jupiter|Saturn|Mercury|T CrB)$|^merveille:(T CrB|Encke)$|^fusee:/;
+// les associations changent de site, d'horaire ou s'arrêtent : relues au moins une fois par saison, même après de nombreuses confirmations
+const SAISONNIER = /^club:/;
 
 global.window = global; global.dit = fr => fr;
 for (const f of ['textes', 'espagnol', 'merveilles', 'recits', 'vue3d', 'modeles', 'astres', 'eclipses', 'guide', 'figures', 'epoques', 'espace', 'stations', 'lancements', 'cometes', 'voyageurs', 'grandes-aurores', 'clubs', 'films', 'sources']) require(D + f + '.js');
@@ -44,7 +46,7 @@ const empreinte = t => require('crypto').createHash('sha256').update(t).digest('
 const R = fs.existsSync(FICHIER) ? JSON.parse(fs.readFileSync(FICHIER, 'utf8')) : {};
 const etat = cle => { // ce qu'on sait d'un texte, et dans combien de jours il est à relire (négatif : en retard)
   const r = R[cle], e = empreinte(TEXTES_.get(cle)), V = r && r[0] === e ? r[1] : [], n = V.length; if (!n) return { n, dans: -1e4, sorte: r ? 'modifié' : 'nouveau' };
-  const sur = n >= ASSEZ && jours(V[0], V[n - 1]) >= RECUL, vif = PERISSABLE.test(cle), delai = vif ? VIF : n === 1 && jours(V[0], auj) < COURANT ? NEUF : sur ? (n >= ASSEZ + 2 ? ANCIEN : SUR) : COURANT;
+  const sur = n >= ASSEZ && jours(V[0], V[n - 1]) >= RECUL, vif = PERISSABLE.test(cle), delai = vif ? VIF : n === 1 && jours(V[0], auj) < COURANT ? NEUF : !sur ? COURANT : SAISONNIER.test(cle) ? SAISON : n >= ASSEZ + 2 ? ANCIEN : SUR;
   return { n, dans: delai - jours(V[n - 1], auj), sorte: vif ? 'périssable' : sur ? 'sûr' : n === 1 ? 'récent' : 'en cours' } };
 const ecrit = () => { const T = {}; for (const k of [...TEXTES_.keys()].sort()) if (R[k]) T[k] = R[k]; fs.writeFileSync(FICHIER, '{\n' + Object.entries(T).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n') + '\n}\n') };
 const [ordre, ...reste] = process.argv.slice(2), RANG = ['modifié', 'périssable', 'nouveau', 'récent', 'en cours', 'sûr'];

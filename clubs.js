@@ -3,6 +3,8 @@
    la, lo : l'observatoire ou le lieu des soirées, sinon la commune (à quelques kilomètres près). page : où trouver les dates, c'est la seule chose à lire avant de partir.
    Ni adresse privée, ni téléphone, ni courriel ici : la page de l'association les donne si elle le souhaite.
    Laissées de côté faute d'une seconde source récente ou d'un lieu fixe : Béziers, Saint-Mathieu-de-Tréviers, Carcassonne.
+   À relire une fois par saison (outils/relecture.cjs, clés « club: ») : ouvrir la page, vérifier qu'elle répond, que l'association annonce une date récente ou à venir, et que jour, heure, prix et inscription sont les mêmes ici.
+   Un site en panne ou un article payant : prendre la fiche de l'office de tourisme, de la mairie ou de l'Association française d'astronomie. Sans signe d'activité depuis plus d'un an, l'association est retirée.
    L'espagnol est dans espagnol.js. SPDX-License-Identifier: MIT */
 window.CLUBS = [
   // autour de Narbonne et de Carcassonne
@@ -26,9 +28,9 @@ window.CLUBS = [
     fr: 'Un festival d’astronomie gratuit, quatre jours chaque été, en juillet.',
     en: 'A free astronomy festival, four days every summer, in July.' },
   { la: 42.684, lo: 2.799, nom: 'Observatoire du Soler', lieu: 'Terre Univers, Le Soler', page: 'https://www.terreunivers.com/agenda/',
-    fr: 'Des soirées ouvertes à tous, un mardi par mois et tous les mardis en été. Petite participation demandée.',
-    en: 'Evenings open to all, one Tuesday a month and every Tuesday in summer. A small contribution is asked.' },
-  { la: 42.552, lo: 2.972, nom: 'Des Albères aux étoiles', lieu: 'Saint-André', page: 'https://www.lindependant.fr/2024/11/28/une-nouvelle-association-regarde-les-etoiles-12353963.php',
+    fr: 'Des soirées ouvertes à tous, un mardi par mois, deux en juillet et en août. Petite participation demandée.',
+    en: 'Evenings open to all, one Tuesday a month, two in July and August. A small contribution is asked.' },
+  { la: 42.552, lo: 2.972, nom: 'Des Albères aux étoiles', lieu: 'Saint-André', page: 'https://www.afastronomie.fr/structures/des-alberes-aux-etoiles',
     fr: 'Une jeune association, née en 2024. Ses observations en plein air sont ouvertes à tous.',
     en: 'A young association, founded in 2024. Its outdoor observing sessions are open to all.' },
   { la: 42.526, lo: 3.081, nom: 'De la plage aux étoiles', lieu: 'Collioure', page: 'https://www.astrocollioure.fr/spip/',
@@ -38,9 +40,9 @@ window.CLUBS = [
   { la: 43.28, lo: 3.51, nom: 'Neptune astronomie', lieu: 'Le Cap d’Agde', page: 'https://www.ville-agde.fr/annuaire/culture-patrimoine/astronomie/neptune-astronomie',
     fr: 'Une réunion chaque mois, et des soirées publiques plusieurs fois par an, pour la Lune ou pour l’équinoxe.',
     en: 'A meeting every month, and public evenings several times a year, for the Moon or the equinox.' },
-  { la: 43.404, lo: 3.67, nom: 'ASAT, les astronomes de Sète', lieu: 'Sète, les Pierres Blanches, sur le mont Saint-Clair', page: 'https://asat-astro.fr/astronomie-sete-observations/',
-    fr: 'Observation gratuite tous les vendredis à 21 h, à 22 h 30 en été, si le ciel est dégagé.',
-    en: 'Free observing every Friday at 9 pm, 10:30 pm in summer, if the sky is clear.' },
+  { la: 43.404, lo: 3.67, nom: 'ASAT, les astronomes de Sète', lieu: 'Sète, les Pierres Blanches, sur le mont Saint-Clair', page: 'https://www.archipel-thau.com/mon-sejour/agenda/soiree-astronomie-sete-fr-6369330/',
+    fr: 'Observation gratuite le vendredi à 21 h, à 22 h 30 en juillet et en août, si le ciel est dégagé. L’office de tourisme donne les dates de la saison.',
+    en: 'Free observing on Friday evenings at 9 pm, 10:30 pm in July and August, if the sky is clear. The tourist office lists the dates of the season.' },
   { la: 43.6065, lo: 3.877, nom: 'Société astronomique de Montpellier', lieu: 'Montpellier, tour de la Babote', page: 'https://www.societe-astronomique-montpellier.fr/agenda',
     fr: 'Une rencontre un mardi sur deux à partir de 20 h 15, hors vacances scolaires.',
     en: 'A meeting every other Tuesday from 8:15 pm, outside school holidays.' },
@@ -50,7 +52,7 @@ window.CLUBS = [
   { la: 43.617, lo: 4.007, nom: 'Ciel, mon ami', lieu: 'Mauguio', page: 'https://www.cielmonami.com/agenda/',
     fr: 'Une association itinérante : des soirées gratuites sur les plages et dans les communes de l’Hérault, surtout en été.',
     en: 'A travelling association: free evenings on the beaches and in the towns of the Hérault, mostly in summer.' },
-  { la: 43.786, lo: 4.196, nom: 'Société d’astronomie de Calvisson', lieu: 'Calvisson', page: 'https://www.afastronomie.fr/manifestations/nuit-des-etoiles-223',
+  { la: 43.786, lo: 4.196, nom: 'Société d’astronomie de Calvisson', lieu: 'Calvisson', page: 'https://www.afastronomie.fr/structures/societe-d-astronomie-de-calvisson',
     fr: 'Des soirées publiques gratuites, à l’équinoxe et pour la Nuit des étoiles en août.',
     en: 'Free public evenings, at the equinox and for the Night of the Stars in August.' },
   { la: 43.803, lo: 4.259, nom: 'Vaunage Astronomie', lieu: 'Langlade', page: 'https://www.vaunageastronomie.com/va2/',

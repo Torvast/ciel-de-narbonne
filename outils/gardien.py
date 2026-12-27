@@ -65,7 +65,8 @@ def tcrb():
 
 
 # fichier, nom, contrôle, âge en heures à partir duquel on relance, puis on alerte
-FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26), ('nuages.json', 'Nuages', nuages, 18, 30), ('aurores.json', 'Aurores', aurores, 18, 30), ('tcrb.json', 'T Coronae Borealis', tcrb, 40, 240)]
+# les aurores sont relancées tôt : GitHub saute environ un départ sur quatre, et une tempête magnétique n'attend pas (jusqu'à neuf heures sans passage le 27/12/2026)
+FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26), ('nuages.json', 'Nuages', nuages, 18, 30), ('aurores.json', 'Aurores', aurores, 5, 30), ('tcrb.json', 'T Coronae Borealis', tcrb, 40, 240)]
 PREVISIONS = ('Nuages', 'Aurores', 'T Coronae Borealis')  # ce que prépare nuages.yml ; le reste vient de satellites.yml
 relance, alertes = [], []
 for f, nom, controle, tard, grave in FICHIERS:

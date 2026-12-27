@@ -51,9 +51,10 @@ with sync_playwright() as p:
     print(MOTEUR, nav.version, 'graine', GRAINE, flush=True)
 
     # Firefox 155 : toucher deux fois un film qui charge, avec ses boutons à lui, laisse ce message dans la console. Défaut du navigateur, absent de Firefox 162
-    # (reproduit le 27/12/2026). La page ne lance jamais un film elle-même, ce qui est vérifié ici : le message ne peut pas venir d'elle
+    # (reproduit le 27/12/2026) : le message n'est donc excusé que dans la version 155. La page ne lance jamais un film elle-même, ce qui est vérifié ici :
+    # il ne peut pas venir d'elle. Un film vraiment absent ou illisible a un autre message, qui reste une erreur, et la fiche le dit
     verifie('la page ne lance aucun film', not any(re.search(r'\.play\s*\??\.?\(', f.read_text('utf-8')) for f in [ICI / 'index.html', *ICI.glob('*.js')]))
-    FILM_COUPE = lambda m: MOTEUR == 'firefox' and 'The fetching process for the media resource was aborted' in m
+    FILM_COUPE = lambda m: MOTEUR == 'firefox' and nav.version.startswith('155.') and 'The fetching process for the media resource was aborted' in m
     def ouvre(suite='', largeur=390, hauteur=800, avant=None):
         c = nav.new_context(viewport={'width': largeur, 'height': hauteur}, service_workers='block', timezone_id='Europe/Paris', accept_downloads=True)
         q = c.new_page()
@@ -316,6 +317,19 @@ with sync_playwright() as p:
         verifie('aurore : retour chez soi', bool(re.search('Narbonn?[ea]', q.inner_text('#title'))) and '1859' not in q.inner_text('#clock') and evoque not in q.inner_text('#card'), l + ' ' + q.inner_text('#title') + q.inner_text('#clock'))
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' aurore dans le ciel')
         c.close()
+    # un film introuvable, ou abîmé, le dit au lieu de rester noir
+    for nom, rep in (('introuvable', {'status': 404}), ('abîmé', {'status': 200, 'content_type': 'video/webm', 'body': b'rien de lisible' * 40})):
+        c = nav.new_context(viewport={'width': 390, 'height': 800}, service_workers='block', timezone_id='Europe/Paris')
+        q = c.new_page()
+        q.route(re.compile(r'\.(webm|mp4)(\?|$)'), lambda r, _, rep=rep: r.fulfill(**rep))
+        q.goto(ADRESSE + '?voir=aurore-1780')
+        attends(q, 'window.pret===true')
+        q.locator('#card .tour button').nth(1).click()
+        q.wait_for_selector('#corps video')
+        q.evaluate("()=>{document.querySelector('#corps video').play().catch(()=>{})}")
+        attends(q, "[...document.querySelectorAll('#corps .vue .aide')].some(x=>x.offsetParent)", timeout=8000)
+        verifie(f'film {nom} : la fiche le dit', q.locator('#corps .vue .aide').count() == 1, str(q.locator('#corps .vue').first.inner_text()))
+        c.close()
     # chaque aurore s'ouvre par son lien, un lieu hors de la liste compris, et le voile s'en va quand on change de nuit
     c, q = ouvre('?voir=aurore-1872')
     q.wait_for_timeout(1500)
@@ -439,6 +453,9 @@ with sync_playwright() as p:
         clic(q, '#red')
         q.clock.run_for(300)
         q.wait_for_timeout(300)
+        # ce qui reste après le filtre rouge : la composante rouge du texte et du fond
+        k = q.evaluate("""[...document.querySelectorAll('#ev button,#ev button small')].map(e=>{const r=c=>{const v=+c.match(/\\d+/)[0]/255;return .2126*(v<.04045?v/12.92:((v+.055)/1.055)**2.4)+.05},f=getComputedStyle(e.closest('button')).backgroundColor;return r(getComputedStyle(e).color)/r(f)})""")
+        verifie('mode rouge : les boutons de la nuit restent lisibles', len(k) > 2 and min(k) >= 3, f'{l} {min(k or [0]):.2f}')
         verifie('pas de neige en mode rouge', q.evaluate(POSEE) == 0 and q.evaluate(BLANC)['blanc'] == 0, l)
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' neige')
         c.close()
