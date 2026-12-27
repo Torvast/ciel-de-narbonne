@@ -16,7 +16,8 @@ Nació la noche del 23 al 24 de diciembre de 2026, la de la luna llena más cerc
 
 Todo se hizo en cinco días, del 23 al 27 de diciembre de 2026. De lo más reciente a lo más antiguo:
 
-- **Una página que se protege sola**: el navegador tiene la orden escrita de rechazar cualquier llamada a otro sitio y cualquier script ajeno a la página. El modo sin conexión también es más sólido: teléfono lleno, red muy lenta o página recién actualizada, ya no mezcla archivos ni olvida el español. Una prueba corta de verdad la red en cada cambio.
+- **Un cielo que también se sigue de oído y con el teclado**: para un lector de pantalla, la página dice con palabras hacia dónde miras y dónde están la Luna, los planetas y las estrellas más brillantes. Una pequeña cruz marca el centro, e Intro elige el astro que hay ahí. En un móvil modesto, el cielo se dibuja con menos detalle mientras se mueve y luego vuelve a ser nítido: va mucho menos a tirones.
+- **Una página que se protege sola**: el navegador tiene la orden escrita de rechazar cualquier llamada a otro sitio y cualquier script o estilo ajeno a la página. El modo sin conexión también es más sólido: teléfono lleno, red muy lenta o página recién actualizada, ya no mezcla archivos ni olvida el español. Una prueba corta de verdad la red en cada cambio.
 - **Un cielo comprobado con cálculos**: más de 3000 posiciones, horas, eclipses y pasos comparados con la NASA, el JPL y un segundo cálculo independiente, en cada cambio (`outils/verifier-science.cjs`). Ya ha servido: un satélite cuya órbita es demasiado antigua deja de mostrarse, y la página avisa de que una estación puede adelantarse o retrasarse diez minutos en una semana si enciende sus motores.
 - **Dónde observar**: para cada lugar del sitio, de tres a cinco rincones más oscuros y despejados a menos de 60 km, con la distancia, la dirección, el aparcamiento, el lado de las luces y los cierres de los montes en verano. Alrededor de Narbona, rincones recomendados por alguien de allí y el observatorio de la asociación de astronomía; en el resto de Francia, un enlace al directorio de clubes. Una idea de Torvast. Botón «Dónde observar» del panel «Más».
 - **Plutón y Caronte, una pareja**: los dos mundos a su tamaño y a su distancia reales, girando alrededor de su punto común, en el vacío que los separa. Su posición se calcula a partir de las masas, según la [ficha de la NASA](https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html).
@@ -91,7 +92,17 @@ La página existe en francés, inglés y español. Sigue el idioma del navegador
 
 Hace falta un navegador de 2022 o más reciente: Safari 15.4, Firefox 98, Chrome 87 o equivalentes.
 
-Después de una primera visita, también funciona sin conexión. Se puede instalar desde el menú del navegador («Añadir a la pantalla de inicio»).
+Con el teclado, las flechas giran la vista, `+` y `-` acercan o alejan, e Intro elige el astro del centro. Un lector de pantalla recibe una descripción del cielo con palabras; sigue las reglas de la web, pero nadie la ha probado aún con un lector de pantalla real.
+
+## Sin conexión
+
+Después de una primera visita, la página también se abre sin conexión. Se puede instalar desde el menú del navegador («Añadir a la pantalla de inicio»).
+
+- **Lo que se guarda**: la página entera, sus tres idiomas y sus cálculos, unos 2 MB. Las fotos, la lista de municipios franceses y la de lugares para observar se guardan una vez vistas. Los vídeos cortos, no.
+- **Con conexión**, siempre tienes la última versión. Se copia junto a la anterior, archivo por archivo, cada uno comprobado, y solo la sustituye cuando está completa. Una actualización interrumpida, un teléfono lleno o dos pestañas abiertas no rompen nada.
+- **Los datos de los robots** (órbitas, nubes, auroras, despegues) son los de tu última visita con conexión. Cuando son demasiado antiguos, ya no se muestran.
+- **En iPhone, iPad y Mac**, Safari puede borrar lo que un sitio ha guardado, cuaderno incluido, tras siete días de uso sin volver a él ([explicación de WebKit](https://webkit.org/tracking-prevention/), en inglés). Una página instalada en la pantalla de inicio se libra, pero tiene su propio cuaderno: lleva allí una copia.
+- **Para borrarlo todo**: los ajustes del navegador, datos del sitio `torvast.github.io`. También se borran el cuaderno y lo que guarda El pozo de Mímir, en la misma dirección.
 
 ## Privacidad
 
@@ -136,7 +147,7 @@ Luego abre <http://localhost:8000/?lang=es>.
 
 Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, usa «¿Un error, una idea?» al final del menú, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
 
-Tras cada retoque de la página o de uno de sus scripts, ejecuta `node outils/politique.cjs --ecrire`: calcula, a partir de los propios archivos, el número de versión y la política de seguridad escritos en `index.html`. Las pruebas avisan si se olvida. `python3 outils/essais-hors-ligne.py chromium` prueba el modo sin conexión, con el servidor cortado.
+Tras cada retoque de la página o de uno de sus scripts, ejecuta `node outils/politique.cjs --ecrire`: calcula, a partir de los propios archivos, el número de versión y la política de seguridad escritos en `index.html`, y la huella de cada archivo guardado sin conexión (`empreintes.json`). Las pruebas avisan si se olvida. `python3 outils/essais-hors-ligne.py chromium` prueba el modo sin conexión, con el servidor cortado.
 
 Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; otro prepara las nubes y las auroras, un tercero comprueba cada semana que esta página y El pozo de Mímir conocen los mismos lugares, y un cuarto comprueba cada dos horas que los datos son recientes y que cada robot sigue arrancando solo. Una avería o un retraso que dura abre una incidencia a nombre del propietario, a quien GitHub avisa; se cierra sola. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba. Los textos se releen a un ritmo fijo: `node outils/relecture.cjs` guarda la fecha de cada comprobación (`outils/relecture.json`). Lo nuevo o modificado va primero, lo que caduca se revisa cada dos semanas, y un texto confirmado tres veces en casi tres meses se revisa dos veces al año, y más tarde una. Tras cada cambio, otro robot vuelve a contar las cifras de los tres README y comprueba que cada imagen tenga su autor y su licencia.
 
