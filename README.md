@@ -264,7 +264,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19
 - `polices/` : Alegreya et Alegreya Sans
 - `hors-ligne.js` et `manifest.webmanifest` : fonctionnement sans réseau et installation
-- `outils/politique.cjs` : la politique de sécurité écrite en haut d'`index.html`. À relancer avec `--ecrire` après chaque retouche de cette page, sinon ses scripts sont refusés
+- `outils/politique.cjs` : la politique de sécurité et le numéro de version écrits dans `index.html`, calculés d'après le contenu des fichiers. À relancer avec `--ecrire` après chaque retouche de la page ou d'un de ses scripts ; les essais le rappellent en cas d'oubli
 - `outils/essais-hors-ligne.py` : l'essai du mode hors ligne, serveur coupé, dans les trois navigateurs
 - `outils/generer-donnees.cjs` : régénère les deux fichiers de données
 

@@ -7,7 +7,7 @@ const FICHIERS = ['./', 'etoiles.json', 'constellations.json', 'astronomy.browse
   ...['alegreya-500', 'alegreya-700', 'alegreya-500-italique', 'alegreya-sans-400', 'alegreya-sans-500', 'alegreya-sans-700'].map(n => `polices/${n}.woff2`)];
 
 // le numéro de version écrit dans la page, et celui de la dernière copie complète
-const numero = t => /\?v=(\d+)/.exec(t)?.[1] || '';
+const numero = t => /\?v=(\w+)/.exec(t)?.[1] || '';
 const gardee = async c => (await (await c.match(VERSION))?.text()) || '';
 // les mêmes adresses que la page : ce qu'elle vient de télécharger n'est pas redemandé au serveur
 const adresse = (f, v) => v && /\.(js|json|csv|bin)$/.test(f) ? `${f}?v=${v}` : f;
