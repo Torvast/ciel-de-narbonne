@@ -248,6 +248,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `cometes.js` : l'orbite et l'éclat prévu de la comète Encke
 - `voyageurs.js` : les sondes lointaines et la voiture de l'espace, leur position et leurs récits. `outils/verifier-voyageurs.cjs` compare le calcul aux positions publiées par la NASA
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
+- `.github/workflows/publier.yml` et `outils/publier.py` : la mise en ligne. Le site sert la dernière version dont les essais ont réussi, avec les relevés les plus frais des robots : une version en cours d'essai n'est pas en ligne, et les orbites ou les nuages ne l'attendent pas
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Toutes les deux heures, il vérifie l'âge et la forme de ces données, que le site les sert bien et que chaque robot démarre encore seul. Il relance ce qui a pris du retard
 - `outils/alerte.py` : l'alerte commune aux robots. Une panne, un retard qui dure ou un robot muet ouvre un ticket au nom du propriétaire, que GitHub prévient ; le ticket se referme seul. Pour essayer l'alerte : onglet Actions, « Gardien des données », « Run workflow », case « Envoyer une alerte d'essai »
 - `lancements.js`, `lancements.json` et `terres.json` : les décollages, leur calendrier et les côtes du planisphère

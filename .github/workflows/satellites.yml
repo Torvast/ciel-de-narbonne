@@ -21,9 +21,10 @@ jobs:
   rafraichir:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      enregistre: ${{ steps.enregistrer.outputs.fait }}
     permissions:
       contents: write # pour enregistrer les nouveaux fichiers
-      pages: write # pour demander la remise en ligne du site, rien de plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Télécharger et contrôler les orbites
@@ -49,10 +50,9 @@ jobs:
       - name: Trains en retard, CelesTrak n'a pas répondu comme prévu
         if: ${{ !cancelled() && steps.trains.outputs.etat == 'rate' }}
         run: echo "La page ne montre plus un train vieux de quatre jours."
-      - name: Enregistrer les nouveautés et remettre le site en ligne
+      - name: Enregistrer les nouveautés
+        id: enregistrer
         if: ${{ !cancelled() && (steps.orbites.outputs.etat == 'nouveau' || steps.calendrier.outputs.etat == 'nouveau' || steps.trains.outputs.etat == 'nouveau') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -60,9 +60,18 @@ jobs:
           git commit -m "Orbites et décollages du $(date -u +"%d/%m/%Y, %H h %M UTC")"
           git pull --rebase origin main
           git push origin HEAD:main
-          # GitHub ne reconstruit pas le site après un enregistrement fait par un robot : on le demande
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-          echo "Fichiers enregistrés, site remis en ligne." >> "$GITHUB_STEP_SUMMARY"
+          echo "fait=oui" >> "$GITHUB_OUTPUT"
+          echo "Fichiers enregistrés." >> "$GITHUB_STEP_SUMMARY"
+  publier: # le site sert le relevé sans attendre d'essais
+    needs: rafraichir
+    if: ${{ !cancelled() && needs.rafraichir.outputs.enregistre == 'oui' }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+      issues: write
+    uses: ./.github/workflows/publier.yml
   prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
     needs: rafraichir
     if: ${{ !cancelled() }}

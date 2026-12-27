@@ -75,6 +75,7 @@ ROBOTS = {  # fichier : nom, heures sans réussite avant de le relancer, heures 
     'communes.yml': ('Villes et communes', 9 * 24, 9 * 24),
     'lisezmoi.yml': ('README et crédits', 9 * 24, 9 * 24),
 }
+SUR_DEMANDE = {'publier.yml': 'Mise en ligne'}  # pas d'horaire : les autres le lancent
 
 
 def surveiller(fichier, moi):
@@ -130,7 +131,7 @@ if __name__ == '__main__':
         time.sleep(8)  # GitHub met quelques secondes à lister un ticket neuf
         fermer("Essai de l'alerte", 'Essai terminé.')
         sys.exit(0 if ok else 'GitHub a refusé le ticket.')
-    fichier, nom = A[0], ROBOTS[A[0]][0]
+    fichier, nom = A[0], SUR_DEMANDE.get(A[0]) or ROBOTS[A[0]][0]
     lien = f'https://github.com/{DEPOT}/actions/runs/' + os.environ.get('GITHUB_RUN_ID', '')
     titre = f'Robot en panne : {nom}'
     resultats = os.environ.get('RESULTAT', '').split()

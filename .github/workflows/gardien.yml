@@ -19,9 +19,8 @@ on:
 
 permissions:
   contents: read
-  actions: write # pour relancer un robot
+  actions: write # pour relancer un robot ou la mise en ligne
   issues: write # pour ouvrir et refermer le ticket
-  pages: write # pour redemander la mise en ligne
 
 concurrency: gardien
 

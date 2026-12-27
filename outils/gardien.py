@@ -107,7 +107,7 @@ if D:
     dernier = gh('api', f'repos/{DEPOT}/commits/main', '--jq', '.commit.committer.date')
     if dernier and maintenant - datetime.datetime.fromisoformat(dernier.replace('Z', '+00:00')) > datetime.timedelta(hours=6):
         alertes.append('Le site en ligne ne suit plus le dépôt : ' + ', '.join(D) + '.')
-    gh('api', '-X', 'POST', f'repos/{DEPOT}/pages/builds', '--silent')
+    gh('workflow', 'run', 'publier.yml', '--repo', DEPOT, '--ref', 'main')
 elif not muets:
     note('Le site en ligne sert bien ces fichiers.')
 

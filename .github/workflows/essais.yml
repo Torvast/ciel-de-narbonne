@@ -24,6 +24,8 @@ jobs:
         run: node outils/verifier-espagnol.cjs && node outils/verifier-voyageurs.cjs
       - name: La version et la politique de sécurité correspondent-elles à la page ?
         run: node outils/politique.cjs
+      - name: Ne met-on en ligne que des versions éprouvées ?
+        run: python3 outils/publier.py --essai
   science: # les calculs contre la NASA, le JPL et un second calcul ; les références sont figées, seul PyEphem est téléchargé
     runs-on: ubuntu-latest
     timeout-minutes: 5
