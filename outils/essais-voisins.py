@@ -2,7 +2,7 @@
 Première visite des deux à la fois, allers et retours serveur coupé, mise à jour simultanée, mise à jour ratée de l'un pendant celle de l'autre, puis l'un sans l'autre.
 Usage : python3 outils/essais-voisins.py <dossier du puits> [chromium|firefox|webkit]     (git clone https://github.com/Torvast/puits-de-mimir)
 Sort en erreur au premier défaut trouvé, après avoir tout essayé. SPDX-License-Identifier: MIT"""
-import functools, http.server, pathlib, re, shutil, subprocess, sys, tempfile, threading, time
+import functools, http.server, os, pathlib, re, shutil, subprocess, sys, tempfile, threading, time
 from playwright.sync_api import sync_playwright
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -102,10 +102,14 @@ def promenade(contexte, quand):  # serveur coupé : d'un site à l'autre, par le
     q.close()
 
 
+# chez GitHub, l'outil du puits refuse une version dont le numéro affiché n'a pas dépassé celui du site en ligne : ici, ce n'est pas le sujet
+AILLEURS = {k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}
+
+
 def retouche(dossier, fichier, *commande):  # une nouvelle version, préparée avec l'outil du site
     f = dossier / fichier
     f.write_text(f.read_text(encoding='utf-8') + '\n/* essai */\n', encoding='utf-8')
-    subprocess.run(['node', *commande], cwd=dossier, check=True, capture_output=True)
+    subprocess.run(['node', *commande], cwd=dossier, env=AILLEURS, check=True, capture_output=True)
 
 
 nouveau_ciel = lambda: retouche(CIEL, 'agenda.js', 'outils/politique.cjs', '--ecrire')
