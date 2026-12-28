@@ -18,7 +18,7 @@ window.TEXTES.es = {
     regarde: d => `Estás mirando ${d}.`,
     dansCiel: l => `En el cielo: ${l}.`,
     cielVide: 'Ningún astro brillante destaca por ahora.',
-    auCentre: n => `En el centro: ${n}. Intro abre su ficha.`,
+    auCentre: (n, touches) => `En el centro: ${n}.${touches ? ' Intro abre su ficha.' : ''}`,
     alPuits: 'En el pozo: el mismo cielo, reflejado en El pozo de Mímir',
     alCommandes: 'Controles', alLecture: 'Recorrer la noche', alHeure: 'Hora de la noche', alAvant: 'Noche anterior', alApres: 'Noche siguiente',
     alN: 'Mirar al norte', alE: 'Mirar al este', alS: 'Mirar al sur', alO: 'Mirar al oeste',

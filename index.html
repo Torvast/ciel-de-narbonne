@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RLDru77c2ceYzgaMCkuYYhZozRQsEpv5DvJpFneVu0E=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-Hl6RpoXZgxZ+rzGjw59fCITeFZM+Kc09L29y0srZ+Vc='; style-src 'self' 'sha256-ewb96aWx0setSeJfZ8S9/95ThuPWB//tLEB65FXzbz8=' 'sha256-Rj9t6DtWoaTY8UfgH1v/h4NfneOhEYH4f04mXPoH4YI=' 'sha256-6l8YWQ4w188mR2aNBU7HL3KkHMOMUV8m19x4hJwmjfY=' 'sha256-1zzfcocdqDIYZZH2LYGD/cK8LW61Jl3QYXMVbC2lYLA='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HrpYXVWW4YM7QALGYoDUHLnQbgJXzuWGDbBOY+YcvuA=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-76rwwqa4q2uoCuQvXWAqqOmTupl9ibzi1u6ntPz5Zmg='; style-src 'self' 'sha256-ewb96aWx0setSeJfZ8S9/95ThuPWB//tLEB65FXzbz8=' 'sha256-Rj9t6DtWoaTY8UfgH1v/h4NfneOhEYH4f04mXPoH4YI=' 'sha256-6l8YWQ4w188mR2aNBU7HL3KkHMOMUV8m19x4hJwmjfY=' 'sha256-1zzfcocdqDIYZZH2LYGD/cK8LW61Jl3QYXMVbC2lYLA='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Le ciel de Narbonne</title>
 <meta name="description" content="Planétarium interactif du ciel nocturne, calculé pour la nuit et la ville choisies, de Narbonne à La Réunion. On fait défiler la nuit, on tourne la vue au doigt, on touche un astre pour l'identifier et on repère les éclipses, pleines lunes et étoiles filantes à venir.">
 <meta property="og:title" content="Le ciel de Narbonne">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07121f">
 <link rel="alternate" hreflang="fr" href="https://torvast.github.io/ciel-de-narbonne/?lang=fr"><link rel="alternate" hreflang="en" href="https://torvast.github.io/ciel-de-narbonne/?lang=en"><link rel="alternate" hreflang="es" href="https://torvast.github.io/ciel-de-narbonne/?lang=es"><link rel="alternate" hreflang="x-default" href="https://torvast.github.io/ciel-de-narbonne/">
-<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=06542f39').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
+<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=8f8029a9').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -171,7 +171,7 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
   <p id="frais" class="aide"></p>
   <div class="acts"><button id="avis" data-t="avis">Une erreur, une idée ?</button></div>
   <p id="credit"><span data-t="signe">Imaginé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast" target="_blank" rel="noopener">Torvast</a> <span data-t="et">et</span> Claude.</p>
-  <p id="version"><a href="https://github.com/Torvast/ciel-de-narbonne/blob/main/VERSIONS.md" target="_blank" rel="noopener"><span data-t="stade">Version bêta</span> <span id="numero">0.9.0</span></a></p>
+  <p id="version"><a href="https://github.com/Torvast/ciel-de-narbonne/blob/main/VERSIONS.md" target="_blank" rel="noopener"><span data-t="stade">Version bêta</span> <span id="numero">0.9.1</span></a></p>
 </dialog>
 <dialog id="hist" aria-labelledby="ht">
   <div class="top"><h2 id="ht"></h2><button id="hclose" data-t="fermer">Fermer</button></div>
@@ -188,41 +188,41 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script defer src="astronomy.browser.min.js?v=06542f39"></script>
-<script defer src="textes.js?v=06542f39"></script>
-<script defer src="lieux.js?v=06542f39"></script>
-<script defer src="merveilles.js?v=06542f39"></script>
-<script defer src="recits.js?v=06542f39"></script>
-<script defer src="films.js?v=06542f39"></script>
-<script defer src="vue3d.js?v=06542f39"></script>
-<script defer src="modeles.js?v=06542f39"></script>
-<script defer src="astres.js?v=06542f39"></script>
-<script defer src="sons.js?v=06542f39"></script>
-<script defer src="eclipses.js?v=06542f39"></script>
-<script defer src="guide.js?v=06542f39"></script>
-<script defer src="figures.js?v=06542f39"></script>
-<script defer src="orbites.min.js?v=06542f39"></script>
-<script defer src="satellites.js?v=06542f39"></script>
-<script defer src="essaims.js?v=06542f39"></script>
-<script defer src="lancements.js?v=06542f39"></script>
-<script defer src="nuages.js?v=06542f39"></script>
-<script defer src="communes.js?v=06542f39"></script>
-<script defer src="clubs.js?v=06542f39"></script>
-<script defer src="endroits.js?v=06542f39"></script>
-<script defer src="aurores.js?v=06542f39"></script>
-<script defer src="grandes-aurores.js?v=06542f39"></script>
-<script defer src="cometes.js?v=06542f39"></script>
-<script defer src="voyageurs.js?v=06542f39"></script>
-<script defer src="espace.js?v=06542f39"></script>
-<script defer src="stations.js?v=06542f39"></script>
-<script defer src="sources.js?v=06542f39"></script>
-<script defer src="agenda.js?v=06542f39"></script>
-<script defer src="neige.js?v=06542f39"></script>
-<script defer src="carnet.js?v=06542f39"></script>
-<script defer src="tcrb.js?v=06542f39"></script>
+<script defer src="astronomy.browser.min.js?v=8f8029a9"></script>
+<script defer src="textes.js?v=8f8029a9"></script>
+<script defer src="lieux.js?v=8f8029a9"></script>
+<script defer src="merveilles.js?v=8f8029a9"></script>
+<script defer src="recits.js?v=8f8029a9"></script>
+<script defer src="films.js?v=8f8029a9"></script>
+<script defer src="vue3d.js?v=8f8029a9"></script>
+<script defer src="modeles.js?v=8f8029a9"></script>
+<script defer src="astres.js?v=8f8029a9"></script>
+<script defer src="sons.js?v=8f8029a9"></script>
+<script defer src="eclipses.js?v=8f8029a9"></script>
+<script defer src="guide.js?v=8f8029a9"></script>
+<script defer src="figures.js?v=8f8029a9"></script>
+<script defer src="orbites.min.js?v=8f8029a9"></script>
+<script defer src="satellites.js?v=8f8029a9"></script>
+<script defer src="essaims.js?v=8f8029a9"></script>
+<script defer src="lancements.js?v=8f8029a9"></script>
+<script defer src="nuages.js?v=8f8029a9"></script>
+<script defer src="communes.js?v=8f8029a9"></script>
+<script defer src="clubs.js?v=8f8029a9"></script>
+<script defer src="endroits.js?v=8f8029a9"></script>
+<script defer src="aurores.js?v=8f8029a9"></script>
+<script defer src="grandes-aurores.js?v=8f8029a9"></script>
+<script defer src="cometes.js?v=8f8029a9"></script>
+<script defer src="voyageurs.js?v=8f8029a9"></script>
+<script defer src="espace.js?v=8f8029a9"></script>
+<script defer src="stations.js?v=8f8029a9"></script>
+<script defer src="sources.js?v=8f8029a9"></script>
+<script defer src="agenda.js?v=8f8029a9"></script>
+<script defer src="neige.js?v=8f8029a9"></script>
+<script defer src="carnet.js?v=8f8029a9"></script>
+<script defer src="tcrb.js?v=8f8029a9"></script>
 <script type="module">
 {
-const VER='?v=06542f39';
+const VER='?v=8f8029a9';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -575,7 +575,7 @@ function lire(fin){ // le temps défile à la vitesse choisie, jusqu'à l'aube o
 $('play').onclick=()=>{if(play)return stop();if(vitAuto&&sats&&estSat(sel)&&allure()>10)metVit('10');if(t1-now<6e4)go(t0);lire()};
 $('t').oninput=e=>{stop();direct=false;note='';now=new Date(+t0+(t1-t0)*e.target.value/1000);ask()};
 $('prev').onclick=()=>{accueil=true;stop();setNight(shift(day,-1));look('Moon')};$('next').onclick=()=>{accueil=true;stop();setNight(shift(day,1));look('Moon')};
-document.querySelectorAll('#dirs button').forEach(b=>b.onclick=()=>aim(+b.dataset.a,32));
+document.querySelectorAll('#dirs button').forEach(b=>b.onclick=()=>{aim(+b.dataset.a,32);direVue(900,false)}); // la vue tourne en 0,7 s, puis un lecteur d'écran entend où l'on regarde
 $('lin').onclick=e=>{lines=!lines;e.currentTarget.setAttribute('aria-pressed',lines);ask()};
 $('off').onclick=e=>{dark=!dark;e.currentTarget.setAttribute('aria-pressed',!dark);ask()};
 // gestes
@@ -598,7 +598,7 @@ const decrire=()=>{const deg=h=>[(Math.atan2(-h[1],h[0])/R+360)%360,Math.asin(h[
   for(const[b]of P){const o=hor(b,now);if(o.al>0&&above(o.v)&&(b==='Moon'||A.Illumination(b,now).mag<=limite))L.push([b,o.az,o.al])}
   for(const s of S.filter(s=>s.n&&s.m<=Math.min(limite,1.6)).sort((a,b)=>a.m-b.m)){const h=sky(s.v);if(L.length<9&&h[2]>.1&&above(h))L.push([s.n,...deg(h)])}
   const t=vueVers()+' '+(L.length?X.dansCiel(L.map(([n,a,h])=>nom(n)+' '+at(a,h)).join(' ; ')):X.cielVide);if($('vue').textContent!==t)$('vue').textContent=t};
-const direVue=()=>{clearTimeout(adire);adire=setTimeout(()=>{const c=auCentre();$('dit').textContent=vueVers()+(c?' '+X.auCentre(nom(c)):'')},500)};
+const direVue=(dans=500,touches=true)=>{clearTimeout(adire);adire=setTimeout(()=>{const c=auCentre();$('dit').textContent=vueVers()+(c?' '+X.auCentre(nom(c),touches):'')},dans)};
 cv.onfocus=()=>{clavier=cv.matches(':focus-visible');ask()};cv.onblur=()=>{clavier=false;ask()};cv.addEventListener('pointerdown',()=>{clavier=false});
 cv.onkeydown=e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){tid++;suit='';az=(az+k[0]+360)%360;al=Math.max(12,Math.min(86,al+k[1]))}else if(e.key==='+'||e.key==='-')zoom=Math.max(.7,Math.min(5,zoom*(e.key==='+'?1.15:.87)));
   else if(e.key==='Enter'||e.key===' '){const c=auCentre();if(c){accueil=false;sel=c}}else return;e.preventDefault();clavier=true;if(k)direVue();ask()};
@@ -1452,7 +1452,10 @@ const start=s=>{
   setTimeout(()=>lancements.charge(VER).then(()=>{puces();prochain();setInterval(prochain,3e4)}).catch(()=>0),2500);
   // les étiquettes du canevas ont besoin que ces graisses soient chargées
   Promise.all(['500 15px "Alegreya Sans"','700 16px "Alegreya Sans"','italic 500 16px Alegreya'].map(x=>document.fonts.load(x))).then(ask,ask)};
-if('serviceWorker'in navigator&&/\.github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('hors-ligne.js').catch(()=>{});
+if('serviceWorker'in navigator&&/\.github\.io$|^localhost$/.test(location.hostname)){const service=navigator.serviceWorker,repris=new Set;service.register('hors-ligne.js').catch(()=>{});
+  // première visite : une photo ou une liste ouverte avant que le service hors ligne soit prêt lui a échappé ; on la lui redemande une fois
+  const reprend=()=>{if(service.controller)for(const e of performance.getEntriesByType('resource'))if(!e.workerStart&&!repris.has(e.name)&&/\/images\/[\w-]+\.(webp|bin)$|\/(communes|endroits)\.txt/.test(e.name)){repris.add(e.name);fetch(e.name,{cache:'force-cache'}).catch(()=>{})}};
+  service.addEventListener('controllerchange',reprend);new PerformanceObserver(reprend).observe({type:'resource'})}
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>

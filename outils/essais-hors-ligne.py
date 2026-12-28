@@ -99,6 +99,17 @@ GARDE = "async()=>{const v=await(await(await caches.open('ciel-1')).match('versi
 
 with sync_playwright() as p:
     nav = getattr(p, MOTEUR).launch()
+
+    # première visite : une photo ouverte avant que le service hors ligne soit prêt, donc sans passer par lui, est gardée quand même
+    lents['hors-ligne.js'] = 4
+    c = nav.new_context()
+    q = c.new_page()
+    q.goto(ADRESSE)
+    verifie('première visite : la photo arrive avant le service', q.evaluate(LIS, IMAGE1) and not q.evaluate('!!navigator.serviceWorker.controller'))
+    verifie('première visite : la photo est gardée', attends(q, f"async()=>!!await(await caches.open('ciel-1')).match('{IMAGE1}')"))
+    c.close()
+    lents.clear()
+
     c = nav.new_context(timezone_id='Europe/Paris', locale='fr-FR')
     q = c.new_page()
     q.on('pageerror', lambda e: verifie('erreur de la page', False, str(e)[:300]))

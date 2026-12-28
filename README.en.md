@@ -121,7 +121,7 @@ And in the "More" panel:
 
 The page exists in French, English and Spanish. It follows the browser's language, and the "More" panel lets you change it.
 
-On a keyboard, the arrow keys turn the view, `+` and `-` zoom, and Enter picks the object at the centre. A screen reader is given a description of the sky in words; it follows the rules of the web, but nobody has tried it with a real screen reader yet.
+On a keyboard, the arrow keys turn the view, `+` and `-` zoom, and Enter picks the object at the centre. A screen reader is given a description of the sky in words; it follows the rules of the web, and the N, E, S and W buttons say which way you are looking, but nobody has tried it with a real screen reader yet.
 
 The night of 24 December holds one detail that is not scientific at all.
 
@@ -210,6 +210,14 @@ Pictures to share are made on your device. Nothing leaves before you choose an a
 | Satellites: entry into the Earth's shadow | geometry of a flattened Earth | 16 seconds |
 
 Around 2100, nobody can predict the Earth's rotation to the minute: the gap with JPL reaches 0.03° for the Moon. `outils/references.json` holds the references, and `outils/fabriquer-references.py` says where they come from. For the 3D views, the visible longitude of Mercury, Mars and Jupiter matches JPL Horizons to within 0.1° (24 December 2026). `outils/verifier-planetes.py` checks the Moon, Saturn's rings and Jupiter's moons against [PyEphem](https://rhodesmill.org/pyephem/).
+
+## Trying it on a real phone
+
+The automatic tests open the page in the engines of Chrome, Firefox and Safari, but on a computer. Nobody has tried it yet on an iPhone, on a modest Android phone (3 or 4 GB of memory), or with VoiceOver or TalkBack: that is the most useful help today.
+
+1. Open the page, wait thirty seconds, reload it, then turn the network off and open it again.
+2. With a screen reader, go through the buttons one by one: each should say its name.
+3. [Tell us](https://github.com/Torvast/ciel-de-narbonne/issues/new): the phone model, its version, what you did, what you expected, what happened.
 
 ## Run it yourself
 

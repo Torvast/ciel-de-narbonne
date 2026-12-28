@@ -99,7 +99,7 @@ La página existe en francés, inglés y español. Sigue el idioma del navegador
 
 Hace falta un navegador de 2022 o más reciente: Safari 15.4, Firefox 98, Chrome 87 o equivalentes.
 
-Con el teclado, las flechas giran la vista, `+` y `-` acercan o alejan, e Intro elige el astro del centro. Un lector de pantalla recibe una descripción del cielo con palabras; sigue las reglas de la web, pero nadie la ha probado aún con un lector de pantalla real.
+Con el teclado, las flechas giran la vista, `+` y `-` acercan o alejan, e Intro elige el astro del centro. Un lector de pantalla recibe una descripción del cielo con palabras; sigue las reglas de la web, y los botones N, E, S y O dicen hacia dónde miras, pero nadie la ha probado aún con un lector de pantalla real.
 
 ## Sin conexión
 
@@ -141,6 +141,14 @@ Las imágenes para compartir se crean en tu dispositivo. Nada sale antes de que 
 | Tiempo meteorológico | No se tiene en cuenta |
 
 La lista completa está en el [README en francés](README.md).
+
+## Probarlo en un teléfono de verdad
+
+Las pruebas automáticas abren la página en los motores de Chrome, Firefox y Safari, pero en un ordenador. Nadie la ha probado todavía en un iPhone, en un Android modesto (3 o 4 GB de memoria), ni con VoiceOver o TalkBack: hoy es la ayuda más útil.
+
+1. Abre la página, espera treinta segundos, recárgala, luego corta la red y vuelve a abrirla.
+2. Con un lector de pantalla, recorre los botones uno por uno: cada uno debe decir su nombre.
+3. [Cuéntalo](https://github.com/Torvast/ciel-de-narbonne/issues/new): el modelo del teléfono, su versión, lo que hiciste, lo que esperabas y lo que pasó.
 
 ## Probarlo en casa y participar
 
