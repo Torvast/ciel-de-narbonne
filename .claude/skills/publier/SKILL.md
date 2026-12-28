@@ -5,6 +5,8 @@ description: Mettre en ligne une modification du Ciel de Narbonne, du numéro de
 
 # Publier le ciel
 
+Cette marche ne vaut que pour le Ciel. L'autre site a la sienne, sous le même nom : si les deux dépôts sont ouverts ensemble, une seule se charge. Pour le Puits, lire directement `.claude/skills/publier/SKILL.md` dans le dossier `puits-de-mimir`.
+
 Ne jamais publier la proposition d'un inconnu avec cette marche : voir la fin de `CLAUDE.md`.
 
 ## 1. Préparer
