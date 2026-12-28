@@ -8,6 +8,12 @@ The number at the bottom of the “More” panel tells which version is on scree
 
 El número al final del panel «Más» indica qué versión se está viendo, incluso sin conexión. La última cifra sube con una corrección; la del medio, con una novedad. El sitio sigue en beta hasta que se pruebe en un iPhone de verdad, en un Android modesto y con un lector de pantalla; esa será la versión 1.0.0.
 
+## 0.9.3 (2026-12-28)
+
+- **fr** : le panneau « Plus » est rangé. Les gestes à connaître tiennent en une phrase, tout en haut, et les réglages d'affichage (zodiaque, étoiles filantes, neige, trains de satellites) se replient sous « Ce qui s'affiche dans le ciel ». Rien n'a disparu.
+- **en** : the “More” panel has been tidied. The gestures to know fit in one sentence at the top, and the display settings (zodiac, shooting stars, snow, satellite trains) fold away under “What shows in the sky”. Nothing is gone.
+- **es** : el panel «Más» está ordenado. Los gestos que hay que conocer caben en una frase, arriba del todo, y los ajustes de visualización (zodiaco, estrellas fugaces, nieve, trenes de satélites) se pliegan en «Lo que se muestra en el cielo». No ha desaparecido nada.
+
 ## 0.9.2 (2026-12-28)
 
 - **fr** : un petit cœur, à côté du numéro de version, mène à la page GitHub Sponsors de Torvast, pour qui veut soutenir ce ciel. C'est un simple lien : rien n'est chargé tant qu'on ne le touche pas.
