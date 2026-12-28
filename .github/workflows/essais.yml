@@ -20,10 +20,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # la version d'avant, pour savoir si la page a changé
       - name: L'espagnol est-il complet ?
         run: node outils/verifier-espagnol.cjs && node outils/verifier-voyageurs.cjs
       - name: La version et la politique de sécurité correspondent-elles à la page ?
         run: node outils/politique.cjs
+      - name: Le numéro affiché a-t-il suivi les changements ?
+        run: node outils/verifier-version.cjs --essai && node outils/verifier-version.cjs
       - name: Ne met-on en ligne que des versions éprouvées ?
         run: python3 outils/publier.py --essai
       - name: L'alerte des aurores aurait-elle prévenu pour les tempêtes passées ?

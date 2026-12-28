@@ -63,7 +63,7 @@ Tout a été fait en cinq jours, du 23 au 27 décembre 2026. Du plus récent au 
 - **Vues en 3D, sons et photos réelles** : vie et mort des étoiles, trous noirs, Lune, planètes et étoiles nommées.
 - **Le puits de Mímir**, relié dans les deux sens, dans les trois langues et avec les mêmes 161 villes.
 
-Le détail, étape par étape, est dans l'[historique](https://github.com/Torvast/ciel-de-narbonne/commits/main/).
+Le site est en bêta. Son numéro de version, en bas du panneau « Plus », mène à la [liste des versions](VERSIONS.md). Le détail, étape par étape, est dans l'[historique](https://github.com/Torvast/ciel-de-narbonne/commits/main/).
 
 ## Ce qu'on peut y faire
 
@@ -284,7 +284,8 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `astronomy.browser.min.js` : la bibliothèque de calcul, version 2.1.19
 - `polices/` : Alegreya et Alegreya Sans
 - `hors-ligne.js` et `manifest.webmanifest` : fonctionnement sans réseau et installation. `empreintes.json` : l'empreinte de chaque fichier gardé, pour refuser un fichier périmé et ne pas retélécharger ce qui n'a pas changé
-- `outils/politique.cjs` : la politique de sécurité et le numéro de version écrits dans `index.html`, et `empreintes.json`, calculés d'après le contenu des fichiers. À relancer avec `--ecrire` après chaque retouche de la page ou d'un de ses scripts ; les essais le rappellent en cas d'oubli
+- `outils/politique.cjs` : la politique de sécurité et l'empreinte de la version (« ?v= ») écrites dans `index.html`, et `empreintes.json`, calculés d'après le contenu des fichiers. À relancer avec `--ecrire` après chaque retouche de la page ou d'un de ses scripts ; les essais le rappellent en cas d'oubli
+- `VERSIONS.md` et `outils/verifier-version.cjs` : la liste des versions, dans les trois langues, et le contrôle qui refuse une page modifiée dont le numéro n'a pas monté
 - `outils/essais-hors-ligne.py` : l'essai du mode hors ligne, serveur coupé, dans les trois navigateurs
 - `outils/generer-donnees.cjs` : régénère les deux fichiers de données
 

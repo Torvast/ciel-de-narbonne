@@ -63,7 +63,7 @@ Todo se hizo en cinco días, del 23 al 27 de diciembre de 2026. De lo más recie
 - **Vistas en 3D, sonidos y fotos reales**: vida y muerte de las estrellas, agujeros negros, la Luna, los planetas y las estrellas con nombre.
 - **El pozo de Mímir**, enlazado en los dos sentidos, en los tres idiomas y con las mismas 161 ciudades.
 
-Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/commits/main/) (en francés).
+El sitio está en beta. Su número de versión, al final del panel «Más», lleva a la [lista de versiones](VERSIONS.md). Cada paso está en el [historial](https://github.com/Torvast/ciel-de-narbonne/commits/main/) (en francés).
 
 ## Qué se puede hacer
 
@@ -154,7 +154,7 @@ Luego abre <http://localhost:8000/?lang=es>.
 
 Los textos en español están en `espagnol.js`: a la izquierda el inglés, a la derecha el español. Si ves un error o una frase poco natural, usa «¿Un error, una idea?» al final del menú, abre una *issue* o propón un cambio. `node outils/verifier-espagnol.cjs` indica lo que falta. Las ciudades están en `lieux.js`.
 
-Tras cada retoque de la página o de uno de sus scripts, ejecuta `node outils/politique.cjs --ecrire`: calcula, a partir de los propios archivos, el número de versión y la política de seguridad escritos en `index.html`, y la huella de cada archivo guardado sin conexión (`empreintes.json`). Las pruebas avisan si se olvida. `python3 outils/essais-hors-ligne.py chromium` prueba el modo sin conexión, con el servidor cortado.
+Tras cada retoque de la página o de uno de sus scripts, ejecuta `node outils/politique.cjs --ecrire`: calcula, a partir de los propios archivos, la huella de la versión (`?v=`) y la política de seguridad escritas en `index.html`, y la huella de cada archivo guardado sin conexión (`empreintes.json`). Después, sube el número de versión al final de `index.html` y añade una entrada a `VERSIONS.md`; `node outils/verifier-version.cjs` comprueba ambas cosas. Las pruebas avisan si se olvida. `python3 outils/essais-hors-ligne.py chromium` prueba el modo sin conexión, con el servidor cortado.
 
 Un robot de GitHub descarga las órbitas y el calendario de despegues cuatro veces al día; otro prepara las nubes y las auroras, un tercero comprueba cada semana que esta página y El pozo de Mímir conocen los mismos lugares, y un cuarto comprueba cada dos horas que los datos son recientes y que cada robot sigue arrancando solo. Una avería o un retraso que dura abre una incidencia a nombre del propietario, a quien GitHub avisa; se cierra sola. `python3 outils/essais.py chromium` (o `firefox`, `webkit`) abre la página en un navegador real y la pone a prueba. Los textos se releen a un ritmo fijo: `node outils/relecture.cjs` guarda la fecha de cada comprobación (`outils/relecture.json`). Lo nuevo o modificado va primero, lo que caduca se revisa cada dos semanas, y un texto confirmado tres veces en casi tres meses se revisa dos veces al año, y más tarde una. Tras cada cambio, otro robot vuelve a contar las cifras de los tres README y comprueba que cada imagen tenga su autor y su licencia.
 

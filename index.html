@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-mqSEEoDES6ow8BvBWP2dJ22A1bW5a6R4nfBZSnX6JVU=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-dNt6rjtIFNQb3pLOnK6OLwOPmIvPTgYzb7MLJh2PW54='; style-src 'self' 'sha256-ewb96aWx0setSeJfZ8S9/95ThuPWB//tLEB65FXzbz8=' 'sha256-Rj9t6DtWoaTY8UfgH1v/h4NfneOhEYH4f04mXPoH4YI=' 'sha256-6l8YWQ4w188mR2aNBU7HL3KkHMOMUV8m19x4hJwmjfY=' 'sha256-57ldVl2IUj8zB3l2sRqJ5Sv0W2mvM9Ioi2qcJ3VM/8U='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RLDru77c2ceYzgaMCkuYYhZozRQsEpv5DvJpFneVu0E=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-Hl6RpoXZgxZ+rzGjw59fCITeFZM+Kc09L29y0srZ+Vc='; style-src 'self' 'sha256-ewb96aWx0setSeJfZ8S9/95ThuPWB//tLEB65FXzbz8=' 'sha256-Rj9t6DtWoaTY8UfgH1v/h4NfneOhEYH4f04mXPoH4YI=' 'sha256-6l8YWQ4w188mR2aNBU7HL3KkHMOMUV8m19x4hJwmjfY=' 'sha256-1zzfcocdqDIYZZH2LYGD/cK8LW61Jl3QYXMVbC2lYLA='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Le ciel de Narbonne</title>
 <meta name="description" content="Planétarium interactif du ciel nocturne, calculé pour la nuit et la ville choisies, de Narbonne à La Réunion. On fait défiler la nuit, on tourne la vue au doigt, on touche un astre pour l'identifier et on repère les éclipses, pleines lunes et étoiles filantes à venir.">
 <meta property="og:title" content="Le ciel de Narbonne">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07121f">
 <link rel="alternate" hreflang="fr" href="https://torvast.github.io/ciel-de-narbonne/?lang=fr"><link rel="alternate" hreflang="en" href="https://torvast.github.io/ciel-de-narbonne/?lang=en"><link rel="alternate" hreflang="es" href="https://torvast.github.io/ciel-de-narbonne/?lang=es"><link rel="alternate" hreflang="x-default" href="https://torvast.github.io/ciel-de-narbonne/">
-<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=895926a6').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
+<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=06542f39').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -112,7 +112,7 @@ select,input[type=date],input[type=search]{display:block;width:100%;height:46px;
 .acts .fort,.acts [aria-pressed=true],.voix [aria-pressed=true],.acts button[aria-pressed=true]:hover{background:var(--moon);color:#12253b}
 #leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;padding:0;list-style:none;color:var(--soft)}#leg li{display:flex;align-items:center;gap:6px}#leg canvas{position:static;width:24px;height:24px;cursor:auto}
 #msg{margin:10px 0 0;min-height:1.4em;color:var(--moon)}
-#boums,#tirs,#passS,#orbite,.liste{display:grid;margin-top:6px}.liste:empty{display:none}#frais{margin:22px 0 0;font-size:15px;color:var(--soft)}#credit{margin:14px 0 0;padding-top:14px;border-top:1px solid #28425f;font-size:15px;color:var(--soft)}#credit a{color:var(--moon)}body.vise :is(#ev,nav>.row:not(:last-child),nav>.row>span:not(:last-child),#off){display:none}#vise{background:#28425f}input[type=search]{appearance:none}.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#boums,#tirs,#passS,#orbite,.liste{display:grid;margin-top:6px}.liste:empty{display:none}#frais{margin:22px 0 0;font-size:15px;color:var(--soft)}#credit{margin:14px 0 0;padding-top:14px;border-top:1px solid #28425f;font-size:15px;color:var(--soft)}#credit a{color:var(--moon)}#version{margin:0;font-size:15px}#version a{display:inline-block;padding:10px 0;color:var(--soft)}body.vise :is(#ev,nav>.row:not(:last-child),nav>.row>span:not(:last-child),#off){display:none}#vise{background:#28425f}input[type=search]{appearance:none}.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .alerte{margin:12px 0!important;padding:10px 12px;border-radius:10px;background:#3b2a12;color:#ffe2ab;max-width:none!important}#hist input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none}#hist input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#4a6480}#hist input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#4a6480}#hist input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--moon)}#hist input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--moon)}
 .l{width:100%;display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:12px;text-align:start;border-radius:10px;padding:9px 10px;line-height:1.3}
 .l+.l,.rang+.rang,.l+.rang,.rang+.l{border-top:1px solid #28425f}.rang{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:4px}.rang button.coche{color:var(--soft);border:1.5px solid #4a6480;font-size:20px}.rang button.coche[aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:#12253b}.cal{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;color:var(--moon)}.cal svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}.etapes2 .rang button:first-child{width:100%}
@@ -171,6 +171,7 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
   <p id="frais" class="aide"></p>
   <div class="acts"><button id="avis" data-t="avis">Une erreur, une idée ?</button></div>
   <p id="credit"><span data-t="signe">Imaginé à deux, la nuit du 23 au 24 décembre 2026, par</span> <a href="https://github.com/Torvast" target="_blank" rel="noopener">Torvast</a> <span data-t="et">et</span> Claude.</p>
+  <p id="version"><a href="https://github.com/Torvast/ciel-de-narbonne/blob/main/VERSIONS.md" target="_blank" rel="noopener"><span data-t="stade">Version bêta</span> <span id="numero">0.9.0</span></a></p>
 </dialog>
 <dialog id="hist" aria-labelledby="ht">
   <div class="top"><h2 id="ht"></h2><button id="hclose" data-t="fermer">Fermer</button></div>
@@ -187,41 +188,41 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script defer src="astronomy.browser.min.js?v=895926a6"></script>
-<script defer src="textes.js?v=895926a6"></script>
-<script defer src="lieux.js?v=895926a6"></script>
-<script defer src="merveilles.js?v=895926a6"></script>
-<script defer src="recits.js?v=895926a6"></script>
-<script defer src="films.js?v=895926a6"></script>
-<script defer src="vue3d.js?v=895926a6"></script>
-<script defer src="modeles.js?v=895926a6"></script>
-<script defer src="astres.js?v=895926a6"></script>
-<script defer src="sons.js?v=895926a6"></script>
-<script defer src="eclipses.js?v=895926a6"></script>
-<script defer src="guide.js?v=895926a6"></script>
-<script defer src="figures.js?v=895926a6"></script>
-<script defer src="orbites.min.js?v=895926a6"></script>
-<script defer src="satellites.js?v=895926a6"></script>
-<script defer src="essaims.js?v=895926a6"></script>
-<script defer src="lancements.js?v=895926a6"></script>
-<script defer src="nuages.js?v=895926a6"></script>
-<script defer src="communes.js?v=895926a6"></script>
-<script defer src="clubs.js?v=895926a6"></script>
-<script defer src="endroits.js?v=895926a6"></script>
-<script defer src="aurores.js?v=895926a6"></script>
-<script defer src="grandes-aurores.js?v=895926a6"></script>
-<script defer src="cometes.js?v=895926a6"></script>
-<script defer src="voyageurs.js?v=895926a6"></script>
-<script defer src="espace.js?v=895926a6"></script>
-<script defer src="stations.js?v=895926a6"></script>
-<script defer src="sources.js?v=895926a6"></script>
-<script defer src="agenda.js?v=895926a6"></script>
-<script defer src="neige.js?v=895926a6"></script>
-<script defer src="carnet.js?v=895926a6"></script>
-<script defer src="tcrb.js?v=895926a6"></script>
+<script defer src="astronomy.browser.min.js?v=06542f39"></script>
+<script defer src="textes.js?v=06542f39"></script>
+<script defer src="lieux.js?v=06542f39"></script>
+<script defer src="merveilles.js?v=06542f39"></script>
+<script defer src="recits.js?v=06542f39"></script>
+<script defer src="films.js?v=06542f39"></script>
+<script defer src="vue3d.js?v=06542f39"></script>
+<script defer src="modeles.js?v=06542f39"></script>
+<script defer src="astres.js?v=06542f39"></script>
+<script defer src="sons.js?v=06542f39"></script>
+<script defer src="eclipses.js?v=06542f39"></script>
+<script defer src="guide.js?v=06542f39"></script>
+<script defer src="figures.js?v=06542f39"></script>
+<script defer src="orbites.min.js?v=06542f39"></script>
+<script defer src="satellites.js?v=06542f39"></script>
+<script defer src="essaims.js?v=06542f39"></script>
+<script defer src="lancements.js?v=06542f39"></script>
+<script defer src="nuages.js?v=06542f39"></script>
+<script defer src="communes.js?v=06542f39"></script>
+<script defer src="clubs.js?v=06542f39"></script>
+<script defer src="endroits.js?v=06542f39"></script>
+<script defer src="aurores.js?v=06542f39"></script>
+<script defer src="grandes-aurores.js?v=06542f39"></script>
+<script defer src="cometes.js?v=06542f39"></script>
+<script defer src="voyageurs.js?v=06542f39"></script>
+<script defer src="espace.js?v=06542f39"></script>
+<script defer src="stations.js?v=06542f39"></script>
+<script defer src="sources.js?v=06542f39"></script>
+<script defer src="agenda.js?v=06542f39"></script>
+<script defer src="neige.js?v=06542f39"></script>
+<script defer src="carnet.js?v=06542f39"></script>
+<script defer src="tcrb.js?v=06542f39"></script>
 <script type="module">
 {
-const VER='?v=895926a6';
+const VER='?v=06542f39';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
@@ -980,7 +981,7 @@ function montreEndroits(){
 $('ou').onclick=()=>{dlg.close();const T=X.ouTitre(X.lieu(place).replace(/ \(.*/,''));if(!endroits.liste)ouvre(T,el('p',{textContent:X.ouCherche}));endroits.charge(VER).then(()=>{if(hist.open||endroits.liste)montreEndroits()}).catch(()=>ouvre(T,el('p',{textContent:X.ouRate})))};
 // --- écrire aux auteurs : rien ne part d'ici, le message s'ouvre déjà préparé dans la messagerie ou sur GitHub, et on le relit avant d'envoyer
 $('avis').onclick=()=>{
-  dlg.close();const adr=['torvast','t-core.fr'].join('@'),infos=[X.avisPage+lienDe(now),X.avisVersion+VER.replace(/\D/g,''),X.avisNav+navigator.userAgent,X.avisEcran+innerWidth+' × '+innerHeight].join('\n'),
+  dlg.close();const adr=['torvast','t-core.fr'].join('@'),infos=[X.avisPage+lienDe(now),X.avisVersion+$('numero').textContent+(VER&&` (${VER.slice(3)})`),X.avisNav+navigator.userAgent,X.avisEcran+innerWidth+' × '+innerHeight].join('\n'),
     corps=X.avisIci+'\n\n\n---\n'+X.avisJoint+'\n'+infos,E=encodeURIComponent,p=t=>el('p',{textContent:typo(t)}),lien=(t,h,k={})=>el('a',{textContent:t,href:h,...k});
   ouvre(X.avis,p(X.avisIntro),
     el('div',{className:'acts'},lien(X.avisMail,'mailto:'+adr+'?subject='+E(X.avisObjet)+'&body='+E(corps.replace(/\n/g,'\r\n')),{className:'btn fort'}),lien(X.avisGit,'https://github.com/Torvast/ciel-de-narbonne/issues/new?title='+E(X.avisObjet)+'&body='+E(corps),{className:'btn',target:'_blank',rel:'noopener'}),
