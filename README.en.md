@@ -94,7 +94,7 @@ The site is in beta. Its version number, at the bottom of the “More” panel, 
 And in the "More" panel:
 
 - Change sky: 161 places, including 71 in mainland France, 8 in French overseas territories and 66 in Spain, your location, or any of the 34,963 communes of France through the search box ("Saint-Denis 11" narrows it to a département). Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, Réunion and Granada have their own landscape.
-- Look for a city, or any object by name, everyday names included ("Big Dipper", "evening star"). If it has set, the page jumps to its next good night; if it is never visible from there, it takes you somewhere it is.
+- Look for a city, or any object by name, everyday names included ("Big Dipper", "evening star"). If it has set, the page jumps to its next good night; if it is never visible from there, it takes you somewhere it is. Just below, a list gives everything that is up at the time shown.
 - Point your phone at the sky: the view follows the device, and an arrow leads to the chosen object. Slide a finger to correct the compass. The screen stays on while you use the page, and for up to ten minutes after your last touch.
 - Choose the city lights, from dark countryside to big city, and see how many stars are left.
 - Spot what not to miss: solar and lunar eclipses, full and new moons, shooting stars, planets side by side.

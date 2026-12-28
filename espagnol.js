@@ -12,7 +12,7 @@ window.TEXTES.es = {
     lieu: p => p.es,
 
     puits: 'En el pozo', constellations: 'Constelaciones', plus: 'Más', choisir: 'Elige tu cielo', fermer: 'Cerrar',
-    libLieu: 'Lugar', libNuit: 'Noche del', libAstre: 'Buscar un astro visible', position: 'Usar mi ubicación', rouge: 'Modo rojo',
+    libLieu: 'Lugar', libNuit: 'Noche del', libAstre: 'O encontrar un astro ya visible', position: 'Usar mi ubicación', rouge: 'Modo rojo',
     partager: 'Copiar el enlace de este instante', nuits: 'No te lo pierdas', o: 'O',
     alCiel: 'El cielo a la hora elegida. Las flechas giran la vista; más y menos acercan o alejan; Intro elige el astro del centro.',
     regarde: d => `Estás mirando ${d}.`,
@@ -45,7 +45,7 @@ window.TEXTES.es = {
     lever: n => 'Salida de ' + n, coucher: n => 'Puesta de ' + n,
     maxEclipse: 'Máximo del eclipse', passage: 'Paso sin catalogar',
 
-    choix: 'Elegir…', gLune: 'Luna y planetas', gEtoiles: 'Estrellas', gConst: 'Constelaciones',
+    choixLeves: n => `Elegir entre ${n}, visibles a esta hora`, gLune: 'Luna y planetas', gEtoiles: 'Estrellas', gConst: 'Constelaciones',
     groupes: ['Francia metropolitana', 'Francia de ultramar', 'España', 'Otros lugares'], maPosition: 'Mi ubicación',
     affiche: t => t + ', en pantalla con la hora local.',
     posAbsente: 'Ubicación no disponible aquí. Elige una ciudad en la lista.', posCherche: 'Buscando tu ubicación…',

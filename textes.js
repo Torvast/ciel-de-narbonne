@@ -12,7 +12,7 @@ window.TEXTES = {
 
     // textes fixes de la page
     puits: 'Dans le puits', constellations: 'Constellations', plus: 'Plus', choisir: 'Choisir son ciel', fermer: 'Fermer',
-    libLieu: 'Lieu', libNuit: 'Nuit du', libAstre: 'Trouver un astre levé', position: 'Utiliser ma position', rouge: 'Mode rouge',
+    libLieu: 'Lieu', libNuit: 'Nuit du', libAstre: 'Ou trouver un astre déjà levé', position: 'Utiliser ma position', rouge: 'Mode rouge',
     partager: 'Copier le lien de cet instant', nuits: 'À ne pas manquer', o: 'O',
     // textes lus par les lecteurs d'écran
     alCiel: 'Ciel à l\'heure choisie. Les flèches tournent la vue, plus et moins zooment, Entrée choisit l\'astre au centre.',
@@ -48,7 +48,7 @@ window.TEXTES = {
     maxEclipse: 'Maximum de l’éclipse', passage: 'Passage non répertorié',
 
     // panneau
-    choix: 'Choisir…', gLune: 'Lune et planètes', gEtoiles: 'Étoiles', gConst: 'Constellations',
+    choixLeves: n => `Choisir parmi ${n}, levés à cette heure`, gLune: 'Lune et planètes', gEtoiles: 'Étoiles', gConst: 'Constellations',
     groupes: ['France métropolitaine', 'Outre-mer', 'Espagne', 'Ailleurs'], maPosition: 'Ma position',
     affiche: t => t + ' est affiché, à l’heure locale.',
     posAbsente: 'Position indisponible ici. Choisis une ville dans la liste.', posCherche: 'Recherche de ta position…',
@@ -249,7 +249,7 @@ window.TEXTES = {
     lieu: p => p.en || p.n,
 
     puits: 'In the well', constellations: 'Constellations', plus: 'More', choisir: 'Choose your sky', fermer: 'Close',
-    libLieu: 'Place', libNuit: 'Night of', libAstre: 'Find something that has risen', position: 'Use my location', rouge: 'Red mode',
+    libLieu: 'Place', libNuit: 'Night of', libAstre: 'Or find something already up', position: 'Use my location', rouge: 'Red mode',
     partager: 'Copy a link to this moment', nuits: 'Not to be missed', o: 'W',
     alCiel: 'The sky at the chosen time. Arrow keys turn the view, plus and minus zoom, Enter picks the object at the centre.',
     regarde: d => `The view points ${d}.`,
@@ -282,7 +282,7 @@ window.TEXTES = {
     lever: n => n + ' rises', coucher: n => n + ' sets',
     maxEclipse: 'Peak of the eclipse', passage: 'Unlisted passage',
 
-    choix: 'Choose…', gLune: 'Moon and planets', gEtoiles: 'Stars', gConst: 'Constellations',
+    choixLeves: n => `Choose from ${n}, up at this time`, gLune: 'Moon and planets', gEtoiles: 'Stars', gConst: 'Constellations',
     groupes: ['Mainland France and Corsica', 'French overseas', 'Spain', 'Elsewhere'], maPosition: 'My location',
     affiche: t => t + ' is now showing, in local time.',
     posAbsente: 'Location is not available here. Choose a city from the list.', posCherche: 'Finding your location…',

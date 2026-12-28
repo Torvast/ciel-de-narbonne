@@ -8,6 +8,12 @@ The number at the bottom of the “More” panel tells which version is on scree
 
 El número al final del panel «Más» indica qué versión se está viendo, incluso sin conexión. La última cifra sube con una corrección; la del medio, con una novedad. El sitio sigue en beta hasta que se pruebe en un iPhone de verdad, en un Android modesto y con un lector de pantalla; esa será la versión 1.0.0.
 
+## 0.9.4 (2026-12-28)
+
+- **fr** : la liste des astres levés rejoint la recherche, en haut du panneau « Plus », et dit combien il y en a à l'heure affichée.
+- **en** : the list of what is up in the sky joins the search, at the top of the “More” panel, and tells how many there are at the time shown.
+- **es** : la lista de astros visibles se une a la búsqueda, arriba en el panel «Más», y dice cuántos hay a la hora mostrada.
+
 ## 0.9.3 (2026-12-28)
 
 - **fr** : le panneau « Plus » est rangé. Les gestes à connaître tiennent en une phrase, tout en haut, et les réglages d'affichage (zodiaque, étoiles filantes, neige, trains de satellites) se replient sous « Ce qui s'affiche dans le ciel ». Rien n'a disparu.

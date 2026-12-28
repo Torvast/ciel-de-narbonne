@@ -700,6 +700,9 @@ with sync_playwright() as p:
         q.wait_for_timeout(400)
         # le panneau rangé : les gestes en une phrase, les réglages d'affichage repliés, puis tous là une fois dépliés
         verifie('gestes en haut du panneau', q.locator('#gestes').is_visible() and {'fr': 'Glisse', 'en': 'Drag', 'es': 'Desliza'}[l] in q.inner_text('#gestes'), l + ' ' + q.inner_text('#gestes'))
+        # la liste des astres levés, juste sous la recherche : le nombre annoncé est le bon, et en choisir un le montre
+        n = q.locator('#find option').count() - 1
+        verifie('astres levés sous la recherche', n > 20 and str(n) in q.locator('#find option').first.inner_text() and q.locator('#cherche').bounding_box()['y'] < q.locator('#find').bounding_box()['y'] < q.locator('#place').bounding_box()['y'], f"{l} {n} {q.locator('#find option').first.inner_text()}")
         reglages = q.locator('#rVoir button:not([hidden])')
         replies = reglages.count() >= 5 and not any(b.is_visible() for b in reglages.all())
         q.locator('#rVoir > summary').click()
