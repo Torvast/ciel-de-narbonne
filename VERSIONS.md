@@ -8,6 +8,12 @@ The number at the bottom of the “More” panel tells which version is on scree
 
 El número al final del panel «Más» indica qué versión se está viendo, incluso sin conexión. La última cifra sube con una corrección; la del medio, con una novedad. El sitio sigue en beta hasta que se pruebe en un iPhone de verdad, en un Android modesto y con un lector de pantalla; esa será la versión 1.0.0.
 
+## 0.9.1 (2026-12-28)
+
+- **fr** : avec un lecteur d'écran, les boutons N, E, S et O disent maintenant vers où tu regardes et quel astre est au centre ; ils restaient muets. Et une photo ouverte dès la première visite, avant que la copie hors ligne soit prête, est gardée elle aussi.
+- **en** : with a screen reader, the N, E, S and W buttons now say where you are looking and what is at the centre; they stayed silent. And a photo opened on the very first visit, before the offline copy is ready, is now kept too.
+- **es** : con un lector de pantalla, los botones N, E, S y O dicen ahora hacia dónde miras y qué astro está en el centro; antes se quedaban mudos. Y una foto abierta en la primera visita, antes de que la copia sin conexión esté lista, ahora también se guarda.
+
 ## 0.9.0 (2026-12-28)
 
 - **fr** : première version numérotée, en bêta. Tout ce qui l'a précédée est dans [les nouveautés](README.md#les-nouveautés). Le message « Une erreur, une idée ? » donne maintenant la version exacte : il en perdait les lettres.

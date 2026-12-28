@@ -123,7 +123,7 @@ Et dans le panneau « Plus » :
 
 La page existe en français, en anglais et en espagnol. Elle suit la langue du navigateur, et le panneau « Plus » permet d'en changer.
 
-Au clavier, les flèches tournent la vue, `+` et `-` zooment, et Entrée choisit l'astre au centre. Un lecteur d'écran reçoit une description du ciel en mots ; elle suit les règles du web, mais personne ne l'a encore essayée avec un vrai lecteur d'écran.
+Au clavier, les flèches tournent la vue, `+` et `-` zooment, et Entrée choisit l'astre au centre. Un lecteur d'écran reçoit une description du ciel en mots ; elle suit les règles du web, et les boutons N, E, S et O disent vers où tu regardes, mais personne ne l'a encore essayée avec un vrai lecteur d'écran.
 
 Il faut un navigateur de 2022 ou plus récent : Safari 15.4, Firefox 98, Chrome 87 ou leurs équivalents.
 
@@ -219,6 +219,14 @@ Les images à partager sont fabriquées sur ton appareil. Rien ne part avant que
 | Satellites : entrée dans l'ombre de la Terre | géométrie d'une Terre aplatie | 16 secondes |
 
 Vers 2100, personne ne sait prévoir la rotation de la Terre à la minute : l'écart avec le JPL monte à 0,03° pour la Lune. Pour les vues en 3D, la longitude visible de Mercure, de Mars et de Jupiter tombe à 0,1° près sur celle du JPL (Horizons, 24 décembre 2026). `outils/verifier-planetes.py` contrôle, avec [PyEphem](https://rhodesmill.org/pyephem/), la Lune, les anneaux de Saturne et les lunes de Jupiter.
+
+## L'essayer sur un vrai téléphone
+
+Les essais automatiques ouvrent la page dans les moteurs de Chrome, Firefox et Safari, mais sur un ordinateur. Personne ne l'a encore essayée sur un iPhone, sur un téléphone Android modeste (3 ou 4 Go de mémoire), ni avec VoiceOver ou TalkBack : c'est l'aide la plus utile aujourd'hui.
+
+1. Ouvre la page, attends trente secondes, recharge-la, puis coupe le réseau et rouvre-la.
+2. Avec un lecteur d'écran, parcours les boutons un par un : chacun doit dire son nom.
+3. [Raconte](https://github.com/Torvast/ciel-de-narbonne/issues/new) : le modèle du téléphone, sa version, ce que tu as fait, ce que tu attendais, ce qui s'est passé.
 
 ## Le lancer chez soi
 
