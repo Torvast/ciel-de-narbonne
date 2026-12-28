@@ -680,12 +680,17 @@ with sync_playwright() as p:
         verifie('textes traduits', not q.evaluate('[...(window.manques||[])]'), l + ' où observer')
         c.close()
 
-    # écrire aux auteurs : le message est prêt, complet, et rien n'est parti
-    for l in ('fr', 'en', 'es'):
+    # écrire aux auteurs : le message est prêt, complet, et rien n'est parti ; la version affichée en bas du panneau y est, avec son empreinte entière
+    numero = re.search(r'^## (\S+)', (ICI / 'VERSIONS.md').read_text(encoding='utf-8'), re.M)[1]
+    for l, stade in (('fr', 'Version bêta '), ('en', 'Beta version '), ('es', 'Versión beta ')):
         c, q = ouvre('?lang=' + l + '#madrid-2027-01-20-2100')
         clic(q, '#more')
         q.wait_for_timeout(400)
+        q.locator('#version').scroll_into_view_if_needed()
+        verifie('numéro de version en bas du panneau', q.locator('#version a').is_visible() and q.inner_text('#version').strip() == stade + numero and q.locator('#version a').bounding_box()['height'] >= 36 and q.get_attribute('#version a', 'href').endswith('/VERSIONS.md'), l + ' ' + q.inner_text('#version'))
         q.locator('#avis').click()
+        empreinte = q.get_attribute('script[src^="textes.js"]', 'src').split('=')[1]
+        verifie('version exacte dans le message', len(empreinte) == 8 and f'{numero} ({empreinte})' in q.inner_text('#corps .infos'), l + ' ' + q.inner_text('#corps .infos')[:200])
         L = q.evaluate("[...document.querySelectorAll('#corps .acts a')].map(a=>a.href)")
         verifie('écrire aux auteurs', len(L) == 2 and L[0].startswith('mailto:torvast' + chr(64) + 't-core.fr?subject=') and L[1].startswith('https://github.com/Torvast/ciel-de-narbonne/issues/new?') and all('madrid-2027-01-20-2100' in x and len(x) < 1900 for x in L), l + ' ' + str(L)[:300])
         verifie('liens lisibles', q.evaluate("[...document.querySelectorAll('#corps .acts a')].every(a=>{const c=getComputedStyle(a);return c.color!==c.backgroundColor&&a.getBoundingClientRect().height>=40})"), l)

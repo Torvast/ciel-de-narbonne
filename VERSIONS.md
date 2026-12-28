@@ -1,0 +1,15 @@
+# Versions
+
+*Français · English · Español*
+
+Le numéro affiché en bas du panneau « Plus » dit quelle version on a sous les yeux, même sans réseau. Le dernier chiffre monte pour une correction, celui du milieu pour une nouveauté. Le site reste en bêta tant qu'il n'a pas été essayé sur un vrai iPhone, sur un téléphone Android modeste et avec un lecteur d'écran ; ce sera alors la version 1.0.0.
+
+The number at the bottom of the “More” panel tells which version is on screen, even offline. The last digit goes up for a fix, the middle one for something new. The site stays in beta until it has been tried on a real iPhone, on a modest Android phone and with a screen reader; that will be version 1.0.0.
+
+El número al final del panel «Más» indica qué versión se está viendo, incluso sin conexión. La última cifra sube con una corrección; la del medio, con una novedad. El sitio sigue en beta hasta que se pruebe en un iPhone de verdad, en un Android modesto y con un lector de pantalla; esa será la versión 1.0.0.
+
+## 0.9.0 (2026-12-28)
+
+- **fr** : première version numérotée, en bêta. Tout ce qui l'a précédée est dans [les nouveautés](README.md#les-nouveautés). Le message « Une erreur, une idée ? » donne maintenant la version exacte : il en perdait les lettres.
+- **en** : first numbered version, in beta. Everything before it is in [what's new](README.en.md#whats-new). The “A mistake, an idea?” message now gives the exact version: it was dropping its letters.
+- **es** : primera versión numerada, en beta. Todo lo anterior está en [las novedades](README.es.md#novedades). El mensaje «¿Un error, una idea?» da ahora la versión exacta: antes perdía las letras.
