@@ -296,6 +296,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `outils/politique.cjs` : la politique de sécurité et l'empreinte de la version (« ?v= ») écrites dans `index.html`, et `empreintes.json`, calculés d'après le contenu des fichiers. À relancer avec `--ecrire` après chaque retouche de la page ou d'un de ses scripts ; les essais le rappellent en cas d'oubli
 - `VERSIONS.md` et `outils/verifier-version.cjs` : la liste des versions, dans les trois langues, et le contrôle qui refuse une page modifiée dont le numéro n'a pas monté
 - `outils/essais-hors-ligne.py` : l'essai du mode hors ligne, serveur coupé, dans les trois navigateurs
+- `outils/essais-voisins.py` : l'essai des deux sites ensemble, ce ciel et le puits, qui partagent la même adresse : première visite, serveur coupé, mises à jour simultanées ou ratées
 - `outils/generer-donnees.cjs` : régénère les deux fichiers de données
 
 ## Son jumeau

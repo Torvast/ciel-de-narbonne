@@ -24,7 +24,12 @@ const adresse = (f, v) => v && /\.(js|json|csv|bin)$/.test(f) ? `${f}?v=${v}` : 
 let file = Promise.resolve();
 const seul = faire => navigator.locks ? navigator.locks.request('ciel-copie', faire) : file = file.catch(() => {}).then(faire);
 
-const entiere = async v => !!await cherche(VERSION, nomDe(v));
+// une copie est entière quand sa marque nomme tous les fichiers de FICHIERS. L'ancien service, qui ne connaît pas encore un fichier ajouté par la nouvelle version,
+// peut avoir fait la copie sans lui : le nouveau service la complète
+const entiere = async v => {
+  const faits = (await (await cherche(VERSION, nomDe(v)))?.text())?.split(' ') || [];
+  return FICHIERS.every(f => faits.includes(f));
+};
 
 // l'empreinte d'un fichier, comparée à celle qu'outils/politique.cjs écrit dans empreintes.json : un ancien fichier servi sous un nouveau numéro
 // n'entre jamais dans la copie, et un fichier qui n'a pas changé vient de la copie d'avant, sans être téléchargé de nouveau
@@ -41,9 +46,11 @@ async function fichier(f, v, attendu, ancienne) {
 }
 
 // garde tous les fichiers de cette version ; s'il en manque un seul, la copie d'avant reste la bonne et la prochaine visite recommence.
-// La marque VERSION, rangée dans la copie, dit qu'elle est entière : on n'y touche plus, et on ne la supprime pas. À appeler dans « seul »
+// La marque VERSION, rangée dans la copie, dit ce qu'elle contient. Une copie marquée n'est jamais supprimée ici, même s'il lui manque un fichier ajouté depuis.
+// À appeler dans « seul »
 async function complete(v, page) {
   const nom = nomDe(v);
+  const marquee = await cherche(VERSION, nom);
   if (!await entiere(v)) try {
     const c = await caches.open(nom);
     await c.put('./', page);
@@ -52,9 +59,9 @@ async function complete(v, page) {
     // une mise en ligne pendant la copie : des fichiers plus récents que la page ont pu s'y glisser
     const fin = await fetch('./', { cache: 'no-cache' });
     if (!fin.ok || numero(await fin.text()) !== v) throw new Error('le site a changé pendant la copie');
-    await c.put(VERSION, new Response(v));
+    await c.put(VERSION, new Response(FICHIERS.join(' ')));
   } catch (e) {
-    await caches.delete(nom);
+    if (!marquee) await caches.delete(nom);
     throw e;
   }
   const vues = await caches.open(VUES), avant = await note(VERSION);

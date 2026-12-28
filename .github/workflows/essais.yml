@@ -76,6 +76,16 @@ jobs:
       - name: Couper le réseau
         if: ${{ !cancelled() }}
         run: /tmp/essais/bin/python outils/essais-hors-ligne.py ${{ matrix.moteur }}
+      # Le Puits de Mímir partage la même adresse, donc les mémoires du navigateur. Pas pour la mise en ligne : une panne du puits ne doit pas la retenir
+      - if: ${{ !cancelled() && github.event_name != 'push' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Torvast/puits-de-mimir
+          path: .voisin
+          persist-credentials: false
+      - name: Vivre à côté du puits
+        if: ${{ !cancelled() && github.event_name != 'push' }}
+        run: /tmp/essais/bin/python outils/essais-voisins.py .voisin ${{ matrix.moteur }}
   prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
     needs: [traductions, science, navigateurs]
     if: ${{ !cancelled() && github.event_name != 'pull_request' }}
