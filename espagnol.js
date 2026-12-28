@@ -118,7 +118,7 @@ window.TEXTES.es = {
     lire: 'Ver la animación', pause: 'Pausa', revoir: d => 'Ver este cielo del ' + d,
     dans: x => x < .5 ? 'Hoy' : `Dentro de ${(x * 1000).toLocaleString('es-ES', { maximumFractionDigits: 0 })} millones de años`, soleil: 'Sol', naineRouge: 'Enana roja',
 
-    stade: 'Versión beta', signe: 'Imaginado a dúo, la noche del 23 al 24 de diciembre de 2026, por', et: 'y',
+    stade: 'Versión beta', soutien: 'Apoyar este cielo', signe: 'Imaginado a dúo, la noche del 23 al 24 de diciembre de 2026, por', et: 'y',
     ceSoir: 'Esta noche', soirNoire: 'Noche bien oscura', soirPart: 'Noche medio iluminada por la Luna', soirLune: 'Noche iluminada por la Luna', soirPleine: 'Noche de Luna casi llena', soirAvec: ', con ', soirEt: ' y ', soirTombee: 'al anochecer', soirVers: h => 'hacia las ' + h, soirMinuit: 'hacia medianoche', soirMatin: ' de la mañana',
     soirPasse: (id, n, h) => ({ sat25544: 'la EEI', sat48274: 'la estación Tiangong' }[id] || 'el ' + n[0].toLowerCase() + n.slice(1)) + ' a las ' + h, soirPluie: n => 'las ' + n, soirEclipse: h => 'un eclipse de Luna (máximo a las ' + h + ')', soirClair: 'En esta fecha, aquí no llega a hacerse de noche.', soirNuages: 'Con cielo despejado.',
     cometeEclat: (m, i) => `Brillo previsto: magnitud ${m}, ${i}.`, cometeAvec: ['quizá visible a simple vista bajo un cielo muy oscuro', 'con prismáticos, lejos de las ciudades', 'hace falta un telescopio pequeño', 'hace falta un telescopio grande o una foto de larga exposición'],

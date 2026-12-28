@@ -2,7 +2,7 @@
 
 *[Read this in English](README.en.md) · [Leer en español](README.es.md)*
 
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbites et décollages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Gardien des données](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Nuages et aurores](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Villes et communes](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml) [![Banc d'essai](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbites et décollages](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Gardien des données](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Nuages et aurores](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Villes et communes](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml) [![Banc d'essai](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml) [![Soutenir](https://img.shields.io/badge/Soutenir-%E2%99%A5-a8325f?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Torvast)
 
 Un petit planétarium dans le navigateur : le ciel nocturne au-dessus de Narbonne, ou d'ailleurs, calculé pour la nuit de ton choix.
 
@@ -274,6 +274,7 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `clubs.js` : les associations d'astronomie montrées dans « Où observer », avec la date de leur vérification
 - `grandes-aurores.js` : la page « Les aurores » : les grandes aurores du passé et ce que le ciel en montre, les périodes favorables, les couleurs et les autres planètes. Les légendes sont dans Le puits de Mímir
 - `voyageurs.js` : les sondes lointaines et la voiture de l'espace, leur position et leurs récits. `outils/verifier-voyageurs.cjs` compare le calcul aux positions publiées par la NASA
+- `.github/FUNDING.yml` : le bouton « Sponsor » du dépôt
 - `.github/workflows/essais.yml` et `outils/essais.py` : le banc d'essai dans trois navigateurs
 - `.github/workflows/publier.yml` et `outils/publier.py` : la mise en ligne. Le site sert la dernière version dont les essais ont réussi, avec les relevés les plus frais des robots : une version en cours d'essai n'est pas en ligne, et les orbites ou les nuages ne l'attendent pas
 - `.github/workflows/gardien.yml` et `outils/gardien.py` : un second robot. Toutes les deux heures, il vérifie l'âge et la forme de ces données, que le site les sert bien et que chaque robot démarre encore seul. Il relance ce qui a pris du retard
@@ -302,6 +303,10 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 [Le puits de Mímir](https://torvast.github.io/puits-de-mimir/) ([code](https://github.com/Torvast/puits-de-mimir)) montre le même ciel, mais reflété dans l'eau d'un puits, où chaque étoile donne l'année où sa lumière est partie. Les deux pages se renvoient l'une à l'autre en gardant le lieu, la nuit et la minute.
 
 Elles partagent pour cela le même format de lien, `#ville-AAAA-MM-JJ-HHMM`, à garder identique des deux côtés, comme la liste des lieux. Le choix de la langue est partagé : français, anglais ou espagnol. La date est celle du soir : une heure d'avant midi désigne le lendemain matin. Le puits couvre les années 1800 à 2050, le ciel 1800 à 2100.
+
+## Soutenir ce ciel
+
+Le site est gratuit et sans publicité. Pour aider Torvast à continuer, on peut le soutenir sur [GitHub Sponsors](https://github.com/sponsors/Torvast), une seule fois ou chaque mois. Il faut un compte GitHub.
 
 ## Licence
 

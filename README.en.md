@@ -2,7 +2,7 @@
 
 *[Lire en français](README.md) · [Leer en español](README.es.md)*
 
-[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbits and launches](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Data guardian](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Clouds and auroras](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Cities and communes](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml) [![Tests](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Orbits and launches](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/satellites.yml) [![Data guardian](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/gardien.yml) [![Clouds and auroras](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/nuages.yml) [![Cities and communes](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/communes.yml) [![Tests](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml/badge.svg)](https://github.com/Torvast/ciel-de-narbonne/actions/workflows/essais.yml) [![Support](https://img.shields.io/badge/Support-%E2%99%A5-a8325f?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Torvast)
 
 A small planetarium in the browser: the night sky over Narbonne, in the south of France, or elsewhere, worked out for the night you choose.
 
@@ -238,6 +238,10 @@ To add a city, add a line to `lieux.js`, and the same one to [Mímir's well](htt
 ## Its twin
 
 [Mímir's well](https://torvast.github.io/puits-de-mimir/) ([code](https://github.com/Torvast/puits-de-mimir)) shows the same sky, reflected in the water of a well, where each star gives the year its light set out. The two pages link to each other and keep the place, the night, the minute and the language. They share the link format `#city-YYYY-MM-DD-HHMM`, where the date is that of the evening: a time before noon means the next morning.
+
+## Support this sky
+
+The site is free and carries no advertising. To help Torvast keep going, you can support the project on [GitHub Sponsors](https://github.com/sponsors/Torvast), once or every month. You need a GitHub account.
 
 ## Licence
 

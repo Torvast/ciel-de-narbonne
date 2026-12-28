@@ -126,7 +126,7 @@ window.TEXTES = {
 
     // les noms français servent d'identifiants dans les données
     // recherche, lumière des villes et pointage
-    stade: 'Version bêta', signe: 'Imaginé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et',
+    stade: 'Version bêta', soutien: 'Soutenir ce ciel', signe: 'Imaginé à deux, la nuit du 23 au 24 décembre 2026, par', et: 'et',
     ceSoir: 'Ce soir', soirNoire: 'Soirée bien noire', soirPart: 'Soirée à demi éclairée par la Lune', soirLune: 'Soirée éclairée par la Lune', soirPleine: 'Soirée de Lune presque pleine', soirAvec: ', avec ', soirEt: ' et ', soirTombee: 'à la nuit tombée', soirVers: h => 'vers ' + h, soirMinuit: 'vers minuit', soirMatin: ' au matin',
     soirPasse: (id, n, h) => ({ sat25544: 'l’ISS', sat48274: 'la station Tiangong' }[id] || 'le ' + n[0].toLowerCase() + n.slice(1)) + ' à ' + h, soirPluie: n => 'les ' + n, soirEclipse: h => 'une éclipse de Lune (au plus fort à ' + h + ')', soirClair: 'La nuit ne tombe pas vraiment ici à cette date.', soirNuages: 'Par ciel dégagé.',
     cometeEclat: (m, i) => `Éclat prévu : magnitude ${m}, ${i}.`, cometeAvec: ['peut-être visible à l’œil nu sous un ciel bien noir', 'aux jumelles, loin des villes', 'il faut une lunette ou un petit télescope', 'il faut un grand télescope ou une longue pose photo'],
@@ -354,7 +354,7 @@ window.TEXTES = {
     lire: 'Play the animation', pause: 'Pause', revoir: d => 'See the sky of ' + d,
     dans: x => x < .5 ? 'Today' : `In ${x.toLocaleString('en-GB')} billion years`, soleil: 'Sun', naineRouge: 'Red dwarf',
 
-    stade: 'Beta version', signe: 'Dreamed up together, on the night of 23 to 24 December 2026, by', et: 'and',
+    stade: 'Beta version', soutien: 'Support this sky', signe: 'Dreamed up together, on the night of 23 to 24 December 2026, by', et: 'and',
     ceSoir: 'Tonight', soirNoire: 'A properly dark evening', soirPart: 'An evening half lit by the Moon', soirLune: 'A moonlit evening', soirPleine: 'An evening of almost full Moon', soirAvec: ', with ', soirEt: ' and ', soirTombee: 'at nightfall', soirVers: h => 'around ' + h, soirMinuit: 'around midnight', soirMatin: ' in the morning',
     soirPasse: (id, n, h) => ({ sat25544: 'the ISS', sat48274: 'the Tiangong station' }[id] || 'the ' + n) + ' at ' + h, soirPluie: n => 'the ' + n, soirEclipse: h => 'a lunar eclipse (deepest at ' + h + ')', soirClair: 'Night does not really fall here on this date.', soirNuages: 'If skies are clear.',
     cometeEclat: (m, i) => `Expected brightness: magnitude ${m}, ${i}.`, cometeAvec: ['perhaps visible to the naked eye under a very dark sky', 'with binoculars, far from towns', 'you need a small telescope', 'you need a large telescope or a long-exposure photo'],
