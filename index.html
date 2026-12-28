@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lm37j4DSeEC+omje8mJOZ3bmATtjnHXXPFjhhJm6l9U=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-tv2zC7b4x4SBZSp1iYFpi47wZ63VMckSatjqRLN6nlE='; style-src 'self' 'sha256-ewb96aWx0setSeJfZ8S9/95ThuPWB//tLEB65FXzbz8=' 'sha256-Rj9t6DtWoaTY8UfgH1v/h4NfneOhEYH4f04mXPoH4YI=' 'sha256-6l8YWQ4w188mR2aNBU7HL3KkHMOMUV8m19x4hJwmjfY=' 'sha256-cLSuFG1FQgf7SAP3TkLk61+eH32jcvTmbhV4xf7aP6A='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7+sTWyPmYvPRLNg5bG44Bp2L2A9SKMoEjCmNrxgl4LI=' 'sha256-RaMEBJQhL81MJkBOFlqbW3kZCe8pNRalAwlZGACJR3g=' 'sha256-/KoFsMQzw7cKkzSY58yEj0jPPede0keulqKHGNq58tY='; style-src 'self' 'sha256-ewb96aWx0setSeJfZ8S9/95ThuPWB//tLEB65FXzbz8=' 'sha256-Rj9t6DtWoaTY8UfgH1v/h4NfneOhEYH4f04mXPoH4YI=' 'sha256-6l8YWQ4w188mR2aNBU7HL3KkHMOMUV8m19x4hJwmjfY=' 'sha256-cLSuFG1FQgf7SAP3TkLk61+eH32jcvTmbhV4xf7aP6A='; img-src 'self' blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Le ciel de Narbonne</title>
 <meta name="description" content="Planétarium interactif du ciel nocturne, calculé pour la nuit et la ville choisies, de Narbonne à La Réunion. On fait défiler la nuit, on tourne la vue au doigt, on touche un astre pour l'identifier et on repère les éclipses, pleines lunes et étoiles filantes à venir.">
 <meta property="og:title" content="Le ciel de Narbonne">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07121f">
 <link rel="alternate" hreflang="fr" href="https://torvast.github.io/ciel-de-narbonne/?lang=fr"><link rel="alternate" hreflang="en" href="https://torvast.github.io/ciel-de-narbonne/?lang=en"><link rel="alternate" hreflang="es" href="https://torvast.github.io/ciel-de-narbonne/?lang=es"><link rel="alternate" hreflang="x-default" href="https://torvast.github.io/ciel-de-narbonne/">
-<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=d8462b2c').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
+<script>window.catalogue=['etoiles.json','constellations.json'].map(u=>{const p=fetch(u+'?v=6e17a1f0').then(r=>r.json());p.catch(()=>0);return p})/* demandé d'avance ; un « preload » le ferait télécharger deux fois à Safari */</script>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -159,7 +159,7 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
   </div>
   <div class="acts"><button id="pointe" data-t="vise" hidden>Pointer le ciel avec le téléphone</button><button id="geo" data-t="position">Utiliser ma position</button><button id="red" data-t="rouge" aria-pressed="false">Mode rouge</button><button id="today" data-t="maintenant">Revenir à maintenant</button></div>
   <div class="acts"><button id="ou" data-t="ou" aria-haspopup="dialog">Où observer</button><button id="aur" data-t="auroresTitre" aria-haspopup="dialog">Les aurores</button><button id="vgr" data-t="sondes" aria-haspopup="dialog">Sondes lointaines</button><button id="carn" data-t="carnet" aria-haspopup="dialog">Mon carnet</button><button id="photo" data-t="photo">Carte postale de ce ciel</button><button id="share" data-t="partager">Copier le lien de cet instant</button></div>
-  <details class="rub" id="rVoir"><summary><h3><span data-t="affiche">Ce qui s’affiche dans le ciel</span><small data-t="afficheAide">Zodiaque, étoiles filantes, trains de satellites…</small></h3></summary><div class="acts"><button id="zod" data-t="zodiaque" aria-pressed="false">Zodiaque</button><button id="mer" data-t="vies" aria-pressed="true">Vies d'étoiles</button><button id="met" data-t="meteores" aria-pressed="true">Étoiles filantes</button><button id="nei" data-t="neige" aria-pressed="true" hidden>Neige</button><button id="tra" data-t="trains" aria-pressed="true">Trains de satellites</button><button id="ess" data-t="tousStarlink" aria-pressed="false">Tous les Starlink</button></div><ul id="leg"></ul></details>
+  <details class="rub" id="rVoir"><summary><h3><span data-t="visible">Ce qui s’affiche dans le ciel</span><small data-t="visibleAide">Zodiaque, étoiles filantes, trains de satellites…</small></h3></summary><div class="acts"><button id="zod" data-t="zodiaque" aria-pressed="false">Zodiaque</button><button id="mer" data-t="vies" aria-pressed="true">Vies d'étoiles</button><button id="met" data-t="meteores" aria-pressed="true">Étoiles filantes</button><button id="nei" data-t="neige" aria-pressed="true" hidden>Neige</button><button id="tra" data-t="trains" aria-pressed="true">Trains de satellites</button><button id="ess" data-t="tousStarlink" aria-pressed="false">Tous les Starlink</button></div><ul id="leg"></ul></details>
   <p id="msg" role="status"></p>
   <h2 data-t="prochainRdv">Le prochain rendez-vous</h2>
   <div id="proch" class="liste"></div>
@@ -191,41 +191,41 @@ body.red dialog :is(select,input:not([type=range]),.acts button,.top button,#eta
 function panne(e){if(window.pret||!(e.reason||e.message||e.target?.tagName==='SCRIPT'&&!e.target.dataset.libre))return;const c=document.getElementById('clock'),b=document.createElement('button');b.textContent='Recharger / Reload';b.style.cssText='pointer-events:auto;background:#28425f;margin-top:8px';b.onclick=()=>location.reload();c.textContent='Le ciel n’a pas pu s’afficher. / The sky could not be displayed.';c.append(document.createElement('br'),b)}
 addEventListener('error',panne,true);addEventListener('unhandledrejection',panne);
 </script>
-<script defer src="astronomy.browser.min.js?v=d8462b2c"></script>
-<script defer src="textes.js?v=d8462b2c"></script>
-<script defer src="lieux.js?v=d8462b2c"></script>
-<script defer src="merveilles.js?v=d8462b2c"></script>
-<script defer src="recits.js?v=d8462b2c"></script>
-<script defer src="films.js?v=d8462b2c"></script>
-<script defer src="vue3d.js?v=d8462b2c"></script>
-<script defer src="modeles.js?v=d8462b2c"></script>
-<script defer src="astres.js?v=d8462b2c"></script>
-<script defer src="sons.js?v=d8462b2c"></script>
-<script defer src="eclipses.js?v=d8462b2c"></script>
-<script defer src="guide.js?v=d8462b2c"></script>
-<script defer src="figures.js?v=d8462b2c"></script>
-<script defer src="orbites.min.js?v=d8462b2c"></script>
-<script defer src="satellites.js?v=d8462b2c"></script>
-<script defer src="essaims.js?v=d8462b2c"></script>
-<script defer src="lancements.js?v=d8462b2c"></script>
-<script defer src="nuages.js?v=d8462b2c"></script>
-<script defer src="communes.js?v=d8462b2c"></script>
-<script defer src="clubs.js?v=d8462b2c"></script>
-<script defer src="endroits.js?v=d8462b2c"></script>
-<script defer src="aurores.js?v=d8462b2c"></script>
-<script defer src="grandes-aurores.js?v=d8462b2c"></script>
-<script defer src="cometes.js?v=d8462b2c"></script>
-<script defer src="voyageurs.js?v=d8462b2c"></script>
-<script defer src="espace.js?v=d8462b2c"></script>
-<script defer src="stations.js?v=d8462b2c"></script>
-<script defer src="sources.js?v=d8462b2c"></script>
-<script defer src="agenda.js?v=d8462b2c"></script>
-<script defer src="neige.js?v=d8462b2c"></script>
-<script defer src="carnet.js?v=d8462b2c"></script>
-<script defer src="tcrb.js?v=d8462b2c"></script>
+<script defer src="astronomy.browser.min.js?v=6e17a1f0"></script>
+<script defer src="textes.js?v=6e17a1f0"></script>
+<script defer src="lieux.js?v=6e17a1f0"></script>
+<script defer src="merveilles.js?v=6e17a1f0"></script>
+<script defer src="recits.js?v=6e17a1f0"></script>
+<script defer src="films.js?v=6e17a1f0"></script>
+<script defer src="vue3d.js?v=6e17a1f0"></script>
+<script defer src="modeles.js?v=6e17a1f0"></script>
+<script defer src="astres.js?v=6e17a1f0"></script>
+<script defer src="sons.js?v=6e17a1f0"></script>
+<script defer src="eclipses.js?v=6e17a1f0"></script>
+<script defer src="guide.js?v=6e17a1f0"></script>
+<script defer src="figures.js?v=6e17a1f0"></script>
+<script defer src="orbites.min.js?v=6e17a1f0"></script>
+<script defer src="satellites.js?v=6e17a1f0"></script>
+<script defer src="essaims.js?v=6e17a1f0"></script>
+<script defer src="lancements.js?v=6e17a1f0"></script>
+<script defer src="nuages.js?v=6e17a1f0"></script>
+<script defer src="communes.js?v=6e17a1f0"></script>
+<script defer src="clubs.js?v=6e17a1f0"></script>
+<script defer src="endroits.js?v=6e17a1f0"></script>
+<script defer src="aurores.js?v=6e17a1f0"></script>
+<script defer src="grandes-aurores.js?v=6e17a1f0"></script>
+<script defer src="cometes.js?v=6e17a1f0"></script>
+<script defer src="voyageurs.js?v=6e17a1f0"></script>
+<script defer src="espace.js?v=6e17a1f0"></script>
+<script defer src="stations.js?v=6e17a1f0"></script>
+<script defer src="sources.js?v=6e17a1f0"></script>
+<script defer src="agenda.js?v=6e17a1f0"></script>
+<script defer src="neige.js?v=6e17a1f0"></script>
+<script defer src="carnet.js?v=6e17a1f0"></script>
+<script defer src="tcrb.js?v=6e17a1f0"></script>
 <script type="module">
 {
-const VER='?v=d8462b2c';
+const VER='?v=6e17a1f0';
 // langue : ?lang=, puis le dernier choix (partagé avec Le puits de Mímir), puis celle du navigateur
 const gard=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
 const LANGUES={fr:'Français',en:'English',es:'Español'};
