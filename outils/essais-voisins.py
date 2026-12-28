@@ -88,7 +88,8 @@ def chacun_chez_soi(q, quand):
 
 def promenade(contexte, quand):  # serveur coupé : d'un site à l'autre, par les adresses promises, puis retour arrière
     q = contexte.new_page()
-    q.on('pageerror', lambda e: erreurs.append(f'{quand} : {str(e)[:200]}'))
+    # WebKit signale comme une erreur de page toute demande que le réseau coupé fait échouer, même quand la page s'y attend (les voix du puits, jamais écoutées)
+    q.on('pageerror', lambda e: 'due to access control checks' in str(e) or erreurs.append(f'{quand} : {str(e)[:200]}'))
     for base, suite in ((LE_CIEL, ''), (LE_PUITS, ''), (LE_CIEL, '?voir=aurores'), (LE_PUITS, '?lang=en#aurores'), (LE_CIEL, '?lang=es')):
         try:
             q.goto(base + suite)
