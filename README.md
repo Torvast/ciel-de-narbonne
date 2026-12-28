@@ -94,7 +94,7 @@ Le site est en bêta. Son numéro de version, en bas du panneau « Plus », mèn
 Et dans le panneau « Plus » :
 
 - Changer de ciel : 161 lieux, dont 71 en France métropolitaine, 8 outre-mer et 66 en Espagne, ta position, ou n'importe laquelle des 34 963 communes de France par la recherche (« Saint-Denis 11 » précise le département). Narbonne, Perpignan, Nice, Grenoble, Chamonix, Pau, La Réunion et Grenade ont leur propre paysage.
-- Chercher une ville, ou n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est.
+- Chercher une ville, ou n'importe quel astre par son nom, même courant (« Grande Casserole », « étoile du Berger »). S'il est couché, la page saute à sa prochaine bonne nuit ; s'il n'est jamais visible d'ici, elle t'emmène là où il l'est. Juste dessous, une liste donne tout ce qui est levé à l'heure affichée.
 - Pointer le ciel avec le téléphone : la vue suit l'appareil, et une flèche mène à l'astre choisi. Un glissement du doigt recale la boussole. L'écran reste allumé pendant qu'on se sert de la page, et jusqu'à dix minutes après le dernier geste.
 - Choisir la lumière des villes, de la campagne noire à la grande ville, et voir combien d'étoiles il reste.
 - Repérer ce qu'il ne faut pas manquer : éclipses de Soleil et de Lune, pleine et nouvelle lune, étoiles filantes, planètes côte à côte, planètes au plus près de la Terre.

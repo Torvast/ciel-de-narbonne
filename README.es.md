@@ -84,7 +84,7 @@ El sitio está en beta. Su número de versión, al final del panel «Más», lle
 - Ver en fotos las estaciones, diez cohetes y algunos satélites, con los próximos despegues de cada cohete.
 - Abrir los eventos con el botón del cohete: próximos despegues de todo el mundo, paseos espaciales y pasos de las estaciones, con el enlace al directo oficial cuando existe.
 - Elegir entre 161 lugares, 66 de ellos en España: todas las capitales de provincia, Ceuta, Melilla y otras ciudades conocidas; o cualquiera de los 34 963 municipios de Francia, con el buscador. Granada tiene su propio paisaje, con Sierra Nevada en su dirección y a su altura reales.
-- Buscar una ciudad o un astro por su nombre, también los nombres corrientes («el Carro», «lucero del alba», «las Tres Marías»).
+- Buscar una ciudad o un astro por su nombre, también los nombres corrientes («el Carro», «lucero del alba», «las Tres Marías»). Justo debajo, una lista muestra todo lo que está visible a la hora indicada.
 - Apuntar al cielo con el móvil, con la pantalla encendida mientras usas la página y hasta diez minutos después del último toque, elegir la luz de las ciudades, resaltar el zodiaco o pasar al modo rojo, que cuida la visión nocturna.
 - Localizar eclipses, lunas llenas, estrellas fugaces y planetas juntos, y seguir un eclipse de Sol visto desde el lugar elegido.
 - Descubrir cómo nacen, mueren y explotan las estrellas, con fotos reales, animaciones, 110 vistas en tres dimensiones y sonidos calculados.
