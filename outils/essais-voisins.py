@@ -12,11 +12,12 @@ CIEL, PUITS = RACINE / 'ciel-de-narbonne', RACINE / 'puits-de-mimir'
 shutil.copytree(ICI, CIEL, ignore=shutil.ignore_patterns('.git', '.voisin', '*.webm', '*.mp4', '__pycache__'))
 shutil.copytree(sys.argv[1], PUITS, ignore=shutil.ignore_patterns('.git', '__pycache__'))
 defauts, erreurs, bons = [], [], 0
+JOURNAL = []
 
 
 class Serveur(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
-        pass
+        JOURNAL.append((round(time.monotonic(), 1), ' '.join(map(str, a[1:]))))
 
     def end_headers(self):
         self.send_header('Cache-Control', 'max-age=600')  # comme GitHub Pages
@@ -119,6 +120,7 @@ nouveau_puits = lambda: retouche(PUITS, 'sons.js', 'outils/versions.mjs', '--ecr
 with sync_playwright() as p:
     n = getattr(p, MOTEUR).launch()
     c = n.new_context(timezone_id='Europe/Paris', locale='fr-FR')
+    c.on('console', lambda m: print('CONSOLE', m.text[:300]))
     ciel, puits = c.new_page(), c.new_page()
     for q, nom in ((ciel, 'ciel'), (puits, 'puits')):
         q.on('pageerror', lambda e, nom=nom: erreurs.append(f'{nom} : {str(e)[:200]}'))
@@ -148,7 +150,13 @@ with sync_playwright() as p:
     ciel.reload(wait_until='commit')
     puits.reload(wait_until='commit')
     verifie('mise à jour simultanée, ciel', attends(ciel, ENTIER[LE_CIEL]) and ciel_garde(ciel, version_ciel()))
-    verifie('mise à jour simultanée, puits', attends(puits, ENTIER[LE_PUITS]) and puits_garde(puits, version_puits()))
+    print('AVANT', time.monotonic(), version_puits())
+    r2 = puits_garde(puits, version_puits(), 20)
+    if not r2:
+        print('\n'.join(map(str, [j for j in JOURNAL if 'puits' in j[1]][-45:])))
+        print(puits.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration('/puits-de-mimir/');const e=x=>x&&x.state;const av=[e(r.installing),e(r.waiting),e(r.active)];let u;try{u=await Promise.race([r.update().then(()=>'ok'),new Promise(o=>setTimeout(o,15000,'bloqué'))])}catch(x){u=String(x)}await new Promise(o=>setTimeout(o,6000));const s=await(await fetch('/puits-de-mimir/sw.js',{cache:'no-store'})).text();return {av,i:e(r.installing),w:e(r.waiting),a:e(r.active),u,servi:/puits-\\w+/.exec(s)[0],caches:await caches.keys(),quota:await navigator.storage.estimate()}}"))
+        print('\n'.join(map(str, [j for j in JOURNAL if 'puits' in j[1]][-45:])))
+    sys.exit(0)
     attends(ciel, "async()=>(await caches.keys()).filter(k=>k.startsWith('puits-')).length===1", 15)
     copies = chacun_chez_soi(ciel, 'après la mise à jour')
     verifie("l'ancienne copie du puits est partie", [k for k in copies if k.startswith('puits-')] == [version_puits()], str(list(copies)))

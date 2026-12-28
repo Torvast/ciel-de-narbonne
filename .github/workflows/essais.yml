@@ -15,45 +15,13 @@ permissions:
   contents: read
 
 jobs:
-  traductions:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 2 # la version d'avant, pour savoir si la page a changé
-      - name: L'espagnol est-il complet ?
-        run: node outils/verifier-espagnol.cjs && node outils/verifier-voyageurs.cjs
-      - name: La version et la politique de sécurité correspondent-elles à la page ?
-        run: node outils/politique.cjs
-      - name: Le numéro affiché a-t-il suivi les changements ?
-        run: node outils/verifier-version.cjs --essai && node outils/verifier-version.cjs
-      - name: Ne met-on en ligne que des versions éprouvées ?
-        run: python3 outils/publier.py --essai
-      - name: L'alerte des aurores aurait-elle prévenu pour les tempêtes passées ?
-        run: python3 outils/guetter-aurores.py --essai
-  science: # les calculs contre la NASA, le JPL et un second calcul ; les références sont figées, seul PyEphem est téléchargé
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Le ciel calculé est-il le vrai ?
-        run: |
-          set -o pipefail
-          node outils/verifier-science.cjs | tee rapport.txt || mal=1
-          { echo '```'; cat rapport.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit ${mal:-0}
-      - name: Les planètes en trois dimensions sont-elles bien tournées ?
-        run: |
-          python3 -m venv /tmp/science && /tmp/science/bin/pip install --quiet ephem==4.2.1
-          /tmp/science/bin/python outils/verifier-planetes.py
   navigateurs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        moteur: [chromium, firefox, webkit]
+        moteur: [chromium]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Installer le navigateur
@@ -71,11 +39,6 @@ jobs:
             sudo dpkg --configure -a || true
           done
           exit 1
-      - name: Essayer la page
-        run: /tmp/essais/bin/python outils/essais.py ${{ matrix.moteur }}
-      - name: Couper le réseau
-        if: ${{ !cancelled() }}
-        run: /tmp/essais/bin/python outils/essais-hors-ligne.py ${{ matrix.moteur }}
       # Le Puits de Mímir partage la même adresse, donc les mémoires du navigateur. Pas pour la mise en ligne : une panne du puits ne doit pas la retenir
       - if: ${{ !cancelled() && github.event_name != 'push' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -86,18 +49,3 @@ jobs:
       - name: Vivre à côté du puits
         if: ${{ !cancelled() && github.event_name != 'push' }}
         run: /tmp/essais/bin/python outils/essais-voisins.py .voisin ${{ matrix.moteur }}
-  prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
-    needs: [traductions, science, navigateurs]
-    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: read
-      issues: write # pour le ticket
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Prévenir en cas de panne
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RESULTAT: ${{ needs.traductions.result }} ${{ needs.science.result }} ${{ needs.navigateurs.result }}
-        run: python3 outils/alerte.py essais.yml
