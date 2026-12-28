@@ -8,6 +8,12 @@ The number at the bottom of the “More” panel tells which version is on scree
 
 El número al final del panel «Más» indica qué versión se está viendo, incluso sin conexión. La última cifra sube con una corrección; la del medio, con una novedad. El sitio sigue en beta hasta que se pruebe en un iPhone de verdad, en un Android modesto y con un lector de pantalla; esa será la versión 1.0.0.
 
+## 0.9.2 (2026-12-28)
+
+- **fr** : un petit cœur, à côté du numéro de version, mène à la page GitHub Sponsors de Torvast, pour qui veut soutenir ce ciel. C'est un simple lien : rien n'est chargé tant qu'on ne le touche pas.
+- **en** : a small heart, next to the version number, leads to Torvast's GitHub Sponsors page, for anyone who would like to support this sky. It is a plain link: nothing loads until you tap it.
+- **es** : un pequeño corazón, junto al número de versión, lleva a la página de GitHub Sponsors de Torvast, para quien quiera apoyar este cielo. Es un simple enlace: nada se carga hasta que lo tocas.
+
 ## 0.9.1 (2026-12-28)
 
 - **fr** : avec un lecteur d'écran, les boutons N, E, S et O disent maintenant vers où tu regardes et quel astre est au centre ; ils restaient muets. Et une photo ouverte dès la première visite, avant que la copie hors ligne soit prête, est gardée elle aussi.

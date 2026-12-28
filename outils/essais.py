@@ -699,6 +699,7 @@ with sync_playwright() as p:
         q.wait_for_timeout(400)
         q.locator('#version').scroll_into_view_if_needed()
         verifie('numéro de version en bas du panneau', q.locator('#version a').is_visible() and q.inner_text('#version').strip() == stade + numero and q.locator('#version a').bounding_box()['height'] >= 36 and q.get_attribute('#version a', 'href').endswith('/VERSIONS.md'), l + ' ' + q.inner_text('#version'))
+        verifie('cœur de soutien à côté', q.locator('#soutien a').is_visible() and q.get_attribute('#soutien a', 'href') == 'https://github.com/sponsors/Torvast' and q.inner_text('#soutien').strip() == {'fr': 'Soutenir ce ciel', 'en': 'Support this sky', 'es': 'Apoyar este cielo'}[l] and q.locator('#soutien a').bounding_box()['height'] >= 36, l + ' ' + q.inner_text('#soutien'))
         q.locator('#avis').click()
         empreinte = q.get_attribute('script[src^="textes.js"]', 'src').split('=')[1]
         verifie('version exacte dans le message', len(empreinte) == 8 and f'{numero} ({empreinte})' in q.inner_text('#corps .infos'), l + ' ' + q.inner_text('#corps .infos')[:200])
