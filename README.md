@@ -242,7 +242,7 @@ Pour ajouter une ville, ajoute une ligne dans `lieux.js` : identifiant, nom, tit
 
 `python3 outils/essais.py chromium` (ou `firefox`, `webkit`) ouvre la page dans un vrai navigateur et la secoue : langues, liens directs, agenda, tailles d'écran, gestes au hasard. GitHub le fait dans les trois moteurs à chaque modification et une fois par semaine (`.github/workflows/essais.yml`).
 
-Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui manque en espagnol.
+Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui manque en espagnol. Avant d'envoyer, `node outils/avant-envoi.cjs` fait les vérifications rapides en deux secondes, sans navigateur.
 
 ## Fichiers
 
@@ -295,6 +295,8 @@ Après un changement de texte, `node outils/verifier-espagnol.cjs` dit ce qui ma
 - `hors-ligne.js` et `manifest.webmanifest` : fonctionnement sans réseau et installation. `empreintes.json` : l'empreinte de chaque fichier gardé, pour refuser un fichier périmé et ne pas retélécharger ce qui n'a pas changé
 - `outils/politique.cjs` : la politique de sécurité et l'empreinte de la version (« ?v= ») écrites dans `index.html`, et `empreintes.json`, calculés d'après le contenu des fichiers. À relancer avec `--ecrire` après chaque retouche de la page ou d'un de ses scripts ; les essais le rappellent en cas d'oubli
 - `VERSIONS.md` et `outils/verifier-version.cjs` : la liste des versions, dans les trois langues, et le contrôle qui refuse une page modifiée dont le numéro n'a pas monté
+- `outils/avant-envoi.cjs` : lance d'un coup, à la main, les vérifications rapides avant d'envoyer une modification
+- `CLAUDE.md` et `.claude/skills/publier/SKILL.md` : les règles du projet et la marche à suivre pour le mettre en ligne, lues par Claude
 - `outils/essais-hors-ligne.py` : l'essai du mode hors ligne, serveur coupé, dans les trois navigateurs
 - `outils/essais-voisins.py` : l'essai des deux sites ensemble, ce ciel et le puits, qui partagent la même adresse : première visite, serveur coupé, mises à jour simultanées ou ratées
 - `outils/generer-donnees.cjs` : régénère les deux fichiers de données
