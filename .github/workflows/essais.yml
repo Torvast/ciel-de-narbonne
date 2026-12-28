@@ -49,5 +49,5 @@ jobs:
       - name: Vivre à côté du puits
         if: ${{ !cancelled() && github.event_name != 'push' }}
         run: |
-          for i in 1 2 3; do echo "ACTUEL $i"; /tmp/essais/bin/python outils/essais-voisins.py .voisin chromium | grep "MISE" || true; done
-          for i in 1 2 3; do echo "CORRIGÉ $i"; /tmp/essais/bin/python outils/essais-voisins.py .voisin chromium --corrige | grep "MISE" || true; done
+          C=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome | head -1); H=$(ls -d ~/.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell | head -1)
+          for m in un deux; do for b in "$C" "$H"; do (python3 outils/nu.py .voisin "$b" $m | sed "s#^#RELEVÉ $(basename $b) #") & done; done; wait
