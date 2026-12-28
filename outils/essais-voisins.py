@@ -11,6 +11,11 @@ RACINE = pathlib.Path(tempfile.mkdtemp())  # des copies : l'essai modifie des fi
 CIEL, PUITS = RACINE / 'ciel-de-narbonne', RACINE / 'puits-de-mimir'
 shutil.copytree(ICI, CIEL, ignore=shutil.ignore_patterns('.git', '.voisin', '*.webm', '*.mp4', '__pycache__'))
 shutil.copytree(sys.argv[1], PUITS, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+if '--corrige' in sys.argv:
+    page = (PUITS / 'index.html').read_text(encoding='utf-8'); vieux = "service.register('sw.js').catch(()=>{});"
+    assert page.count(vieux) == 1
+    (PUITS / 'index.html').write_text(page.replace(vieux, "service.register('sw.js').then(r=>r.update()).catch(()=>{});"), encoding='utf-8')
+    subprocess.run(['node', 'outils/versions.mjs', '--ecrire'], cwd=PUITS, env={k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}, check=True)
 defauts, erreurs, bons = [], [], 0
 JOURNAL = []
 
@@ -152,8 +157,10 @@ with sync_playwright() as p:
     verifie('mise à jour simultanée, ciel', attends(ciel, ENTIER[LE_CIEL]) and ciel_garde(ciel, version_ciel()))
     print('AVANT', time.monotonic(), version_puits())
     r2 = puits_garde(puits, version_puits(), 20)
+    print('MISE À JOUR', r2, time.monotonic())
     if not r2:
         print('\n'.join(map(str, [j for j in JOURNAL if 'puits' in j[1]][-45:])))
+        if '--corrige' in sys.argv: sys.exit(1)
         print(puits.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration('/puits-de-mimir/');const e=x=>x&&x.state;const av=[e(r.installing),e(r.waiting),e(r.active)];let u;try{u=await Promise.race([r.update().then(()=>'ok'),new Promise(o=>setTimeout(o,15000,'bloqué'))])}catch(x){u=String(x)}await new Promise(o=>setTimeout(o,6000));const s=await(await fetch('/puits-de-mimir/sw.js',{cache:'no-store'})).text();return {av,i:e(r.installing),w:e(r.waiting),a:e(r.active),u,servi:/puits-\\w+/.exec(s)[0],caches:await caches.keys(),quota:await navigator.storage.estimate()}}"))
         print('\n'.join(map(str, [j for j in JOURNAL if 'puits' in j[1]][-45:])))
     sys.exit(0)

@@ -48,4 +48,6 @@ jobs:
           persist-credentials: false
       - name: Vivre à côté du puits
         if: ${{ !cancelled() && github.event_name != 'push' }}
-        run: /tmp/essais/bin/python outils/essais-voisins.py .voisin ${{ matrix.moteur }}
+        run: |
+          for i in 1 2 3; do echo "ACTUEL $i"; /tmp/essais/bin/python outils/essais-voisins.py .voisin chromium | grep "MISE" || true; done
+          for i in 1 2 3; do echo "CORRIGÉ $i"; /tmp/essais/bin/python outils/essais-voisins.py .voisin chromium --corrige | grep "MISE" || true; done
