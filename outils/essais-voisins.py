@@ -78,6 +78,13 @@ ciel_garde = lambda q, v, s=90: attends(q, "async()=>{const r=await(await caches
 puits_garde = lambda q, v, s=90: attends(q, "async()=>{const r=await navigator.serviceWorker.getRegistration('/puits-de-mimir/');return (await caches.keys()).includes('%s')&&!!r&&!!r.active&&!r.installing&&!r.waiting}" % v, s)
 
 
+def puits_cherche(q):
+    # Chrome attend que le service se soit tu, une quarantaine de secondes, pour chercher le nouveau ; sous un outil d'essai il ne se tait jamais
+    q.wait_for_timeout(3000)
+    q.evaluate("async()=>{await(await navigator.serviceWorker.getRegistration('/puits-de-mimir/')).update()}")
+    return True
+
+
 def chacun_chez_soi(q, quand):
     c = q.evaluate(COPIES)
     # dans « ciel-1 », les marques de version portent une adresse du dossier du ciel
@@ -86,10 +93,17 @@ def chacun_chez_soi(q, quand):
     return c
 
 
+# WebKit annonce comme erreur de page toute demande interrompue, serveur coupé ou page rechargée, même quand la page s'y attend (les voix du puits)
+INTERROMPUE = re.compile(r'due to access control checks|^(TypeError: )?Load failed$|/voix/[\w-]+\.mp3\S*$') if MOTEUR == 'webkit' else None
+
+
+def releve(q, quand):
+    q.on('pageerror', lambda e: INTERROMPUE and INTERROMPUE.search(str(e)) or erreurs.append(f'{quand} : {str(e)[:200]}'))
+
+
 def promenade(contexte, quand):  # serveur coupé : d'un site à l'autre, par les adresses promises, puis retour arrière
     q = contexte.new_page()
-    # WebKit signale comme une erreur de page toute demande que le réseau coupé fait échouer, même quand la page s'y attend (les voix du puits, jamais écoutées)
-    q.on('pageerror', lambda e: 'due to access control checks' in str(e) or erreurs.append(f'{quand} : {str(e)[:200]}'))
+    releve(q, quand)
     for base, suite in ((LE_CIEL, ''), (LE_PUITS, ''), (LE_CIEL, '?voir=aurores'), (LE_PUITS, '?lang=en#aurores'), (LE_CIEL, '?lang=es')):
         try:
             q.goto(base + suite)
@@ -121,7 +135,7 @@ with sync_playwright() as p:
     c = n.new_context(timezone_id='Europe/Paris', locale='fr-FR')
     ciel, puits = c.new_page(), c.new_page()
     for q, nom in ((ciel, 'ciel'), (puits, 'puits')):
-        q.on('pageerror', lambda e, nom=nom: erreurs.append(f'{nom} : {str(e)[:200]}'))
+        releve(q, nom)
     ciel.goto(LE_CIEL)
     puits.goto(LE_PUITS)
     verifie('première visite, ciel', attends(ciel, ENTIER[LE_CIEL]) and ciel_garde(ciel, version_ciel()))
@@ -148,7 +162,7 @@ with sync_playwright() as p:
     ciel.reload(wait_until='commit')
     puits.reload(wait_until='commit')
     verifie('mise à jour simultanée, ciel', attends(ciel, ENTIER[LE_CIEL]) and ciel_garde(ciel, version_ciel()))
-    verifie('mise à jour simultanée, puits', attends(puits, ENTIER[LE_PUITS]) and puits_garde(puits, version_puits()))
+    verifie('mise à jour simultanée, puits', attends(puits, ENTIER[LE_PUITS]) and puits_cherche(puits) and puits_garde(puits, version_puits()))
     attends(ciel, "async()=>(await caches.keys()).filter(k=>k.startsWith('puits-')).length===1", 15)
     copies = chacun_chez_soi(ciel, 'après la mise à jour')
     verifie("l'ancienne copie du puits est partie", [k for k in copies if k.startswith('puits-')] == [version_puits()], str(list(copies)))
@@ -166,7 +180,7 @@ with sync_playwright() as p:
     nouveau_puits()
     ciel.reload(wait_until='commit')
     puits.reload(wait_until='commit')
-    verifie('mise à jour ratée du ciel : le puits passe', attends(puits, ENTIER[LE_PUITS]) and puits_garde(puits, version_puits()))
+    verifie('mise à jour ratée du ciel : le puits passe', attends(puits, ENTIER[LE_PUITS]) and puits_cherche(puits) and puits_garde(puits, version_puits()))
     attends(ciel, ENTIER[LE_CIEL])
     ciel.wait_for_timeout(4000)  # le temps d'essayer, et d'échouer
     copies = ciel.evaluate(COPIES)

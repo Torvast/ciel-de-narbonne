@@ -8,6 +8,12 @@ The number at the bottom of the “More” panel tells which version is on scree
 
 El número al final del panel «Más» indica qué versión se está viendo, incluso sin conexión. La última cifra sube con una corrección; la del medio, con una novedad. El sitio sigue en beta hasta que se pruebe en un iPhone de verdad, en un Android modesto y con un lector de pantalla; esa será la versión 1.0.0.
 
+## 0.9.5 (2026-12-28)
+
+- **fr** : le mode sans réseau est plus sûr. Quand une nouvelle version ajoute un fichier, la copie gardée sur l'appareil le reçoit toujours ; avant, elle pouvait rester incomplète, et la page ne pas s'ouvrir hors ligne.
+- **en** : offline mode is safer. When a new version adds a file, the copy kept on your device now always receives it; before, that copy could stay incomplete and the page might not open offline.
+- **es** : el modo sin conexión es más seguro. Cuando una versión nueva añade un archivo, la copia guardada en tu dispositivo lo recibe siempre; antes podía quedar incompleta y la página no abrirse sin conexión.
+
 ## 0.9.4 (2026-12-28)
 
 - **fr** : la liste des astres levés rejoint la recherche, en haut du panneau « Plus », et dit combien il y en a à l'heure affichée.

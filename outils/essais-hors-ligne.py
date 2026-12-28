@@ -302,6 +302,36 @@ with sync_playwright() as p:
     c3.close()
     reste = None
 
+    # une version ajoute un script indispensable : l'ancien service, qui ne le connaît pas, a pu finir la copie avant l'arrivée du nouveau
+    profil = tempfile.mkdtemp()
+    c4 = getattr(p, MOTEUR).launch_persistent_context(profil)
+    a = c4.new_page()
+    a.goto(ADRESSE)
+    verifie('fichier ajouté : première copie', attends(a, DANS % ('version-gardee', '55555'), 60))
+    passe('55555', '44444')
+    index, sw = (SITE / 'index.html').read_text(encoding='utf-8'), (SITE / 'hors-ligne.js').read_text(encoding='utf-8')
+    (SITE / 'index.html').write_text(index.replace('<script defer src="textes.js', '<script defer src="ajoute.js?v=44444"></script><script defer src="textes.js').replace('<script type="module">', '<script type="module">\nAJOUTE;', 1), encoding='utf-8')
+    (SITE / 'ajoute.js').write_text('const AJOUTE = 1;\n', encoding='utf-8')
+    (SITE / 'hors-ligne.js').write_text(sw.replace("'textes.js',", "'textes.js', 'ajoute.js',", 1), encoding='utf-8')
+    (SITE / 'empreintes.json').write_text(json.dumps({**json.loads((SITE / 'empreintes.json').read_text(encoding='utf-8')), 'ajoute.js': ''}), encoding='utf-8')
+    scelle()
+    a.goto(ADRESSE + '?essai=ajout')
+    verifie('fichier ajouté : la page s’ouvre', attends(a, 'window.pret===true', 60))
+    verifie('fichier ajouté : l’ancien service finit sa copie', attends(a, DANS % ('version-gardee', '44444'), 60))
+    a.wait_for_timeout(2000)
+    # Chrome attend que le service se soit tu, une quarantaine de secondes, pour chercher le nouveau ; sous un outil d'essai il ne se tait jamais
+    a.evaluate('async()=>{await(await navigator.serviceWorker.getRegistration()).update()}')
+    verifie('fichier ajouté : il entre dans la copie', attends(a, GARDE % ('ajoute.js', 'AJOUTE'), 30))
+    # navigateur fermé puis rouvert : piloté par Playwright, Chromium bloque toute page ouverte tant que le nouveau service attend derrière l'ancien ; seul, il ne le fait pas
+    c4.close()
+    reste = 0
+    c4 = getattr(p, MOTEUR).launch_persistent_context(profil)
+    a = c4.new_page()
+    a.goto(ADRESSE + '?hors-ligne=ajout')
+    verifie('fichier ajouté : la page s’ouvre sans réseau', attends(a, 'window.pret===true', 30) and a.evaluate("[...document.scripts].some(s=>s.src.includes('v=44444'))"))
+    c4.close()
+    reste = None
+
     serveur.shutdown()
     serveur.server_close()
     q.goto(ADRESSE + '?lang=es')
