@@ -27,6 +27,8 @@ jobs:
       contents: write # pour enregistrer les nouveaux fichiers
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # un passage qui a attendu son tour partait d'une version dépassée, et son enregistrement était refusé
       - name: Télécharger et contrôler les orbites
         id: orbites
         run: python3 outils/rafraichir-satellites.py
@@ -67,12 +69,12 @@ jobs:
     if: ${{ !cancelled() && needs.rafraichir.outputs.enregistre == 'oui' }}
     permissions:
       contents: read
-      actions: read
+      actions: write # publier.yml peut se relancer
       pages: write
       id-token: write
       issues: write
     uses: ./.github/workflows/publier.yml
-  prevenir: # une panne : un ticket et un courriel ; tout va bien : le ticket se referme
+  prevenir: # une panne : un second essai, puis un ticket et un courriel ; tout va bien : le ticket se referme
     needs: rafraichir
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -80,7 +82,7 @@ jobs:
     permissions:
       contents: read
       issues: write # pour le ticket
-      actions: write # pour relancer un autre robot qui ne démarre plus
+      actions: write # pour relancer ce robot, ou un autre qui ne démarre plus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Prévenir en cas de panne, et veiller sur les autres robots
