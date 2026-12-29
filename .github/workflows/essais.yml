@@ -32,6 +32,8 @@ jobs:
         run: python3 outils/publier.py --essai
       - name: L'alerte des aurores aurait-elle prévenu pour les tempêtes passées ?
         run: python3 outils/guetter-aurores.py --essai
+      - name: Les robots n'ouvrent-ils un ticket qu'à la seconde panne ?
+        run: python3 outils/essai-alerte.py
   science: # les calculs contre la NASA, le JPL et un second calcul ; les références sont figées, seul PyEphem est téléchargé
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -93,6 +95,7 @@ jobs:
     timeout-minutes: 4
     permissions:
       contents: read
+      actions: write # relancer une fois avant d'ouvrir un ticket
       issues: write # pour le ticket
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

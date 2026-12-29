@@ -65,8 +65,10 @@ def tcrb():
 
 
 # fichier, nom, contrôle, âge en heures à partir duquel on relance, puis on alerte
+# Le ticket part quand la page va s'en ressentir, pas avant : personne ne peut hâter une source en retard. Les orbites servent dix jours, les trains quatre, les grands réseaux six,
+# les nuages et les aurores un jour et demi. Le 28/12/2026, CelesTrak n'a rien publié de neuf pendant près d'un jour : un ticket pour rien.
 # les aurores sont relancées tôt : GitHub saute environ un départ sur quatre, et une tempête magnétique n'attend pas (jusqu'à neuf heures sans passage le 27/12/2026)
-FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 26), ('trains.csv', 'Trains de satellites', trains, 16, 26), ('essaims.bin', 'Grands réseaux', essaims, 28, 44), ('lancements.json', 'Décollages', lancements, 14, 26), ('decollages.ics', 'Agenda des décollages', agenda, 14, 26), ('nuages.json', 'Nuages', nuages, 18, 30), ('aurores.json', 'Aurores', aurores, 5, 30), ('tcrb.json', 'T Coronae Borealis', tcrb, 40, 240)]
+FICHIERS = [('satellites.csv', 'Satellites brillants', orbites, 14, 72), ('trains.csv', 'Trains de satellites', trains, 16, 60), ('essaims.bin', 'Grands réseaux', essaims, 28, 72), ('lancements.json', 'Décollages', lancements, 14, 48), ('decollages.ics', 'Agenda des décollages', agenda, 14, 48), ('nuages.json', 'Nuages', nuages, 18, 30), ('aurores.json', 'Aurores', aurores, 5, 30), ('tcrb.json', 'T Coronae Borealis', tcrb, 40, 240)]
 PREVISIONS = ('Nuages', 'Aurores', 'T Coronae Borealis')  # ce que prépare nuages.yml ; le reste vient de satellites.yml
 relance, alertes = [], []
 for f, nom, controle, tard, grave in FICHIERS:

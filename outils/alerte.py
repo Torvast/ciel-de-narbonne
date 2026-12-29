@@ -1,4 +1,4 @@
-"""Prévient le propriétaire du projet quand un robot tombe en panne : un ticket GitHub à son nom, donc un courriel de GitHub.
+"""Relance une fois un robot tombé en panne. S'il échoue encore, prévient le propriétaire du projet : un ticket GitHub à son nom, donc un courriel de GitHub.
 Chaque robot finit par ce script, même s'il a échoué. Le ticket se referme seul quand le robot remarche.
 Si le ticket lui-même ne peut pas s'ouvrir, le passage échoue exprès : GitHub envoie alors son courriel d'échec.
 Usage (dans un robot) : RESULTAT="success failure" python3 outils/alerte.py satellites.yml [--veille]
@@ -124,6 +124,12 @@ def surveiller_tous(moi):
                   + '\n\nLe robot a été relancé à la main si ses données vieillissaient. Pour le lancer soi-même : onglet **Actions**, le robot, bouton **Run workflow**. Ce ticket se fermera seul.')
 
 
+def relance(fichier):
+    """Première panne : le robot repart une fois, sans déranger personne. False si le passage d'avant avait déjà échoué, ou si GitHub refuse."""
+    avant = gh('api', f'repos/{DEPOT}/actions/workflows/{fichier}/runs?branch=main&status=completed&per_page=20', '--jq', '[.workflow_runs[]|select(.event!="pull_request" and .conclusion!="skipped" and .conclusion!="cancelled")][0].conclusion // "aucun"')
+    return avant == 'success' and gh('workflow', 'run', fichier, '--repo', DEPOT, '--ref', 'main') is not None
+
+
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if not a.startswith('--')]
     if '--essai-reel' in sys.argv:
@@ -139,8 +145,11 @@ if __name__ == '__main__':
         note(f'{nom} : passage réussi.')
         fermer(titre)
         ok = True
+    elif relance(fichier):
+        note(f'{nom} : premier échec, relancé. Un ticket ne s\'ouvrira que s\'il échoue encore.')
+        ok = True
     else:
-        ok = ticket(titre, f'le robot « {nom} » a échoué le {maintenant.astimezone(zoneinfo.ZoneInfo("Europe/Paris")):%d/%m/%Y à %H h %M} (heure de Paris).\n\nLe détail : {lien}\n\nLa page continue avec ses dernières données. Ce ticket se fermera seul au prochain passage réussi.')
+        ok = ticket(titre, f'le robot « {nom} » a échoué deux fois de suite, la dernière le {maintenant.astimezone(zoneinfo.ZoneInfo("Europe/Paris")):%d/%m/%Y à %H h %M} (heure de Paris).\n\nLe détail : {lien}\n\nLa page continue avec ses dernières données. Ce ticket se fermera seul au prochain passage réussi.')
     if '--veille' in sys.argv:
         ok = surveiller_tous(fichier) and ok
     if not ok:
