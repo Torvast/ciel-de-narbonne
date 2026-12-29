@@ -8,6 +8,12 @@ The number at the bottom of the “More” panel tells which version is on scree
 
 El número al final del panel «Más» indica qué versión se está viendo, incluso sin conexión. La última cifra sube con una corrección; la del medio, con una novedad. El sitio sigue en beta hasta que se pruebe en un iPhone de verdad, en un Android modesto y con un lector de pantalla; esa será la versión 1.0.0.
 
+## 0.9.6 (2026-12-29)
+
+- **fr** : relecture des récits. Persée tua la Baleine d'un coup d'épée ou, selon d'autres récits, la changea en pierre ; la page ne donnait que la seconde version. En espagnol, le Dragon ne se couche jamais au nord et au centre de la péninsule Ibérique, mais une partie passe sous l'horizon dans le sud.
+- **en** : stories proofread. Perseus killed the sea monster with his sword or, in other tellings, turned it to stone; the page only gave the second version. In Spanish, the Dragon never sets in the north and centre of the Iberian Peninsula, but part of it dips below the horizon in the south.
+- **es** : relatos revisados. Perseo mató al monstruo marino con su espada o, según otros relatos, lo convirtió en piedra; la página solo daba la segunda versión. El Dragón no se pone nunca en el norte ni en el centro de la península ibérica, pero una parte desaparece bajo el horizonte en el sur.
+
 ## 0.9.5 (2026-12-28)
 
 - **fr** : le mode sans réseau est plus sûr. Quand une nouvelle version ajoute un fichier, la copie gardée sur l'appareil le reçoit toujours ; avant, elle pouvait rester incomplète, et la page ne pas s'ouvrir hors ligne.
